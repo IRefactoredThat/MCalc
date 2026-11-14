@@ -14,8 +14,7 @@ namespace CalculatorApp.Platforms.Android;
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTop,
     ConfigurationChanges = ConfigChanges.ScreenSize
-                           // For future version
-                           //| ConfigChanges.Orientation
+                           | ConfigChanges.Orientation
                            | ConfigChanges.UiMode
                            | ConfigChanges.ScreenLayout
                            | ConfigChanges.SmallestScreenSize)]
