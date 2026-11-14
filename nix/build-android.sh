@@ -5,43 +5,63 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEVICE="${1:-e12092a8}"
 CONFIG="${2:-Release}"
 
-WORKLOAD_SDK=""
+DOTNET_SDK=""
 if [ -n "${DOTNET_ROOT:-}" ] && [ -d "$DOTNET_ROOT/packs/Microsoft.Android.Sdk.Linux" ]; then
-  WORKLOAD_SDK="$DOTNET_ROOT"
+  DOTNET_SDK="$DOTNET_ROOT"
 fi
-if [ -z "$WORKLOAD_SDK" ]; then
+if [ -z "$DOTNET_SDK" ]; then
   for d in /nix/store/*-dotnet-sdk-with-android-workload-*/; do
     [ -d "$d" ] || continue
     d="${d%/}"
     [[ "$d" == *.drv || "$d" == *.lock ]] && continue
-    [ -d "$d/packs/Microsoft.Android.Sdk.Linux" ] && [ -d "$d/sdk-manifests" ] && { WORKLOAD_SDK="$d"; break; }
+    [ -d "$d/packs/Microsoft.Android.Sdk.Linux" ] && [ -d "$d/sdk-manifests" ] && { DOTNET_SDK="$d"; break; }
   done
 fi
 
-REAL_SDK=""
-for cand in "/nix/store/b8lqbpbgy4lyp46dwxks5x5i8mrvc806-dotnet-sdk-10.0.401/share/dotnet" "/nix/store/hzv8gh10apyd26whwx8sg4lsaxjgwssd-dotnet-sdk-10.0.401/share/dotnet"; do
-  [ -x "$cand/dotnet" ] && { REAL_SDK="$cand"; break; }
+if [ -z "$DOTNET_SDK" ]; then
+  echo "error: the .NET SDK with the Android workload was not found" >&2
+  echo "hint: run 'nix develop', or build it with 'nix build .#dotnet-sdk-with-workload'" >&2
+  exit 1
+fi
+
+# A plain .NET SDK (for example the `dotnet` Rider picks from PATH) resolves
+# the Android workload from the user profile, not from this store root. Mirror
+# the Android SDK pack and manifest into ~/.dotnet.
+dotnet_user="$HOME/.dotnet"
+manifest_band=""
+for d in "$DOTNET_SDK"/sdk-manifests/*/; do
+  [ -d "$d" ] || continue
+  manifest_band="$(basename "$d")"
+  break
 done
-[ -z "$REAL_SDK" ] && for d in /nix/store/*-dotnet-sdk-10.0.401*/share/dotnet; do
-  [ -d "$d" ] && [ -x "$d/dotnet" ] && { REAL_SDK="$d"; break; }
-done
 
-[ -z "$WORKLOAD_SDK" ] || [ -z "$REAL_SDK" ] && { echo "SDKs not found"; exit 1; }
+link_workload_into_profile() {
+  src="$1"
+  dest="$2"
+  [ -e "$src" ] || return 0
+  if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+    return 0
+  fi
+  mkdir -p "$(dirname "$dest")"
+  ln -sfn "$src" "$dest"
+}
 
-rm -rf "$HOME/.dotnet/packs/Microsoft.Android.Sdk.Linux" "$HOME/.dotnet/sdk-manifests/10.0.100/microsoft.net.sdk.android" 2>/dev/null || true
-mkdir -p "$HOME/.dotnet/packs" "$HOME/.dotnet/sdk-manifests/10.0.100"
-ln -sf "$WORKLOAD_SDK/packs/Microsoft.Android.Sdk.Linux" "$HOME/.dotnet/packs/"
-ln -sf "$WORKLOAD_SDK/sdk-manifests/10.0.100/microsoft.net.sdk.android" "$HOME/.dotnet/sdk-manifests/10.0.100/"
+link_workload_into_profile \
+  "$DOTNET_SDK/packs/Microsoft.Android.Sdk.Linux" \
+  "$dotnet_user/packs/Microsoft.Android.Sdk.Linux"
+if [ -n "$manifest_band" ]; then
+  link_workload_into_profile \
+    "$DOTNET_SDK/sdk-manifests/$manifest_band/microsoft.net.sdk.android" \
+    "$dotnet_user/sdk-manifests/$manifest_band/microsoft.net.sdk.android"
+fi
 
-export DOTNET_ROOT="$REAL_SDK"
-export DOTNET_HOST_PATH="$REAL_SDK/dotnet"
-export PATH="$REAL_SDK:$PATH"
+export DOTNET_ROOT="$DOTNET_SDK"
+export DOTNET_HOST_PATH="$DOTNET_SDK/dotnet"
+export PATH="$DOTNET_SDK:$PATH"
 export DOTNET_MULTILEVEL_LOOKUP=0
 export MSBUILDDISABLENODEREUSE=1
 export DOTNET_NOLOGO=1
 export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-export DOTNETSDK_WORKLOAD_MANIFEST_ROOTS="$HOME/.dotnet/sdk-manifests"
-export DOTNETSDK_WORKLOAD_PACK_ROOTS="$HOME/.dotnet/packs"
 export NUGET_PACKAGES="$REPO_ROOT/.nuget/packages"
 export MSBUILDTASKHOST=InProcess
 export EnableNETSdkTaskHost=false
