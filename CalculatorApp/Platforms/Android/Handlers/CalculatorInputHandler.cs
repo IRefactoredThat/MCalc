@@ -7,6 +7,7 @@ using Java.Lang;
 using Java.Lang.Reflect;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
+using View = Android.Views.View;
 
 namespace CalculatorApp.Platforms.Android.Handlers;
 
@@ -125,6 +126,19 @@ public class CalculatorInputHandler() : EntryHandler(InputMapper)
         platformView.SetCursorVisible(true);
         platformView.ShowSoftInputOnFocus = false;
         platformView.Background = null;
+        platformView.LayoutChange += OnLayoutChange;
+    }
+
+    protected override void DisconnectHandler(MauiAppCompatEditText platformView)
+    {
+        platformView.LayoutChange -= OnLayoutChange;
+        base.DisconnectHandler(platformView);
+    }
+
+    private void OnLayoutChange(object? sender, View.LayoutChangeEventArgs e)
+    {
+        PlatformView.Typeface = VirtualView.Handler!.MauiContext!
+            .Services.GetRequiredService<IFontManager>().GetTypeface(VirtualView.Font);
     }
 
     private static void MapCursorColor(CalculatorInputHandler handler, CalculatorInput view)

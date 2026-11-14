@@ -84,7 +84,6 @@ public partial class InputOutput : IInputOutput
         {
             // Copy text
             Overlay.Text = OutputField.OutputLabel.Text;
-            Overlay.FontFamily = OutputField.OutputLabel.FontFamily;
             Overlay.FontSize = OutputField.OutputLabel.FontSize;
             OutputField.OutputLabel.Text = string.Empty;
 

@@ -1,0 +1,10 @@
+Debug | ByteBufferAsyncProcessor  | 22:DefaultDispatcher-worker-3 | PAUSE ('Socket not connected') :: {id = EarlyStartServerWire/Sender, state = 'Initialized'} 
+Debug | Server                    | 54:EarlyStartServerWire | EarlyStartServerWire: listening /127.0.0.1:44459 
+Installation home directory: file:////nix/store/djpjpqvjyc34x4x7k75flil5h1qrfv25-rider-2026.2.4/rider
+System directory: file:////home/isamu/.cache/JetBrains/Rider2026.2
+Config directory: file:////home/isamu/.config/JetBrains/Rider2026.2
+Log directory: file:////home/isamu/.cache/JetBrains/Rider2026.2/log
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 12289: Could not dlopen libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 12289: Could not dlopen libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 12289: Could not dlopen libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 12289: Could not dlopen libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
