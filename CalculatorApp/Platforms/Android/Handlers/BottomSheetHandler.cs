@@ -55,16 +55,13 @@ public class BottomSheetHandler()
     protected override CoordinatorLayout CreatePlatformView()
     {
         var coordinator = new CoordinatorLayout(Context);
-
-        coordinator.LayoutParameters = new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.MatchParent);
+        coordinator.LayoutChange += OnContainerLayoutChange;
 
         _behavior = new BottomSheetBehavior
         {
             Hideable = true,
             SkipCollapsed = true
         };
-
         _callback = new BottomSheetStateCallback(this);
         _behavior.AddBottomSheetCallback(_callback);
 
@@ -73,6 +70,8 @@ public class BottomSheetHandler()
 
     protected override void DisconnectHandler(CoordinatorLayout platformView)
     {
+        platformView.LayoutChange -= OnContainerLayoutChange;
+
         if (_behavior != null && _callback != null)
         {
             _behavior.RemoveBottomSheetCallback(_callback);
@@ -81,12 +80,27 @@ public class BottomSheetHandler()
         base.DisconnectHandler(platformView);
     }
 
+    private void OnContainerLayoutChange(object? sender, View.LayoutChangeEventArgs e)
+    {
+        var width = e.Right - e.Left;
+        var height = e.Bottom - e.Top;
+
+        if (_content?.LayoutParameters is not { } lp ||
+            (lp.Width == width && lp.Height == height))
+        {
+            return;
+        }
+
+        lp.Width = width;
+        lp.Height = height;
+        _content.LayoutParameters = lp;
+    }
+
     private View? _content;
 
-    public static void MapContent(BottomSheetHandler handler, BottomSheet view)
+    private static void MapContent(BottomSheetHandler handler, BottomSheet view)
     {
         var virtualContent = view.Content;
-
         if (virtualContent.Handler is null)
         {
             virtualContent.ToHandler(handler.MauiContext!);
@@ -97,28 +111,23 @@ public class BottomSheetHandler()
             return;
         }
 
-        handler._content = content;
-
-        if (content.Parent is ViewGroup oldParent)
-        {
-            oldParent.RemoveView(content);
-        }
+        (content.Parent as ViewGroup)?.RemoveView(content);
 
         var coordinator = handler.PlatformView;
         coordinator.RemoveAllViews();
+        handler._content = content;
+
+        var lp = new CoordinatorLayout.LayoutParams(
+            Math.Max(coordinator.Width, 0), Math.Max(coordinator.Height, 0))
+        {
+            Behavior = handler._behavior
+        };
+
+        coordinator.AddView(content, lp);
 
         content.Background = handler._drawable;
-
-        coordinator.AddView(content);
-        coordinator.Post(() =>
-        {
-            content.LayoutParameters = new CoordinatorLayout.LayoutParams(
-                coordinator.Width, coordinator.Height)
-            {
-                Behavior = handler._behavior
-            };
-            handler._behavior?.State = GetNextState(view);
-        });
+        MapCorners(handler, view);
+        MapIsOpen(handler, view);
     }
 
     private static void MapBackground(BottomSheetHandler handler, BottomSheet view)
@@ -148,7 +157,7 @@ public class BottomSheetHandler()
         ]);
     }
 
-    public static void MapIsOpen(BottomSheetHandler handler, BottomSheet view)
+    private static void MapIsOpen(BottomSheetHandler handler, BottomSheet view)
     {
         if (handler._behavior is null || handler._content is null)
         {
@@ -162,17 +171,19 @@ public class BottomSheetHandler()
             handler._behavior.State = desiredState;
         }
 
-        if (desiredState is BottomSheetBehavior.StateExpanded)
+        if (desiredState is not BottomSheetBehavior.StateExpanded)
         {
-            var content = handler._content;
-            var inset = ViewCompat.GetRootWindowInsets(handler.PlatformView)?
-                .GetInsets(WindowInsetsCompat.Type.SystemBars())?.Bottom ?? 0;
-            if (handler.PlatformView.PaddingBottom != inset)
-            {
-                content.SetPadding(
-                    content.PaddingLeft, content.PaddingTop,
-                    content.PaddingRight, inset);
-            }
+            return;
+        }
+
+        var content = handler._content;
+        var inset = ViewCompat.GetRootWindowInsets(handler.PlatformView)?
+            .GetInsets(WindowInsetsCompat.Type.SystemBars())?.Bottom ?? 0;
+        if (handler.PlatformView.PaddingBottom != inset)
+        {
+            content.SetPadding(
+                content.PaddingLeft, content.PaddingTop,
+                content.PaddingRight, inset);
         }
     }
 
