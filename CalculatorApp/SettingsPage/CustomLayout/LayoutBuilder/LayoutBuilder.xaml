@@ -35,7 +35,7 @@
                 Path=Selector, x:DataType='layoutBuilder:LayoutBuilder'}"
                 ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"
                 GridViewModel="{Binding CustomGridViewModel}"
-                EnableCarouselInteraction="True"/>
+                EnableCarouselTaps="True"/>
             <VerticalStackLayout
                 Spacing="8"
                 Margin="8"

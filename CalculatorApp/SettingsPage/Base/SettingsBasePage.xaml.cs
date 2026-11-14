@@ -12,20 +12,19 @@ using Layout = Microsoft.Maui.Controls.Layout;
 public partial class SettingsBasePage
 {
     private const int ItemSpacing = 2;
-    public double LayoutHeight => Height * 0.6;
+    public double LayoutHeight => Height > Width ? Height * 0.6 : Height;
     public AnimationSettings AnimationSettings { get; }
 
     public SettingsBasePage(AnimationSettings animationSettings)
     {
         AnimationSettings = animationSettings;
         InitializeComponent();
-        SizeChanged += OnSizeChanged;
     }
 
-    private void OnSizeChanged(object? sender, EventArgs e)
+    protected override void OnSizeAllocated(double width, double height)
     {
+        base.OnSizeAllocated(width, height);
         OnPropertyChanged(nameof(LayoutHeight));
-        SizeChanged -= OnSizeChanged;
     }
 
     protected override void OnAppearing()

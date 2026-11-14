@@ -47,15 +47,39 @@ public class CalculatorLayout : Grid
 
     public static readonly BindableProperty EnableCarouselTapsProperty =
         BindableProperty.Create(
-            nameof(EnableCarouselInteraction),
+            nameof(EnableCarouselTaps),
             typeof(bool),
             typeof(CalculatorLayout),
             defaultValue: false);
 
-    public bool EnableCarouselInteraction
+    public bool EnableCarouselTaps
     {
         get => (bool)GetValue(EnableCarouselTapsProperty);
         set => SetValue(EnableCarouselTapsProperty, value);
+    }
+
+    private bool _isLandscape;
+    private bool _hasBuilt;
+
+    protected override void OnSizeAllocated(double width, double height)
+    {
+        base.OnSizeAllocated(width, height);
+        EnsureLayout(width, height);
+    }
+
+    private void EnsureLayout(double width, double height)
+    {
+        if (width <= 0 || height <= 0 || GridViewModel is not { } model)
+            return;
+
+        var isLandscape = width > height;
+
+        if (_hasBuilt && _isLandscape == isLandscape)
+            return;
+
+        _isLandscape = isLandscape;
+        _hasBuilt = true;
+        UpdateLayout(model);
     }
 
     public event EventHandler<CellRange>? CarouselTapped;
@@ -108,12 +132,13 @@ public class CalculatorLayout : Grid
             return;
         }
 
-        layout.UpdateLayout(newModel);
         if (oldValue is IGridViewModel oldModel)
-        {
             oldModel.PartChanged -= layout.OnPartChanged;
-        }
         newModel.PartChanged += layout.OnPartChanged;
+
+        // Force a rebuild for the new model, but only once we have a size
+        layout._hasBuilt = false;
+        layout.EnsureLayout(layout.Width, layout.Height);
     }
 
     protected override void OnHandlerChanged()
@@ -127,8 +152,8 @@ public class CalculatorLayout : Grid
 
     private void UpdateLayout(IGridViewModel model)
     {
-        UpdateRows(model.UnitHeight);
-        UpdateColumns(model.UnitWidth);
+        UpdateRows(_isLandscape ? model.UnitWidth : model.UnitHeight);
+        UpdateColumns(_isLandscape ? model.UnitHeight : model.UnitWidth);
 
         _rangeToView.Clear();
         Children.Clear();
@@ -143,8 +168,8 @@ public class CalculatorLayout : Grid
 
     private void OnPartChanged(object? sender, PartChangedEventArgs e)
     {
-        UpdateRows(GridViewModel.UnitHeight);
-        UpdateColumns(GridViewModel.UnitWidth);
+        UpdateRows(_isLandscape ? GridViewModel.UnitWidth : GridViewModel.UnitHeight);
+        UpdateColumns(_isLandscape ? GridViewModel.UnitHeight : GridViewModel.UnitWidth);
 
         var cell = e.AffectedCell;
         if (e.Action is PartChangedAction.Add)
@@ -184,8 +209,26 @@ public class CalculatorLayout : Grid
         _rangeToView[cell] = view;
     }
 
-    private View AddButton(IBaseButtonViewModel model, CellRange range) =>
-        AddButton(this, model, range.Row, range.Column, range.RowSpan, range.ColumnSpan);
+    private View AddButton(IBaseButtonViewModel model, CellRange range)
+    {
+        var cell = ProjectOuter(range);
+        return AddButton(this, model, cell.Row, cell.Column,
+            cell.RowSpan, cell.ColumnSpan);
+    }
+
+    private CellRange ProjectOuter(CellRange range) =>
+        _isLandscape
+            ? new CellRange(range.Column, range.Row,
+                range.ColumnSpan, range.RowSpan)
+            : range;
+
+    private (int Rows, int Columns) ProjectInner(
+        CellRange range, GridViewModelPart part)
+    {
+        var rows = range.RowSpan + part.RowSpanExtension;
+        var columns = range.ColumnSpan + part.ColumnSpanExtension;
+        return _isLandscape ? (columns, rows) : (rows, columns);
+    }
 
     private View AddButton(Grid target, IBaseButtonViewModel model,
         int row, int column, int rowSpan, int columnSpan)
@@ -215,13 +258,15 @@ public class CalculatorLayout : Grid
             return AddCarousel(range, part);
         }
 
-        var grid = CreateGrid(range, part);
-        FillGrid(grid, part, range.ColumnSpan + part.ColumnSpanExtension);
+        var cell = ProjectOuter(range);
+        var (rows, columns) = ProjectInner(range, part);
+        var grid = CreateGrid(rows, columns);
+        FillGrid(grid, part, columns);
 
-        Grid.SetRow(grid, range.Row);
-        Grid.SetColumn(grid, range.Column);
-        Grid.SetRowSpan(grid, range.RowSpan);
-        Grid.SetColumnSpan(grid, range.ColumnSpan);
+        Grid.SetRow(grid, cell.Row);
+        Grid.SetColumn(grid, cell.Column);
+        Grid.SetRowSpan(grid, cell.RowSpan);
+        Grid.SetColumnSpan(grid, cell.ColumnSpan);
 
         Children.Add(grid);
         return grid;
@@ -229,8 +274,9 @@ public class CalculatorLayout : Grid
 
     private CarouselView AddCarousel(CellRange range, GridViewModelPart part)
     {
-        var carouselSize = Math.Max(1, (range.RowSpan + part.RowSpanExtension)
-                           * (range.ColumnSpan + part.ColumnSpanExtension));
+        var cell = ProjectOuter(range);
+        var (rows, columns) = ProjectInner(range, part);
+        var carouselSize = Math.Max(1, rows * columns);
         var carouselView = new CarouselView()
         {
             ItemsSource = part.Chunk(carouselSize),
@@ -246,7 +292,7 @@ public class CalculatorLayout : Grid
 
             ItemTemplate = new DataTemplate(() =>
             {
-                var grid = CreateGrid(range, part);
+                var grid = CreateGrid(rows, columns);
 
                 grid.BindingContextChanged += (_, _) =>
                 {
@@ -256,14 +302,14 @@ public class CalculatorLayout : Grid
                         return;
                     }
 
-                    FillGrid(grid, items, range.ColumnSpan + part.ColumnSpanExtension);
+                    FillGrid(grid, items, columns);
                 };
 
                 return grid;
             })
         };
 
-        if (EnableCarouselInteraction)
+        if (EnableCarouselTaps)
         {
             var tapGesture = new TapGestureRecognizer();
             tapGesture.Tapped += (_, _) => CarouselTapped?.Invoke(this, range);
@@ -274,10 +320,10 @@ public class CalculatorLayout : Grid
             carouselView.Loaded += OnCarouselLoaded;
         }
 
-        Grid.SetRow(carouselView, range.Row);
-        Grid.SetColumn(carouselView, range.Column);
-        Grid.SetRowSpan(carouselView, range.RowSpan);
-        Grid.SetColumnSpan(carouselView, range.ColumnSpan);
+        Grid.SetRow(carouselView, cell.Row);
+        Grid.SetColumn(carouselView, cell.Column);
+        Grid.SetRowSpan(carouselView, cell.RowSpan);
+        Grid.SetColumnSpan(carouselView, cell.ColumnSpan);
 
         Children.Add(carouselView);
         return carouselView;
@@ -295,7 +341,7 @@ public class CalculatorLayout : Grid
         carousel.Loaded -= OnCarouselLoaded;
     }
 
-    private Grid CreateGrid(CellRange range, GridViewModelPart part)
+    private Grid CreateGrid(int rows, int columns)
     {
         var grid = new Grid();
         grid.SetBinding(ColumnSpacingProperty,
@@ -303,15 +349,12 @@ public class CalculatorLayout : Grid
         grid.SetBinding(RowSpacingProperty,
             new Binding(nameof(ButtonSpacing), source: this));
 
-        var rowSpan = range.RowSpan + part.RowSpanExtension;
-        var columnSpan = range.ColumnSpan + part.ColumnSpanExtension;
-
-        for (var row = 0; row < rowSpan; row++)
+        for (var row = 0; row < rows; row++)
         {
             grid.RowDefinitions.Add(new RowDefinition());
         }
 
-        for (var column = 0; column < columnSpan; column++)
+        for (var column = 0; column < columns; column++)
         {
             grid.ColumnDefinitions.Add(new ColumnDefinition());
         }
@@ -320,15 +363,15 @@ public class CalculatorLayout : Grid
     }
 
     private void FillGrid(Grid grid,
-        IEnumerable<IBaseButtonViewModel> models, int columnSpan)
+        IEnumerable<IBaseButtonViewModel> models, int columns)
     {
         grid.Children.Clear();
         var i = 0;
 
         foreach (var button in models)
         {
-            var row = i / columnSpan;
-            var column = i % columnSpan;
+            var row = i / columns;
+            var column = i % columns;
 
             AddButton(grid, button, row, column, 1, 1);
             i++;
