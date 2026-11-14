@@ -3,17 +3,25 @@
 <contentButton:ContentButton xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                      xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+                     xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
                      x:Class="CalculatorApp.SettingsPage.Backup.BackupSetting"
                      x:Name="Root">
     <Grid RowDefinitions="Auto, Auto"
           ColumnDefinitions="Auto, *, Auto"
           Padding="0, 10, 0, 10">
-        <Label
+        <Image
             Grid.Row="0"
             Grid.RowSpan="2"
             Grid.Column="0"
-            Style="{StaticResource SettingsIcon}"
-            Text="{Binding Source={x:Reference Root}, Path=Icon}" />
+            Style="{StaticResource SettingsIconImage}">
+            <Image.Source>
+                <FontImageSource
+                    Size="{DynamicResource IconSize}"
+                    Color="{DynamicResource OnSurface}"
+                    Glyph="{Binding Source={x:Reference Root}, Path=Icon}"
+                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+            </Image.Source>
+        </Image>
         <Label
             Grid.Row="0"
             Grid.Column="1"

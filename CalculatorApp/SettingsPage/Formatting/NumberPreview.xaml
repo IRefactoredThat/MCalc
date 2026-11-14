@@ -22,12 +22,8 @@
             <CarouselView.ItemTemplate>
                 <DataTemplate x:DataType="numberPreview:Preview">
                     <Label
-                        Padding="10"
-                        Text="{Binding Text}"
-                        FontSize="{DynamicResource NumberPreviewSize}"
-                        VerticalOptions="Center"
-                        HorizontalOptions="Center"
-                        LineBreakMode="TailTruncation"/>
+                        Style="{StaticResource NumberPreviewItem}"
+                        Text="{Binding Text}"/>
                 </DataTemplate>
             </CarouselView.ItemTemplate>
             <CarouselView.ItemsLayout>

@@ -8,6 +8,7 @@
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.SharedElements.BottomSheet"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     x:Class="CalculatorApp.CalculatorPage.Page.CalculatorGridPage"
     x:DataType="page:CalculatorPageViewModel">
     <Shell.TitleView>
@@ -16,23 +17,36 @@
                 Style="{StaticResource ToolbarButton}"
                 Clicked="OnClearHistoryClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Label
-                    Text="{x:Static fonts:MaterialSymbols.Trashcan}"
-                    Style="{StaticResource ToolbarIcon}"/>
+                <Image Style="{StaticResource IconImage}">
+                    <Image.Source>
+                        <FontImageSource
+                            Size="{DynamicResource IconSize}"
+                            Color="{DynamicResource OnSurfaceVariant}"
+                            Glyph="{x:Static fonts:MaterialSymbols.Trashcan}"
+                            FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                    </Image.Source>
+                </Image>
             </contentButton:ContentButton>
             <contentButton:ContentButton
                 Style="{StaticResource ToolbarButton}"
                 Clicked="OnHistoryButtonClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Label
-                    Text="{x:Static fonts:MaterialSymbols.History}"
-                    Style="{StaticResource ToolbarIcon}"/>
+                <Image Style="{StaticResource IconImage}">
+                    <Image.Source>
+                        <FontImageSource
+                            Size="{DynamicResource IconSize}"
+                            Color="{DynamicResource OnSurfaceVariant}"
+                            Glyph="{x:Static fonts:MaterialSymbols.History}"
+                            FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                    </Image.Source>
+                </Image>
             </contentButton:ContentButton>
         </HorizontalStackLayout>
     </Shell.TitleView>
-    <Grid RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">
+    <Grid x:Name="RootGrid" RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">
         <page:InputOutput x:Name="InputOutput" Grid.Row="0"/>
         <display:CalculatorGrid
+            x:Name="CalculatorGridView"
             Grid.Row="1"
             Margin="0, 10, 0, 0"
             InputOutput="{x:Reference InputOutput}"/>

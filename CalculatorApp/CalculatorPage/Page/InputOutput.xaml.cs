@@ -20,14 +20,27 @@ public partial class InputOutput : IInputOutput
     {
         InitializeComponent();
         Loaded += OnLoaded;
+        SizeChanged += OnSizeChanged;
     }
 
     private void OnLoaded(object? sender, EventArgs e)
     {
         InputField.InputEntry.Focus();
+        UpdateTransitionBounds();
+        Loaded -= OnLoaded;
+    }
+
+    private void OnSizeChanged(object? sender, EventArgs e) => UpdateTransitionBounds();
+
+    private void UpdateTransitionBounds()
+    {
+        if (Width <= 0 || Height <= 0)
+        {
+            return;
+        }
+
         _start = GetRelativeBounds(OutputField);
         _end = GetRelativeBounds(InputField);
-        Loaded -= OnLoaded;
     }
 
     public void Initialize(TypographySettings typographySettings, TextExtensions textExtensions)

@@ -69,13 +69,15 @@ public class MixedGridViewModel(FormattingSettings formattingSettings) : IGridVi
                 new AlternateButtonViewModel(token: CschToken.Instance,
                     alternateToken: AcschToken.Instance, LayoutItemCategory.Hyperbolic)
             },
-            [new CellRange(3, 0, 5, 4)] = new(SubgridLayoutMode.Grid)
+            [new CellRange(3, 0, 1, 4)] = new(SubgridLayoutMode.Grid)
             {
                 new PrimaryButtonViewModel(OpenBracketToken.Instance),
                 new PrimaryButtonViewModel(PercentToken.Instance),
                 new PrimaryButtonViewModel(ClosedBracketToken.Instance),
-                new PrimaryButtonViewModel(PlusToken.Instance),
-
+                new PrimaryButtonViewModel(PlusToken.Instance)
+            },
+            [new CellRange(4, 0, 4, 4)] = new(SubgridLayoutMode.Grid)
+            {
                 new NumberButtonViewModel(NumberToken.Seven),
                 new NumberButtonViewModel(NumberToken.Eight),
                 new NumberButtonViewModel(NumberToken.Nine),

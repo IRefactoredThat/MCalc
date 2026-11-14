@@ -2,6 +2,7 @@
 <contentButton:ContentButton
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     x:Class="CalculatorApp.Shell.ShellItem"
     x:DataType="FlyoutItem"
@@ -9,14 +10,55 @@
     HeightRequest="56"
     CornerRadius="28"
     Clicked="OnItemClicked">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="ShellItemIconImage" TargetType="Image" BasedOn="{StaticResource IconImage}">
+            <Setter Property="Aspect" Value="Center"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <Setter.Value>
+                    <VisualStateGroupList>
+                        <VisualStateGroup Name="CheckStates">
+                            <VisualState Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Source">
+                                        <Setter.Value>
+                                            <FontImageSource
+                                                Size="{DynamicResource IconSize}"
+                                                Color="{DynamicResource OnSurface}"
+                                                Glyph="{Binding Icon}"
+                                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState Name="Checked">
+                                <VisualState.Setters>
+                                    <Setter Property="Source">
+                                        <Setter.Value>
+                                            <FontImageSource
+                                                Size="{DynamicResource IconSize}"
+                                                Color="{DynamicResource OnSurfaceVariant}"
+                                                Glyph="{Binding Icon}"
+                                                FontFamily="{x:Static typography:TypographySettings.IconsFilled}"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </contentButton:ContentButton.Resources>
     <Grid ColumnDefinitions="1*, 3*">
-        <Label
+        <Image
             Grid.Column="0"
-            Style="{StaticResource ShellItemIcon}"
-            Text="{Binding Icon}"
-            x:Name="Icon"/>
+            x:Name="Icon"
+            Style="{StaticResource ShellItemIconImage}"/>
         <Label
             Grid.Column="1"
+            x:Name="Label"
             Style="{StaticResource ShellItemLabel}"
             Text="{Binding Title}"
             Margin="0"/>

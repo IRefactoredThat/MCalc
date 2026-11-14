@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:layout="clr-namespace:CalculatorApp.SettingsPage.Layout"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
     xmlns:layoutBuilder="clr-namespace:CalculatorApp.SettingsPage.CustomLayout.LayoutBuilder"
     xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
@@ -44,71 +45,115 @@
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding ShowHelpCommand}"
                     IsVisible="{Binding LayoutSettings.ShowHelpVisible}">
-                    <Label
-                        Text="{x:Static fonts:MaterialSymbols.Help}"
-                        Style="{StaticResource PrimaryIcon}"
-                        FontSize="{DynamicResource LayoutBuilderSize}"/>
+                    <Image Style="{StaticResource LayoutBuilderIconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource LayoutBuilderSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Help}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     IsVisible="{Binding GridDefined}"
                     Style="{StaticResource ErrorButton}"
                     Clicked="OnClearClicked"
                     Command="{Binding FullClearCommand}">
-                    <Label
-                        Text="{x:Static fonts:MaterialSymbols.Trashcan}"
-                        Style="{StaticResource ErrorIcon}"
-                        FontSize="{DynamicResource LayoutBuilderSize}"/>
+                    <Image Style="{StaticResource LayoutBuilderIconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource LayoutBuilderSize}"
+                                Color="{DynamicResource OnError}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Trashcan}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding IncreaseRowSpanCommand}"
                     IsVisible="{Binding SelectingSubgrid}">
-                    <Label
-                        Style="{StaticResource PrimaryIcon}"
-                        Text="{x:Static fonts:MaterialSymbols.Collapse}"/>
+                    <Image Style="{StaticResource IconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Collapse}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding DecreaseRowSpanCommand}"
                     IsVisible="{Binding SelectingSubgrid}">
-                    <Label
-                        Style="{StaticResource PrimaryIcon}"
-                        Text="{x:Static fonts:MaterialSymbols.Expand}"/>
+                    <Image Style="{StaticResource IconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Expand}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding IncreaseColumnSpanCommand}"
                     IsVisible="{Binding SelectingSubgrid}">
-                    <Label
-                        Style="{StaticResource PrimaryIcon}"
-                        Text="{x:Static fonts:MaterialSymbols.Collapse}"
-                        Rotation="90"/>
+                    <Image Style="{StaticResource IconImage}" Rotation="90">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Collapse}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding DecreaseColumnSpanCommand}"
                     IsVisible="{Binding SelectingSubgrid}">
-                    <Label
-                        Style="{StaticResource PrimaryIcon}"
-                        Text="{x:Static fonts:MaterialSymbols.Expand}"
-                        Rotation="90"/>
+                    <Image Style="{StaticResource IconImage}" Rotation="90">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Expand}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding ToggleLayoutModeCommand}"
                     IsVisible="{Binding SelectingSubgrid}">
-                    <Label
-                        Style="{StaticResource PrimaryIcon}"
-                        Text="{Binding LayoutMode,
-                        Converter={StaticResource LayoutModeConverter}}"/>
+                    <Image Style="{StaticResource IconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnPrimary}"
+                                Glyph="{Binding LayoutMode,
+                                Converter={StaticResource LayoutModeConverter}}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
                 <contentButton:ContentButton
                     Style="{StaticResource TertiaryButton}"
                     Command="{Binding ClearPartCommand}"
                     IsVisible="{Binding IsCellOccupied}">
-                    <Label
-                        Style="{StaticResource TertiaryIcon}"
-                        Text="{x:Static fonts:MaterialSymbols.Trashcan}"/>
+                    <Image Style="{StaticResource IconImage}">
+                        <Image.Source>
+                            <FontImageSource
+                                Size="{DynamicResource IconSize}"
+                                Color="{DynamicResource OnTertiary}"
+                                Glyph="{x:Static fonts:MaterialSymbols.Trashcan}"
+                                FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+                        </Image.Source>
+                    </Image>
                 </contentButton:ContentButton>
             </VerticalStackLayout>
         </Grid>
