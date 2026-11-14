@@ -6,7 +6,7 @@ namespace CalculatorApp.CalculatorPage.Input;
 public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entry>
 {
     private Entry _entry = null!;
-    private double _availableWidth;
+    private VisualElement? _container;
 
     protected override void OnAttachedTo(Entry bindable)
     {
@@ -18,10 +18,16 @@ public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entr
 
     private void OnLoaded(object? sender, EventArgs e)
     {
-        _availableWidth = (_entry.Parent as VisualElement)!.Width *
-                          TypographySettings.InputWidthFactor;
+        _container = _entry.Parent as VisualElement;
+
         _entry.TextChanged += OnTextChanged;
         _entry.SizeChanged += OnSizeChanged;
+
+        if (_container is not null)
+        {
+            _container.SizeChanged += OnSizeChanged;
+        }
+
         UpdateFontSize();
         _entry.Loaded -= OnLoaded;
     }
@@ -30,6 +36,12 @@ public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entr
     {
         _entry.TextChanged -= OnTextChanged;
         _entry.SizeChanged -= OnSizeChanged;
+
+        if (_container is not null)
+        {
+            _container.SizeChanged -= OnSizeChanged;
+        }
+
         base.OnDetachingFrom(bindable);
     }
 
@@ -39,7 +51,14 @@ public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entr
 
     private void UpdateFontSize()
     {
+        var availableWidth = (_container?.Width ?? 0) * TypographySettings.InputWidthFactor;
+
+        if (availableWidth <= 0)
+        {
+            return;
+        }
+
         _entry.FontSize = textExtensions
-            .BestFontSize(_entry.Text, _entry.FontFamily, _availableWidth);
+            .BestFontSize(_entry.Text, _entry.FontFamily, availableWidth);
     }
 }
