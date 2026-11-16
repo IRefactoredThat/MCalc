@@ -1,4 +1,3 @@
-using Android.Graphics.Drawables;
 using Google.Android.Material.AppBar;
 using Microsoft.Maui.Controls.Handlers.Compatibility;
 using Microsoft.Maui.Controls.Platform.Compatibility;
@@ -51,15 +50,8 @@ public class AppShellRender : ShellRenderer
 
     static void PaintAppBar(AppBarLayout appBar, Color color)
     {
-        var platformColor = color.ToPlatform();
-        appBar.LiftOnScroll = false;
-
-        appBar.BackgroundTintMode = null;
-        appBar.BackgroundTintList = null;
-
-        var drawable = new ColorDrawable(platformColor);
-        appBar.Background = drawable;
-        appBar.StatusBarForeground = drawable;
+        appBar.SetBackgroundColor(color.ToPlatform());
+        appBar.SetLiftOnScrollColor(color.ToDefaultColorStateList());
     }
 
     static AppBarLayout? FindAppBarLayout(AToolbar toolbar)
