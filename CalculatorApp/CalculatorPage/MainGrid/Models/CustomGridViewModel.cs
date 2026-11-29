@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using CalculatorApp.CalculatorPage.MainGrid.Cells;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
+using CalculatorApp.SettingsPage.Layout;
 
 namespace CalculatorApp.CalculatorPage.MainGrid.Models;
 
@@ -11,15 +12,23 @@ public class CustomGridViewModel : IGridViewModel
 {
     private readonly Dictionary<CellRange, GridViewModelPart> _parts = [];
 
-    public CustomGridViewModel() { }
+    public CustomGridViewModel()
+    {
+        UnitWidth = LayoutSettings.DefaultUnitWidth;
+        UnitHeight = LayoutSettings.DefaultUnitHeight;
+    }
 
     [JsonConstructor]
     public CustomGridViewModel(
         IReadOnlyDictionary<CellRange, GridViewModelPart> parts,
         int unitWidth, int unitHeight)
     {
-        UnitWidth = unitWidth;
-        UnitHeight = unitHeight;
+        UnitWidth = unitWidth is >= 1 and <= LayoutSettings.MaxUnitWidth
+            ? unitWidth
+            : LayoutSettings.DefaultUnitWidth;
+        UnitHeight = unitHeight is >= 1 and <= LayoutSettings.MaxUnitHeight
+            ? unitHeight
+            : LayoutSettings.DefaultUnitHeight;
         foreach (var (cell, part) in parts)
         {
             _parts[cell] = part;

@@ -86,9 +86,13 @@ public sealed class GridPartJsonConverter(
         var part = new GridViewModelPart(
             layoutMode, rowSpanExtension, columnSpanExtension);
 
-        if (buttons is null) return part;
+        if (buttons is null)
+        {
+            return part;
+        }
+
         foreach (var index in buttons.Where(index =>
-                     index > 0 && index < pool.Length))
+                     index >= 0 && index < pool.Length))
         {
             part.Add(pool[index]);
         }
