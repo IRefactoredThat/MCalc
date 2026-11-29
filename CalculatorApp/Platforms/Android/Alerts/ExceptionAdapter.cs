@@ -11,6 +11,7 @@ using Google.Android.Material.Shape;
 using Microsoft.Maui.Platform;
 using Orientation = Android.Widget.Orientation;
 using View = Android.Views.View;
+using Attribute = Android.Resource.Attribute;
 
 namespace CalculatorApp.Platforms.Android.Alerts;
 
@@ -32,6 +33,7 @@ public sealed class ExceptionAdapter(
     IReadOnlyList<CapturedException> exceptions,
     Action<CapturedException> onCopy,
     TypographySettings typographySettings,
+    IFontManager fontManager,
     Color entrySurface,
     Color error,
     Color onSurfaceVariant)
@@ -114,7 +116,7 @@ public sealed class ExceptionAdapter(
         exceptionHolder.Message.SetTextColor(error.ToPlatform());
         exceptionHolder.Stack.SetTextColor(onSurfaceVariant.ToPlatform());
 
-        DialogFontApplier.Apply(exceptionHolder.ItemView, typographySettings);
+        DialogFontApplier.Apply(exceptionHolder.ItemView, fontManager, typographySettings);
 
         var secondarySize = (float)(TypographySettings.DialogTextSize *
                                     typographySettings.DialogTextScale);
@@ -126,7 +128,7 @@ public sealed class ExceptionAdapter(
     {
         var value = new TypedValue();
         if (context.Theme?.ResolveAttribute(
-                global::Android.Resource.Attribute.SelectableItemBackground, value, true) != true ||
+                Attribute.SelectableItemBackground, value, true) != true ||
             context.GetDrawable(value.ResourceId) is not { } ripple)
         {
             return;

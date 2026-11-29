@@ -3,7 +3,6 @@ using Android.Util;
 using Android.Views;
 using Android.Widget;
 using CalculatorApp.SettingsPage.Typography;
-using Application = Microsoft.Maui.Controls.Application;
 using Font = Microsoft.Maui.Font;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 using View = Android.Views.View;
@@ -14,6 +13,7 @@ public static class DialogFontApplier
 {
     public static void Apply(
         Dialog? dialog,
+        IFontManager fontManager,
         TypographySettings typographySettings)
     {
         if (dialog?.Window?.DecorView is not { } decorView)
@@ -21,23 +21,10 @@ public static class DialogFontApplier
             return;
         }
 
-        Apply(decorView, typographySettings);
+        Apply(decorView, fontManager, typographySettings);
     }
 
     public static void Apply(
-        View view,
-        TypographySettings typographySettings)
-    {
-        if (Application.Current?.Handler?.MauiContext?
-                .Services.GetService<IFontManager>() is not { } fontManager)
-        {
-            return;
-        }
-
-        ApplyToView(view, fontManager, typographySettings);
-    }
-
-    private static void ApplyToView(
         View view,
         IFontManager fontManager,
         TypographySettings typographySettings)
@@ -65,7 +52,7 @@ public static class DialogFontApplier
         {
             if (viewGroup.GetChildAt(i) is { } child)
             {
-                ApplyToView(child, fontManager, typographySettings);
+                Apply(child, fontManager, typographySettings);
             }
         }
     }

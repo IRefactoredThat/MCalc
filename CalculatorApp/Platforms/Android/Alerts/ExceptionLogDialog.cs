@@ -20,7 +20,8 @@ namespace CalculatorApp.Platforms.Android.Alerts;
 public class ExceptionLogDialog(
     AppSettings appSettings,
     AppearanceSettings appearanceSettings,
-    TypographySettings typographySettings)
+    TypographySettings typographySettings,
+    IFontManager fontManager)
 {
     private const double MaxListHeight = 360;
 
@@ -73,6 +74,7 @@ public class ExceptionLogDialog(
                 exceptions,
                 CopyException,
                 typographySettings,
+                fontManager,
                 entrySurface,
                 error,
                 onSurfaceVariant);
@@ -102,7 +104,7 @@ public class ExceptionLogDialog(
         }
 
         dialog.Show();
-        DialogFontApplier.Apply(dialog, typographySettings);
+        DialogFontApplier.Apply(dialog, fontManager, typographySettings);
 
         if (recycler is not null && adapter is not null)
         {

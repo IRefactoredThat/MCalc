@@ -5,19 +5,19 @@ namespace CalculatorApp.CalculatorPage.Page;
 
 public class UserMessageDisplayer(
     AppearanceSettings appearanceSettings,
-    TypographySettings typographySettings)
+    TypographySettings typographySettings,
+    IFontManager fontManager)
 {
     private const int MessageVisibilityDuration = 2500;
 
     public void ShowMessage(string message, Action? onConfirmed)
     {
         Platforms.Android.Alerts.UserMessageDisplayer.ShowAndroidMessage(
+            fontManager,
+            appearanceSettings,
+            typographySettings,
             message,
-            appearanceSettings.GetColorByName(nameof(MaterialScheme.SurfaceBright)),
-            appearanceSettings.GetColorByName(nameof(MaterialScheme.OnSurface)),
             onConfirmed,
-            appearanceSettings.GetColorByName(nameof(MaterialScheme.Primary)),
-            typographySettings.AppFont,
             MessageVisibilityDuration);
     }
 }

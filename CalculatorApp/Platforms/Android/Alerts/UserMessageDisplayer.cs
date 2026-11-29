@@ -1,6 +1,7 @@
 using _Microsoft.Android.Resource.Designer;
 using Android.Util;
 using Android.Widget;
+using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Snackbar;
 using Microsoft.Maui.Platform;
@@ -22,10 +23,14 @@ public static class UserMessageDisplayer
     // with MAUI's way of coloring (the MaterialDrawable) doesn't allow for customization
     private static Snackbar? _platformSnackbar;
 
-    public static void ShowAndroidMessage(string message, Color backgroundColor,
-        Color textColor, Action? action, Color actionTextColor, string fontFamily, int duration)
+    public static void ShowAndroidMessage(IFontManager fontManager, AppearanceSettings appearanceSettings,
+        TypographySettings typographySettings, string message, Action? action, int duration)
     {
         _platformSnackbar?.Dismiss();
+
+        var backgroundColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.Primary));
+        var textColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.SurfaceBright));
+        var actionTextColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.OnSurface));
 
         var parentView = Application.Current?.Windows[0]
             .Page?.Handler?.PlatformView as View ??
@@ -40,13 +45,9 @@ public static class UserMessageDisplayer
         _platformSnackbar.SetActionTextColor(actionTextColor.ToPlatform());
         _platformSnackbar.SetAction("OK", new SnackbarActionClickListener(action));
 
-        var fontManager = Application.Current?.Handler?.MauiContext?.Services
-            .GetRequiredService<IFontManager>()
-            ?? throw new InvalidOperationException($"{nameof(IFontManager)} Required");
-
         var fontSize = (float)TypographySettings.GetCurrentSize(
             nameof(TypographySettings.SnackbarSize), TypographySettings.SnackbarSize);
-        var platformFont = fontManager.GetTypeface(Font.OfSize(fontFamily, fontSize));
+        var platformFont = fontManager.GetTypeface(Font.OfSize(typographySettings.AppFont, fontSize));
 
         var messageView = _platformSnackbar.View.FindViewById<TextView>(ResourceConstant.Id.snackbar_text);
         if (messageView is not null)

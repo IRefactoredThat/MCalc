@@ -11,7 +11,8 @@ using DialogButtonType = Android.Content.DialogButtonType;
 
 namespace CalculatorApp.Platforms.Android.Alerts;
 
-public class ClearHistoryDialog(AppearanceSettings appearanceSettings, TypographySettings typographySettings)
+public class ClearHistoryDialog(AppearanceSettings appearanceSettings, TypographySettings typographySettings,
+    IFontManager fontManager)
 {
     public void ShowClearHistoryConfirmation(Action onConfirm)
     {
@@ -47,7 +48,7 @@ public class ClearHistoryDialog(AppearanceSettings appearanceSettings, Typograph
         }
 
         dialog.Show();
-        DialogFontApplier.Apply(dialog, typographySettings);
+        DialogFontApplier.Apply(dialog, fontManager, typographySettings);
 
         var positive = dialog.GetButton((int)DialogButtonType.Positive);
         var negative = dialog.GetButton((int)DialogButtonType.Negative);
