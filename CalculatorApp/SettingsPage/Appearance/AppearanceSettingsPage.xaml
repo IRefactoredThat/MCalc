@@ -9,7 +9,6 @@
     xmlns:colors="clr-namespace:CalculatorApp.SettingsPage.Colors"
     xmlns:expandable="clr-namespace:CalculatorApp.SettingsPage.Types.Expandable"
     xmlns:toggle="clr-namespace:CalculatorApp.SettingsPage.Types.Toggle"
-    xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
     x:Class="CalculatorApp.SettingsPage.Appearance.AppearanceSettingsPage"
     x:DataType="appearance:AppearanceSettings"
     Header="Appearance">

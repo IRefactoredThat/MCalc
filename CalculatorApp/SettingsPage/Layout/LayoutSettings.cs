@@ -5,10 +5,28 @@ using CalculatorApp.SettingsPage.Backup;
 
 namespace CalculatorApp.SettingsPage.Layout;
 
-public enum GridLayout { Simple, Mixed, Custom }
-public enum LayoutItemCategory { Numbers, Primary, Secondary,
-    Trigonometric, Hyperbolic, Special }
-public enum ButtonShape { Circle, Square }
+public enum GridLayout
+{
+    Simple,
+    Mixed,
+    Custom,
+}
+
+public enum LayoutItemCategory
+{
+    Numbers,
+    Primary,
+    Secondary,
+    Trigonometric,
+    Hyperbolic,
+    Special,
+}
+
+public enum ButtonShape
+{
+    Circle,
+    Square,
+}
 
 public class LayoutSettings(
     IPreferences preferences,
@@ -48,12 +66,20 @@ public class LayoutSettings(
         _ => CustomGridViewModel
     };
 
-    public static readonly Enum[] RequiredLayoutForCustomModel = [GridLayout.Custom];
+    public static readonly Enum[] RequiredLayoutForCustomModel =
+    [
+        GridLayout.Custom,
+    ];
 
-    public const int MaxUnitWidth = 5, MaxUnitHeight = 10;
+    public const int MaxUnitWidth = 5;
+    public const int MaxUnitHeight = 10;
+    public const int DefaultUnitWidth = 4;
+    public const int DefaultUnitHeight = 5;
 
-    public const double MinButtonSpacing = 5, MaxButtonSpacing = 15,
-        DefaultButtonSpacing = 10, ButtonSpacingStep = 0.5;
+    public const double MinButtonSpacing = 5;
+    public const double MaxButtonSpacing = 15;
+    public const double DefaultButtonSpacing = 10;
+    public const double ButtonSpacingStep = 0.5;
 
     public double ButtonSpacing
     {
@@ -74,17 +100,6 @@ public class LayoutSettings(
             field = value;
             preferences.Set(nameof(IncludeACButton), value);
             GridViewModel.Update(value);
-            OnPropertyChanged();
-        }
-    }
-
-    public bool ShowHelpVisible
-    {
-        get;
-        set
-        {
-            field = value;
-            preferences.Set(nameof(ShowHelpVisible), value);
             OnPropertyChanged();
         }
     }
@@ -114,7 +129,6 @@ public class LayoutSettings(
     public void Reload()
     {
         _customGridViewModel = new Lazy<CustomGridViewModel>(customModelStorage.Get);
-        ShowHelpVisible = preferences.Get(nameof(ShowHelpVisible), true);
         GridLayout = (GridLayout)preferences.Get(nameof(GridLayout), 0);
         ActiveCategory = (LayoutItemCategory)preferences.Get(nameof(ActiveCategory), 0);
         ButtonSpacing = preferences.Get(nameof(ButtonSpacing), DefaultButtonSpacing);

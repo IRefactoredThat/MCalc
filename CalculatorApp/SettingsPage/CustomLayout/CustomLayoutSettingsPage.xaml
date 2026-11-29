@@ -2,155 +2,85 @@
 <base:SettingsBasePage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
     xmlns:base="clr-namespace:CalculatorApp.SettingsPage.Base"
-    xmlns:layoutBuilder="clr-namespace:CalculatorApp.SettingsPage.CustomLayout.LayoutBuilder"
-    xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
     xmlns:customLayout="clr-namespace:CalculatorApp.SettingsPage.CustomLayout"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
+    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     x:Class="CalculatorApp.SettingsPage.CustomLayout.CustomLayoutSettingsPage"
     x:Name="DerivedRoot"
     x:DataType="customLayout:CustomLayoutViewModel"
-    Header="Custom layout"
-    IsScrollable="False">
-    <base:SettingsBasePage.Resources>
-        <ResourceDictionary>
-            <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceFrontPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource PrimaryPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource ErrorPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="NumberButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceFrontPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SecondaryPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="SecondaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    Text="{Binding Text}"
-                    Command="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.RemoveButtonCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    CommandParameter="{Binding .}"
-                    LongCommand="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.SelectCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
-                    LongCommandParameter="{Binding .}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutSettingsPage'}"/>
-            </DataTemplate>
-            <display:CalculatorButtonSelector
-                x:Key="ButtonSelector"
-                AngleModeButtonTemplate="{StaticResource AngleModeButton}"
-                BackspaceButtonTemplate="{StaticResource BackspaceButton}"
-                EqualButtonTemplate="{StaticResource EqualButton}"
-                InverseButtonTemplate="{StaticResource InverseButton}"
-                ClearButtonTemplate="{StaticResource ClearButton}"
-                NumberButtonTemplate="{StaticResource NumberButton}"
-                PrimaryButtonTemplate="{StaticResource PrimaryButton}"
-                SecondaryButtonTemplate="{StaticResource SecondaryButton}"
-                TrigButtonTemplate="{StaticResource TrigButton}"/>
-        </ResourceDictionary>
-    </base:SettingsBasePage.Resources>
+    Header="Custom layout">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Clicked="OnPreviewClicked">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource Glyph="{x:Static fonts:MaterialSymbols.Visibility}"
+                                 FontFamily="{x:Static typography:TypographySettings.Icons}"/>
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <layoutBuilder:LayoutBuilder
-                CornerRadius="15, 15, 15, 15"
-                Selector="{StaticResource ButtonSelector}"
-                ActiveCategory="{Binding LayoutSettings.ActiveCategory}"
-                LayoutHeight="{Binding Source={x:Reference DerivedRoot}, Path=LayoutHeight, x:DataType='base:SettingsBasePage'}"/>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Grid size" Style="{StaticResource SettingSubheader}"/>
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                    <contentButton:ContentButton x:Name="HeightField" Style="{StaticResource CustomLayoutSection}"
+                                                 CornerRadius="15" Clicked="OnHeightClicked" Padding="12">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Rows" Style="{StaticResource SettingName}"/>
+                                <Label Text="{Binding UnitHeight, StringFormat='{}{0}'}"
+                                       Style="{StaticResource SettingDescription}"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                        </Grid>
+                    </contentButton:ContentButton>
+                    <contentButton:ContentButton x:Name="WidthField" Grid.Column="1" Style="{StaticResource CustomLayoutSection}"
+                                                 Clicked="OnWidthClicked" CornerRadius="15" Padding="12">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Columns" Style="{StaticResource SettingName}"/>
+                                <Label Text="{Binding UnitWidth, StringFormat='{}{0}'}"
+                                       Style="{StaticResource SettingDescription}"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                        </Grid>
+                    </contentButton:ContentButton>
+                </Grid>
+
+                <Label Text="Cells" Style="{StaticResource SettingSubheader}"/>
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                    <Button Style="{StaticResource CustomLayoutButton}" Text="Add cell" Clicked="OnAddCellClicked"/>
+                    <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}"
+                            Text="Clear all" Command="{Binding ClearAllCommand}"/>
+                </Grid>
+            </VerticalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Cells}"
+                            ItemsLayout="VerticalList"
+                            SelectionMode="None"
+                            VerticalScrollBarVisibility="Never"
+                            HorizontalScrollBarVisibility="Never"
+                            Margin="0, 12, 0, 0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="customLayout:CellEditorViewModel">
+                        <Border StrokeShape="RoundRectangle 12" Padding="12" Margin="0, 0, 0, 2"
+                                BackgroundColor="{Binding DisplayColor}" Opacity="0.85">
+                            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Title}" Style="{StaticResource SettingName}"/>
+                                    <Label Text="{Binding Summary}" Style="{StaticResource SettingDescription}"/>
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Edit"
+                                        Clicked="OnEditCellClicked" CommandParameter="{Binding .}"/>
+                                <Button Grid.Column="2" Style="{StaticResource CustomLayoutButton}" Text="Remove"
+                                        Command="{Binding Source={x:Reference DerivedRoot}, Path=BindingContext.RemoveCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
+                                        CommandParameter="{Binding .}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </base:SettingsBasePage.SettingsContent>
 </base:SettingsBasePage>
