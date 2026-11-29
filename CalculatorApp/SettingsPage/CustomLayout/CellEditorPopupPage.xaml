@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
+    xmlns:customLayout="clr-namespace:CalculatorApp.SettingsPage.CustomLayout"
+    xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
+    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    x:Class="CalculatorApp.SettingsPage.CustomLayout.CellEditorPopupPage"
+    x:DataType="customLayout:CellEditorPopupPage"
+    x:Name="Root"
+    Title="Edit cell">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape,
+                        x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource PrimaryPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource ErrorPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="NumberButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SecondaryPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="SecondaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <Grid HeightRequest="56" Margin="2">
+                    <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                    <Button Text="✕" Clicked="OnRemoveItemClicked"
+                            Style="{StaticResource CustomLayoutRemoveButton}"/>
+                </Grid>
+            </DataTemplate>
+            <display:CalculatorButtonSelector
+                x:Key="ItemButtonSelector"
+                AngleModeButtonTemplate="{StaticResource AngleModeButton}"
+                BackspaceButtonTemplate="{StaticResource BackspaceButton}"
+                EqualButtonTemplate="{StaticResource EqualButton}"
+                InverseButtonTemplate="{StaticResource InverseButton}"
+                ClearButtonTemplate="{StaticResource ClearButton}"
+                NumberButtonTemplate="{StaticResource NumberButton}"
+                PrimaryButtonTemplate="{StaticResource PrimaryButton}"
+                SecondaryButtonTemplate="{StaticResource SecondaryButton}"
+                TrigButtonTemplate="{StaticResource TrigButton}"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Padding="16" RowSpacing="2">
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <contentButton:ContentButton Style="{StaticResource CustomLayoutSection}"
+                                         CornerRadius="15, 15, 5, 5" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Cell range" Style="{StaticResource SettingName}"/>
+                    <Grid ColumnDefinitions="*, *, *, *" ColumnSpacing="6">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Row" Style="{StaticResource CustomLayoutRangeLabel}"/>
+                            <contentButton:ContentButton x:Name="RowField" Style="{StaticResource CustomLayoutField}"
+                                                         Clicked="OnRowHeaderClicked">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label x:Name="RowValueLabel" Text="0" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
+                                </Grid>
+                            </contentButton:ContentButton>
+                            <VerticalStackLayout x:Name="RowOptionsList" Spacing="2" IsVisible="False"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Col" Style="{StaticResource CustomLayoutRangeLabel}"/>
+                            <contentButton:ContentButton x:Name="ColumnField" Style="{StaticResource CustomLayoutField}"
+                                                         Clicked="OnColumnHeaderClicked">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label x:Name="ColumnValueLabel" Text="0" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
+                                </Grid>
+                            </contentButton:ContentButton>
+                            <VerticalStackLayout x:Name="ColumnOptionsList" Spacing="2" IsVisible="False"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="2">
+                            <Label Text="Row span" Style="{StaticResource CustomLayoutRangeLabel}"/>
+                            <contentButton:ContentButton x:Name="RowSpanField" Style="{StaticResource CustomLayoutField}"
+                                                         Clicked="OnRowSpanHeaderClicked">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label x:Name="RowSpanValueLabel" Text="1" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
+                                </Grid>
+                            </contentButton:ContentButton>
+                            <VerticalStackLayout x:Name="RowSpanOptionsList" Spacing="2" IsVisible="False"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3" Spacing="2">
+                            <Label Text="Col span" Style="{StaticResource CustomLayoutRangeLabel}"/>
+                            <contentButton:ContentButton x:Name="ColumnSpanField" Style="{StaticResource CustomLayoutField}"
+                                                         Clicked="OnColumnSpanHeaderClicked">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label x:Name="ColumnSpanValueLabel" Text="1" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
+                                </Grid>
+                            </contentButton:ContentButton>
+                            <VerticalStackLayout x:Name="ColumnSpanOptionsList" Spacing="2" IsVisible="False"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </contentButton:ContentButton>
+
+            <Border Style="{StaticResource CustomLayoutPanel}" StrokeShape="RoundRectangle 5, 5, 5, 5" Padding="12, 10">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
+                    <Label Text="Layout mode" Style="{StaticResource SettingName}" VerticalOptions="Center"/>
+                    <FlexLayout x:Name="ModeOptionsList" Grid.Column="1" Wrap="Wrap" JustifyContent="End" AlignItems="Center"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1" Style="{StaticResource CustomLayoutPanel}"
+                StrokeShape="RoundRectangle 5, 5, 15, 15" Padding="12">
+            <Grid RowDefinitions="Auto, *" RowSpacing="8">
+                <Label Text="Selected items (drag to reorder)" Style="{StaticResource SettingName}"/>
+                <CollectionView Grid.Row="1" x:Name="SelectedItemsView" CanReorderItems="True" SelectionMode="None"
+                                ItemTemplate="{StaticResource ItemButtonSelector}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="1" HorizontalItemSpacing="4" VerticalItemSpacing="4"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CustomLayoutPanel}"
+                StrokeShape="RoundRectangle 15" Margin="0, 0, 0, 2" Padding="12">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Add items from categories" Style="{StaticResource SettingName}"/>
+                <FlexLayout x:Name="Categories" Wrap="Wrap" JustifyContent="Center" AlignItems="Center"/>
+                <CollectionView x:Name="AvailableItemsView" SelectionMode="Single"
+                                SelectionChanged="OnAvailableItemsSelectionChanged"
+                                HeightRequest="56" HorizontalScrollBarVisibility="Never" Scrolled="OnAvailableScrolled"
+                                ItemsUpdatingScrollMode="KeepScrollOffset">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="buttons:IBaseButtonViewModel">
+                            <Label Text="{Binding Text}" Style="{StaticResource LayoutOption}"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto, *" ColumnSpacing="8">
+            <Button Style="{StaticResource CustomLayoutIconButton}" Clicked="OnPreviewClicked"/>
+            <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Done" Clicked="OnDoneClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

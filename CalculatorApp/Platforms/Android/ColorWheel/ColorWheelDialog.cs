@@ -16,7 +16,8 @@ using ResourceStyle = Android.Resource.Style;
 
 namespace CalculatorApp.Platforms.Android.ColorWheel;
 
-public class ColorWheelDialog(AppearanceSettings appearanceSettings, TypographySettings typographySettings)
+public class ColorWheelDialog(AppearanceSettings appearanceSettings,
+    TypographySettings typographySettings, IFontManager fontManager)
 {
     private const double WheelSize = 220;
 
@@ -145,7 +146,7 @@ public class ColorWheelDialog(AppearanceSettings appearanceSettings, TypographyS
         }
 
         dialog.Show();
-        DialogFontApplier.Apply(dialog, typographySettings);
+        DialogFontApplier.Apply(dialog, fontManager, typographySettings);
         var titleSize = (float)(typographySettings.DialogTitleScale * TypographySettings.DialogTitleSize);
         hashPrefix.SetTextSize(ComplexUnitType.Sp, titleSize);
         input.SetTextSize(ComplexUnitType.Sp, titleSize);

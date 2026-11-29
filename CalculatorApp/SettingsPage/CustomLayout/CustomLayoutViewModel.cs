@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
@@ -5,7 +7,7 @@ using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.MainGrid.Cells;
 using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
-using CalculatorApp.CalculatorPage.Page;
+using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Layout;
 
 namespace CalculatorApp.SettingsPage.CustomLayout;
@@ -14,259 +16,392 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
 
-    private readonly UserMessageDisplayer _userMessageDisplayer;
     private readonly CustomModelStorage _customModelStorage;
+    private readonly AppearanceSettings _appearanceSettings;
     public LayoutSettings LayoutSettings { get; }
     public CustomGridViewModel CustomGridViewModel { get; }
 
-    public bool GridDefined => UnitWidth > 0 && UnitHeight > 0;
-    public bool IsCellSelected => SelectedCell != default;
-    public bool IsCellOccupied => CustomGridViewModel.Parts.ContainsKey(SelectedCell);
-    public bool SelectingSubgrid =>
-        !CustomGridViewModel.Parts
-            .GetValueOrDefault(SelectedCell)?
-            .CanBeShownAsSingleButton(out _) ?? false;
+    public ObservableCollection<CellEditorViewModel> Cells { get; } = [];
+
+    public static IReadOnlyList<int> WidthOptions =>
+        [.. Enumerable.Range(1, LayoutSettings.MaxUnitWidth)];
+    public static IReadOnlyList<int> HeightOptions =>
+        [.. Enumerable.Range(1, LayoutSettings.MaxUnitHeight)];
+
+    public ObservableSortedList<IBaseButtonViewModel> LayoutItems { get; }
+
+    private CellEditorViewModel? SelectedEditorCell
+    {
+        get;
+        set
+        {
+            if (field == value)
+            {
+                return;
+            }
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private int _unitWidth;
+    private int _unitHeight;
 
     public int UnitWidth
     {
-        get => CustomGridViewModel.UnitWidth;
+        get => _unitWidth;
         set
         {
-            CustomGridViewModel.UnitWidth = Math.Clamp(value, 0, LayoutSettings.MaxUnitWidth);
-            _customModelStorage.Save(CustomGridViewModel);
-            OnPropertyChanged(nameof(IsCellOccupied));
-            OnPropertyChanged(nameof(GridDefined));
+            var clamped = Math.Clamp(value, 1, LayoutSettings.MaxUnitWidth);
+            if (_unitWidth == clamped && CustomGridViewModel.UnitWidth == clamped)
+            {
+                return;
+            }
+
+            _unitWidth = clamped;
+            CustomGridViewModel.UnitWidth = clamped;
+            OnPropertyChanged();
+
+            foreach (var cell in Cells)
+            {
+                cell.RefreshOptions();
+            }
+
+            SaveModel();
+            RecomputeCellColors();
         }
     }
 
     public int UnitHeight
     {
-        get => CustomGridViewModel.UnitHeight;
+        get => _unitHeight;
         set
         {
-            CustomGridViewModel.UnitHeight = Math.Clamp(value, 0, LayoutSettings.MaxUnitHeight);
-            _customModelStorage.Save(CustomGridViewModel);
-            OnPropertyChanged(nameof(IsCellOccupied));
-            OnPropertyChanged(nameof(GridDefined));
-        }
-    }
-
-    public CellRange SelectedCell
-    {
-        get;
-        set
-        {
-            field = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(SelectingSubgrid));
-            OnPropertyChanged(nameof(IsCellOccupied));
-            OnPropertyChanged(nameof(IsCellSelected));
-        }
-    }
-
-    public object? SelectedItem
-    {
-        get;
-        set
-        {
-            if (value is not IBaseButtonViewModel model)
+            var clamped = Math.Clamp(value, 1, LayoutSettings.MaxUnitHeight);
+            if (_unitHeight == clamped && CustomGridViewModel.UnitHeight == clamped)
             {
                 return;
             }
 
-            if (CustomGridViewModel.Parts.TryGetValue(SelectedCell, out var part))
+            _unitHeight = clamped;
+            CustomGridViewModel.UnitHeight = clamped;
+            OnPropertyChanged();
+            foreach (var cell in Cells)
             {
-                part.Add(model);
-                CustomGridViewModel.Update(SelectedCell, part);
-                _customModelStorage.Save(CustomGridViewModel);
-            }
-            else
-            {
-                var newPart = new GridViewModelPart(LayoutMode) { model };
-                CustomGridViewModel.Add(SelectedCell, newPart);
-                _customModelStorage.Save(CustomGridViewModel);
+                cell.RefreshOptions();
             }
 
-            LayoutItems.Remove(model);
-
-            // Explicitly clear selection so collection updates
-            // properly after repeated removal/insertion
-            field = null;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(SelectingSubgrid));
-            OnPropertyChanged(nameof(IsCellOccupied));
+            SaveModel();
+            RecomputeCellColors();
         }
     }
 
-    public SubgridLayoutMode LayoutMode
-    {
-        get;
-        set
-        {
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public ICommand FullClearCommand { get; }
-
-    private void FullClear()
-    {
-        LayoutItems.RestoreToInitialState();
-        CustomGridViewModel.Clear();
-        _customModelStorage.Delete();
-        OnPropertyChanged(nameof(SelectingSubgrid));
-        OnPropertyChanged(nameof(IsCellOccupied));
-    }
-    public ICommand IncreaseRowSpanCommand { get; }
-    private void IncreaseRowSpan()
-    {
-        var part = CustomGridViewModel.Parts[SelectedCell];
-        part.RowSpanExtension = Math.Clamp(part.RowSpanExtension + 1, 0, SelectedCell.RowSpan);
-        CustomGridViewModel.Update(SelectedCell, part);
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-    public ICommand DecreaseRowSpanCommand { get; }
-    private void DecreaseRowSpan()
-    {
-        var part = CustomGridViewModel.Parts[SelectedCell];
-        part.RowSpanExtension = Math.Clamp(part.RowSpanExtension - 1, 0, SelectedCell.RowSpan);
-        CustomGridViewModel.Update(SelectedCell, part);
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-    public ICommand IncreaseColumnSpanCommand { get; }
-    private void IncreaseColumnSpan()
-    {
-        var part = CustomGridViewModel.Parts[SelectedCell];
-        part.ColumnSpanExtension = Math.Clamp(part.ColumnSpanExtension + 1, 0, SelectedCell.ColumnSpan);
-        CustomGridViewModel.Update(SelectedCell, part);
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-    public ICommand DecreaseColumnSpanCommand { get; }
-    private void DecreaseColumnSpan()
-    {
-        var part = CustomGridViewModel.Parts[SelectedCell];
-        part.ColumnSpanExtension = Math.Clamp(part.ColumnSpanExtension - 1, 0, SelectedCell.ColumnSpan);
-        CustomGridViewModel.Update(SelectedCell, part);
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-    public ICommand ClearPartCommand { get; }
-    private void ClearPart()
-    {
-        foreach (var model in CustomGridViewModel.Parts[SelectedCell])
-        {
-            LayoutItems.Add(model);
-        }
-        CustomGridViewModel.Remove(SelectedCell);
-        OnPropertyChanged(nameof(SelectingSubgrid));
-        OnPropertyChanged(nameof(IsCellOccupied));
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-    public ICommand ToggleLayoutModeCommand { get; }
-    private void ToggleLayoutMode()
-    {
-        LayoutMode = LayoutMode == SubgridLayoutMode.Carousel ?
-            SubgridLayoutMode.Grid : SubgridLayoutMode.Carousel;
-        var part = CustomGridViewModel.Parts[SelectedCell];
-        part.LayoutMode = LayoutMode;
-        CustomGridViewModel.Update(SelectedCell, part);
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-
-    public ICommand RemoveButtonCommand { get; }
-    private void RemoveButton(IBaseButtonViewModel model)
-    {
-        var (cell, part) = CustomGridViewModel.Parts
-            .FirstOrDefault(part => part.Value.Contains(model));
-
-        LayoutItems.Add(model);
-        part.Remove(model);
-
-        if (part.HasNoButtons)
-        {
-            CustomGridViewModel.Remove(cell);
-        }
-        else
-        {
-            CustomGridViewModel.Update(cell, part);
-        }
-        OnPropertyChanged(nameof(SelectingSubgrid));
-        OnPropertyChanged(nameof(IsCellOccupied));
-
-        _customModelStorage.Save(CustomGridViewModel);
-    }
-
-    public ICommand SelectCellCommand { get; }
-    private void SelectCell(IBaseButtonViewModel model)
-    {
-        SelectedCell = CustomGridViewModel.Parts
-            .FirstOrDefault(part => part.Value.Contains(model))
-            .Key;
-    }
-
-    public ICommand ShowHelpCommand { get; }
-
-    private void ShowHelp()
-    {
-        string message;
-        Action? action = null;
-        if (!GridDefined)
-        {
-            message = "Define the grid by dragging across and selecting desired scale";
-        }
-        else if(!IsCellSelected)
-        {
-            message = "Select cell by dragging across and selecting desired scale or clicking";
-        }
-        else if (!IsCellOccupied)
-        {
-            message = "Click on labels below to add them to current selection";
-        }
-        else
-        {
-            message = "Buttons on the side allow clearing whole grid, and " +
-                      "expanding, collapsing, clearing and changing layout " +
-                      "of current selection";
-            action = () => LayoutSettings.ShowHelpVisible = false;
-        }
-        _userMessageDisplayer.ShowMessage(message, action);
-    }
-
-    public ObservableSortedList<IBaseButtonViewModel> LayoutItems { get; }
+    public ICommand RemoveCellCommand { get; }
+    public ICommand ClearAllCommand { get; }
 
     public CustomLayoutViewModel(LayoutSettings layoutSettings,
-        CustomModelStorage customModelStorage,
-        UserMessageDisplayer userMessageDisplayer)
+        CustomModelStorage customModelStorage, AppearanceSettings appearanceSettings)
     {
         LayoutSettings = layoutSettings;
         _customModelStorage = customModelStorage;
-        _userMessageDisplayer = userMessageDisplayer;
-
-        FullClearCommand = new Command(FullClear);
-        ToggleLayoutModeCommand = new Command(ToggleLayoutMode);
-        IncreaseRowSpanCommand = new Command(IncreaseRowSpan);
-        DecreaseRowSpanCommand = new Command(DecreaseRowSpan);
-        IncreaseColumnSpanCommand = new Command(IncreaseColumnSpan);
-        DecreaseColumnSpanCommand = new Command(DecreaseColumnSpan);
-        ClearPartCommand = new Command(ClearPart);
-        RemoveButtonCommand = new Command<IBaseButtonViewModel>(RemoveButton);
-        SelectCellCommand = new Command<IBaseButtonViewModel>(SelectCell);
-        ShowHelpCommand = new Command(ShowHelp);
-
+        _appearanceSettings = appearanceSettings;
         CustomGridViewModel = layoutSettings.CustomGridViewModel;
-        LayoutItems = new ObservableSortedList<IBaseButtonViewModel>(
-            customModelStorage.Pool);
-        foreach (var part in CustomGridViewModel.Parts.Values)
+        _unitWidth = CustomGridViewModel.UnitWidth is >= 1 and <= LayoutSettings.MaxUnitWidth
+            ? CustomGridViewModel.UnitWidth
+            : LayoutSettings.DefaultUnitWidth;
+        _unitHeight = CustomGridViewModel.UnitHeight is >= 1 and <= LayoutSettings.MaxUnitHeight
+            ? CustomGridViewModel.UnitHeight
+            : LayoutSettings.DefaultUnitHeight;
+        CustomGridViewModel.UnitWidth = _unitWidth;
+        CustomGridViewModel.UnitHeight = _unitHeight;
+
+        RemoveCellCommand = new Command<CellEditorViewModel>(RemoveCell);
+        ClearAllCommand = new Command(ClearAll);
+        LayoutItems = new ObservableSortedList<IBaseButtonViewModel>(customModelStorage.Pool);
+
+        LoadFromModel();
+        Cells.CollectionChanged += OnCellsCollectionChanged;
+    }
+
+    private void OnCellsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.NewItems != null)
         {
-            foreach (var model in part)
+            foreach (CellEditorViewModel cell in e.NewItems)
             {
-                LayoutItems.Remove(model);
+                cell.Changed += OnCellChanged;
             }
         }
+
+        if (e.OldItems != null)
+        {
+            foreach (CellEditorViewModel cell in e.OldItems)
+            {
+                cell.Changed -= OnCellChanged;
+            }
+        }
+
+        if (SelectedEditorCell is not null && !Cells.Contains(SelectedEditorCell))
+        {
+            SelectedEditorCell = Cells.FirstOrDefault();
+        }
+
+        SyncModel();
+        RecomputeCellColors();
     }
+
+    private void OnCellChanged(object? sender, CellChangeKind kind)
+    {
+        // Item moves and layout-mode changes do not affect cell ranges, so they are
+        // applied once when the editor closes instead of on every notification.
+        if (kind != CellChangeKind.Range)
+        {
+            return;
+        }
+
+        SyncModel();
+        RecomputeCellColors();
+    }
+
+    private void RecomputeCellColors()
+    {
+        var items = Cells
+            .Select(cell => (Range: new CellRange(cell.Row, cell.Column, cell.RowSpan, cell.ColumnSpan), Cell: cell))
+            .ToList();
+        var keys = items
+            .Select(item => item.Range)
+            .Distinct()
+            .ToArray();
+        var neighbors = keys.ToDictionary(cell => cell, _ => new List<CellRange>());
+        for (var i = 0; i < keys.Length; i++)
+        {
+            for (var j = i + 1; j < keys.Length; j++)
+            {
+                if (!IsAdjacent(keys[i], keys[j]))
+                {
+                    continue;
+                }
+                neighbors[keys[i]].Add(keys[j]);
+                neighbors[keys[j]].Add(keys[i]);
+            }
+        }
+
+        var areaColors = new Dictionary<CellRange, int>();
+        var uncolored = new HashSet<CellRange>(keys);
+        while (uncolored.Count > 0)
+        {
+            var area = uncolored
+                .OrderByDescending(cell => neighbors[cell]
+                    .Where(areaColors.ContainsKey)
+                    .Select(neighbor => areaColors[neighbor])
+                    .Distinct()
+                    .Count())
+                .ThenByDescending(cell => neighbors[cell].Count)
+                .First();
+            var usedColors = neighbors[area]
+                .Where(areaColors.ContainsKey)
+                .Select(neighbor => areaColors[neighbor])
+                .ToHashSet();
+            var colorIndex = 0;
+            while (usedColors.Contains(colorIndex))
+            {
+                colorIndex++;
+            }
+
+            areaColors[area] = colorIndex;
+            uncolored.Remove(area);
+        }
+
+        foreach (var (range, cell) in items)
+        {
+            cell.DisplayColor = GetAreaColor(areaColors.GetValueOrDefault(range, 0));
+        }
+    }
+
+    private static bool IsAdjacent(CellRange a, CellRange b) =>
+        a.Row <= b.Row + b.RowSpan && a.Row + a.RowSpan >= b.Row &&
+        a.Column <= b.Column + b.ColumnSpan && a.Column + a.ColumnSpan >= b.Column &&
+        !(a.Row < b.Row + b.RowSpan && a.Row + a.RowSpan > b.Row &&
+          a.Column < b.Column + b.ColumnSpan && a.Column + a.ColumnSpan > b.Column);
+
+    private Color GetAreaColor(int index)
+    {
+        var key = index switch
+        {
+            0 => nameof(MaterialScheme.PrimaryContainer),
+            1 => nameof(MaterialScheme.SecondaryContainer),
+            2 => nameof(MaterialScheme.TertiaryContainer),
+            _ => nameof(MaterialScheme.InversePrimary),
+        };
+        return _appearanceSettings.GetColorByName(key);
+    }
+
+    private void LoadFromModel()
+    {
+        Cells.Clear();
+        LayoutItems.RestoreToInitialState();
+
+        foreach (var (range, part) in CustomGridViewModel.Parts)
+        {
+            var cell = new CellEditorViewModel(this, range, part);
+            Cells.Add(cell);
+
+            foreach (var item in cell.Items)
+            {
+                LayoutItems.Remove(item);
+            }
+        }
+
+        SelectedEditorCell = Cells.FirstOrDefault();
+        RecomputeCellColors();
+    }
+
+    public CellEditorViewModel CreateCell()
+    {
+        var (row, column) = FindFreePosition(1, 1, null);
+        var range = new CellRange(row, column, 1, 1);
+        var part = new GridViewModelPart(SubgridLayoutMode.Grid);
+        var cell = new CellEditorViewModel(this, range, part);
+        Cells.Add(cell);
+        SelectedEditorCell = cell;
+        return cell;
+    }
+
+    internal (int Row, int Column) FindFreePosition(int rowSpan, int columnSpan, CellEditorViewModel? ignore)
+    {
+        rowSpan = Math.Clamp(rowSpan, 1, Math.Max(1, UnitHeight));
+        columnSpan = Math.Clamp(columnSpan, 1, Math.Max(1, UnitWidth));
+
+        for (var row = 0; row <= UnitHeight - rowSpan; row++)
+        {
+            for (var column = 0; column <= UnitWidth - columnSpan; column++)
+            {
+                if (!OverlapsAny(row, column, rowSpan, columnSpan, ignore))
+                {
+                    return (row, column);
+                }
+            }
+        }
+
+        return (0, 0);
+    }
+
+    internal bool OverlapsAny(int row, int column, int rowSpan, int columnSpan, CellEditorViewModel? ignore)
+    {
+        var candidate = new CellRange(row, column, rowSpan, columnSpan);
+        foreach (var cell in Cells)
+        {
+            if (ReferenceEquals(cell, ignore))
+            {
+                continue;
+            }
+
+            var other = new CellRange(cell.Row, cell.Column, cell.RowSpan, cell.ColumnSpan);
+            if (RangesOverlap(candidate, other))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool RangesOverlap(CellRange a, CellRange b) =>
+        a.Row < b.Row + b.RowSpan && a.Row + a.RowSpan > b.Row &&
+        a.Column < b.Column + b.ColumnSpan && a.Column + a.ColumnSpan > b.Column;
+
+    private void RemoveCell(CellEditorViewModel? cell)
+    {
+        if (cell is null)
+        {
+            return;
+        }
+
+        foreach (var item in cell.Items)
+        {
+            LayoutItems.Add(item);
+        }
+
+        Cells.Remove(cell);
+        SelectedEditorCell ??= Cells.FirstOrDefault();
+        SaveModel();
+        RecomputeCellColors();
+    }
+
+    public void FinalizeCell(CellEditorViewModel cell)
+    {
+        if (Cells.Contains(cell) && cell.Items.Count == 0)
+        {
+            RemoveCell(cell);
+            return;
+        }
+
+        SaveModel();
+        RecomputeCellColors();
+    }
+
+    private void ClearAll()
+    {
+        foreach (var cell in Cells)
+        {
+            foreach (var item in cell.Items)
+            {
+                LayoutItems.Add(item);
+            }
+        }
+
+        Cells.Clear();
+        SelectedEditorCell = null;
+        CustomGridViewModel.Clear();
+        _customModelStorage.Delete();
+    }
+
+    internal void SyncModel()
+    {
+        foreach (var cell in Cells)
+        {
+            cell.EnsureRowSpanFits();
+        }
+
+        CustomGridViewModel.UnitWidth = UnitWidth;
+        CustomGridViewModel.UnitHeight = UnitHeight;
+        CustomGridViewModel.Clear();
+
+        foreach (var cell in Cells)
+        {
+            if (cell.Items.Count == 0)
+            {
+                continue;
+            }
+
+            var range = new CellRange(cell.Row, cell.Column, cell.RowSpan, cell.ColumnSpan);
+            if (range.Row + range.RowSpan > UnitHeight ||
+                range.Column + range.ColumnSpan > UnitWidth ||
+                CustomGridViewModel.OverlapsWithExistingCells(range))
+            {
+                continue;
+            }
+
+            var part = new GridViewModelPart(cell.IsCarousel ?
+                SubgridLayoutMode.Carousel : SubgridLayoutMode.Grid);
+            foreach (var item in cell.Items)
+            {
+                part.Add(item);
+            }
+
+            CustomGridViewModel.Add(range, part);
+        }
+    }
+
+    private void SaveModel()
+    {
+        SyncModel();
+        _customModelStorage.Save(CustomGridViewModel);
+    }
+
+    internal void ReturnItem(IBaseButtonViewModel item) => LayoutItems.Add(item);
 }

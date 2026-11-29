@@ -157,12 +157,6 @@
                     Description="Create a custom grid layout"
                     Icon="{x:Static fonts:MaterialSymbols.CustomGrid}"
                     Route="{x:Type customLayout:CustomLayoutSettingsPage}"/>
-                <toggle:ToggleSetting
-                    CornerRadius="5, 5, 5, 5"
-                    Name="Custom layout builder guide"
-                    Description="Show a button to help you understand custom layout creation"
-                    Icon="{x:Static fonts:MaterialSymbols.Help}"
-                    IsToggled="{Binding ShowHelpVisible}"/>
             </VerticalStackLayout>
             <toggle:ToggleSetting
                 x:Name="ACButton"

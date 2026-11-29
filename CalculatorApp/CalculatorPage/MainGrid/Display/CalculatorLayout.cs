@@ -2,6 +2,7 @@ using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.MainGrid.Cells;
 using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
+using CalculatorApp.SettingsPage.Appearance;
 
 namespace CalculatorApp.CalculatorPage.MainGrid.Display;
 
@@ -58,6 +59,28 @@ public class CalculatorLayout : Grid
         set => SetValue(EnableCarouselTapsProperty, value);
     }
 
+    public static readonly BindableProperty ShowCellColorsProperty =
+        BindableProperty.Create(
+            nameof(ShowCellColors),
+            typeof(bool),
+            typeof(CalculatorLayout),
+            false,
+            propertyChanged: OnShowCellColorsChanged);
+
+    private static void OnShowCellColorsChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        if (bindable is CalculatorLayout layout)
+        {
+            layout.RebuildLayout();
+        }
+    }
+
+    public bool ShowCellColors
+    {
+        get => (bool)GetValue(ShowCellColorsProperty);
+        set => SetValue(ShowCellColorsProperty, value);
+    }
+
     private bool _isLandscape;
     private bool _hasBuilt;
 
@@ -80,6 +103,12 @@ public class CalculatorLayout : Grid
         _isLandscape = isLandscape;
         _hasBuilt = true;
         UpdateLayout(model);
+    }
+
+    private void RebuildLayout()
+    {
+        _hasBuilt = false;
+        EnsureLayout(Width, Height);
     }
 
     public event EventHandler<CellRange>? CarouselTapped;
@@ -150,63 +179,143 @@ public class CalculatorLayout : Grid
         base.OnHandlerChanged();
     }
 
+    private readonly Dictionary<CellRange, int> _areaColors = [];
+
     private void UpdateLayout(IGridViewModel model)
     {
         UpdateRows(_isLandscape ? model.UnitWidth : model.UnitHeight);
         UpdateColumns(_isLandscape ? model.UnitHeight : model.UnitWidth);
 
-        _rangeToView.Clear();
+        _rangeToViews.Clear();
         Children.Clear();
+        RecolorAll(model);
 
         foreach (var (cell, part) in model.Parts)
         {
-            UpdateView(part, cell);
+            var views = new List<View>();
+            AddBackgroundIfNeeded(cell, views);
+            var content = part.CanBeShownAsSingleButton(out var single)
+                ? AddButton(single, cell)
+                : AddView(cell, part);
+            views.Add(content);
+            _rangeToViews[cell] = views;
         }
     }
 
-    private readonly Dictionary<CellRange, View> _rangeToView = [];
+    private void AddBackgroundIfNeeded(CellRange range, List<View> views)
+    {
+        if (!ShowCellColors) return;
+        var cell = ProjectOuter(range);
+        var bg = new Border
+        {
+            StrokeThickness = 0,
+            StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 8 },
+            BackgroundColor = GetAreaColor(range),
+            Opacity = 0.35,
+            InputTransparent = true
+        };
+        Grid.SetRow(bg, cell.Row);
+        Grid.SetColumn(bg, cell.Column);
+        Grid.SetRowSpan(bg, cell.RowSpan);
+        Grid.SetColumnSpan(bg, cell.ColumnSpan);
+        Children.Add(bg);
+        views.Add(bg);
+    }
+
+    private void RecolorAll(IGridViewModel model)
+    {
+        var keys = model.Parts.Keys.ToArray();
+        var neighbors = keys.ToDictionary(cell => cell, _ => new List<CellRange>());
+        for (var i = 0; i < keys.Length; i++)
+            for (var j = i + 1; j < keys.Length; j++)
+                if (keys[i].IsAdjacentTo(keys[j]))
+                { neighbors[keys[i]].Add(keys[j]); neighbors[keys[j]].Add(keys[i]); }
+
+        _areaColors.Clear();
+        var uncolored = new HashSet<CellRange>(keys);
+        while (uncolored.Count > 0)
+        {
+            var area = uncolored
+                .OrderByDescending(cell => neighbors[cell].Where(_areaColors.ContainsKey).Select(n => _areaColors[n]).Distinct().Count())
+                .ThenByDescending(cell => neighbors[cell].Count)
+                .First();
+            var usedColors = neighbors[area].Where(_areaColors.ContainsKey).Select(n => _areaColors[n]).ToHashSet();
+            var color = 0;
+            while (usedColors.Contains(color)) color++;
+            _areaColors[area] = color;
+            uncolored.Remove(area);
+        }
+    }
+
+    private Color GetAreaColor(CellRange area)
+    {
+        var index = _areaColors.GetValueOrDefault(area, 0);
+        var key = index switch
+        {
+            0 => nameof(MaterialScheme.PrimaryContainer),
+            1 => nameof(MaterialScheme.SecondaryContainer),
+            2 => nameof(MaterialScheme.TertiaryContainer),
+            _ => nameof(MaterialScheme.InversePrimary)
+        };
+        return Application.Current?.Resources[key] as Color ?? throw new KeyNotFoundException(key);
+    }
+
+    private readonly Dictionary<CellRange, List<View>> _rangeToViews = [];
 
     private void OnPartChanged(object? sender, PartChangedEventArgs e)
     {
         UpdateRows(_isLandscape ? GridViewModel.UnitWidth : GridViewModel.UnitHeight);
         UpdateColumns(_isLandscape ? GridViewModel.UnitHeight : GridViewModel.UnitWidth);
+        RecolorAll(GridViewModel);
 
         var cell = e.AffectedCell;
-        if (e.Action is PartChangedAction.Add)
+        if (e.Action is PartChangedAction.Add && e.AffectedPart is { } addedPart)
         {
-            var model = e.AffectedPart?.FirstOrDefault() ??
-                throw new ArgumentException("Add invoked with more that one model");
-            _rangeToView.Add(cell, AddButton(model, cell));
+            _rangeToViews[cell] = addedPart.CanBeShownAsSingleButton(out var model)
+                ? AddTopView(model, cell)
+                : AddTopSubgridView(cell, addedPart);
             return;
         }
 
         if (e.Action is PartChangedAction.Clear)
         {
-            _rangeToView.Clear();
+            _rangeToViews.Clear();
             Clear();
             return;
         }
 
-        var affectedView = _rangeToView.GetValueOrDefault(cell);
+        if (_rangeToViews.TryGetValue(cell, out var affectedViews))
+        {
+            foreach (var v in affectedViews) Children.Remove(v);
+        }
         if (e.Action is PartChangedAction.Remove)
         {
-            Children.Remove(affectedView);
-            _rangeToView.Remove(cell);
+            _rangeToViews.Remove(cell);
             return;
         }
 
         if (e.Action is PartChangedAction.Update && e.AffectedPart is { } affectedPart)
         {
-            Children.Remove(affectedView);
-            UpdateView(affectedPart, cell);
+            _rangeToViews[cell] = affectedPart.CanBeShownAsSingleButton(out var model)
+                ? AddTopView(model, cell)
+                : AddTopSubgridView(cell, affectedPart);
         }
     }
 
-    private void UpdateView(GridViewModelPart affectedPart, CellRange cell)
+    private List<View> AddTopView(IBaseButtonViewModel model, CellRange cell)
     {
-        var view = affectedPart.CanBeShownAsSingleButton(out var model) ?
-            AddButton(model, cell) : AddView(cell, affectedPart);
-        _rangeToView[cell] = view;
+        var views = new List<View>();
+        AddBackgroundIfNeeded(cell, views);
+        views.Add(AddButton(model, cell));
+        return views;
+    }
+
+    private List<View> AddTopSubgridView(CellRange cell, GridViewModelPart part)
+    {
+        var views = new List<View>();
+        AddBackgroundIfNeeded(cell, views);
+        views.Add(AddView(cell, part));
+        return views;
     }
 
     private View AddButton(IBaseButtonViewModel model, CellRange range)

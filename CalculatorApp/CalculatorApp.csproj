@@ -220,10 +220,6 @@
 	    <DependentUpon>LayoutSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\CustomLayout\LayoutBuilder\LayoutBuilder.xaml.cs">
-	    <DependentUpon>LayoutBuilder.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="SettingsPage\App\AppSettingsPage.xaml.cs">
 	    <DependentUpon>AnimationSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
@@ -352,9 +348,6 @@
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\CustomLayout\CustomLayoutSettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\CustomLayout\LayoutBuilder\LayoutBuilder.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\App\AppSettingsPage.xaml">

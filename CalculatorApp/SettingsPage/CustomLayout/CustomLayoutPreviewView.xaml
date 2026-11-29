@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
+    xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
+    xmlns:customLayout="clr-namespace:CalculatorApp.SettingsPage.CustomLayout"
+    x:Class="CalculatorApp.SettingsPage.CustomLayout.CustomLayoutPreviewView"
+    x:Name="Root"
+    x:DataType="customLayout:CustomLayoutViewModel">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource PrimaryPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource ErrorPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="NumberButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SecondaryPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <DataTemplate x:Key="SecondaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
+                <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
+                    ButtonShape="{Binding Source={x:Reference Root}, Path=BindingContext.LayoutSettings.ButtonShape, x:DataType='customLayout:CustomLayoutPreviewView'}"/>
+            </DataTemplate>
+            <display:CalculatorButtonSelector
+                x:Key="ButtonSelector"
+                AngleModeButtonTemplate="{StaticResource AngleModeButton}"
+                BackspaceButtonTemplate="{StaticResource BackspaceButton}"
+                EqualButtonTemplate="{StaticResource EqualButton}"
+                InverseButtonTemplate="{StaticResource InverseButton}"
+                ClearButtonTemplate="{StaticResource ClearButton}"
+                NumberButtonTemplate="{StaticResource NumberButton}"
+                PrimaryButtonTemplate="{StaticResource PrimaryButton}"
+                SecondaryButtonTemplate="{StaticResource SecondaryButton}"
+                TrigButtonTemplate="{StaticResource TrigButton}"/>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <Border StrokeShape="RoundRectangle 12" Padding="8">
+        <display:CalculatorLayout
+            Selector="{StaticResource ButtonSelector}"
+            ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"
+            GridViewModel="{Binding CustomGridViewModel}"
+            ShowCellColors="True"/>
+    </Border>
+</ContentView>
