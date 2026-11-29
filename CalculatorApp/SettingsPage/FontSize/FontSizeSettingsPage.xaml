@@ -200,7 +200,7 @@
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Icons"/>
             <stepSlider:StepSliderSetting
-                CornerRadius="15, 15, 5, 5"
+                CornerRadius="15, 15, 15, 15"
                 Name="Icon scale"
                 Description="Scale for icon glyphs"
                 Icon="{x:Static fonts:MaterialSymbols.DynamicFontSize}"
@@ -208,17 +208,6 @@
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
                 ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
                 Value="{Binding IconScale}"
-                Step="{x:Static typography:TypographySettings.ScaleStep}"
-                IsPercent="True"/>
-            <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 15, 15"
-                Name="Layout builder icon scale"
-                Description="Scale for layout builder icons"
-                Icon="{x:Static fonts:MaterialSymbols.CustomGrid}"
-                Maximum="{x:Static typography:TypographySettings.MaxScale}"
-                Minimum="{x:Static typography:TypographySettings.MinScale}"
-                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
-                Value="{Binding LayoutBuilderScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Previews"/>
@@ -234,7 +223,7 @@
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="Option chip scale"
                 Description="Scale for layout option chips"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
@@ -242,17 +231,6 @@
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
                 ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
                 Value="{Binding LayoutOptionScale}"
-                Step="{x:Static typography:TypographySettings.ScaleStep}"
-                IsPercent="True"/>
-            <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 15, 15"
-                Name="Grid label scale"
-                Description="Scale for grid preview labels"
-                Icon="{x:Static fonts:MaterialSymbols.Grid}"
-                Maximum="{x:Static typography:TypographySettings.MaxScale}"
-                Minimum="{x:Static typography:TypographySettings.MinScale}"
-                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
-                Value="{Binding GridDrawableScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Dialogs"/>
@@ -276,6 +254,40 @@
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
                 ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
                 Value="{Binding DialogTextScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Cell editor"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Range label scale"
+                Description="Scale for cell range labels"
+                Icon="{x:Static fonts:MaterialSymbols.FontSize}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding CellEditorLabelScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Range indicator scale"
+                Description="Scale for range dropdown indicators"
+                Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding CellEditorIndicatorScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Remove button scale"
+                Description="Scale for remove cell item buttons"
+                Icon="{x:Static fonts:MaterialSymbols.Dialogs}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding CellEditorRemoveScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Other"/>

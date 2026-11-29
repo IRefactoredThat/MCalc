@@ -9,10 +9,11 @@
     <x:Double x:Key="IconSize">24</x:Double>
     <x:Double x:Key="LayoutOptionSize">18</x:Double>
     <x:Double x:Key="NumberPreviewSize">34</x:Double>
-    <x:Double x:Key="LayoutBuilderSize">25</x:Double>
-    <x:Double x:Key="GridDrawableSize">16</x:Double>
     <x:Double x:Key="SnackbarSize">18</x:Double>
     <x:Double x:Key="ButtonMinFontSize">10</x:Double>
+    <x:Double x:Key="CellEditorLabelSize">12</x:Double>
+    <x:Double x:Key="CellEditorIndicatorSize">14</x:Double>
+    <x:Double x:Key="CellEditorRemoveSize">10</x:Double>
     <x:Double x:Key="FlyoutHeaderSize">30</x:Double>
     <x:Double x:Key="FlyoutItemSize">20</x:Double>
     <x:Double x:Key="InputSize">80</x:Double>

@@ -18,6 +18,8 @@ public static class MaterialSymbols
     public const string Notifications = "\uefc1";
     public const string Dialogs = "\ue99f";
     public const string Help = "\ue887";
+    public const string Visibility = "\ue8f4";
+    public const string VisibilityOff = "\ue8f5";
     public const string GoToPage = "\ue5c8";
     public const string SystemFont = "\ueb94";
     public const string CustomFont = "\uf4f1";

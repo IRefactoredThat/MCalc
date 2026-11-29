@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:input="clr-namespace:CalculatorApp.CalculatorPage.Input"
     xmlns:output="clr-namespace:CalculatorApp.CalculatorPage.Output"
     xmlns:shell="clr-namespace:CalculatorApp.Shell"
@@ -13,7 +14,6 @@
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:toggle="clr-namespace:CalculatorApp.SettingsPage.Types.Toggle"
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
-    xmlns:layoutBuilder="clr-namespace:CalculatorApp.SettingsPage.CustomLayout.LayoutBuilder"
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.SharedElements.BottomSheet"
     xmlns:formatting="clr-namespace:CalculatorApp.SettingsPage.Formatting"
@@ -74,13 +74,6 @@
     </Style>
     <Style x:Key="SettingsIconImage" TargetType="Image" BasedOn="{StaticResource IconImage}">
         <Setter Property="Margin" Value="12, 0"/>
-    </Style>
-    <Style x:Key="LayoutBuilderIconImage" TargetType="Image">
-        <Setter Property="HeightRequest" Value="{DynamicResource LayoutBuilderSize}"/>
-        <Setter Property="WidthRequest" Value="{DynamicResource LayoutBuilderSize}"/>
-        <Setter Property="Aspect" Value="Center"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="HorizontalOptions" Value="Center"/>
     </Style>
     <Style x:Key="NumberPreviewItem" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource NumberPreviewSize}"/>
@@ -349,11 +342,56 @@
     <Style TargetType="formatting:NumberPreview" ApplyToDerivedTypes="True">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
     </Style>
-    <Style TargetType="layoutBuilder:LayoutBuilder" ApplyToDerivedTypes="True">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-    </Style>
     <Style x:Key="LayoutPreview" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+    </Style>
+    <Style x:Key="CustomLayoutSection" TargetType="contentButton:ContentButton">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+    </Style>
+    <Style x:Key="CustomLayoutPanel" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+    </Style>
+    <Style x:Key="CustomLayoutField" TargetType="contentButton:ContentButton">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="8, 6"/>
+    </Style>
+    <Style x:Key="CustomLayoutButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+    </Style>
+    <Style x:Key="CustomLayoutIconButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
+        <Setter Property="WidthRequest" Value="52"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="ImageSource">
+            <Setter.Value>
+                <FontImageSource
+                    Glyph="{x:Static fonts:MaterialSymbols.Visibility}"
+                    FontFamily="{x:Static typography:TypographySettings.Icons}"
+                    Color="{DynamicResource OnSurfaceVariant}"
+                    Size="22"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CustomLayoutRemoveButton" TargetType="Button">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="WidthRequest" Value="22"/>
+        <Setter Property="HeightRequest" Value="22"/>
+        <Setter Property="FontSize" Value="{DynamicResource CellEditorRemoveSize}"/>
+        <Setter Property="CornerRadius" Value="11"/>
+        <Setter Property="HorizontalOptions" Value="End"/>
+        <Setter Property="VerticalOptions" Value="Start"/>
+    </Style>
+    <Style x:Key="CustomLayoutRangeLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CellEditorLabelSize}"/>
+    </Style>
+    <Style x:Key="CustomLayoutRangeIndicator" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CellEditorIndicatorSize}"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+    </Style>
+    <Style x:Key="CustomLayoutFallbackOptionLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
     <Style TargetType="backup:BackupSetting">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
@@ -364,21 +402,6 @@
     <Style x:Key="ExceptionLogHeader" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
         <Setter Property="CornerRadius" Value="15, 15, 5, 5"/>
-    </Style>
-    <Style TargetType="layoutBuilder:SpreadsheetGrid" ApplyToDerivedTypes="True">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
-        <Setter Property="BordersColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="SelectionBackgroundColor" Value="{DynamicResource Outline}"/>
-        <Setter Property="SelectionBordersColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="PreviewBackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
-        <Setter Property="PreviewBordersColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="PreviewSelectionBackgroundColor" Value="{DynamicResource Outline}"/>
-        <Setter Property="PreviewSelectionBordersColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="PreviewTextColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="OccupiedColor1" Value="{DynamicResource PrimaryContainer}"/>
-        <Setter Property="OccupiedColor2" Value="{DynamicResource SecondaryContainer}"/>
-        <Setter Property="OccupiedColor3" Value="{DynamicResource TertiaryContainer}"/>
-        <Setter Property="OccupiedColor4" Value="{DynamicResource InversePrimary}"/>
     </Style>
     <Style
         x:Key="Option"

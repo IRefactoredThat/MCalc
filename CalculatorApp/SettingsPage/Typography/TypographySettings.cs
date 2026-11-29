@@ -4,7 +4,12 @@ using CalculatorApp.SettingsPage.Backup;
 
 namespace CalculatorApp.SettingsPage.Typography;
 
-public enum CustomFonts { Inconsolata, FantasqueSansMono, SometypeMono }
+public enum CustomFonts
+{
+    Inconsolata,
+    FantasqueSansMono,
+    SometypeMono,
+}
 
 public class TypographySettings(IPreferences preferences) :
     INotifyPropertyChanged, IReload
@@ -21,22 +26,37 @@ public class TypographySettings(IPreferences preferences) :
     public const string Icons = "MaterialSymbols";
     public const string IconsFilled = "MaterialSymbolsFilled";
 
-    public const double FlyoutHeaderSize = 30, FlyoutItemSize = 20;
+    public const double FlyoutHeaderSize = 30;
+    public const double FlyoutItemSize = 20;
     public const double InputSize = 80;
     private const double InputMinSize = 50;
     private const double InputMaxSize = 90;
     public const double OutputSize = 50;
-    public const double HistoryItemSize = 40, HistoryHeaderSize = 30;
-    public const double SettingGroupHeaderSize = 40, SettingGroupSubheaderSize = 25;
-    public const double SettingNameSize = 20, SettingDescriptionSize = 14, SettingOptionSize = 14;
-    public const double HistoryClearQuestionSize = 30, HistoryEmptySize = 30;
-    public const double DefaultFontSize = 14, ShellTitleSize = 25;
-    public const double IconSize = 24, LayoutOptionSize = 18;
-    public const double NumberPreviewSize = 34, LayoutBuilderSize = 25;
-    public const double GridDrawableSize = 16, SnackbarSize = 18, ButtonMinFontSize = 10;
-    public const double DialogTitleSize = 20, DialogTextSize = 14;
+    public const double HistoryItemSize = 40;
+    public const double HistoryHeaderSize = 30;
+    public const double SettingGroupHeaderSize = 40;
+    public const double SettingGroupSubheaderSize = 25;
+    public const double SettingNameSize = 20;
+    public const double SettingDescriptionSize = 14;
+    public const double SettingOptionSize = 14;
+    public const double HistoryClearQuestionSize = 30;
+    public const double HistoryEmptySize = 30;
+    public const double DefaultFontSize = 14;
+    public const double ShellTitleSize = 25;
+    public const double IconSize = 24;
+    public const double LayoutOptionSize = 18;
+    public const double NumberPreviewSize = 34;
+    public const double SnackbarSize = 18;
+    public const double ButtonMinFontSize = 10;
+    public const double DialogTitleSize = 20;
+    public const double DialogTextSize = 14;
+    public const double CellEditorLabelSize = 12;
+    public const double CellEditorIndicatorSize = 14;
+    public const double CellEditorRemoveSize = 10;
 
-    public const double MinScale = 0.8, MaxScale = 1.2, DefaultScale = 1;
+    public const double MinScale = 0.8;
+    public const double MaxScale = 1.2;
+    public const double DefaultScale = 1;
     public const double ScaleStep = 0.02;
     public const double InputWidthFactor = 0.95;
     public const double InputRescaleFactor = 0.2;
@@ -61,11 +81,12 @@ public class TypographySettings(IPreferences preferences) :
         (nameof(IconSize), nameof(IconScale), IconSize),
         (nameof(LayoutOptionSize), nameof(LayoutOptionScale), LayoutOptionSize),
         (nameof(NumberPreviewSize), nameof(NumberPreviewScale), NumberPreviewSize),
-        (nameof(LayoutBuilderSize), nameof(LayoutBuilderScale), LayoutBuilderSize),
-        (nameof(GridDrawableSize), nameof(GridDrawableScale), GridDrawableSize),
         (nameof(SnackbarSize), nameof(SnackbarScale), SnackbarSize),
         (nameof(DialogTitleSize), nameof(DialogTitleScale), DialogTitleSize),
         (nameof(DialogTextSize), nameof(DialogTextScale), DialogTextSize),
+        (nameof(CellEditorLabelSize), nameof(CellEditorLabelScale), CellEditorLabelSize),
+        (nameof(CellEditorIndicatorSize), nameof(CellEditorIndicatorScale), CellEditorIndicatorSize),
+        (nameof(CellEditorRemoveSize), nameof(CellEditorRemoveScale), CellEditorRemoveSize),
         (nameof(ButtonMinFontSize), nameof(ButtonMinFontScale), ButtonMinFontSize),
     ];
 
@@ -254,18 +275,6 @@ public class TypographySettings(IPreferences preferences) :
         set => SetSizeScale(nameof(NumberPreviewScale), value);
     }
 
-    public double LayoutBuilderScale
-    {
-        get => GetSizeScale(nameof(LayoutBuilderScale));
-        set => SetSizeScale(nameof(LayoutBuilderScale), value);
-    }
-
-    public double GridDrawableScale
-    {
-        get => GetSizeScale(nameof(GridDrawableScale));
-        set => SetSizeScale(nameof(GridDrawableScale), value);
-    }
-
     public double SnackbarScale
     {
         get => GetSizeScale(nameof(SnackbarScale));
@@ -282,6 +291,24 @@ public class TypographySettings(IPreferences preferences) :
     {
         get => GetSizeScale(nameof(DialogTextScale));
         set => SetSizeScale(nameof(DialogTextScale), value);
+    }
+
+    public double CellEditorLabelScale
+    {
+        get => GetSizeScale(nameof(CellEditorLabelScale));
+        set => SetSizeScale(nameof(CellEditorLabelScale), value);
+    }
+
+    public double CellEditorIndicatorScale
+    {
+        get => GetSizeScale(nameof(CellEditorIndicatorScale));
+        set => SetSizeScale(nameof(CellEditorIndicatorScale), value);
+    }
+
+    public double CellEditorRemoveScale
+    {
+        get => GetSizeScale(nameof(CellEditorRemoveScale));
+        set => SetSizeScale(nameof(CellEditorRemoveScale), value);
     }
 
     public double ButtonMinFontScale
