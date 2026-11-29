@@ -43,7 +43,7 @@ public static readonly BindableProperty PreviewBordersColorProperty =
     BindableProperty.Create(
         nameof(PreviewBordersColor),
         typeof(Color),
-        typeof(SpreadsheetGrid),
+        typeof(MyControl),
         defaultValue: Colors.Transparent,
         propertyChanged: OnPreviewBordersColorChanged);
 
@@ -75,7 +75,6 @@ private void Evaluate(IInputOutput inputOutput) { ... }
 | `BackspaceShortPressedCommand` / `BackspaceButtonShortPressed` | `DeleteTokenCommand` / `DeleteToken` |
 | `EqualButtonClickedCommand` / `OnEqualButtonClicked` | `EvaluateCommand` / `Evaluate` |
 | `InverseButtonClickedCommand` / `OnInverseButtonClicked` | `ToggleInverseModeCommand` / `ToggleInverseMode` |
-| `LayoutModeCommand` / `OnLayoutModeChanged` | `ToggleLayoutModeCommand` / `ToggleLayoutMode` |
 | `ErrorsCopyRequested` | `CopyErrorsCommand` |
 | `ClearAllItems` | `DeleteAll` |
 
@@ -103,7 +102,7 @@ Handler methods are named after the event they handle.
 (keyed styles). Pages and controls reference those styles via
 `Style="{StaticResource <Key>}"` — never use `DynamicResource` directly in a page.
 
-Example: `ExceptionLog.xaml` and `LayoutBuilder.xaml` used to reference `DynamicResource`
+Example: `ExceptionLog.xaml` used to reference `DynamicResource`
 for shared visuals; the underlying styles were moved into `Styles.xaml` as keyed styles
 (`PrimaryIcon`, `TertiaryButton`, `ErrorButton`, `ExceptionLogHeader`, …) and consumed with
 `StaticResource`.
@@ -124,6 +123,18 @@ aliases in every file that references it are renamed accordingly.
 
 - Data templates and pages declare `x:DataType` so bindings are compiled.
 
+### Multi-value attributes
+
+Comma-separated values in XAML attributes use a space after each comma. This
+applies to values such as `CornerRadius`, `Padding`, `Margin`, `RowDefinitions`,
+`ColumnDefinitions`, and `StrokeShape` arguments:
+
+```xml
+<Border CornerRadius="15, 15, 5, 5" Padding="12, 10"/>
+```
+
+Do not put the values together, e.g. `CornerRadius="15,15,5,5"`.
+
 ### Indentation & attribute layout
 
 - One nesting level = **4 spaces**;
@@ -135,7 +146,7 @@ aliases in every file that references it are renamed accordingly.
 ## 4. Project-Structure Conventions
 
 - Namespaces are file-scoped and follow the folder structure
-  (`CalculatorApp.SettingsPage.CustomLayout.LayoutBuilder`).
+  (`CalculatorApp.SettingsPage.CustomLayout`).
 - `Platforms/Android` holds platform-specific handlers/extensions; app logic lives in the
   portable projects (`CalculatorApp`, `Calculator`, `Essentials`).
 - `Calculator` (pure expression model), `Essentials` (token types, immutable collections,
