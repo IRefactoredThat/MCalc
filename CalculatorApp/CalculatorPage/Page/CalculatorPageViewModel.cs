@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
-using Calculator.ExpressionSolving;
 using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.History;
 using CalculatorApp.CalculatorPage.Input;
@@ -13,7 +12,6 @@ using CalculatorApp.SettingsPage.Formatting;
 using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
 using Essentials.Calculator;
-using Essentials.ResultType;
 
 namespace CalculatorApp.CalculatorPage.Page;
 
@@ -22,6 +20,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     private readonly Tokens _tokens;
+    private readonly ExpressionEngine _engine;
     private readonly UserMessageDisplayer _userMessageDisplayer;
     private bool _isAnimating;
     private int _outputVersion;
@@ -66,7 +65,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
         CalculatorOutputViewModel outputViewModel, FormattingSettings formattingSettings,
         HistoryViewModel historyViewModel, HistorySettings historySettings,
         AnimationSettings animationSettings, LayoutSettings layoutSettings,
-        UserMessageDisplayer userMessageDisplayer, Tokens tokens)
+        UserMessageDisplayer userMessageDisplayer, Tokens tokens, ExpressionEngine engine)
     {
         FormattingSettings = formattingSettings;
         AnimationSettings = animationSettings;
@@ -78,6 +77,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
 
         _userMessageDisplayer = userMessageDisplayer;
         _tokens = tokens;
+        _engine = engine;
 
         ToggleAngleModeCommand = new Command(ToggleAngleMode);
         ClearInputCommand = new Command(ClearInput);
@@ -126,9 +126,8 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
         var angleMode = AngleMode;
         var version = ++_outputVersion;
 
-        var result = await Task.Run(() => ExpressionParsingExtensions
-            .Parse(_tokens, numberFormat, angleMode)
-            .Map(ExpressionEvaluatingExtensions.EvaluateAndRound));
+        var result = await Task.Run(() =>
+            _engine.ParseAndEvaluate(_tokens, numberFormat, angleMode));
 
         if (version != _outputVersion)
         {

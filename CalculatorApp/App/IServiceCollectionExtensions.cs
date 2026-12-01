@@ -1,3 +1,4 @@
+using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
 using CalculatorApp.CalculatorPage.History;
 using CalculatorApp.CalculatorPage.History.Converters;
@@ -29,6 +30,7 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
         services.AddSingleton<Tokens>()
+            .AddSingleton<ExpressionEngine>()
             .AddSingleton<Calculation>()
             .AddSingleton<TokenConverter>()
             .AddSingleton<NumberTokenConverter>()

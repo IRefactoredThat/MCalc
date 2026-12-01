@@ -1,7 +1,6 @@
 using System.Globalization;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
-using Calculator.ExpressionSolving;
 using Essentials.ErrorType;
 using Essentials.Calculator;
 using Essentials.Numerics;
@@ -12,6 +11,7 @@ namespace Tests;
 internal sealed class TokenSession
 {
     private readonly Tokens _tokens = new();
+    private readonly ExpressionEngine _engine = new();
 
     public DecimalSeparator DecimalSeparator { get; set; } = DecimalSeparator.Period;
 
@@ -217,7 +217,7 @@ internal sealed class TokenSession
         DecimalSeparator).Text;
 
     public Result<Number> Evaluate() =>
-        Parse().Map(ExpressionEvaluatingExtensions.EvaluateAndRound);
+        _engine.ParseAndEvaluate(_tokens, Info, Mode);
 
     public Number Value()
     {
