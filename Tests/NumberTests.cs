@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Numerics;
+using Essentials.Calculator;
 using Essentials.ErrorType;
 using Essentials.Numerics;
 using Essentials.ResultType;
@@ -147,6 +148,32 @@ public class NumberTests
                 Is.TypeOf<InvalidOperation>());
             Assert.That(Error(Number.CreateUnsafe(-3).Factorial()),
                 Is.TypeOf<InvalidOperation>());
+        }
+    }
+
+    [Test]
+    public void HyperbolicFunctionsReturnTheirOwnDomainErrors()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Error(Number.Zero.Coth()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(CothToken.Instance));
+            Assert.That(Error(Number.Zero.Csch()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(CschToken.Instance));
+            Assert.That(Error(Number.One.Acoth()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AcothToken.Instance));
+            Assert.That(Error(Number.Zero.Asech()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AsechToken.Instance));
+            Assert.That(Error(Number.CreateUnsafe(2).Asech()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AsechToken.Instance));
+            Assert.That(Error(Number.Zero.Acsch()),
+                Is.TypeOf<InvalidOperation>().With
+                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AcschToken.Instance));
         }
     }
 

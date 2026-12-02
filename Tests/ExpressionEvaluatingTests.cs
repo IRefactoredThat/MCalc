@@ -678,7 +678,13 @@ public class ExpressionEvaluatingTests
     [TestCase("atanh(1)")]
     [TestCase("atanh(2)")]
     [TestCase("cot(0)")]
+    [TestCase("coth(0)")]
     [TestCase("csch(0)")]
+    [TestCase("acoth(0)")]
+    [TestCase("acoth(1)")]
+    [TestCase("asech(0)")]
+    [TestCase("asech(2)")]
+    [TestCase("acsch(0)")]
     public void OperatorOutsideItsDomainIsRejected(string source)
     {
         _session.Type(source);
