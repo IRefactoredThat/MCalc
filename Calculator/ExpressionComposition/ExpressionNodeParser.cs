@@ -175,13 +175,34 @@ internal sealed class ExpressionNodeParser
     private bool TryParseBinaryOrImplicit(int minBindingPower, ref ExpressionNode left)
     {
         var token = Peek();
-        if (token is null or ClosedBracketToken)
+        if (token is null)
         {
             return false;
         }
 
-        if (token is OperatorToken operatorToken &&
-            OperatorCatalog.BinaryByToken.TryGetValue(operatorToken, out var binary))
+        var multiplication = OperatorCatalog.BinaryByToken[TimesToken.Instance];
+
+        if (token is ClosedBracketToken)
+        {
+            var operandIndex = _index + 1;
+            while (operandIndex < _tokens.Count && _tokens[operandIndex] is ClosedBracketToken)
+            {
+                operandIndex++;
+            }
+
+            if (operandIndex == _tokens.Count ||
+                !CanStartOperand(_tokens[operandIndex]) ||
+                _tokens[operandIndex] is OperatorToken nextOperator &&
+                OperatorCatalog.BinaryByToken.ContainsKey(nextOperator) ||
+                multiplication.Precedence < minBindingPower)
+            {
+                return false;
+            }
+
+            _index = operandIndex;
+        }
+        else if (token is OperatorToken operatorToken &&
+                 OperatorCatalog.BinaryByToken.TryGetValue(operatorToken, out var binary))
         {
             if (binary.Precedence < minBindingPower)
             {
@@ -206,13 +227,7 @@ internal sealed class ExpressionNodeParser
             return true;
         }
 
-        if (!CanStartOperand(token))
-        {
-            return false;
-        }
-
-        var multiplication = OperatorCatalog.BinaryByToken[TimesToken.Instance];
-        if (multiplication.Precedence < minBindingPower)
+        if (!CanStartOperand(Peek()!) || multiplication.Precedence < minBindingPower)
         {
             return false;
         }
