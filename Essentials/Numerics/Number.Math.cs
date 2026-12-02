@@ -231,36 +231,40 @@ public readonly partial struct Number
 
             exponent >>= 1;
 
-            if (!exponent.IsZero)
+            if (exponent.IsZero)
             {
-                factor = (factor * factor).DivideRounded(scaleFactor);
+                continue;
+            }
 
-                if (negative)
+            factor = (factor * factor).DivideRounded(scaleFactor);
+
+            if (negative)
+            {
+                if (factor.GetBitLength() > MaxResultBits)
                 {
-                    if (factor.GetBitLength() > MaxResultBits)
-                    {
-                        throw new OverflowException();
-                    }
+                    throw new OverflowException();
                 }
-                else
+            }
+            else
+            {
+                if (factor.ExceedsWholeDigitLimit(scale))
                 {
-                    if (factor.ExceedsWholeDigitLimit(scale))
-                    {
-                        throw new OverflowException();
-                    }
+                    throw new OverflowException();
                 }
             }
         }
 
-        if (negative)
+        if (!negative)
         {
-            if (result.IsZero)
-            {
-                throw new OverflowException();
-            }
-
-            result = (scaleFactor * scaleFactor).DivideRounded(result);
+            return FromWorking(result, scale);
         }
+
+        if (result.IsZero)
+        {
+            throw new OverflowException();
+        }
+
+        result = (scaleFactor * scaleFactor).DivideRounded(result);
 
         return FromWorking(result, scale);
     }
@@ -673,20 +677,60 @@ public readonly partial struct Number
         return FromWorking(angle, scale);
     }
 
-    public Result<Number> Coth() => One.DivideWith(Tanh());
+    public Result<Number> Coth()
+    {
+        if (IsZero())
+        {
+            return new InvalidOperation(CothToken.Instance);
+        }
+
+        return One.DivideWith(Tanh());
+    }
 
     public Result<Number> Sech() => One.DivideWith(Cosh());
 
-    public Result<Number> Csch() => One.DivideWith(Sinh());
+    public Result<Number> Csch()
+    {
+        if (IsZero())
+        {
+            return new InvalidOperation(CschToken.Instance);
+        }
 
-    public Result<Number> Acoth() => One.DivideWith(this)
-        .SelfMap(result => result.Atanh());
+        return One.DivideWith(Sinh());
+    }
 
-    public Result<Number> Asech() => One.DivideWith(this)
-        .SelfMap(result => result.Acosh());
+    public Result<Number> Acoth()
+    {
+        if (Abs().CompareExactTo(One) <= 0)
+        {
+            return new InvalidOperation(AcothToken.Instance);
+        }
 
-    public Result<Number> Acsch() => One.DivideWith(this)
-        .SelfMap(result => result.Asinh());
+        return One.DivideWith(this)
+            .SelfMap(result => result.Atanh());
+    }
+
+    public Result<Number> Asech()
+    {
+        if (CompareExactTo(Zero) <= 0 || CompareExactTo(One) > 0)
+        {
+            return new InvalidOperation(AsechToken.Instance);
+        }
+
+        return One.DivideWith(this)
+            .SelfMap(result => result.Acosh());
+    }
+
+    public Result<Number> Acsch()
+    {
+        if (IsZero())
+        {
+            return new InvalidOperation(AcschToken.Instance);
+        }
+
+        return One.DivideWith(this)
+            .SelfMap(result => result.Asinh());
+    }
 
     public Result<Number> Factorial()
     {
