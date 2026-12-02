@@ -1,5 +1,4 @@
 using System.Numerics;
-using Essentials.Calculator;
 
 namespace Essentials.Numerics;
 
@@ -19,7 +18,7 @@ namespace Essentials.Numerics;
 /// the change.
 /// </para>
 /// </remarks>
-public readonly partial struct Number : IEquatable<Number>, IComparable<Number>, IExpressionPart
+public readonly partial struct Number : IEquatable<Number>, IComparable<Number>
 {
     private readonly BigInteger _scaled;
     private readonly int _scale;

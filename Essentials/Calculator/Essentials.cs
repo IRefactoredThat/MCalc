@@ -1,69 +1,7 @@
 ﻿namespace Essentials.Calculator;
 
 /// <summary>
-/// Represents the base for all expression parts.
-/// </summary>
-public interface IExpressionPart;
-
-/// <summary>
-/// Represents the base for all operators.
-/// </summary>
-public interface IOperator : IExpressionPart;
-/// <summary>
-/// Represents the base for all unary operators.
-/// </summary>
-public interface IUnaryOperator : IOperator;
-/// <summary>
-/// Represents the base for all unary operators
-/// that appear on the right side of the operand.
-/// </summary>
-public interface IRightSideUnaryOperator : IUnaryOperator;
-/// <summary>
-/// Represents the base for all unary operators
-/// that appear on the left side of the operand.
-/// </summary>
-public interface ILeftSideUnaryOperator : IUnaryOperator;
-/// <summary>
-/// Represents the base for all trigonometric functions.
-/// </summary>
-public interface ITrigonometricOperator : ILeftSideUnaryOperator;
-
-/// <summary>
-/// Represents the base for all direct circular trigonometric functions.
-/// </summary>
-public interface IDirectCircularTrigOperator : ITrigonometricOperator;
-
-/// <summary>
-/// Represents the base for all inverse circular trigonometric functions.
-/// </summary>
-public interface IInverseCircularTrigOperator : ITrigonometricOperator;
-
-/// <summary>
-/// Represents the base for all direct hyperbolic trigonometric functions.
-/// </summary>
-public interface IDirectHyperbolicTrigOperator : ITrigonometricOperator;
-
-/// <summary>
-/// Represents the base for all inverse hyperbolic trigonometric functions.
-/// </summary>
-public interface IInverseHyperbolicTrigOperator : ITrigonometricOperator;
-/// <summary>
-/// Represents the base for all binary operators.
-/// </summary>
-public interface IBinaryOperator : IOperator;
-
-/// <summary>
-/// Represents the base for all grouping operators.
-/// </summary>
-public interface IGroupingOperator : IOperator;
-
-/// <summary>
-/// Represents a non-existent <see cref="IExpressionPart"/>.
-/// </summary>
-public readonly record struct EmptyPart : IExpressionPart;
-
-/// <summary>
-/// Represents a way angle values are interpreted in <see cref="Expression"/>.
+/// Represents a way angle values are interpreted in trigonometric functions.
 /// </summary>
 public enum AngleMode
 {
