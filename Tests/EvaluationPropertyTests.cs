@@ -214,7 +214,7 @@ public class EvaluationPropertyTests
 
         session.Evaluate().Switch(_ => { }, error => Assert.That(error,
             Is.Not.TypeOf<EmptyExpression>().And.Not.TypeOf<InvalidExpressionEnd>().And
-            .Not.TypeOf<InvalidBinaryOperatorUse>().And.Not.TypeOf<InvalidUnaryOperatorUse>()
+            .Not.TypeOf<InvalidBinaryOperatorUse>()
             .And.Not.TypeOf<InvalidGroupingEndOperatorUse>().And
             .Not.TypeOf<ExpressionContainsEmptyGrouping>().And
             .Not.TypeOf<InvalidRightSideUnaryOperatorUse>().And

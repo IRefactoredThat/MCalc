@@ -1,4 +1,5 @@
 using System.Globalization;
+using Calculator.ExpressionModel;
 using Calculator.Operators;
 using Essentials.Calculator;
 using Essentials.ErrorType;
@@ -10,68 +11,91 @@ namespace Tests;
 [TestFixture]
 public class ExpressionParsingTests
 {
+    private sealed class NodeComparer : IEqualityComparer<ExpressionNode>
+    {
+        public static readonly NodeComparer Instance = new();
+
+        public bool Equals(ExpressionNode? x, ExpressionNode? y) => (x, y) switch
+        {
+            _ when ReferenceEquals(x, y) => true,
+            (NumberNode left, NumberNode right) => Equals(left.Value, right.Value),
+            (PrefixNode left, PrefixNode right) =>
+                ReferenceEquals(left.Definition, right.Definition) &&
+                Equals(left.Operand, right.Operand),
+            (PostfixNode left, PostfixNode right) =>
+                ReferenceEquals(left.Definition, right.Definition) &&
+                Equals(left.Operand, right.Operand),
+            (BinaryNode left, BinaryNode right) =>
+                ReferenceEquals(left.Definition, right.Definition) &&
+                Equals(left.Left, right.Left) && Equals(left.Right, right.Right),
+            _ => false
+        };
+
+        public int GetHashCode(ExpressionNode obj) => 0;
+    }
+
+    private static readonly OperatorToken[] BinaryOperators =
+    [
+        PlusToken.Instance,
+        MinusToken.Instance,
+        TimesToken.Instance,
+        DivToken.Instance,
+        CaretToken.Instance,
+        PercentToken.Instance
+    ];
+
+    private static readonly OperatorToken[] LeftSideUnaryOperators =
+    [
+        SinToken.Instance,
+        CosToken.Instance,
+        TanToken.Instance,
+        CotToken.Instance,
+        SecToken.Instance,
+        CscToken.Instance,
+        AsinToken.Instance,
+        AcosToken.Instance,
+        AtanToken.Instance,
+        AcotToken.Instance,
+        AsecToken.Instance,
+        AcscToken.Instance,
+        SinhToken.Instance,
+        CoshToken.Instance,
+        TanhToken.Instance,
+        CothToken.Instance,
+        SechToken.Instance,
+        CschToken.Instance,
+        AsinhToken.Instance,
+        AcoshToken.Instance,
+        AtanhToken.Instance,
+        AcothToken.Instance,
+        AsechToken.Instance,
+        AcschToken.Instance,
+        SqrtToken.Instance,
+        CbrtToken.Instance,
+        LogToken.Instance,
+        LnToken.Instance
+    ];
+
+    private static IEnumerable<TestCaseData> BinaryOperatorCases() =>
+        BinaryOperators.Select(token => new TestCaseData(token)
+            .SetName($"{{m}}(Operator:{token.Value})"));
+
+    private static IEnumerable<TestCaseData> LeftSideUnaryOperatorCases() =>
+        LeftSideUnaryOperators.Select(token => new TestCaseData(token)
+            .SetName($"{{m}}(Operator:{token.Value})"));
+
+    private static IEnumerable<TestCaseData> MultiplicativeOperators() =>
+        BinaryOperators
+            .Where(token => token is not (PlusToken or MinusToken))
+            .Select(token => new TestCaseData(token)
+                .SetName($"{{m}}(Operator:{token.Value})"));
+
     private TokenSession _session;
 
     [SetUp]
     public void Setup() => _session = new TokenSession();
 
-    private static readonly (OperatorToken Token, Type Part)[] BinaryOperators =
-    [
-        (PlusToken.Instance, typeof(AdditionOperator)),
-        (MinusToken.Instance, typeof(SubtractionOperator)),
-        (TimesToken.Instance, typeof(MultiplicationOperator)),
-        (DivToken.Instance, typeof(DivisionOperator)),
-        (CaretToken.Instance, typeof(ExponentiationOperator)),
-        (PercentToken.Instance, typeof(ModuloOperator))
-    ];
-
-    private static readonly (OperatorToken Token, Type Part)[] LeftSideUnaryOperators =
-    [
-        (SinToken.Instance, typeof(SineOperator)),
-        (CosToken.Instance, typeof(CosineOperator)),
-        (TanToken.Instance, typeof(TangentOperator)),
-        (CotToken.Instance, typeof(CotangentOperator)),
-        (SecToken.Instance, typeof(SecantOperator)),
-        (CscToken.Instance, typeof(CosecantOperator)),
-        (AsinToken.Instance, typeof(ArcsineOperator)),
-        (AcosToken.Instance, typeof(ArccosineOperator)),
-        (AtanToken.Instance, typeof(ArctangentOperator)),
-        (AcotToken.Instance, typeof(ArccotangentOperator)),
-        (AsecToken.Instance, typeof(ArcsecantOperator)),
-        (AcscToken.Instance, typeof(ArccosecantOperator)),
-        (SinhToken.Instance, typeof(HyperbolicSineOperator)),
-        (CoshToken.Instance, typeof(HyperbolicCosineOperator)),
-        (TanhToken.Instance, typeof(HyperbolicTangentOperator)),
-        (CothToken.Instance, typeof(HyperbolicCotangentOperator)),
-        (SechToken.Instance, typeof(HyperbolicSecantOperator)),
-        (CschToken.Instance, typeof(HyperbolicCosecantOperator)),
-        (AsinhToken.Instance, typeof(HyperbolicArcsineOperator)),
-        (AcoshToken.Instance, typeof(HyperbolicArccosineOperator)),
-        (AtanhToken.Instance, typeof(HyperbolicArctangentOperator)),
-        (AcothToken.Instance, typeof(HyperbolicArccotangentOperator)),
-        (AsechToken.Instance, typeof(HyperbolicArcsecantOperator)),
-        (AcschToken.Instance, typeof(HyperbolicArccosecantOperator)),
-        (SqrtToken.Instance, typeof(SquareRootOperator)),
-        (CbrtToken.Instance, typeof(CubeRootOperator)),
-        (LogToken.Instance, typeof(LogarithmOperator)),
-        (LnToken.Instance, typeof(NaturalLogarithmOperator))
-    ];
-
-    private static IEnumerable<TestCaseData> BinaryOperatorCases() =>
-        BinaryOperators.Select(entry => new TestCaseData(entry.Token, entry.Part)
-            .SetName($"{{m}}(Operator:{entry.Token.Value})"));
-
-    private static IEnumerable<TestCaseData> LeftSideUnaryOperatorCases() =>
-        LeftSideUnaryOperators.Select(entry => new TestCaseData(entry.Token, entry.Part)
-            .SetName($"{{m}}(Operator:{entry.Token.Value})"));
-
-    private static IEnumerable<TestCaseData> MultiplicativeOperators() =>
-        BinaryOperators
-            .Where(entry => entry.Token is not (PlusToken or MinusToken))
-            .Select(entry => new TestCaseData(entry.Token)
-                .SetName($"{{m}}(Operator:{entry.Token.Value})"));
-
-    private NumberToken NumberPart(string value) => _session.Number(value);
+    private static NumberToken NumberPart(string value) => new(value, DecimalSeparator.Period);
 
     private static Number Double(double value) =>
         Number.Parse(value.ToString("R", CultureInfo.InvariantCulture),
@@ -83,18 +107,31 @@ public class ExpressionParsingTests
 
     private void Paste(IReadOnlyList<IToken> sequence) => _session.Paste(sequence);
 
-    private IReadOnlyList<IExpressionPart> Parts()
+    private static NumberNode Num(Number value) => new(value);
+
+    private static BinaryNode Bin(
+        OperatorToken token, ExpressionNode left, ExpressionNode right) =>
+        new(OperatorCatalog.BinaryByToken[token], left, right);
+
+    private static PrefixNode Pre(OperatorToken token, ExpressionNode operand) =>
+        new(OperatorCatalog.PrefixByToken[token], operand);
+
+    private static PostfixNode Post(OperatorToken token, ExpressionNode operand) =>
+        new(OperatorCatalog.PostfixByToken[token], operand);
+
+    private ExpressionNode Parsed()
     {
-        IReadOnlyList<IExpressionPart>? parts = null;
+        ExpressionNode? node = null;
         string? failure = null;
 
-        Parse().Switch(expression => parts = expression.Parts,
-            error => failure = error.GetType().Name);
+        Parse().Switch(parsed => node = parsed, error => failure = error.GetType().Name);
 
-        Assert.That(failure, Is.Null, "Expected parts");
-
-        return parts!;
+        Assert.That(failure, Is.Null, "Expected a node");
+        return node!;
     }
+
+    private void AssertNode(ExpressionNode expected) =>
+        Assert.That(Parsed(), Is.EqualTo(expected).Using(NodeComparer.Instance));
 
     private Error Error()
     {
@@ -108,10 +145,7 @@ public class ExpressionParsingTests
         return error!;
     }
 
-    private Result<Expression> Parse() => _session.Parse();
-
-    private static IExpressionPart Part(Type partType) =>
-        (IExpressionPart)Activator.CreateInstance(partType)!;
+    private Result<ExpressionNode> Parse() => _session.Parse();
 
     [Test]
     public void EmptyInputIsNotAnExpression() =>
@@ -136,35 +170,36 @@ public class ExpressionParsingTests
     }
 
     [Test]
-    public void SingleConstantIsAnExpression()
+    public void SingleConstantIsParsedAsNumberNode()
     {
         Add(PiToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>([Number.Pi]));
+        AssertNode(Num(Number.Pi));
     }
 
     [Test]
-    public void SingleECoIsAnExpression()
+    public void SingleECoIsParsedAsNumberNode()
     {
         Add(EToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>([Number.E]));
+        AssertNode(Num(Number.E));
     }
 
     [Test]
-    public void SingleFactorialIsAnExpression()
+    public void SingleFactorialIsRejected()
     {
         Add(ExclamationMarkToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>([new FactorialOperator()]));
+        Assert.That(Error(), Is.EqualTo(
+            new InvalidRightSideUnaryOperatorUse(ExclamationMarkToken.Instance)));
     }
 
     [Test]
-    public void SingleClosedBracketIsAnExpression()
+    public void SingleClosedBracketIsNotEvaluated()
     {
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>([new GroupingEndOperator()]));
+        Assert.That(Error(), Is.TypeOf<ExpressionNotEvaluated>());
     }
 
     [TestCase(DecimalSeparator.Period, "1.5", 1.5)]
@@ -180,35 +215,31 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Double(expected), new AdditionOperator(), Number.CreateUnsafe(2)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Double(expected)), Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
-    public void NumberAndOperatorBecomeTheirOwnParts()
+    public void NumberAndOperatorFormBinaryNode()
     {
         TypeNumber("1");
         Add(PlusToken.Instance);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(1), new AdditionOperator(), Number.CreateUnsafe(2)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Number.CreateUnsafe(1)), Num(Number.CreateUnsafe(2))));
     }
 
     [TestCaseSource(nameof(BinaryOperatorCases))]
-    public void BinaryOperatorBetweenNumbersBecomesItsOwnPart(
-        OperatorToken op, Type part)
+    public void BinaryOperatorBetweenNumbersFormsBinaryNode(OperatorToken op)
     {
         TypeNumber("12");
         Add(op);
         TypeNumber("34");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(12), Part(part), Number.CreateUnsafe(34)]));
+        AssertNode(Bin(op, Num(Number.CreateUnsafe(12)), Num(Number.CreateUnsafe(34))));
     }
 
     [Test]
-    public void DecimalNumberBecomesNumberPartWithParsedValue()
+    public void DecimalNumberIsParsedToItsValue()
     {
         TypeNumber("1");
         Add(NumberPart("."));
@@ -216,8 +247,7 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Double(1.5), new AdditionOperator(), Number.CreateUnsafe(2)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Double(1.5)), Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
@@ -227,8 +257,7 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(100000), new AdditionOperator(), Number.CreateUnsafe(1)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Number.CreateUnsafe(100000)), Num(Number.CreateUnsafe(1))));
     }
 
     [Test]
@@ -238,8 +267,7 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(12), new AdditionOperator(), Number.CreateUnsafe(1)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Number.CreateUnsafe(12)), Num(Number.CreateUnsafe(1))));
     }
 
     [Test]
@@ -280,12 +308,11 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(5), new AdditionOperator(), Number.CreateUnsafe(1)]));
+        AssertNode(Bin(PlusToken.Instance, Num(Number.CreateUnsafe(5)), Num(Number.CreateUnsafe(1))));
     }
 
     [TestCaseSource(nameof(BinaryOperatorCases))]
-    public void ExpressionEndingWithBinaryOperatorIsRejected(OperatorToken op, Type part)
+    public void ExpressionEndingWithBinaryOperatorIsRejected(OperatorToken op)
     {
         TypeNumber("1");
         Add(op);
@@ -326,8 +353,7 @@ public class ExpressionParsingTests
     }
 
     [TestCaseSource(nameof(LeftSideUnaryOperatorCases))]
-    public void SingleLeftSideUnaryOperatorIsRejectedAsExpressionEnd(
-        OperatorToken op, Type part)
+    public void SingleLeftSideUnaryOperatorIsRejectedAsExpressionEnd(OperatorToken op)
     {
         Add(op);
 
@@ -335,36 +361,32 @@ public class ExpressionParsingTests
     }
 
     [TestCaseSource(nameof(LeftSideUnaryOperatorCases))]
-    public void LeftSideUnaryOperatorBeforeNumberBecomesItsOwnPart(
-        OperatorToken op, Type part)
+    public void LeftSideUnaryOperatorBeforeNumberFormsPrefixNode(OperatorToken op)
     {
         Add(op);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Part(part), Number.CreateUnsafe(2)]));
+        AssertNode(Pre(op, Num(Number.CreateUnsafe(2))));
     }
 
     [TestCaseSource(nameof(LeftSideUnaryOperatorCases))]
-    public void LeftSideUnaryOperatorAfterNumberBecomesExplicitMultiplication(
-        OperatorToken op, Type part)
+    public void LeftSideUnaryOperatorAfterNumberBecomesImplicitMultiplication(OperatorToken op)
     {
         TypeNumber("2");
         Add(op);
         TypeNumber("3");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), Part(part), Number.CreateUnsafe(3)]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Pre(op, Num(Number.CreateUnsafe(3)))));
     }
 
     [TestCaseSource(nameof(MultiplicativeOperators))]
-    public void MultiplicativeOperatorAfterLeftSideUnaryIsRejectedAsMisuseOfTheUnary(
-        OperatorToken op)
+    public void MultiplicativeOperatorAfterLeftSideUnaryIsRejectedAsInvalidUse(OperatorToken op)
     {
         Add(SinToken.Instance);
         Add(op);
 
-        Assert.That(Error(), Is.EqualTo(new InvalidUnaryOperatorUse(SinToken.Instance)));
+        Assert.That(Error(), Is.EqualTo(new InvalidBinaryOperatorUse(op)));
     }
 
     [Test]
@@ -387,7 +409,7 @@ public class ExpressionParsingTests
     }
 
     [Test]
-    public void GroupingOperatorsAreKeptAsTheirOwnParts()
+    public void GroupingChangesPrecedenceInTheTree()
     {
         TypeNumber("1");
         Add(PlusToken.Instance);
@@ -399,14 +421,15 @@ public class ExpressionParsingTests
         Add(TimesToken.Instance);
         TypeNumber("4");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(1), new AdditionOperator(), new GroupingStartOperator(), Number.CreateUnsafe(2),
-                new AdditionOperator(), Number.CreateUnsafe(3), new GroupingEndOperator(),
-                new MultiplicationOperator(), Number.CreateUnsafe(4)]));
+        AssertNode(Bin(PlusToken.Instance,
+            Num(Number.CreateUnsafe(1)),
+            Bin(TimesToken.Instance,
+                Bin(PlusToken.Instance, Num(Number.CreateUnsafe(2)), Num(Number.CreateUnsafe(3))),
+                Num(Number.CreateUnsafe(4)))));
     }
 
     [Test]
-    public void NestedGroupingIsKeptAsSeparateParts()
+    public void NestedGroupingProducesTheInnerNode()
     {
         Add(OpenBracketToken.Instance);
         Add(OpenBracketToken.Instance);
@@ -414,33 +437,30 @@ public class ExpressionParsingTests
         Add(ClosedBracketToken.Instance);
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [new GroupingStartOperator(), new GroupingStartOperator(), Number.CreateUnsafe(1),
-                new GroupingEndOperator(), new GroupingEndOperator()]));
+        AssertNode(Num(Number.CreateUnsafe(1)));
     }
 
     [Test]
-    public void OpenBracketAfterNumberBecomesExplicitMultiplication()
+    public void OpenBracketAfterNumberBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(OpenBracketToken.Instance);
         TypeNumber("3");
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), new GroupingStartOperator(), Number.CreateUnsafe(3),
-                new GroupingEndOperator()]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
-    public void NumberAfterClosedBracketBecomesExplicitMultiplication()
+    public void NumberAfterClosedBracketBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(ClosedBracketToken.Instance);
         TypeNumber("3");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new GroupingEndOperator(), new MultiplicationOperator(), Number.CreateUnsafe(3)]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
@@ -506,7 +526,7 @@ public class ExpressionParsingTests
     }
 
     [Test]
-    public void GroupingAfterImplicitlyMultipliedNumberBecomesExplicitMultiplication()
+    public void GroupingAtStartWithNumberIsNotEvaluated()
     {
         Add(ClosedBracketToken.Instance);
         TypeNumber("2");
@@ -514,14 +534,11 @@ public class ExpressionParsingTests
         TypeNumber("3");
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [new GroupingEndOperator(), new MultiplicationOperator(), Number.CreateUnsafe(2),
-                new MultiplicationOperator(), new GroupingStartOperator(), Number.CreateUnsafe(3),
-                new GroupingEndOperator()]));
+        Assert.That(Error(), Is.TypeOf<ExpressionNotEvaluated>());
     }
 
     [Test]
-    public void GroupingAfterImplicitlyMultipliedUnaryOperatorBecomesExplicitMultiplication()
+    public void GroupingAfterImplicitlyMultipliedUnaryOperatorBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(SinToken.Instance);
@@ -529,72 +546,67 @@ public class ExpressionParsingTests
         TypeNumber("3");
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), new SineOperator(),
-                new GroupingStartOperator(), Number.CreateUnsafe(3), new GroupingEndOperator()]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Pre(SinToken.Instance, Num(Number.CreateUnsafe(3)))));
     }
 
     [Test]
-    public void UnclosedGroupingIsAcceptedUntilEvaluation()
+    public void UnclosedGroupingIsAccepted()
     {
         TypeNumber("1");
         Add(PlusToken.Instance);
         Add(OpenBracketToken.Instance);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(1), new AdditionOperator(), new GroupingStartOperator(), Number.CreateUnsafe(2)]));
+        AssertNode(Bin(PlusToken.Instance,
+            Num(Number.CreateUnsafe(1)), Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
-    public void UnopenedGroupingIsAcceptedUntilEvaluation()
+    public void UnopenedGroupingIsAccepted()
     {
         TypeNumber("2");
         Add(TimesToken.Instance);
         TypeNumber("3");
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), Number.CreateUnsafe(3),
-                new GroupingEndOperator()]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
-    public void FactorialAfterNumberBecomesItsOwnPart()
+    public void FactorialAfterNumberFormsPostfixNode()
     {
         TypeNumber("2");
         Add(ExclamationMarkToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new FactorialOperator()]));
+        AssertNode(Post(ExclamationMarkToken.Instance, Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
-    public void RepeatedFactorialStacksItsOwnParts()
+    public void RepeatedFactorialStacksPostfixNodes()
     {
         TypeNumber("2");
         Add(ExclamationMarkToken.Instance);
         Add(ExclamationMarkToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new FactorialOperator(), new FactorialOperator()]));
+        AssertNode(Post(ExclamationMarkToken.Instance,
+            Post(ExclamationMarkToken.Instance, Num(Number.CreateUnsafe(2)))));
     }
 
     [Test]
-    public void FactorialAfterClosedBracketIsAcceptedAsExpressionEnd()
+    public void FactorialAfterClosedBracketFormsPostfixNode()
     {
         Add(OpenBracketToken.Instance);
         TypeNumber("2");
         Add(ClosedBracketToken.Instance);
         Add(ExclamationMarkToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [new GroupingStartOperator(), Number.CreateUnsafe(2), new GroupingEndOperator(),
-                new FactorialOperator()]));
+        AssertNode(Post(ExclamationMarkToken.Instance, Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
-    public void FactorialBeforeGroupingBecomesExplicitMultiplication()
+    public void FactorialBeforeGroupingBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(ExclamationMarkToken.Instance);
@@ -602,88 +614,88 @@ public class ExpressionParsingTests
         TypeNumber("3");
         Add(ClosedBracketToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new FactorialOperator(), new MultiplicationOperator(),
-                new GroupingStartOperator(), Number.CreateUnsafe(3), new GroupingEndOperator()]));
+        AssertNode(Bin(TimesToken.Instance,
+            Post(ExclamationMarkToken.Instance, Num(Number.CreateUnsafe(2))),
+            Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
-    public void FactorialBeforeMultiplicativeOperatorBecomesExplicitMultiplication()
+    public void FactorialBeforeMultiplicativeOperatorIsRejected()
     {
         Add(ExclamationMarkToken.Instance);
         Add(TimesToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [new FactorialOperator(), new MultiplicationOperator(), Number.CreateUnsafe(1)]));
+        Assert.That(Error(), Is.EqualTo(
+            new InvalidRightSideUnaryOperatorUse(ExclamationMarkToken.Instance)));
     }
 
     [Test]
-    public void MultiplicativeOperatorBeforeFactorialIsAcceptedAsExpressionEnd()
+    public void MultiplicativeOperatorBeforeFactorialIsRejected()
     {
         TypeNumber("2");
         Add(TimesToken.Instance);
         Add(ExclamationMarkToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), new FactorialOperator()]));
+        Assert.That(Error(), Is.EqualTo(
+            new InvalidRightSideUnaryOperatorUse(ExclamationMarkToken.Instance)));
     }
 
     [Test]
-    public void NumberAfterFactorialIsKeptWithoutMultiplication()
+    public void NumberAfterFactorialBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(ExclamationMarkToken.Instance);
         TypeNumber("3");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new FactorialOperator(), Number.CreateUnsafe(3)]));
+        AssertNode(Bin(TimesToken.Instance,
+            Post(ExclamationMarkToken.Instance, Num(Number.CreateUnsafe(2))),
+            Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
-    public void ConstantAfterNumberBecomesExplicitMultiplication()
+    public void ConstantAfterNumberBecomesImplicitMultiplication()
     {
         TypeNumber("2");
         Add(PiToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), Number.Pi]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Num(Number.Pi)));
     }
 
     [Test]
-    public void ConstantBeforeNumberBecomesExplicitMultiplication()
+    public void ConstantBeforeNumberBecomesImplicitMultiplication()
     {
         Add(PiToken.Instance);
         TypeNumber("2");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.Pi, new MultiplicationOperator(), Number.CreateUnsafe(2)]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.Pi), Num(Number.CreateUnsafe(2))));
     }
 
     [Test]
-    public void ConsecutiveConstantsBecomeExplicitMultiplication()
+    public void ConsecutiveConstantsBecomeImplicitMultiplication()
     {
         Add(PiToken.Instance);
         Add(PiToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.Pi, new MultiplicationOperator(), Number.Pi]));
+        AssertNode(Bin(TimesToken.Instance, Num(Number.Pi), Num(Number.Pi)));
     }
 
     [Test]
-    public void NumberChainAroundConstantBecomesExplicitMultiplication()
+    public void NumberChainAroundConstantBecomesLeftAssociatedMultiplication()
     {
         TypeNumber("2");
         Add(PiToken.Instance);
         TypeNumber("3");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), Number.Pi,
-                new MultiplicationOperator(), Number.CreateUnsafe(3)]));
+        AssertNode(Bin(TimesToken.Instance,
+            Bin(TimesToken.Instance, Num(Number.CreateUnsafe(2)), Num(Number.Pi)),
+            Num(Number.CreateUnsafe(3))));
     }
 
     [Test]
-    public void ConstantChainBecomesExplicitMultiplication()
+    public void ConstantChainBecomesLeftAssociatedMultiplication()
     {
         TypeNumber("3");
         Add(EToken.Instance);
@@ -691,10 +703,11 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(3), new MultiplicationOperator(), Number.E,
-                new MultiplicationOperator(), Number.E,
-                new AdditionOperator(), Number.CreateUnsafe(1)]));
+        AssertNode(Bin(PlusToken.Instance,
+            Bin(TimesToken.Instance,
+                Bin(TimesToken.Instance, Num(Number.CreateUnsafe(3)), Num(Number.E)),
+                Num(Number.E)),
+            Num(Number.CreateUnsafe(1))));
     }
 
     [Test]
@@ -704,49 +717,29 @@ public class ExpressionParsingTests
         Add(PlusToken.Instance);
         Add(PiToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.Pi, new AdditionOperator(), Number.Pi]));
+        AssertNode(Bin(PlusToken.Instance, Num(Number.Pi), Num(Number.Pi)));
     }
 
     [Test]
-    public void ConstantAfterExplicitMultiplicationIsNotFolded()
+    public void ConstantAfterExplicitMultiplicationFormsSameNode()
     {
         TypeNumber("2");
         Add(TimesToken.Instance);
         Add(PiToken.Instance);
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new MultiplicationOperator(), Number.Pi]));
+        AssertNode(Bin(TimesToken.Instance,
+            Num(Number.CreateUnsafe(2)), Num(Number.Pi)));
     }
 
     [Test]
-    public void LeftSideUnaryOperatorBetweenOperatorsIsKeptWithoutMultiplication()
+    public void LeftSideUnaryOperatorBetweenOperatorsKeepsItsOwnNode()
     {
         TypeNumber("2");
         Add(MinusToken.Instance);
         Add(SinToken.Instance);
         TypeNumber("1");
 
-        Assert.That(Parts(), Is.EqualTo<IExpressionPart[]>(
-            [Number.CreateUnsafe(2), new SubtractionOperator(), new SineOperator(), Number.CreateUnsafe(1)]));
-    }
-
-    [Test]
-    public void ParseAttachesGivenAngleMode()
-    {
-        _session.Mode = AngleMode.DEG;
-        TypeNumber("1");
-        Add(PlusToken.Instance);
-        TypeNumber("2");
-
-        Expression? expression = null;
-        Parse().Switch(parsed => expression = parsed, _ => Assert.Fail("Expected parts."));
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(expression!.Mode, Is.EqualTo(AngleMode.DEG));
-            Assert.That(expression.Parts, Is.EqualTo<IExpressionPart[]>(
-                [Number.CreateUnsafe(1), new AdditionOperator(), Number.CreateUnsafe(2)]));
-        }
+        AssertNode(Bin(MinusToken.Instance,
+            Num(Number.CreateUnsafe(2)), Pre(SinToken.Instance, Num(Number.CreateUnsafe(1)))));
     }
 }

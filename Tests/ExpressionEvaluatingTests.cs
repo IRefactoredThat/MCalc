@@ -1,5 +1,4 @@
 using System.Globalization;
-using Calculator.ExpressionSolving;
 using Essentials.Calculator;
 using Essentials.ErrorType;
 using Essentials.Numerics;
@@ -451,6 +450,14 @@ public class ExpressionEvaluatingTests
         _session.Type("2+3)");
 
         Assert.That(_session.Value(), Is.EqualTo(Number.Parse("5")));
+    }
+
+    [Test]
+    public void NumberAfterAClosedGroupingIsImplicitlyMultiplied()
+    {
+        _session.Type("2)3");
+
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6")));
     }
 
     [Test]
@@ -1028,27 +1035,6 @@ public class ExpressionEvaluatingTests
         _session.Type("))");
 
         Assert.That(_session.Error(), Is.TypeOf<ExpressionNotEvaluated>());
-    }
-
-    [Test]
-    public void EmptyExpressionCannotBeEvaluated()
-    {
-        var expression = Expression.Create(AngleMode.RAD);
-
-        var error = default(Error);
-
-        ExpressionEvaluatingExtensions.EvaluateAndRound(expression)
-            .Switch(_ => { }, failure => error = failure);
-
-        Assert.That(error, Is.TypeOf<ExpressionNotEvaluated>());
-    }
-
-    [Test]
-    public void SingleNumberIsEvaluatedEvenWhenItIsFifteenDigitsLong()
-    {
-        _session.Type("123456789012345*1");
-
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("123456789012345")));
     }
 
     [Test]

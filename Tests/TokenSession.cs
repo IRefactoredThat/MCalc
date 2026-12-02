@@ -1,5 +1,6 @@
 using System.Globalization;
 using Calculator.ExpressionComposition;
+using Calculator.ExpressionModel;
 using Calculator.ExpressionParsing;
 using Essentials.ErrorType;
 using Essentials.Calculator;
@@ -210,8 +211,8 @@ internal sealed class TokenSession
         }
     }
 
-    public Result<Expression> Parse() =>
-        ExpressionParsingExtensions.Parse(_tokens, Info, Mode);
+    public Result<ExpressionNode> Parse() =>
+        _engine.Parse(_tokens, Info);
 
     public string RenderedText() => _tokens.GetTextInfo(_tokens.DisplayPosition, ThousandSeparator,
         DecimalSeparator).Text;
