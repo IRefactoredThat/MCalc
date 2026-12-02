@@ -14,13 +14,18 @@ public sealed class ExpressionEngine
     private readonly ExpressionNodeMapper _mapper = new();
 
     /// <summary>
+    /// Parses <paramref name="tokens"/> into an expression node tree.
+    /// </summary>
+    public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info) =>
+        ExpressionNodeParser.Parse(tokens, info, _mapper);
+
+    /// <summary>
     /// Parses and evaluates <paramref name="tokens"/>.
     /// </summary>
     public Result<Number> ParseAndEvaluate(
         IReadOnlyList<IToken> tokens, NumberFormatInfo info, AngleMode mode)
     {
         var context = new EvaluationContext(mode, Number.Precision);
-        return ExpressionNodeParser.Parse(tokens, info, _mapper)
-            .Map(node => node.Evaluate(context));
+        return Parse(tokens, info).Map(node => node.Evaluate(context));
     }
 }
