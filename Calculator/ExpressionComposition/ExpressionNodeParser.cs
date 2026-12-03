@@ -16,68 +16,112 @@ internal sealed class ExpressionNodeParser
     private readonly IReadOnlyList<IToken> _tokens;
     private readonly NumberFormatInfo _info;
     private readonly ExpressionNodeMapper _mapper;
+    private readonly List<TopLevelStep> _steps;
     private int _index;
     private Error? _error;
 
     private ExpressionNodeParser(
-        IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper)
+        IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
+        List<TopLevelStep> steps)
     {
         _tokens = tokens;
         _info = info;
         _mapper = mapper;
+        _steps = steps;
     }
 
     public static Result<ExpressionNode> Parse(
-        IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper)
+        IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
+        List<TopLevelStep> steps)
     {
         if (tokens.Count == 0 || tokens is [NumberToken])
         {
             return new EmptyExpression();
         }
 
-        var parser = new ExpressionNodeParser(tokens, info, mapper);
-        var node = parser.ParseExpression(0);
+        var parser = new ExpressionNodeParser(tokens, info, mapper, steps);
+        var node = parser.ParseExpression(0, recordSteps: true);
 
+        return parser.Complete(node);
+    }
+
+    public static Result<ExpressionNode> ResumeAfterStep(
+        IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
+        TopLevelStep step, List<TopLevelStep> steps)
+    {
+        var parser = new ExpressionNodeParser(tokens, info, mapper, steps)
+        {
+            _index = step.RightStart
+        };
+
+        // Keep the boundary as a resume anchor even when the suffix fails.
+        parser._steps.Add(step);
+
+        var right = parser.ParseExpression(step.RightMinBindingPower);
         if (parser._error is not null)
         {
             return parser._error;
         }
 
-        if (node is null)
+        if (right is null)
         {
-            return parser.HasUnconsumedTokens() ? new ExpressionNotEvaluated() : new EmptyExpression();
+            return new InvalidExpressionEnd();
         }
 
-        if (!parser.HasUnconsumedTokens())
+        var combined = mapper.Binary(step.Operator, step.LeftBefore, right);
+
+        return parser.Complete(parser.ParseContinuation(combined, 0, recordSteps: true));
+    }
+
+    private Result<ExpressionNode> Complete(ExpressionNode? node)
+    {
+        if (_error is not null)
+        {
+            return _error;
+        }
+
+        if (node is null)
+        {
+            return HasUnconsumedTokens() ? new ExpressionNotEvaluated() : new EmptyExpression();
+        }
+
+        if (!HasUnconsumedTokens())
         {
             return node;
         }
-        if (parser.Peek() is not ClosedBracketToken)
+
+        if (Peek() is not ClosedBracketToken)
         {
             return new ExpressionNotEvaluated();
         }
-        parser._index++;
-        while (parser.Peek() is ClosedBracketToken)
+
+        _index++;
+        while (Peek() is ClosedBracketToken)
         {
-            parser._index++;
+            _index++;
         }
 
-        return parser._index == parser._tokens.Count ? node : new ExpressionNotEvaluated();
-
+        return _index == _tokens.Count ? node : new ExpressionNotEvaluated();
     }
 
-    private ExpressionNode? ParseExpression(int minBindingPower)
+    private ExpressionNode? ParseExpression(int minBindingPower, bool recordSteps = false)
     {
         var left = ParsePrefix();
 
-        while (left is not null && _error is null)
+        return left is null ? null : ParseContinuation(left, minBindingPower, recordSteps);
+    }
+
+    private ExpressionNode? ParseContinuation(
+        ExpressionNode left, int minBindingPower, bool recordSteps)
+    {
+        while (_error is null)
         {
             if (TryParsePostfix(ref left))
             {
                 continue;
             }
 
-            if (TryParseBinaryOrImplicit(minBindingPower, ref left))
+            if (TryParseBinaryOrImplicit(minBindingPower, ref left, recordSteps))
             {
                 continue;
             }
@@ -85,7 +129,7 @@ internal sealed class ExpressionNodeParser
             break;
         }
 
-        return left;
+        return _error is null ? left : null;
     }
 
     private ExpressionNode? ParsePrefix()
@@ -172,7 +216,8 @@ internal sealed class ExpressionNodeParser
         return true;
     }
 
-    private bool TryParseBinaryOrImplicit(int minBindingPower, ref ExpressionNode left)
+    private bool TryParseBinaryOrImplicit(
+        int minBindingPower, ref ExpressionNode left, bool recordSteps)
     {
         var token = Peek();
         if (token is null)
@@ -210,7 +255,17 @@ internal sealed class ExpressionNodeParser
             }
 
             _index++;
-            var nextMinBindingPower = binary.IsRightAssociative ? binary.Precedence : binary.Precedence + 1;
+            var nextMinBindingPower = binary.IsRightAssociative
+                ? binary.Precedence : binary.Precedence + 1;
+            var rightStart = _index;
+            var leftBefore = left;
+
+            if (recordSteps)
+            {
+                _steps.Add(new TopLevelStep(
+                    leftBefore, binary, rightStart, nextMinBindingPower, IsImplicit: false));
+            }
+
             var right = ParseExpression(nextMinBindingPower);
             if (_error is not null)
             {
@@ -223,7 +278,7 @@ internal sealed class ExpressionNodeParser
                 return false;
             }
 
-            left = _mapper.Binary(binary, left, right);
+            left = _mapper.Binary(binary, leftBefore, right);
             return true;
         }
 
@@ -232,7 +287,18 @@ internal sealed class ExpressionNodeParser
             return false;
         }
 
-        var rightOperand = ParseExpression(multiplication.Precedence + 1);
+        var rightMinBindingPower = multiplication.Precedence + 1;
+        var implicitRightStart = _index;
+        var implicitLeftBefore = left;
+
+        if (recordSteps)
+        {
+            _steps.Add(new TopLevelStep(
+                implicitLeftBefore, multiplication, implicitRightStart, rightMinBindingPower,
+                IsImplicit: true));
+        }
+
+        var rightOperand = ParseExpression(rightMinBindingPower);
         if (_error is not null)
         {
             return false;
@@ -244,7 +310,7 @@ internal sealed class ExpressionNodeParser
             return false;
         }
 
-        left = _mapper.Binary(multiplication, left, rightOperand);
+        left = _mapper.Binary(multiplication, implicitLeftBefore, rightOperand);
         return true;
     }
 
