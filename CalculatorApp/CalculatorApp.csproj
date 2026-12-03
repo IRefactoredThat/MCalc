@@ -165,10 +165,6 @@
 	    <DependentUpon>TypographySettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\FontSize\FontSizeSettingsPage.xaml.cs">
-	    <DependentUpon>FontSizeSettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="SettingsPage\FormattingSettings\FormattingSettingsPage.xaml.cs">
 	    <DependentUpon>FormattingSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
@@ -309,9 +305,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\Typography\TypographySettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\FontSize\FontSizeSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\FormattingSettings\FormattingSettingsPage.xaml">

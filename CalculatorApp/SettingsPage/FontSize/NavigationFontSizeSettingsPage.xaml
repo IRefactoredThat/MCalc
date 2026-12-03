@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:SettingsBasePage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:base="clr-namespace:CalculatorApp.SettingsPage.Base"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
+    xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
+    x:Class="CalculatorApp.SettingsPage.FontSize.NavigationFontSizeSettingsPage"
+    x:DataType="typography:TypographySettings"
+    Header="Navigation scale">
+    <base:SettingsBasePage.SettingsContent>
+        <VerticalStackLayout>
+            <Label Style="{StaticResource SettingSubheader}" Text="Flyout"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Header scale"
+                Description="Scale for the navigation header"
+                Icon="{x:Static fonts:MaterialSymbols.Flyout}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding FlyoutHeaderScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Item scale"
+                Description="Scale for navigation items"
+                Icon="{x:Static fonts:MaterialSymbols.Flyout}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding FlyoutItemScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Shell and text"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Shell title scale"
+                Description="Scale for the shell title"
+                Icon="{x:Static fonts:MaterialSymbols.Typography}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding ShellTitleScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Base text scale"
+                Description="Scale for default text labels"
+                Icon="{x:Static fonts:MaterialSymbols.FontSize}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding DefaultFontScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Icons"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 15, 15"
+                Name="Icon scale"
+                Description="Scale for icon glyphs"
+                Icon="{x:Static fonts:MaterialSymbols.DynamicFontSize}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding IconScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+        </VerticalStackLayout>
+    </base:SettingsBasePage.SettingsContent>
+</base:SettingsBasePage>

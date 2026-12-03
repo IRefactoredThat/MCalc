@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:SettingsBasePage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:base="clr-namespace:CalculatorApp.SettingsPage.Base"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
+    xmlns:expandable="clr-namespace:CalculatorApp.SettingsPage.Types.Expandable"
+    xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
+    x:Class="CalculatorApp.SettingsPage.FontSize.CalculatorFontSizeSettingsPage"
+    x:DataType="typography:TypographySettings"
+    Header="Calculator scale">
+    <base:SettingsBasePage.SettingsContent>
+        <VerticalStackLayout>
+            <Label Style="{StaticResource SettingSubheader}" Text="Input"/>
+            <expandable:ExpandableToggleSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Dynamic text scaling"
+                Description="Auto resize font for long inputs"
+                Icon="{x:Static fonts:MaterialSymbols.DynamicFontSize}"
+                ExpandableView="{x:Reference AutoScaling}"
+                ToggledBehavior="ShowContentWhenToggledOff"
+                IsToggled="{Binding DynamicTextScaling}"/>
+            <stepSlider:StepSliderSetting x:Name="AutoScaling"
+                CornerRadius="5, 5, 15, 15"
+                Name="Input scale"
+                Description="Scale for the calculator input"
+                Icon="{x:Static fonts:MaterialSymbols.Input}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding InputScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Output"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 15, 15"
+                Name="Output scale"
+                Description="Scale for the calculator output"
+                Icon="{x:Static fonts:MaterialSymbols.Output}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding OutputScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Previews"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Number preview scale"
+                Description="Scale for formatted number preview"
+                Icon="{x:Static fonts:MaterialSymbols.Numbers}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding NumberPreviewScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Option chip scale"
+                Description="Scale for layout option chips"
+                Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding LayoutOptionScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Keypad"/>
+            <stepSlider:StepSliderSetting
+                CornerRadius="15, 15, 15, 15"
+                Name="Keypad minimum size"
+                Description="Scale for the smallest keypad text"
+                Icon="{x:Static fonts:MaterialSymbols.Calculator}"
+                Maximum="{x:Static typography:TypographySettings.MaxScale}"
+                Minimum="{x:Static typography:TypographySettings.MinScale}"
+                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
+                Value="{Binding ButtonMinFontScale}"
+                Step="{x:Static typography:TypographySettings.ScaleStep}"
+                IsPercent="True"/>
+        </VerticalStackLayout>
+    </base:SettingsBasePage.SettingsContent>
+</base:SettingsBasePage>

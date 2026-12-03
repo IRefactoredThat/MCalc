@@ -25,6 +25,12 @@ public partial class AppShell
         Routing.RegisterRoute(nameof(LightColorRoleSettingsPage), typeof(LightColorRoleSettingsPage));
         Routing.RegisterRoute(nameof(FormattingSettingsPage), typeof(FormattingSettingsPage));
         Routing.RegisterRoute(nameof(FontSizeSettingsPage), typeof(FontSizeSettingsPage));
+        Routing.RegisterRoute(nameof(NavigationFontSizeSettingsPage), typeof(NavigationFontSizeSettingsPage));
+        Routing.RegisterRoute(nameof(CalculatorFontSizeSettingsPage), typeof(CalculatorFontSizeSettingsPage));
+        Routing.RegisterRoute(nameof(HistoryFontSizeSettingsPage), typeof(HistoryFontSizeSettingsPage));
+        Routing.RegisterRoute(nameof(SettingsFontSizeSettingsPage), typeof(SettingsFontSizeSettingsPage));
+        Routing.RegisterRoute(nameof(DialogAndCellEditorFontSizeSettingsPage),
+            typeof(DialogAndCellEditorFontSizeSettingsPage));
         Routing.RegisterRoute(nameof(TypographySettingsPage), typeof(TypographySettingsPage));
         Routing.RegisterRoute(nameof(HistorySettingsPage), typeof(HistorySettingsPage));
         Routing.RegisterRoute(nameof(AnimationSettingsPage), typeof(AnimationSettingsPage));

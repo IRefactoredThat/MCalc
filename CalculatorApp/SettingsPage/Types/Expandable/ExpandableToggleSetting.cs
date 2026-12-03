@@ -16,21 +16,33 @@ public class ExpandableToggleSetting : ToggleSetting
 
     private async void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(IsToggled) or nameof(ToggledBehavior))
+        if (e.PropertyName is nameof(IsToggled) or nameof(ToggledBehavior)
+            or nameof(ExpandableView) or nameof(NonExpandableView))
         {
             var shouldShowContent = ShouldShowContent;
             ExpandableView?.InputTransparent = !shouldShowContent;
+            NonExpandableView?.InputTransparent = shouldShowContent;
 
             if (TransitionAnimation is TransitionAnimation.Fade)
             {
-                await (ExpandableView?.FadeToAsync(
-                    shouldShowContent ? 1d : 0.3d,
-                    250,
-                    shouldShowContent ? Easing.SinIn : Easing.SinOut) ?? Task.CompletedTask);
+                await Task.WhenAll(
+                    ExpandableView?.FadeToAsync(
+                        shouldShowContent ? 1d : 0.3d,
+                        250,
+                        shouldShowContent ? Easing.SinIn : Easing.SinOut
+                    ) ?? Task.CompletedTask,
+
+                    NonExpandableView?.FadeToAsync(
+                        !shouldShowContent ? 1d : 0.3d,
+                        250,
+                        !shouldShowContent ? Easing.SinIn : Easing.SinOut
+                    ) ?? Task.CompletedTask
+                );
             }
-            if (TransitionAnimation is TransitionAnimation.None)
+            else if (TransitionAnimation is TransitionAnimation.None)
             {
                 ExpandableView?.Opacity = shouldShowContent ? 1d : 0.3d;
+                NonExpandableView?.Opacity = !shouldShowContent ? 1d : 0.3d;
             }
         }
     }
@@ -61,6 +73,18 @@ public class ExpandableToggleSetting : ToggleSetting
     {
         get => (VisualElement)GetValue(ExpandableViewProperty);
         set => SetValue(ExpandableViewProperty, value);
+    }
+
+    public static readonly BindableProperty NonExpandableViewProperty =
+        BindableProperty.Create(
+            nameof(NonExpandableView),
+            typeof(VisualElement),
+            typeof(ExpandableToggleSetting));
+
+    public VisualElement? NonExpandableView
+    {
+        get => (VisualElement?)GetValue(NonExpandableViewProperty);
+        set => SetValue(NonExpandableViewProperty, value);
     }
 
     public static readonly BindableProperty TransitionAnimationProperty =
