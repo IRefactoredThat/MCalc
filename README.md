@@ -1,16 +1,23 @@
-<h1 align="center">
-  <img src="assets/app-icon.svg" width="56" height="56" alt="MCalc app icon" align="top">
-  <big><big>MCalc</big></big>
-</h1>
+<p align="center">
+  <img src="assets/app-icon.svg" width="72" height="72" alt="MCalc app icon">
+</p>
 
-<p><big>A clean, high-precision calculator for Android, built with .NET 10 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
+<h1 align="center">MCalc</h1>
 
-<h1 align="center">Download</h1>
+<p align="center"><big>A clean, high-precision calculator for Android, built with .NET 10 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.mcalc.app%2522%252C%2522url%2522%253A%2522https%253A%2F%2Fgithub.com%252FIRefactoredThat%252FMCalc%2522%252C%2522author%2522%253A%2522IRefactoredThat%2522%252C%2522name%2522%253A%2522MCalc%2522%257D"><img src="assets/badge_obtainium.png" height="112" alt="Get it on Obtainium"></a>
-  &emsp;
-  <a href="https://github.com/IRefactoredThat/MCalc/releases"><img src="assets/badge_github.svg" height="112" alt="Get it on GitHub"></a>
+  <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="App version 1.3.0">
+  <img src="https://img.shields.io/badge/Android_API-23%2B-green" alt="Minimum Android API 23">
+  <img src="https://img.shields.io/badge/source_lines-23.6k-informational" alt="23.6 thousand tracked C# and XAML source lines">
+</p>
+
+<h2 align="center">Download</h2>
+
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.mcalc.app%2522%252C%2522url%2522%253A%2522https%253A%2F%2Fgithub.com%252FIRefactoredThat%252FMCalc%2522%252C%2522author%2522%253A%2522IRefactoredThat%2522%252C%2522name%2522%253A%2522MCalc%2522%257D"><img src="assets/badge_obtainium.png" width="240" alt="Get it on Obtainium"></a>
+  <br><br>
+  <a href="https://github.com/IRefactoredThat/MCalc/releases"><img src="assets/badge_github.svg" width="240" alt="Get it on GitHub"></a>
 </p>
 
 ## Features
@@ -49,6 +56,7 @@
 - **Live formatting** - configurable decimal separator (comma or period)
 - **Smart E-notation** - force scientific notation on, off, or let it switch automatically by magnitude
 - **Configurable animations** - toggle or set click, transition, and morph animations
+- **Responsive layout** - calculator controls and text adapt when the device orientation changes
 
 ### In-app screenshots
 
