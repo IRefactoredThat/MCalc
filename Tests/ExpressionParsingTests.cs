@@ -11,29 +11,6 @@ namespace Tests;
 [TestFixture]
 public class ExpressionParsingTests
 {
-    private sealed class NodeComparer : IEqualityComparer<ExpressionNode>
-    {
-        public static readonly NodeComparer Instance = new();
-
-        public bool Equals(ExpressionNode? x, ExpressionNode? y) => (x, y) switch
-        {
-            _ when ReferenceEquals(x, y) => true,
-            (NumberNode left, NumberNode right) => Equals(left.Value, right.Value),
-            (PrefixNode left, PrefixNode right) =>
-                ReferenceEquals(left.Definition, right.Definition) &&
-                Equals(left.Operand, right.Operand),
-            (PostfixNode left, PostfixNode right) =>
-                ReferenceEquals(left.Definition, right.Definition) &&
-                Equals(left.Operand, right.Operand),
-            (BinaryNode left, BinaryNode right) =>
-                ReferenceEquals(left.Definition, right.Definition) &&
-                Equals(left.Left, right.Left) && Equals(left.Right, right.Right),
-            _ => false
-        };
-
-        public int GetHashCode(ExpressionNode obj) => 0;
-    }
-
     private static readonly OperatorToken[] BinaryOperators =
     [
         PlusToken.Instance,
@@ -131,7 +108,7 @@ public class ExpressionParsingTests
     }
 
     private void AssertNode(ExpressionNode expected) =>
-        Assert.That(Parsed(), Is.EqualTo(expected).Using(NodeComparer.Instance));
+        Assert.That(Parsed(), Is.EqualTo(expected).Using(ExpressionNodeComparer.Instance));
 
     private Error Error()
     {
