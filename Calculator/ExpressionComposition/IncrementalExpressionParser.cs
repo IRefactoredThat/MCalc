@@ -1,7 +1,6 @@
 using System.Globalization;
 using Calculator.ExpressionModel;
 using Essentials.Calculator;
-using Essentials.ErrorType;
 using Essentials.ResultType;
 
 namespace Calculator.ExpressionComposition;
@@ -15,8 +14,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     private readonly List<IToken> _tokens = [];
     private string _decimalSeparator = string.Empty;
     private string _groupSeparator = string.Empty;
-    private ExpressionNode? _root;
-    private Error? _error;
+    private Result<ExpressionNode>? _root;
     private readonly List<TopLevelStep> _steps = [];
 
     /// <summary>
@@ -28,7 +26,6 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         _decimalSeparator = string.Empty;
         _groupSeparator = string.Empty;
         _root = null;
-        _error = null;
         _steps.Clear();
     }
 
@@ -41,7 +38,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
 
         if (hasSameFormat && HasSameTokens(tokens))
         {
-            return _root?.ToResult() ?? _error!;
+            return _root!;
         }
 
         var firstDifference = FirstDifference(tokens);
@@ -83,7 +80,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         var resumed = ExpressionNodeParser.ResumeAfterStep(
             tokens, info, mapper, step, _steps);
 
-        if (!IsSuccess(resumed) && step.IsImplicit)
+        if (resumed.IsValue() && step.IsImplicit)
         {
             result = null!;
             return false;
@@ -141,14 +138,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
 
         _decimalSeparator = decimalSeparator;
         _groupSeparator = groupSeparator;
-
-        ExpressionNode? root = null;
-        Error? error = null;
-
-        result.Switch(node => root = node, failure => error = failure);
-
-        _root = root;
-        _error = error;
+        _root = result;
     }
 
     private void UpdateTokens(IReadOnlyList<IToken> tokens, int firstDifference)
@@ -169,14 +159,5 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         {
             _tokens[index] = tokens[index];
         }
-    }
-
-    private static bool IsSuccess(Result<ExpressionNode> result)
-    {
-        var succeeded = false;
-
-        result.Switch(_ => succeeded = true, _ => { });
-
-        return succeeded;
     }
 }
