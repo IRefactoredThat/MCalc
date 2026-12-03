@@ -15,13 +15,13 @@
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Click animation"
-                Description="Click animation for buttons on grid"
+                Description="Click animation for buttons in the grid"
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding CalculatorClickAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Transition animation"
-                Description="Transition animation for buttons on grid whose text changes"
+                Description="Transition animation for buttons in the grid whose text changes"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding CalculatorTransitionAnimation}"/>
             <options:OptionsSetting

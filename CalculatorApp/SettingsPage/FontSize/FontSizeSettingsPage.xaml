@@ -15,7 +15,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Navigation"
-                Description="Flyout, shell title, text and icons"
+                Description="Flyout, shell title, text, and icons"
                 Icon="{x:Static fonts:MaterialSymbols.Typography}"
                 Route="{x:Type fontSize:NavigationFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting

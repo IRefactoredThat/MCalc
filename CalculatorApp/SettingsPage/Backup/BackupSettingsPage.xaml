@@ -12,7 +12,7 @@
             <backup:BackupOptions
                 CornerRadius="15, 15, 5, 5"
                 Name="Backup items"
-                Description="This items will be included in the backup"
+                Description="These items will be included in the backup"
                 Icon="{x:Static fonts:MaterialSymbols.SaveOptions}"/>
             <backup:BackupSetting
                 CornerRadius="5, 5, 5, 5"

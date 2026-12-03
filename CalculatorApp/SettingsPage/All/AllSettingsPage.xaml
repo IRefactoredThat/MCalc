@@ -52,7 +52,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Numbers"
-                Description="Result formating and number appearance"
+                Description="Result formatting and number appearance"
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 Route="{x:Type formatting:FormattingSettingsPage}"/>
             <pageNavigation:PageNavigationSetting

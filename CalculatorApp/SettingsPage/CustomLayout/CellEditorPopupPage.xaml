@@ -148,7 +148,7 @@
                             <VerticalStackLayout x:Name="RowSpanOptionsList" Spacing="2" IsVisible="False"/>
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="3" Spacing="2">
-                            <Label Text="Col span" Style="{StaticResource CustomLayoutRangeLabel}"/>
+                            <Label Text="Column span" Style="{StaticResource CustomLayoutRangeLabel}"/>
                             <contentButton:ContentButton x:Name="ColumnSpanField" Style="{StaticResource CustomLayoutField}"
                                                          Clicked="OnColumnSpanHeaderClicked">
                                 <Grid ColumnDefinitions="*, Auto">
