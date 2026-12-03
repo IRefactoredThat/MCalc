@@ -49,6 +49,16 @@ public class IncrementalParsingTests
             $"{context} [{string.Join(" ", tokens.Select(token => token.Value))}]");
     }
 
+    private static ExpressionNode ParsedNode(Result<ExpressionNode> result)
+    {
+        ExpressionNode? node = null;
+
+        result.Switch(parsed => node = parsed, _ => { });
+
+        Assert.That(node, Is.Not.Null, "Expected a node");
+        return node!;
+    }
+
     private static void AssertResult(
         Result<ExpressionNode> expected, Result<ExpressionNode> actual, string context)
     {
@@ -157,6 +167,45 @@ public class IncrementalParsingTests
         session.DecimalSeparator = DecimalSeparator.Period;
         session.ThousandSeparator = ThousandSeparator.Space;
         AssertMatchesFullParse(session, "restored format");
+    }
+
+    [Test]
+    public void ClearingEngineReparsesWithoutReusingNodes()
+    {
+        var session = new TokenSession();
+        session.Type("1+2");
+        var tokens = Snapshot(session);
+        var engine = new ExpressionEngine();
+
+        var first = ParsedNode(engine.Parse(tokens, session.Info));
+        var cached = ParsedNode(engine.Parse(tokens, session.Info));
+
+        engine.Clear();
+
+        var recreated = ParsedNode(engine.Parse(tokens, session.Info));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(cached, Is.SameAs(first));
+            Assert.That(recreated, Is.Not.SameAs(first));
+            Assert.That(recreated, Is.EqualTo(first)
+                .Using(ExpressionNodeComparer.Instance));
+        }
+    }
+
+    [Test]
+    public void TinyInternTableStillMatchesFullParse()
+    {
+        var session = new TokenSession();
+        session.Type("1+2*3-4/5+6^2");
+        var tokens = Snapshot(session);
+
+        var expected = new ExpressionEngine().Parse(tokens, session.Info);
+        var parser = new IncrementalExpressionParser(
+            new ExpressionNodeMapper(capacity: 2));
+        var actual = parser.Parse(tokens, session.Info);
+
+        AssertResult(expected, actual, "tiny intern table");
     }
 
     [Test]
