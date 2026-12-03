@@ -117,6 +117,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
         if (_isAnimating) return;
 
         InputViewModel.Clear();
+        _engine.Clear();
         UpdateOutput();
     }
 

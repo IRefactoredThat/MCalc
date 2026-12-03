@@ -19,6 +19,19 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     private Error? _error;
     private readonly List<TopLevelStep> _steps = [];
 
+    /// <summary>
+    /// Discards all cached parsing state.
+    /// </summary>
+    public void Clear()
+    {
+        _tokens.Clear();
+        _decimalSeparator = string.Empty;
+        _groupSeparator = string.Empty;
+        _root = null;
+        _error = null;
+        _steps.Clear();
+    }
+
     public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info)
     {
         var decimalSeparator = info.NumberDecimalSeparator;

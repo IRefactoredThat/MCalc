@@ -12,13 +12,35 @@ namespace Calculator.ExpressionComposition;
 public sealed class ExpressionEngine
 {
     private readonly Lock _lock = new();
-    private readonly ExpressionNodeMapper _mapper = new();
+    private readonly ExpressionNodeMapper _mapper;
     private readonly IncrementalExpressionParser _parser;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExpressionEngine"/> class.
     /// </summary>
-    public ExpressionEngine() => _parser = new IncrementalExpressionParser(_mapper);
+    public ExpressionEngine() : this(ExpressionNodeMapper.DefaultCapacity) { }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ExpressionEngine"/> class
+    /// with the specified reuse-table capacity.
+    /// </summary>
+    private ExpressionEngine(int internCapacity)
+    {
+        _mapper = new ExpressionNodeMapper(internCapacity);
+        _parser = new IncrementalExpressionParser(_mapper);
+    }
+
+    /// <summary>
+    /// Discards all cached parsing and evaluation state.
+    /// </summary>
+    public void Clear()
+    {
+        lock (_lock)
+        {
+            _parser.Clear();
+            _mapper.Clear();
+        }
+    }
 
     /// <summary>
     /// Parses <paramref name="tokens"/> into an expression node tree.
