@@ -48,7 +48,7 @@ public class TypographySettings(IPreferences preferences) :
     public const double NumberPreviewSize = 34;
     public const double SnackbarSize = 18;
     public const double ButtonMinFontSize = 10;
-    public const double DialogTitleSize = 20;
+    public const double DialogTitleSize = 24;
     public const double DialogTextSize = 14;
     public const double CellEditorLabelSize = 12;
     public const double CellEditorIndicatorSize = 14;
