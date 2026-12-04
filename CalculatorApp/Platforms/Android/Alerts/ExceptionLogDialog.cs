@@ -1,5 +1,5 @@
+using _Microsoft.Android.Resource.Designer;
 using Android.App;
-using Android.Content;
 using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
@@ -23,8 +23,6 @@ public class ExceptionLogDialog(
     TypographySettings typographySettings,
     IFontManager fontManager)
 {
-    private const double MaxListHeight = 360;
-
     public void ShowExceptionLog()
     {
         var activity = Platform.CurrentActivity;
@@ -40,7 +38,6 @@ public class ExceptionLogDialog(
         var error = appearanceSettings.GetColorByName(nameof(MaterialScheme.Error));
         var entrySurface = appearanceSettings.GetColorByName(nameof(MaterialScheme.SurfaceContainer));
 
-        var exceptions = appSettings.Exceptions.ToList();
         var container = new LinearLayout(activity)
         {
             Orientation = Orientation.Vertical
@@ -51,8 +48,7 @@ public class ExceptionLogDialog(
             (int)activity.ToPixels(24),
             (int)activity.ToPixels(8));
 
-        RecyclerView? recycler = null;
-        ExceptionAdapter? adapter = null;
+        var exceptions = appSettings.Exceptions;
 
         if (exceptions.Count == 0)
         {
@@ -60,16 +56,13 @@ public class ExceptionLogDialog(
         }
         else
         {
-            var maxListHeight = Math.Min(
-                (int)activity.ToPixels(MaxListHeight),
-                (int)((activity.Resources?.DisplayMetrics?.HeightPixels ?? 0) * 0.5));
-            recycler = new BoundedRecyclerView(activity, maxListHeight)
+            var recycler = new RecyclerView(activity)
             {
                 VerticalScrollBarEnabled = false,
                 OverScrollMode = OverScrollMode.IfContentScrolls
             };
             recycler.SetLayoutManager(new LinearLayoutManager(activity));
-            adapter = new ExceptionAdapter(
+            var adapter = new ExceptionAdapter(
                 activity,
                 exceptions,
                 CopyException,
@@ -79,14 +72,19 @@ public class ExceptionLogDialog(
                 error,
                 onSurfaceVariant);
             container.AddView(recycler);
+            recycler.SetAdapter(adapter);
+            recycler.ScrollToPosition(exceptions.Count - 1);
         }
 
         var builder = new MaterialAlertDialogBuilder(activity);
         builder.SetTitle("Exception log");
         builder.SetView(container);
         builder.SetNegativeButton("Close", (_, _) => { });
-        builder.SetPositiveButton("Copy", (_, _) =>
-            appSettings.CopyErrorsCommand.Execute(null));
+        if (exceptions.Count != 0)
+        {
+            builder.SetPositiveButton("Copy", (_, _) =>
+                appSettings.CopyErrorsCommand.Execute(null));
+        }
 
         var dialog = builder.Create();
         if (dialog.Window is not null)
@@ -106,12 +104,6 @@ public class ExceptionLogDialog(
         dialog.Show();
         DialogFontApplier.Apply(dialog, fontManager, typographySettings);
 
-        if (recycler is not null && adapter is not null)
-        {
-            recycler.SetAdapter(adapter);
-            recycler.ScrollToPosition(exceptions.Count - 1);
-        }
-
         var positive = dialog.GetButton((int)DialogButtonType.Positive);
         var negative = dialog.GetButton((int)DialogButtonType.Negative);
 
@@ -126,9 +118,7 @@ public class ExceptionLogDialog(
             negative.SetAllCaps(false);
         }
 
-        var titleId = activity.Resources?.GetIdentifier("alertTitle", "id", "android");
-        if (titleId.HasValue && titleId.Value != 0 &&
-            dialog.FindViewById<TextView>(titleId.Value) is { } title)
+        if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } title)
         {
             title.SetTextColor(onSurface.ToPlatform());
         }
@@ -152,24 +142,5 @@ public class ExceptionLogDialog(
             $"{Environment.NewLine}{exception.Message}" +
             $"{Environment.NewLine}{exception.StackTrace}";
         _ = Clipboard.SetTextAsync(text);
-    }
-
-    private sealed class BoundedRecyclerView(Context context, int maxHeight)
-        : RecyclerView(context)
-    {
-        protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
-        {
-            var mode = MeasureSpec.GetMode(heightMeasureSpec);
-            var height = MeasureSpec.GetSize(heightMeasureSpec);
-
-            if (mode == MeasureSpecMode.Unspecified ||
-                (mode == MeasureSpecMode.AtMost && height > maxHeight))
-            {
-                heightMeasureSpec = MeasureSpec.MakeMeasureSpec(
-                    maxHeight, MeasureSpecMode.AtMost);
-            }
-
-            base.OnMeasure(widthMeasureSpec, heightMeasureSpec);
-        }
     }
 }
