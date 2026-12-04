@@ -6,23 +6,46 @@ namespace CalculatorApp.CalculatorPage.Page;
 
 public partial class CalculatorGridPage
 {
+    private const string FirstLaunchKey = "FirstLaunch";
     private const double LandscapeInputOutputWidth = 0.4;
     private const double InputOutputCornerRadius = 40;
 
     private readonly Action _clearAction;
+    private readonly ChangeLogDialog _changeLogDialog;
+    private readonly IPreferences _preferences;
     private bool _isLandscape;
 
     public CalculatorGridPage(CalculatorPageViewModel pageViewModel,
         TypographySettings typographySettings,
         TextExtensions textExtensions,
-        ClearHistoryDialog clearHistoryDialog)
+        ClearHistoryDialog clearHistoryDialog,
+        ChangeLogDialog changeLogDialog,
+        IPreferences preferences)
     {
         InitializeComponent();
 
         BindingContext = pageViewModel;
         _clearAction = () => clearHistoryDialog.ShowClearHistoryConfirmation(
             () => pageViewModel.HistoryViewModel.DeleteAllCommand.Execute(null));
+        _changeLogDialog = changeLogDialog;
+        _preferences = preferences;
         InputOutput.Initialize(typographySettings, textExtensions);
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        var version = AppInfo.Current.VersionString;
+        if (_preferences.Get(FirstLaunchKey, string.Empty) == version)
+        {
+            return;
+        }
+
+        if (await _changeLogDialog.ShowReleaseForVersion(version))
+        {
+            _preferences.Set(FirstLaunchKey, version);
+        }
     }
 
     protected override void OnSizeAllocated(double width, double height)

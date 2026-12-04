@@ -57,6 +57,39 @@ public sealed class ChangeLogDialog(
         });
     }
 
+    public async Task<bool> ShowReleaseForVersion(string version)
+    {
+        if (Platform.CurrentActivity is not { } activity)
+        {
+            return false;
+        }
+
+        string[] notes;
+        try
+        {
+            notes = await activity.Assets!.ListAsync("ReleaseNotes") ?? [];
+        }
+        catch (IOException)
+        {
+            return false;
+        }
+
+        var release = notes.Select(path => ReleaseNote
+                .Create(Path.GetFileNameWithoutExtension(path), path))
+            .FirstOrDefault(release => string.Equals(
+                release.Version,
+                version,
+                StringComparison.OrdinalIgnoreCase));
+
+        if (release is null)
+        {
+            return false;
+        }
+
+        await ShowReleaseAsync(activity, release);
+        return true;
+    }
+
     private async Task ShowReleaseAsync(Activity activity, ReleaseNote release)
     {
         string markdown;
