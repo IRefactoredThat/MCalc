@@ -39,6 +39,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<ClearHistoryDialog>()
             .AddSingleton<ColorWheelDialog>()
             .AddSingleton<ExceptionLogDialog>()
+            .AddSingleton<ChangeLogDialog>()
             .AddSingleton<CustomModelStorage>()
             .AddSingleton<AppearanceSchemeStorage>()
             .AddSingleton<IPreferences>(sp =>

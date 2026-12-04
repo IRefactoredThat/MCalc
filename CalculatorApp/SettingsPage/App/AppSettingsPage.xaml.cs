@@ -7,10 +7,12 @@ public partial class AppSettingsPage
 {
     public AppSettingsPage(AnimationSettings animationSettings,
         AppSettings exceptionHandler,
-        ExceptionLogDialog exceptionLogDialog) : base(animationSettings)
+        ExceptionLogDialog exceptionLogDialog,
+        ChangeLogDialog changeLogDialog) : base(animationSettings)
     {
         InitializeComponent();
         BindingContext = exceptionHandler;
         ExceptionLogView.ExceptionLogDialog = exceptionLogDialog;
+        ChangeLogView.ChangeLogDialog = changeLogDialog;
     }
 }

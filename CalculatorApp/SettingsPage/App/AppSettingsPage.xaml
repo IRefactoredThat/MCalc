@@ -12,6 +12,7 @@
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <app:ExceptionLog x:Name="ExceptionLogView"/>
+            <app:ChangeLogSetting x:Name="ChangeLogView"/>
             <openExternalApp:OpenExternalAppSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Source code"

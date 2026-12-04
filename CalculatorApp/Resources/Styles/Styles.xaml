@@ -403,6 +403,10 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
         <Setter Property="CornerRadius" Value="15, 15, 5, 5"/>
     </Style>
+    <Style x:Key="ChangeLogHeader" TargetType="contentButton:ContentButton">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+        <Setter Property="CornerRadius" Value="5"/>
+    </Style>
     <Style
         x:Key="Option"
         TargetType="contentButton:ContentButton">
