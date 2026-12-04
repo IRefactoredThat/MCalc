@@ -7,6 +7,7 @@
 PIN_FILE="nix/sdk-pin.nix"
 LOCK_FILE="nix/android-workload-packs.nix"
 GENERATOR="nix/gen-android-workload.sh"
+FLAKE_LOCK="flake.lock"
 
 die() {
   echo "error: $*" >&2
@@ -136,6 +137,14 @@ refresh_workload_lock() {
   fi
 }
 
+# Refresh only the nixpkgs input that supplies the SDK. Keep this in the
+# shared helpers so SDK patch updates and line upgrades use the same pin.
+update_nixpkgs() {
+  step "Updating the nixpkgs pin"
+  nix flake update nixpkgs
+  note "nixpkgs updated"
+}
+
 # Build the store-packaged SDK.
 build_toolchain() {
   step "Rebuilding the toolchain"
@@ -148,6 +157,12 @@ snapshot_state() {
   SNAPSHOT_DIR="$(mktemp -d)"
   cp "$PIN_FILE" "$SNAPSHOT_DIR/sdk-pin.nix"
   cp "$LOCK_FILE" "$SNAPSHOT_DIR/android-workload-packs.nix"
+  if [ -f "$FLAKE_LOCK" ]; then
+    cp "$FLAKE_LOCK" "$SNAPSHOT_DIR/flake.lock"
+    SNAPSHOT_HAS_FLAKE_LOCK=1
+  else
+    SNAPSHOT_HAS_FLAKE_LOCK=0
+  fi
 }
 
 restore_state() {
@@ -156,7 +171,12 @@ restore_state() {
     if [ $status -ne 0 ]; then
       cp "$SNAPSHOT_DIR/sdk-pin.nix" "$PIN_FILE"
       cp "$SNAPSHOT_DIR/android-workload-packs.nix" "$LOCK_FILE"
-      echo "error: the update failed; the SDK pin and the workload lock were restored" >&2
+      if [ "${SNAPSHOT_HAS_FLAKE_LOCK:-0}" = "1" ]; then
+        cp "$SNAPSHOT_DIR/flake.lock" "$FLAKE_LOCK"
+      else
+        rm -f "$FLAKE_LOCK"
+      fi
+      echo "error: the update failed; the SDK pin, workload lock, and flake lock were restored" >&2
     fi
     rm -rf "$SNAPSHOT_DIR"
     SNAPSHOT_DIR=""

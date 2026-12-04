@@ -10,181 +10,199 @@
 # ~/.dotnet state exists. The manifest and SDK bands are read back from the bootstrapped state,
 # so they follow the SDK pinned in ../nix/sdk-pin.nix automatically.
 {
-  manifestBand = "10.0.100";
-  sdkBand = "10.0.400";
-  workloadVersion = "36.1.118";
+  manifestBand = "11.0.100";
+  sdkBand = "11.0.100";
+  workloadVersion = "37.2.31";
   # Non-optional Android SDK packages the workload manifest requires; asserted
   # against the android-nixpkgs package set in ../flake.nix.
   requiredAndroidSdkPackages = [
-    "build-tools;36.0.0"
-    "cmdline-tools;19.0"
-    "platforms;android-36"
+    "build-tools;37.0.0"
+    "cmdline-tools;21.0"
+    "platforms;android-37.0"
     "platform-tools"
   ];
   manifests = [
   {
-    id = "microsoft.net.sdk.android.manifest-10.0.100";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.android.manifest-10.0.100/36.1.118/microsoft.net.sdk.android.manifest-10.0.100.36.1.118.nupkg";
-    hash = "sha512-JJ8897dcJaOfI+CvsMzgJmVF3tzn/FvYZ6pP1LCQOig/mfViPX7NpTKxc3NgISrlIaFcg9O1muR+wmZM0jycGg==";
+    id = "microsoft.net.sdk.android.manifest-11.0.100";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.android.manifest-11.0.100/37.2.31/microsoft.net.sdk.android.manifest-11.0.100.37.2.31.nupkg";
+    hash = "sha512-MLJNHAMdSShf1NKDJpOFgIbkv2ucu/D4AB7hGkiBQsDxI6GyetDeA6EvRJV/Ssd8Jln+UE9Jp6RGD1/j/a1BEw==";
   }
   {
-    id = "microsoft.net.sdk.ios.manifest-10.0.100";
-    version = "27.2.10000";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.ios.manifest-10.0.100/27.2.10000/microsoft.net.sdk.ios.manifest-10.0.100.27.2.10000.nupkg";
-    hash = "sha512-kxYbwKuLf7hTFsqTAGGIYc8Bfcfm37NP7w9u4t+e41QnVmQZMj9VahqDyZ//Qd6vBddCZNm2Ea4k5UMAQn5B8Q==";
+    id = "microsoft.net.sdk.ios.manifest-11.0.100";
+    version = "27.2.11039";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.ios.manifest-11.0.100/27.2.11039/microsoft.net.sdk.ios.manifest-11.0.100.27.2.11039.nupkg";
+    hash = "sha512-dUfOG/+pAF8XAjimTwPJ3WLgDhanWZN49TBRPG68mP4VOg0A6L8fwdXcgGXLooLfpXLm2L3oU5vRuH/eW0TA/A==";
   }
   {
-    id = "microsoft.net.sdk.maccatalyst.manifest-10.0.100";
-    version = "27.2.10000";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.maccatalyst.manifest-10.0.100/27.2.10000/microsoft.net.sdk.maccatalyst.manifest-10.0.100.27.2.10000.nupkg";
-    hash = "sha512-WuSS2EIELfS9dclEfuHGYqmEpQzKlHYbFIMwA9QYx8Fzsx/Z98UrZg8bKdEW8kT+uOUNhKUnlADfmGQoeAynEQ==";
+    id = "microsoft.net.sdk.maccatalyst.manifest-11.0.100";
+    version = "27.2.11039";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.maccatalyst.manifest-11.0.100/27.2.11039/microsoft.net.sdk.maccatalyst.manifest-11.0.100.27.2.11039.nupkg";
+    hash = "sha512-3M41jjilKkn79WvwIu+0UUA8z1/33f6CU6G+UGxcr6bLMmfH6StfyvRJvjca2dnp4N/3cRRztESpKTY3YAk8+g==";
   }
   {
-    id = "microsoft.net.sdk.macos.manifest-10.0.100";
-    version = "27.2.10000";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.macos.manifest-10.0.100/27.2.10000/microsoft.net.sdk.macos.manifest-10.0.100.27.2.10000.nupkg";
-    hash = "sha512-3k07NjZIsS+EZJeecz3IEzv/UkclsBeN3/h0S/D/GqSQpzFYpsFVCRRZlZ9ubCiE/C76fNFTEshxDUnSFG4AQw==";
+    id = "microsoft.net.sdk.macos.manifest-11.0.100";
+    version = "27.2.11039";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.macos.manifest-11.0.100/27.2.11039/microsoft.net.sdk.macos.manifest-11.0.100.27.2.11039.nupkg";
+    hash = "sha512-J+NUKHNxlSimDS5Hnid6F5aPwY2OtsHL3q7x2Ys4BPmRDeyCGAA7nmcxCL5tWx4Oqbfc34GtkeCzYzqo57Q+Yg==";
   }
   {
-    id = "microsoft.net.sdk.maui.manifest-10.0.100";
-    version = "10.0.110";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.maui.manifest-10.0.100/10.0.110/microsoft.net.sdk.maui.manifest-10.0.100.10.0.110.nupkg";
-    hash = "sha512-MkupQczuTShdqzFcSRyXGC6EiWtBpuWes+U0r/biaNUjECnBtywJnBRY7kxkrSVh2/UpFyXD6wgeWeV8N9PovA==";
+    id = "microsoft.net.sdk.maui.manifest-11.0.100";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.maui.manifest-11.0.100/11.0.0/microsoft.net.sdk.maui.manifest-11.0.100.11.0.0.nupkg";
+    hash = "sha512-MXg+diEiUVKFp+s9c7VAQgDmVZ08sAcoqujJaKO0x93Dq9rhsZsatSJSNgcNodzwwIVpBOKEISSXORkl3rHPPg==";
   }
   {
-    id = "microsoft.net.sdk.tvos.manifest-10.0.100";
-    version = "27.2.10000";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.tvos.manifest-10.0.100/27.2.10000/microsoft.net.sdk.tvos.manifest-10.0.100.27.2.10000.nupkg";
-    hash = "sha512-pKWm/x4868zNb/WVoVN76+Qhr/I3UpHGfCbdwtkd8/a9fQX3cMRHL5vqZ6wE37T3kadUsejr3mbH9BZXb5itUQ==";
+    id = "microsoft.net.sdk.tvos.manifest-11.0.100";
+    version = "27.2.11039";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.sdk.tvos.manifest-11.0.100/27.2.11039/microsoft.net.sdk.tvos.manifest-11.0.100.27.2.11039.nupkg";
+    hash = "sha512-ZTG5uhlWkiXjd6sbrETLNjp0fAcKLqdhZOpEG4vCDkrJbmBM0ArlGPD7g5Z3XG2QwYz2N3bINakvyk50AwRKxA==";
   }
   {
-    id = "microsoft.net.workload.emscripten.current.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.current.manifest-10.0.100/10.0.115/microsoft.net.workload.emscripten.current.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-D70+DLgrbIyAQfsr4g7XIv027UudzTnuYKstiaQiHksnS/NWDgSBU3NKizTg7jH0vDoH1Q0fhvpO+C81nVAXmA==";
+    id = "microsoft.net.workload.emscripten.current.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.current.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.current.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-YEdT3z85ck2+GVohXW1f8wwHBuJq+dhiUCVqySLxREKhsbNETk47Qwod7kQsoO2k8AmwpQaZ1VWj4c+TwAiR3A==";
   }
   {
-    id = "microsoft.net.workload.emscripten.net6.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net6.manifest-10.0.100/10.0.115/microsoft.net.workload.emscripten.net6.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-Qw2sQyCocIciztx8fLSJKypTLP1NrU1burJiad8c+HTQpnKGmNNTnHzZ4jA0sEhXsw8yyC17IEHJJ2V2J5tJ0g==";
+    id = "microsoft.net.workload.emscripten.net10.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net10.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.net10.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-o/h7iNaLLeZJA3vX9jiL6YDtZqr06fk6sU0nOdw1B7o+yml9oe94aLZP3AFEc/xKEvlg30h9ZYIbdpCkmE3ryw==";
   }
   {
-    id = "microsoft.net.workload.emscripten.net7.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net7.manifest-10.0.100/10.0.115/microsoft.net.workload.emscripten.net7.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-R0RUTto5+oqpf4a6CkPC3mvQqJjHDMTJownk5+A7ArkXXPZbA7QT+YmcBHmwEyMMlo3gmKn7yBbd7O5nsajY2A==";
+    id = "microsoft.net.workload.emscripten.net6.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net6.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.net6.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-S8Hq84l8Tj1CD3NZ28Botu3aT32hlUSMbAdJhS8MkZCLFPM2MRHMdz/CkZ4Rd4KUJGuGy4snBCYfsZ8zj4zdCw==";
   }
   {
-    id = "microsoft.net.workload.emscripten.net8.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net8.manifest-10.0.100/10.0.115/microsoft.net.workload.emscripten.net8.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-VRaL6crk7LZJwYwkFAEIaGd6wUi6dC+AH++71rW3jKGtpXx0+ugc7ID+i+c+d9sZxlGTpM2G2f3nYuc+mr3+OA==";
+    id = "microsoft.net.workload.emscripten.net7.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net7.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.net7.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-wXC4BmBuXOUJRI0OoJbpYzFbmlr01fb1o2NLtM9mazqQRCahZW/rB7j5q/ixPlWBMQra67hcCc6jnoChgU+Jfg==";
   }
   {
-    id = "microsoft.net.workload.emscripten.net9.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net9.manifest-10.0.100/10.0.115/microsoft.net.workload.emscripten.net9.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-W65i8tjwlv5dJnJtBcK4AG0mc25qak+jqlvFdjW+isXIyVGp8V9BAfOpGIxJvNR2taAfvQYW+M9L7chKpLxvCg==";
+    id = "microsoft.net.workload.emscripten.net8.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net8.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.net8.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-84ptEc1htfvE83T/14I3AN9fhi5RQG4NHTocW6uCE95hTusiNi4jdYVFZTsxbYCf0ppVbuGqKSylaCDArWKX1A==";
   }
   {
-    id = "microsoft.net.workload.mono.toolchain.current.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.current.manifest-10.0.100/10.0.115/microsoft.net.workload.mono.toolchain.current.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-sOnyySxWGO4MKriconF1Mx80kN+D6RPe97YcXUw6ItkI+x0L8q/x0NLSnASUweLZ3+Yb4/jqjC8b72XOjxHlTw==";
+    id = "microsoft.net.workload.emscripten.net9.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.emscripten.net9.manifest-11.0.100/11.0.100/microsoft.net.workload.emscripten.net9.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-qqWbe5xycVZ4DyFlffrw9+x+CsjlmCoxkHBDReewChL/xtjipUmC2XcxA/OvYItzs2QIV+3hRCSCq3a68qspNQ==";
   }
   {
-    id = "microsoft.net.workload.mono.toolchain.net6.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net6.manifest-10.0.100/10.0.115/microsoft.net.workload.mono.toolchain.net6.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-LhjaOqtO7+z38FvoufelUCTgT0Y2qsatE8ti+94tItqFpzFbXj7F+DTJj2x6z267vSXGzTlU7EbOxmvsyYipAQ==";
+    id = "microsoft.net.workload.mono.toolchain.current.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.current.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.current.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-CC8/qP9tfOlbHdhwF6OY/aKURPJbyxm5v0H6ssLQUdhpjkiV2v+9Fx5NNjUbekvdWaGwWtvtkavAFuFNueNpMA==";
   }
   {
-    id = "microsoft.net.workload.mono.toolchain.net7.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net7.manifest-10.0.100/10.0.115/microsoft.net.workload.mono.toolchain.net7.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-u26gLm88JO/GUo1uvhBnTY1O2fj/MLI8gJbBlgGeICR8Y4hWRTrMjLasnHBYOdmKfj4saXz+pgRH5nR+BQhTcQ==";
+    id = "microsoft.net.workload.mono.toolchain.net10.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net10.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.net10.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-Oovt0mZUDDCXWihlTScgoL2KyKQkSF8oV8dVvNfhloTuEVeigmDMp3D0yK2AgkfSeYBQR8R63hc48r6lzlEtUg==";
   }
   {
-    id = "microsoft.net.workload.mono.toolchain.net8.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net8.manifest-10.0.100/10.0.115/microsoft.net.workload.mono.toolchain.net8.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-/aLJ5YlNpTRubJAdqZSCV1RM335xvJktVUIrweb8QEFTI13AjAt3IiGSyAFgKECElgxBBHFYzg0zpqJTSItXlQ==";
+    id = "microsoft.net.workload.mono.toolchain.net6.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net6.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.net6.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-2ejYwr8Z+VnVgvuMA4UYZbDx0yTCZ+8QOb+gkomIkK58h2PkEumfzrecCFyTQQXqIdqr2f77IlNPovujL+kqxA==";
   }
   {
-    id = "microsoft.net.workload.mono.toolchain.net9.manifest-10.0.100";
-    version = "10.0.115";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net9.manifest-10.0.100/10.0.115/microsoft.net.workload.mono.toolchain.net9.manifest-10.0.100.10.0.115.nupkg";
-    hash = "sha512-sDRBMx1uai0y+mKJAFApYwyWWevHiGJdfaUFJ1IvGYCXP1O5Xh6vnPKGB9zsK5PjTs1+zTyJkkQ9ur42pk8VNg==";
+    id = "microsoft.net.workload.mono.toolchain.net7.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net7.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.net7.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-Q+WOt6S+797SQnHULsIvkhurdC1A3FumLx4+9Xdeg/jbKJdThM6l0GhYhkHzxKfVqK8grF4MXcl14SU7z/8UPA==";
+  }
+  {
+    id = "microsoft.net.workload.mono.toolchain.net8.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net8.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.net8.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-a0RsqJ+wJxgVxrRHc30afr5Dls5vN/JVQ5Q3ZH4yY/jODZeYHLCPVsF8I47fxtupw/QOfHeu3k9BnHvy+Xr0/g==";
+  }
+  {
+    id = "microsoft.net.workload.mono.toolchain.net9.manifest-11.0.100";
+    version = "11.0.100";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.workload.mono.toolchain.net9.manifest-11.0.100/11.0.100/microsoft.net.workload.mono.toolchain.net9.manifest-11.0.100.11.0.100.nupkg";
+    hash = "sha512-Nh741aMbvXu6imfMmPB6srRbjcb0IV06GEYPLtC73dSDM9XMDk7wggoKWJiKe5FLS2PqyWnsT3n8TusNGxG/RA==";
   }
   ];
   packs = [
   {
-    id = "Microsoft.Android.Ref.36";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.ref.36/36.1.118/microsoft.android.ref.36.36.1.118.nupkg";
-    hash = "sha512-Mg69ko2hNpfJhFWGWwyFJ0LaIszF1CkzjaS2oWtuIzk29RF4O5lEfjMzNX0wVfGz4PsMkxJgm6BRLVujHY7SoQ==";
+    id = "Microsoft.Android.Ref.37";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.ref.37/37.2.31/microsoft.android.ref.37.37.2.31.nupkg";
+    hash = "sha512-l5EAQDgYeVavnZZP1U1gxaN2SY3JSKTtHx2aXC0DOVXHLDkYTSU4MZqb0QFIz2gySRhARcmGyAj54r5oAAYfTQ==";
   }
   {
-    id = "Microsoft.Android.Runtime.36.android";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.36.android/36.1.118/microsoft.android.runtime.36.android.36.1.118.nupkg";
-    hash = "sha512-aA7/4U/wJ28CQ0f2+15+cYs9QBzeuFr6X5DRaE1jJ/z93L7Pcdd9GQzMYAl2C8JWfFLrkyOxLHFDCT1HG5z18Q==";
+    id = "Microsoft.Android.Runtime.37.android";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.37.android/37.2.31/microsoft.android.runtime.37.android.37.2.31.nupkg";
+    hash = "sha512-v++EWAbf1utF/NkPePD9yXJszvs299x8q9ojJ2o2Zr59Yr9QSsTDP/iswtUVeaNAoSU6iPCtSIIYusUOEdE8+A==";
   }
   {
-    id = "Microsoft.Android.Runtime.CoreCLR.36.android-arm64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.coreclr.36.android-arm64/36.1.118/microsoft.android.runtime.coreclr.36.android-arm64.36.1.118.nupkg";
-    hash = "sha512-8tuTJw8oVc104iXKhk60zeG6n8IZX6zmdAD4ViXN2vURAWCldvRePyPne5J8eGipuBGMd1ufuxiLW/Wp863V6A==";
+    id = "Microsoft.Android.Runtime.CoreCLR.37.android-arm";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.coreclr.37.android-arm/37.2.31/microsoft.android.runtime.coreclr.37.android-arm.37.2.31.nupkg";
+    hash = "sha512-TrKZCtk5GrmXZJfKQ26NHd5YdOVjNUi4eeONdfVek38b2s3YpCgfBDdLi1Cm+Ub5kjHrrr3dKcrN5flrsabrlg==";
   }
   {
-    id = "Microsoft.Android.Runtime.CoreCLR.36.android-x64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.coreclr.36.android-x64/36.1.118/microsoft.android.runtime.coreclr.36.android-x64.36.1.118.nupkg";
-    hash = "sha512-m4a6NChrAV9DOHZ8x7Mk99b9lIOjUlFirQMAQJPqN3XB5vAwQvbN786p99rCbgWKGOmnTrLVo/pua8lOu/we4w==";
+    id = "Microsoft.Android.Runtime.CoreCLR.37.android-arm64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.coreclr.37.android-arm64/37.2.31/microsoft.android.runtime.coreclr.37.android-arm64.37.2.31.nupkg";
+    hash = "sha512-TDUSf+pxzEy0ZDiLRIUFOIAsS30x84n2SK0WVsCZ7Izko67TGWEtGG20O/Tni5pucEA3DACb6VsqkPzMJR44Fg==";
   }
   {
-    id = "Microsoft.Android.Runtime.Mono.36.android-arm";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.36.android-arm/36.1.118/microsoft.android.runtime.mono.36.android-arm.36.1.118.nupkg";
-    hash = "sha512-BiLyqPLvIhOY8RxJ4J45FGxn+QsA9cx/KEL52EGbrUoHKsQbFzLCXAZCqR3QM0DCvorEMxEdPrHGrH3FNlAHZA==";
+    id = "Microsoft.Android.Runtime.CoreCLR.37.android-x64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.coreclr.37.android-x64/37.2.31/microsoft.android.runtime.coreclr.37.android-x64.37.2.31.nupkg";
+    hash = "sha512-e9iv1wBDz3CCJgq0WSNvS12Y5iovw76IplLoOhsss/DxXwSvB2GL3QlzbBWZOuYEs8PwUBcL55kVK5s57Spmuw==";
   }
   {
-    id = "Microsoft.Android.Runtime.Mono.36.android-arm64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.36.android-arm64/36.1.118/microsoft.android.runtime.mono.36.android-arm64.36.1.118.nupkg";
-    hash = "sha512-wCvCufKAeL0/5x6jdNfkiYdI2f8RVS71b7k0co0pZmfiWTbhdLd7i8VelZuq79bF/jD9UJrS1QMkNxzuaGv2yw==";
+    id = "Microsoft.Android.Runtime.Mono.37.android-arm";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.37.android-arm/37.2.31/microsoft.android.runtime.mono.37.android-arm.37.2.31.nupkg";
+    hash = "sha512-5YH7Y+PUf6UqoqvEK1n4dOFYaKcgt5ia6XR7tv6Xn7owtQs6+uZpSC5ib+aILZrXaI+t6O+WIoGKdm1WGUccFw==";
   }
   {
-    id = "Microsoft.Android.Runtime.Mono.36.android-x64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.36.android-x64/36.1.118/microsoft.android.runtime.mono.36.android-x64.36.1.118.nupkg";
-    hash = "sha512-OY2LGrQlf5TNRfvHyUQxOKsTQzJZsJFmaPQJkYnb2HerDfIOLYHnvds9S4z2AGDYv+kyhewRKccjUl0bhYHjMA==";
+    id = "Microsoft.Android.Runtime.Mono.37.android-arm64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.37.android-arm64/37.2.31/microsoft.android.runtime.mono.37.android-arm64.37.2.31.nupkg";
+    hash = "sha512-JyCWFew2Yvsy1pBb6nasCCszYvIdxOCNtC7m8O3xeJhTDVPCoL4fM8mk+eCBuW01rEQ62QCsczuzFUBjxp2QCg==";
   }
   {
-    id = "Microsoft.Android.Runtime.Mono.36.android-x86";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.36.android-x86/36.1.118/microsoft.android.runtime.mono.36.android-x86.36.1.118.nupkg";
-    hash = "sha512-ZFyKuxUApyrmQqzkunvgKhvLLQpq1qmhir+nl9fwNIBucd7nmhhnGubiPMRG6y87I0MqpSBz5Tn45+B6uBI0yA==";
+    id = "Microsoft.Android.Runtime.Mono.37.android-x64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.37.android-x64/37.2.31/microsoft.android.runtime.mono.37.android-x64.37.2.31.nupkg";
+    hash = "sha512-X8CnmxObLMUQpMVPZHQ+GdS8QSvVU+4bXfcdQN51jY7ahuLvOxt4ZUmGAbAX80K02ASQA6Hyf25FIWnD1ruqmA==";
   }
   {
-    id = "Microsoft.Android.Runtime.NativeAOT.36.android-arm64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.nativeaot.36.android-arm64/36.1.118/microsoft.android.runtime.nativeaot.36.android-arm64.36.1.118.nupkg";
-    hash = "sha512-A9LxuLDxtpjN5IBXtM85ur2clutb7P8F1VKMb6jT0kv7hTGAgBkhcEnW/kR70ZgDJDJzJ6lIolxNVWDVH75R9Q==";
+    id = "Microsoft.Android.Runtime.Mono.37.android-x86";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.mono.37.android-x86/37.2.31/microsoft.android.runtime.mono.37.android-x86.37.2.31.nupkg";
+    hash = "sha512-AFzPHHkxlxmkvMkXc3tQV0idPkhgpbBNW+9uJp5ezq2zVxnrPfyyu60aL7zbkXBECoWPuEPtQXHtNrbIqKSx6Q==";
   }
   {
-    id = "Microsoft.Android.Runtime.NativeAOT.36.android-x64";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.nativeaot.36.android-x64/36.1.118/microsoft.android.runtime.nativeaot.36.android-x64.36.1.118.nupkg";
-    hash = "sha512-IeRVZj51HEq2u5xP81gdTsurhnhcxE1swzkkpY4lZLXmpIX6WbHO0Qm3i3Mim1nMYhismHF4Ma3HUrGW0fuYKA==";
+    id = "Microsoft.Android.Runtime.NativeAOT.37.android-arm";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.nativeaot.37.android-arm/37.2.31/microsoft.android.runtime.nativeaot.37.android-arm.37.2.31.nupkg";
+    hash = "sha512-YWbBz7r2SiwaCbsbMIaeY44WG7Uiphi6q4N39Ynv9CWYVVfAwmRH5NoqZRQgqoqNJ4GWr0We4b4meDx7uGt/QA==";
   }
   {
-    id = "Microsoft.Android.Sdk.Linux";
-    version = "35.0.105";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.sdk.linux/35.0.105/microsoft.android.sdk.linux.35.0.105.nupkg";
-    hash = "sha512-SeRjMGaspBIn/HQL6FAddBTJ06OpbyR9zSmxGYn6PuFk+/yn3tvmLZCUCCkJ3zJaW6GJj1IrHXXgItj5odBDBw==";
+    id = "Microsoft.Android.Runtime.NativeAOT.37.android-arm64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.nativeaot.37.android-arm64/37.2.31/microsoft.android.runtime.nativeaot.37.android-arm64.37.2.31.nupkg";
+    hash = "sha512-wsVf+YlXoGjau6KVN3R56z06J7njR3EXOCjx12Da3EgtogjDadL4hnXp0DLKrTlt2MHsLA1YN7/L639g0ceaHw==";
+  }
+  {
+    id = "Microsoft.Android.Runtime.NativeAOT.37.android-x64";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.runtime.nativeaot.37.android-x64/37.2.31/microsoft.android.runtime.nativeaot.37.android-x64.37.2.31.nupkg";
+    hash = "sha512-/5UNMiO8zm5P9fYImLW1JOPY6bS1IUOUscpNd9sWfucE6MOAMS70sEC6x741qJZ2vYOPALzgiztsTxsR0TNd+A==";
   }
   {
     id = "Microsoft.Android.Sdk.Linux";
@@ -193,10 +211,22 @@
     hash = "sha512-Z7pF/XqYvrTJIWCN9/IldZ3zTKUK/joqfXjIWQ5a4tTYyH2FwD7LQO6VxlBw36ST96L95b1gzDlbRkaTNW8aMg==";
   }
   {
+    id = "Microsoft.Android.Sdk.Linux";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.sdk.linux/37.2.31/microsoft.android.sdk.linux.37.2.31.nupkg";
+    hash = "sha512-tC1J3INXeaRd1/TBtsjjJCdEJhuUrA5R7ehV4P8iU2na7vTDKDHZ6+fV9rFqC/Z/ggBxmn7FZufG2JoZsdPY0w==";
+  }
+  {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm";
     version = "10.0.15";
     url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm/10.0.15/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm.10.0.15.nupkg";
     hash = "sha512-knAdP7RUvf6iD5fRunXROBjUHP73Low/J+DRiUjM9Ff4D87i7CIpEVXe2F7MTtcWq5yB4Q5Q7ElAlhFVRtzIgg==";
+  }
+  {
+    id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm/11.0.0/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm.11.0.0.nupkg";
+    hash = "sha512-O8fZ8yfKaKdNXoPTyX8yS9g7jgwnazCcLyaApx9CB1V7KuT7ycKGHGWUt8QKChCWADq92CEc1lJQRe/oSrSe0A==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64";
@@ -206,15 +236,9 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm64/9.0.23/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm64.9.0.23.nupkg";
-    hash = "sha512-5MfEIvN5ZstsFr151wZfRIMma5PQKP6OYMoH8lhCqK/LcEEVoBVDVCoMocmO7UgK6ZnjomTRwTIOL3LHBpNHhg==";
-  }
-  {
-    id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm/9.0.23/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm.9.0.23.nupkg";
-    hash = "sha512-zmlDFxY6CWE7tP8oZUBafJ/8B2Yfrez8t8lngsXD/WEpnO1Kw+KjqfEsN00Fk3ej3slP1ZtnS0fpB0teWOKkyQ==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm64/11.0.0/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-arm64.11.0.0.nupkg";
+    hash = "sha512-CUG5oqj8VLHfn9+V92mr6Boi13TrWF+CJlQPwaAF64A6d+gEOoAkq5NMh9J0/+S/0+NOw+dE700Z68nIzCcMAQ==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64";
@@ -224,9 +248,9 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x64/9.0.23/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x64.9.0.23.nupkg";
-    hash = "sha512-uqEClgrhb6NsYvFKTdx2FX8sEorMrJaV0Y8J3LOst4SLrJQNep4BVs8DOSqTc1C6ZcFJSlO6Z/zewbmSwhWCjQ==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x64/11.0.0/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x64.11.0.0.nupkg";
+    hash = "sha512-wwnXOEDRjqNn2WrIdGGBX7Uvn4ZK/dG16dtq2JsZ64WrEkLJ6sJAehCxFQyVW3OuIpD3/OWWaDBypo1rMk1b9A==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86";
@@ -236,15 +260,21 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x86/9.0.23/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x86.9.0.23.nupkg";
-    hash = "sha512-O/nQsdyfNIVPowpIHVKvEQ7QS0qJe4HjHkWVmFaWjOrnJRnJDgDswzb6ngw4DQtlcG9MTOe2fRcvO08TvzwOHQ==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x86/11.0.0/microsoft.netcore.app.runtime.aot.linux-x64.cross.android-x86.11.0.0.nupkg";
+    hash = "sha512-Ej73dY56NaYPnh1EjoyQI9bgWhVd1XbM+iHTzOuw5+14JpREMYN5C4jDXRloV/cYYW93nHrjR5XcSlABNZvXMw==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-arm";
     version = "10.0.15";
     url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-arm/10.0.15/microsoft.netcore.app.runtime.mono.android-arm.10.0.15.nupkg";
     hash = "sha512-a/2WNZf/R6MnVCUU+stOW1gmQYJijXkADVxzpPLicXbIHi4QBZB2B54NupjU16mPQ3RMMqZFrcLGsIYi1f355Q==";
+  }
+  {
+    id = "Microsoft.NETCore.App.Runtime.Mono.android-arm";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-arm/11.0.0/microsoft.netcore.app.runtime.mono.android-arm.11.0.0.nupkg";
+    hash = "sha512-ID6hDLAMSqnAH/a4KugJepZOgL8iBp64Ow2+PcBw/43t+gJsjklh3AdLEVgS7Kac1UzFgpeZJPxOpC9Pgvu7ig==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-arm64";
@@ -254,15 +284,9 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-arm64";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-arm64/9.0.23/microsoft.netcore.app.runtime.mono.android-arm64.9.0.23.nupkg";
-    hash = "sha512-TCBYH2mNSyyP2+791uGT+zdgmU/Etwi5a/B/g0lHhgWAPXmMzEIh9Pv02PUoZFfBZDXsBPlhhzisLMI1JDIAgw==";
-  }
-  {
-    id = "Microsoft.NETCore.App.Runtime.Mono.android-arm";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-arm/9.0.23/microsoft.netcore.app.runtime.mono.android-arm.9.0.23.nupkg";
-    hash = "sha512-wBtLwqBQMaygB09TG8gYGhvsOrSKE/HAM/xEavxSU16HBjNFB7qXxPv2JAebLTg2jEa9uEGE/BfINWUF2o3LuA==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-arm64/11.0.0/microsoft.netcore.app.runtime.mono.android-arm64.11.0.0.nupkg";
+    hash = "sha512-rqBuMVY9qzS+j+NXg6uqX9LMnYEY+6ZMDUJzUhTAwgMPLLorJXl4dZRjiO517uL741FMwKVPVPI+xd7fCv59bg==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-x64";
@@ -272,9 +296,9 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-x64";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-x64/9.0.23/microsoft.netcore.app.runtime.mono.android-x64.9.0.23.nupkg";
-    hash = "sha512-knPQQR07yvszTmmM0QX/LzWw45Kehaolmre7SzXmZYmjITveV3PQcQf9TzUUhybRRTefbS+9LxZtZI4lgUIUFA==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-x64/11.0.0/microsoft.netcore.app.runtime.mono.android-x64.11.0.0.nupkg";
+    hash = "sha512-VAbEgSPLr8pB3Iu4x6JobuuLPi0F8y8FLaS0o0NdGSu4nrodtARYVseFIso66NMp+Nopt1UuzNUMQLDlEfO9ZA==";
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-x86";
@@ -284,9 +308,9 @@
   }
   {
     id = "Microsoft.NETCore.App.Runtime.Mono.android-x86";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-x86/9.0.23/microsoft.netcore.app.runtime.mono.android-x86.9.0.23.nupkg";
-    hash = "sha512-vHBy4P6iv6pcG/JwuwgAvALTpBf2lBKu9/T/UYFY4WpPS5o3+oPWrlgCgzHa+BCFhDqAYfeDNE2vNQZS4zTvjg==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.mono.android-x86/11.0.0/microsoft.netcore.app.runtime.mono.android-x86.11.0.0.nupkg";
+    hash = "sha512-58jmUa6S7HQ8i6x7z8xu4lWoXF1ro3nalF6ZZZ5dArCoUn88vytOk06mNZbgdZpmvph2v/oR5HIGkJqY5ol4hg==";
   }
   {
     id = "Microsoft.NET.Runtime.MonoAOTCompiler.Task";
@@ -296,9 +320,9 @@
   }
   {
     id = "Microsoft.NET.Runtime.MonoAOTCompiler.Task";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.runtime.monoaotcompiler.task/9.0.23/microsoft.net.runtime.monoaotcompiler.task.9.0.23.nupkg";
-    hash = "sha512-N19sS8z437b8B7C34RHwUr8pf/T2FSL5fgM3jZVglh5TzojIdhp+trZOpHKM/L/12+sCDAbX/WggxzL056PQeQ==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.runtime.monoaotcompiler.task/11.0.0/microsoft.net.runtime.monoaotcompiler.task.11.0.0.nupkg";
+    hash = "sha512-WMZJy8P2aoYZEeNfUCzz7FmJUstUfywotxwx8xBKHcQcOy9UXw8sZ5Lq9rAKTxEPIOtmj+Lh2flGiraOPP56xw==";
   }
   {
     id = "Microsoft.NET.Runtime.MonoTargets.Sdk";
@@ -308,17 +332,17 @@
   }
   {
     id = "Microsoft.NET.Runtime.MonoTargets.Sdk";
-    version = "9.0.23";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.runtime.monotargets.sdk/9.0.23/microsoft.net.runtime.monotargets.sdk.9.0.23.nupkg";
-    hash = "sha512-kp0CSAyfCBqnRqnXWo7MXu0H3UDknm0OitIh3PHA/5iN69wXAvsqiVPpjGMsWxUYiLY6DgziCGiEWqEsiQUkuQ==";
+    version = "11.0.0";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.net.runtime.monotargets.sdk/11.0.0/microsoft.net.runtime.monotargets.sdk.11.0.0.nupkg";
+    hash = "sha512-TTZ1YfPzngku9zlTHAyUBWbfOBuWrxmwfNYW51K/8rLp33VIxYcb4DQZ70AtVW7aOEQaY/3IFD0pSG35qUvKnA==";
   }
   ];
   templatePacks = [
   {
     id = "microsoft.android.templates";
-    version = "36.1.118";
-    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.templates/36.1.118/microsoft.android.templates.36.1.118.nupkg";
-    hash = "sha512-PrDmN8VHNXC0W96PFXjhIJFOvb06hwCibgWHI9q3qC8Je19Or9mg4fPafizJOHoyj+12M6+Pe9GD6uhb1VA5dw==";
+    version = "37.2.31";
+    url = "https://api.nuget.org/v3-flatcontainer/microsoft.android.templates/37.2.31/microsoft.android.templates.37.2.31.nupkg";
+    hash = "sha512-mMvd2LlPjwuFgmpD7J8Pc9oHv/ethyTBhosb+54EaqoW5CFZ4BzJ3qLE6SkXMyV7AzD6uE6fgsa8E552H7jaoA==";
   }
   ];
 }

@@ -17,10 +17,13 @@ esac
 current="$(sdk_major)"
 [ -n "$current" ] || die "could not read the SDK line from $PIN_FILE"
 
-target_version="$(sdk_version_for "$target")" || die "nixpkgs does not ship a .NET $target SDK"
-
 snapshot_state
 trap restore_state EXIT
+
+# Refresh first: the target SDK line may not exist in the currently locked
+# nixpkgs revision (for example, moving from .NET 10 to .NET 11).
+update_nixpkgs
+target_version="$(sdk_version_for "$target")" || die "nixpkgs does not ship a .NET $target SDK"
 
 step "Moving the toolchain from .NET $current to .NET $target"
 note "nixpkgs ships .NET $target as $target_version"

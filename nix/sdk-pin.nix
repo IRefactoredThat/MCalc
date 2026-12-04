@@ -1,4 +1,4 @@
 # The .NET SDK line the toolchain is built from.
 {
-  major = "10";
+  major = "11";
 }

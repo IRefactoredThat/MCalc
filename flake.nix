@@ -21,10 +21,10 @@
 
       # Immutable Android SDK from android-nixpkgs.
       sdkPackageAttrs = [
-        "build-tools-36-0-0"
-        "cmdline-tools-19-0"
+        "build-tools-37-0-0"
+        "cmdline-tools-21-0"
         "platform-tools"
-        "platforms-android-36"
+        "platforms-android-37-0"
       ];
 
       androidSdk =
@@ -54,7 +54,7 @@
         parts = lib.splitString ";" req;
       in
         if builtins.head parts == "platforms"
-        then "platforms-${lib.concatStringsSep "-" (builtins.tail parts)}"
+        then "platforms-${lib.replaceStrings ["."] ["-"] (lib.concatStringsSep "-" (builtins.tail parts))}"
         else
           lib.replaceStrings ["."] ["-"]
           (lib.concatStringsSep "-" parts);

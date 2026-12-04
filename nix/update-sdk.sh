@@ -14,9 +14,7 @@ trap restore_state EXIT
 
 before_sdk="$(sdk_version)"
 
-step "Updating the nixpkgs pin"
-nix flake update nixpkgs
-note "nixpkgs updated"
+update_nixpkgs
 
 after_sdk="$(sdk_version)"
 if [ "$before_sdk" = "$after_sdk" ]; then
