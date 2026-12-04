@@ -65,6 +65,8 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+		<MauiAsset Include="..\.github\release-notes\*.md"
+		           LogicalName="ReleaseNotes\%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
