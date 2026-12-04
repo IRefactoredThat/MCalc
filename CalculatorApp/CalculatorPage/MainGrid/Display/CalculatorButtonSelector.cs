@@ -4,15 +4,15 @@ namespace CalculatorApp.CalculatorPage.MainGrid.Display;
 
 public class CalculatorButtonSelector : DataTemplateSelector
 {
-    public required DataTemplate AngleModeButtonTemplate { get; init; }
-    public required DataTemplate BackspaceButtonTemplate { get; init; }
-    public required DataTemplate EqualButtonTemplate { get; init; }
-    public required DataTemplate InverseButtonTemplate { get; init; }
-    public required DataTemplate ClearButtonTemplate { get; init; }
-    public required DataTemplate NumberButtonTemplate { get; init; }
-    public required DataTemplate PrimaryButtonTemplate { get; init; }
-    public required DataTemplate SecondaryButtonTemplate { get; init; }
-    public required DataTemplate TrigButtonTemplate { get; init; }
+    public DataTemplate AngleModeButtonTemplate { get; set; } = null!;
+    public DataTemplate BackspaceButtonTemplate { get; set; } = null!;
+    public DataTemplate EqualButtonTemplate { get; set; } = null!;
+    public DataTemplate InverseButtonTemplate { get; set; } = null!;
+    public DataTemplate ClearButtonTemplate { get; set; } = null!;
+    public DataTemplate NumberButtonTemplate { get; set; } = null!;
+    public DataTemplate PrimaryButtonTemplate { get; set; } = null!;
+    public DataTemplate SecondaryButtonTemplate { get; set; } = null!;
+    public DataTemplate TrigButtonTemplate { get; set; } = null!;
 
     protected override DataTemplate OnSelectTemplate(object item, BindableObject container) =>
         item switch

@@ -74,4 +74,4 @@ exec dotnet run \
   -c "$CONFIG" \
   --device "$DEVICE" \
   -p:UseSharedCompilation=false \
-  -p:RunAOTCompilation=false
+  -p:PublishReadyToRun=false
