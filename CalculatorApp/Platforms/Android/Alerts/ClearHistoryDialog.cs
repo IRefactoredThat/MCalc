@@ -1,3 +1,4 @@
+using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Widget;
 using CalculatorApp.SettingsPage.Appearance;
@@ -64,9 +65,7 @@ public class ClearHistoryDialog(AppearanceSettings appearanceSettings, Typograph
             negative.SetAllCaps(false);
         }
 
-        var titleId = activity.Resources?.GetIdentifier("alertTitle", "id", "android");
-        if (titleId.HasValue && titleId.Value != 0 &&
-            dialog.FindViewById<TextView>(titleId.Value) is { } title)
+        if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } title)
         {
             title.SetTextColor(onSurface.ToPlatform());
         }

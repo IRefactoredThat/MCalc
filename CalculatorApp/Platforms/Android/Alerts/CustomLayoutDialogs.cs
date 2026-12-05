@@ -1,3 +1,4 @@
+using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
@@ -66,8 +67,7 @@ public static class CustomLayoutDialogs
         dialog.Show();
         DialogFontApplier.Apply(dialog, fontManager, typographySettings);
 
-        var titleId = activity.Resources?.GetIdentifier("alertTitle", "id", "android") ?? 0;
-        if (titleId != 0 && dialog.FindViewById<TextView>(titleId) is { } title)
+        if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } title)
         {
             title.SetTextColor(onSurface.ToPlatform());
         }

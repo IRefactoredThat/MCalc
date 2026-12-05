@@ -1,3 +1,4 @@
+using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Text;
 using Android.Util;
@@ -165,8 +166,7 @@ public class ColorWheelDialog(AppearanceSettings appearanceSettings,
             negative.SetAllCaps(false);
         }
 
-        var titleId = activity.Resources?.GetIdentifier("alertTitle", "id", "android") ?? 0;
-        if (titleId != 0 && dialog.FindViewById(titleId) is TextView titleView)
+        if (dialog.FindViewById(ResourceConstant.Id.alertTitle) is TextView titleView)
         {
             titleView.SetTextColor(onSurface.ToPlatform());
         }
