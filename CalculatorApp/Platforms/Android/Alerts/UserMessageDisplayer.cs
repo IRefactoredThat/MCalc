@@ -64,28 +64,6 @@ public static class UserMessageDisplayer
             actionView.SetTypeface(platformFont, TypefaceStyle.Normal);
         }
 
-        SetLayoutParametersForView(_platformSnackbar.View);
-
         _platformSnackbar.Show();
-    }
-
-    private static void SetLayoutParametersForView(View snackbarView)
-    {
-        if (Application.Current?.Windows[0].Page is not { } mainPage
-            || mainPage.Navigation.ModalStack.Count == 0
-            || snackbarView.Context?.Resources is null)
-        {
-            return;
-        }
-
-        var resourceId = snackbarView.Context.Resources.GetIdentifier(
-            "navigation_bar_height", "dimen", "android");
-        var navBarHeight = snackbarView.Context.Resources.GetDimensionPixelSize(resourceId);
-        if (snackbarView.LayoutParameters is FrameLayout.LayoutParams layoutParameters)
-        {
-            layoutParameters.SetMargins(layoutParameters.LeftMargin, layoutParameters.TopMargin,
-                layoutParameters.RightMargin, layoutParameters.BottomMargin + navBarHeight);
-            snackbarView.LayoutParameters = layoutParameters;
-        }
     }
 }
