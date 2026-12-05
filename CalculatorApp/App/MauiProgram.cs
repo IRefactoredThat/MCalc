@@ -19,7 +19,6 @@ public static class MauiProgram
             .AddViewModels()
             .AddPages();
 
-        return builder.Build()
-            .RegisterMappers();
+        return builder.Build();
     }
 }
