@@ -18,7 +18,8 @@ public static class MauiAppBuilderExtensions
                 .AddHandler<StepSlider, StepSliderHandler>()
                 .AddHandler<BottomSheet, BottomSheetHandler>()
                 .AddHandler<ContentButton, ContentButtonHandler>()
-                .AddHandler<AppShell, AppShellHandler>();
+                .AddHandler<AppShell, AppShellHandler>()
+                .AddHandler<ShellSection, AppShellSectionHandler>();
         });
 
     public static MauiAppBuilder RegisterFonts(this MauiAppBuilder builder) =>
