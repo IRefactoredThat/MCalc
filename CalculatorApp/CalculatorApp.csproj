@@ -12,9 +12,9 @@
 		<Nullable>enable</Nullable>
 
 		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+        <MauiAndroidSystemBarsUseMauiChrome>true</MauiAndroidSystemBarsUseMauiChrome>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 		<WarningsNotAsErrors>XC0045;</WarningsNotAsErrors>
-		<!-- Relying on Google.Android.Material theming so suppress the Obsolete warnings-->
 		<NoWarn>$(NoWarn);XAOBS001</NoWarn>
 
 		<!-- Display name -->
