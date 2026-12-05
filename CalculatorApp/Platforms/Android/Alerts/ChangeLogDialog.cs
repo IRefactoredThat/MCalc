@@ -51,6 +51,7 @@ public sealed class ChangeLogDialog(
                 new ReleaseNoteAdapter(activity,
                     [.. releases.Select(release => $"MCalc {release.Version}")],
                     typographySettings,
+                    appearanceSettings,
                     fontManager),
                 (o, args) => _ = ShowReleaseAsync(activity, releases[args.Which]));
             builder.SetNegativeButton("Close", (_, _) => { });
