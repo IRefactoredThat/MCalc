@@ -3,7 +3,6 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     xmlns:history="clr-namespace:CalculatorApp.CalculatorPage.History"
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:converters="clr-namespace:CalculatorApp.CalculatorPage.History.Converters"
@@ -42,15 +41,9 @@
                         Path=PageViewModel.HistoryViewModel.DeleteCommand,
                         x:DataType='history:HistoryView'}"
                         CommandParameter="{Binding .}">
-                        <Image Style="{StaticResource SettingsIconImage}">
-                            <Image.Source>
-                                <FontImageSource
-                                    Size="{DynamicResource IconSize}"
-                                    Color="{DynamicResource OnSurface}"
-                                    Glyph="{x:Static fonts:MaterialSymbols.Delete}"
-                                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-                            </Image.Source>
-                        </Image>
+                        <Label
+                            Text="{x:Static fonts:MaterialSymbols.Delete}"
+                            Style="{StaticResource SettingsIcon}"/>
                     </contentButton:ContentButton>
                     <ScrollView
                         Grid.Row="0"
@@ -94,15 +87,7 @@
         VerticalOptions="Center"
         Grid.Row="1"
         Grid.RowSpan="2">
-        <Image Style="{StaticResource IconImage}">
-            <Image.Source>
-                <FontImageSource
-                    Size="{DynamicResource IconSize}"
-                    Color="{DynamicResource OnSurface}"
-                    Glyph="{x:Static fonts:MaterialSymbols.History}"
-                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-            </Image.Source>
-        </Image>
+        <Label Text="{x:Static fonts:MaterialSymbols.History}" Style="{StaticResource Icon}"/>
         <Label Text="No history" Style="{StaticResource NoHistory}"/>
     </VerticalStackLayout>
 </Grid>

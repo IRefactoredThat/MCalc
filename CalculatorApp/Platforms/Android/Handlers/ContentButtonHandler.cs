@@ -101,7 +101,7 @@ public class ContentButtonHandler() :
         handler.PlatformView.LongClickable = view.LongCommand is not null;
     }
 
-    public static void MapContent(
+    private static void MapContent(
         ContentButtonHandler handler,
         ContentButton view)
     {

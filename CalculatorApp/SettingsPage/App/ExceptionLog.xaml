@@ -4,7 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:app="clr-namespace:CalculatorApp.SettingsPage.App"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     x:Class="CalculatorApp.SettingsPage.App.ExceptionLog"
     x:Name="Root"
@@ -14,19 +13,12 @@
     <Grid ColumnDefinitions="Auto, *, Auto"
           RowDefinitions="Auto, Auto"
           Padding="0, 10, 0, 10">
-        <Image
+        <Label
             Grid.Row="0"
             Grid.RowSpan="2"
             Grid.Column="0"
-            Style="{StaticResource SettingsIconImage}">
-            <Image.Source>
-                <FontImageSource
-                    Size="{DynamicResource IconSize}"
-                    Color="{DynamicResource OnSurface}"
-                    Glyph="{x:Static fonts:MaterialSymbols.Bug}"
-                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-            </Image.Source>
-        </Image>
+            Style="{StaticResource SettingsIcon}"
+            Text="{x:Static fonts:MaterialSymbols.Bug}"/>
         <Label
             Grid.Row="0"
             Grid.Column="1"
@@ -37,19 +29,12 @@
             Grid.Column="1"
             Style="{StaticResource SettingDescription}"
             Text="Click to view logs"/>
-        <Image
-            Margin="12, 0, 22, 0"
+        <Label
+            Margin="0, 0, 10, 0"
             Grid.Row="0"
             Grid.RowSpan="2"
             Grid.Column="2"
-            Style="{StaticResource SettingsIconImage}">
-            <Image.Source>
-                <FontImageSource
-                    Size="{DynamicResource IconSize}"
-                    Color="{DynamicResource OnSurface}"
-                    Glyph="{x:Static fonts:MaterialSymbols.GoToPage}"
-                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-            </Image.Source>
-        </Image>
+            Style="{StaticResource SettingsIcon}"
+            Text="{x:Static fonts:MaterialSymbols.GoToPage}"/>
     </Grid>
 </contentButton:ContentButton>

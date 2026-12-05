@@ -65,16 +65,6 @@
     <Style x:Key="ToolbarIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
         <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
     </Style>
-    <Style x:Key="IconImage" TargetType="Image">
-        <Setter Property="HeightRequest" Value="{DynamicResource IconSize}"/>
-        <Setter Property="WidthRequest" Value="{DynamicResource IconSize}"/>
-        <Setter Property="Aspect" Value="Center"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="HorizontalOptions" Value="Center"/>
-    </Style>
-    <Style x:Key="SettingsIconImage" TargetType="Image" BasedOn="{StaticResource IconImage}">
-        <Setter Property="Margin" Value="12, 0"/>
-    </Style>
     <Style x:Key="NumberPreviewItem" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource NumberPreviewSize}"/>
         <Setter Property="Padding" Value="10"/>
@@ -363,15 +353,10 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
         <Setter Property="WidthRequest" Value="52"/>
         <Setter Property="Padding" Value="0"/>
-        <Setter Property="ImageSource">
-            <Setter.Value>
-                <FontImageSource
-                    Glyph="{x:Static fonts:MaterialSymbols.Visibility}"
-                    FontFamily="{x:Static typography:TypographySettings.Icons}"
-                    Color="{DynamicResource OnSurfaceVariant}"
-                    Size="22"/>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Text" Value="{x:Static fonts:MaterialSymbols.Visibility}"/>
+        <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
     </Style>
     <Style x:Key="CustomLayoutRemoveButton" TargetType="Button">
         <Setter Property="Padding" Value="0"/>

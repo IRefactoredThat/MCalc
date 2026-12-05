@@ -8,7 +8,6 @@
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.SharedElements.BottomSheet"
-    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     x:Class="CalculatorApp.CalculatorPage.Page.CalculatorGridPage"
     x:DataType="page:CalculatorPageViewModel">
     <Shell.TitleView>
@@ -17,29 +16,17 @@
                 Style="{StaticResource ToolbarButton}"
                 Clicked="OnClearHistoryClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Image Style="{StaticResource IconImage}">
-                    <Image.Source>
-                        <FontImageSource
-                            Size="{DynamicResource IconSize}"
-                            Color="{DynamicResource OnSurfaceVariant}"
-                            Glyph="{x:Static fonts:MaterialSymbols.Trashcan}"
-                            FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-                    </Image.Source>
-                </Image>
+                <Label
+                    Text="{x:Static fonts:MaterialSymbols.Trashcan}"
+                    Style="{StaticResource ToolbarIcon}"/>
             </contentButton:ContentButton>
             <contentButton:ContentButton
                 Style="{StaticResource ToolbarButton}"
                 Clicked="OnHistoryButtonClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Image Style="{StaticResource IconImage}">
-                    <Image.Source>
-                        <FontImageSource
-                            Size="{DynamicResource IconSize}"
-                            Color="{DynamicResource OnSurfaceVariant}"
-                            Glyph="{x:Static fonts:MaterialSymbols.History}"
-                            FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-                    </Image.Source>
-                </Image>
+                <Label
+                    Text="{x:Static fonts:MaterialSymbols.History}"
+                    Style="{StaticResource ToolbarIcon}"/>
             </contentButton:ContentButton>
         </HorizontalStackLayout>
     </Shell.TitleView>

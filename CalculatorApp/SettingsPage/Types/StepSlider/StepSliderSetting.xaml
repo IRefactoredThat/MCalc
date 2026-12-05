@@ -5,7 +5,6 @@
     xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
     xmlns:stepSlider1="clr-namespace:CalculatorApp.SharedElements.StepSlider"
-    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     x:Class="CalculatorApp.SettingsPage.Types.StepSlider.StepSliderSetting"
     x:Name="Root"
     x:DataType="stepSlider:StepSliderSetting">
@@ -13,19 +12,12 @@
         ColumnDefinitions="Auto, *, Auto"
         RowDefinitions="Auto, Auto, Auto"
         Padding="0, 10, 0, 10">
-        <Image
+        <Label
             Grid.Row="0"
             Grid.RowSpan="2"
             Grid.Column="0"
-            Style="{StaticResource SettingsIconImage}">
-            <Image.Source>
-                <FontImageSource
-                    Size="{DynamicResource IconSize}"
-                    Color="{DynamicResource OnSurface}"
-                    Glyph="{Binding Source={x:Reference Root}, Path=Icon}"
-                    FontFamily="{x:Static typography:TypographySettings.Icons}"/>
-            </Image.Source>
-        </Image>
+            Style="{StaticResource SettingsIcon}"
+            Text="{Binding Source={x:Reference Root}, Path=Icon}"/>
         <Label
             Grid.Row="0"
             Grid.Column="1"
