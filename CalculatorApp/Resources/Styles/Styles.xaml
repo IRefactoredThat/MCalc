@@ -258,6 +258,14 @@
     <Style TargetType="output:CalculatorOutputField">
         <Setter Property="Margin" Value="10, 0, 10, 0"/>
     </Style>
+    <Style x:Key="OutputOverlay" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalOptions" Value="End"/>
+        <Setter Property="Margin" Value="10, 0, 10, 0"/>
+    </Style>
     <Style TargetType="page:InputOutput">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>

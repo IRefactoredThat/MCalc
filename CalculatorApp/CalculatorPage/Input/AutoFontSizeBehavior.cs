@@ -13,10 +13,24 @@ public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entr
         base.OnAttachedTo(bindable);
 
         _entry = bindable;
-        _entry.Loaded += OnLoaded;
+
+        if (_entry.IsLoaded)
+        {
+            AttachHandlers();
+        }
+        else
+        {
+            _entry.Loaded += OnLoaded;
+        }
     }
 
     private void OnLoaded(object? sender, EventArgs e)
+    {
+        _entry.Loaded -= OnLoaded;
+        AttachHandlers();
+    }
+
+    private void AttachHandlers()
     {
         _container = _entry.Parent as VisualElement;
 
@@ -29,13 +43,13 @@ public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entr
         }
 
         UpdateFontSize();
-        _entry.Loaded -= OnLoaded;
     }
 
     protected override void OnDetachingFrom(Entry bindable)
     {
-        _entry.TextChanged -= OnTextChanged;
-        _entry.SizeChanged -= OnSizeChanged;
+        bindable.Loaded -= OnLoaded;
+        bindable.TextChanged -= OnTextChanged;
+        bindable.SizeChanged -= OnSizeChanged;
 
         if (_container is not null)
         {

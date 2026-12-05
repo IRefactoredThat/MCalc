@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using CalculatorApp.CalculatorPage.Input;
 using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.SettingsPage.Animations;
@@ -13,49 +14,41 @@ public interface IInputOutput
 
 public partial class InputOutput : IInputOutput
 {
-    private Func<double> _getBestFontScale = null!;
-    private Rect _start, _end;
+    private TypographySettings _typographySettings = null!;
+    private TextExtensions _textExtensions = null!;
 
     public InputOutput()
     {
         InitializeComponent();
         Loaded += OnLoaded;
-        SizeChanged += OnSizeChanged;
     }
 
     private void OnLoaded(object? sender, EventArgs e)
     {
         InputField.InputEntry.Focus();
-        UpdateTransitionBounds();
-        Loaded -= OnLoaded;
-    }
-
-    private void OnSizeChanged(object? sender, EventArgs e) => UpdateTransitionBounds();
-
-    private void UpdateTransitionBounds()
-    {
-        if (Width <= 0 || Height <= 0)
-        {
-            return;
-        }
-
-        _start = GetRelativeBounds(OutputField);
-        _end = GetRelativeBounds(InputField);
     }
 
     public void Initialize(TypographySettings typographySettings, TextExtensions textExtensions)
     {
-        if (typographySettings.DynamicTextScaling)
+        _typographySettings = typographySettings;
+        _textExtensions = textExtensions;
+        ApplyDynamicTextScaling();
+    }
+
+    private void ApplyDynamicTextScaling()
+    {
+        var behaviors = InputField.InputEntry.Behaviors;
+
+        if (_typographySettings.DynamicTextScaling)
         {
-            InputField.InputEntry.Behaviors.Add(new AutoFontSizeBehavior(textExtensions));
-            _getBestFontScale = () => textExtensions.BestFontSize(Overlay.Text, Overlay.FontFamily,
-                InputField.Width * TypographySettings.InputWidthFactor) / Overlay.FontSize;
-        }
-        else
-        {
-            _getBestFontScale = () => InputField.InputEntry.FontSize / Overlay.FontSize;
+            behaviors.Add(new AutoFontSizeBehavior(_textExtensions));
         }
     }
+
+    private double GetBestFontScale() => _typographySettings.DynamicTextScaling
+        ? _textExtensions.BestFontSize(Overlay.Text, Overlay.FontFamily,
+            InputField.Width * TypographySettings.InputWidthFactor) / Overlay.FontSize
+        : InputField.InputEntry.FontSize / Overlay.FontSize;
 
     private Rect GetRelativeBounds(VisualElement element)
     {
@@ -79,50 +72,38 @@ public partial class InputOutput : IInputOutput
         if (animationSettings.OutputToInputAnimation == OutputToInputAnimation.None)
         {
             OutputField.OutputLabel.Text = string.Empty;
+            return;
         }
-        else if (animationSettings.OutputToInputAnimation is OutputToInputAnimation.Morph)
+
+        if (animationSettings.OutputToInputAnimation is not
+            (OutputToInputAnimation.Morph or OutputToInputAnimation.Push))
         {
-            // Copy text
-            Overlay.Text = OutputField.OutputLabel.Text;
-            Overlay.FontSize = OutputField.OutputLabel.FontSize;
-            OutputField.OutputLabel.Text = string.Empty;
-
-            // Reset state
-            Overlay.Scale = 1;
-            Overlay.TextColor = OutputField.OutputLabel.TextColor;
-            Overlay.IsVisible = true;
-            Overlay.TranslationY = _start.Bottom - _end.Bottom;
-            Overlay.TranslationX = _start.Right - _end.Right;
-            InputField.InputEntry.Unfocus();
-
-            // Animate
-            await Task.WhenAll(
-                Overlay.TranslateToAsync(0, 0, length: 350, easing: Easing.SinOut),
-                Overlay.ScaleToAsync(_getBestFontScale(), length: 350, easing: Easing.SinOut),
-                Overlay.TextColorTo(InputField.InputEntry.TextColor, length: 350, easing: Easing.Linear),
-                InputField.FadeToAsync(0, length: 300, easing: Easing.Linear));
+            return;
         }
-        else if (animationSettings.OutputToInputAnimation is OutputToInputAnimation.Push)
-        {
-            Overlay.Text = OutputField.OutputLabel.Text;
-            Overlay.FontSize = OutputField.OutputLabel.FontSize;
-            OutputField.OutputLabel.Text = string.Empty;
 
-            // Reset state
-            Overlay.Scale = 1;
-            Overlay.TextColor = OutputField.OutputLabel.TextColor;
-            Overlay.IsVisible = true;
-            Overlay.TranslationY = _start.Bottom - _end.Bottom;
-            Overlay.TranslationX = _start.Right - _end.Right;
-            InputField.InputEntry.Unfocus();
+        var startBounds = GetRelativeBounds(OutputField);
+        var endBounds = GetRelativeBounds(InputField);
 
-            // Animate
-            await Task.WhenAll(
-                Overlay.TranslateToAsync(0, 0, length: 350, easing: Easing.SinOut),
-                Overlay.ScaleToAsync(_getBestFontScale(), length: 350, easing: Easing.SinOut),
-                Overlay.TextColorTo(InputField.InputEntry.TextColor, length: 350, easing: Easing.Linear),
-                InputField.TranslateToAsync(0, -InputField.Height, length: 300, easing: Easing.Linear));
-        }
+        Overlay.Text = OutputField.OutputLabel.Text;
+        Overlay.FontSize = OutputField.OutputLabel.FontSize;
+        OutputField.OutputLabel.Text = string.Empty;
+
+        Overlay.Scale = 1;
+        Overlay.TextColor = OutputField.OutputLabel.TextColor;
+        Overlay.TranslationY = startBounds.Bottom - endBounds.Bottom;
+        Overlay.TranslationX = startBounds.Right - endBounds.Right;
+        Overlay.Opacity = 1;
+        InputField.InputEntry.Unfocus();
+
+        var inputAnimation = animationSettings.OutputToInputAnimation is OutputToInputAnimation.Morph
+            ? InputField.FadeToAsync(0, length: 300, easing: Easing.Linear)
+            : InputField.TranslateToAsync(0, -InputField.Height, length: 300, easing: Easing.Linear);
+
+        await Task.WhenAll(
+            Overlay.TranslateToAsync(0, 0, length: 350, easing: Easing.SinOut),
+            Overlay.ScaleToAsync(GetBestFontScale(), length: 350, easing: Easing.SinOut),
+            Overlay.TextColorTo(InputField.InputEntry.TextColor, length: 350, easing: Easing.Linear),
+            inputAnimation);
     }
 
     public Task AnimateResultPostTransition(AnimationSettings animationSettings)
@@ -130,16 +111,25 @@ public partial class InputOutput : IInputOutput
         if (animationSettings.OutputToInputAnimation is OutputToInputAnimation.Morph)
         {
             InputField.Opacity = 1;
-            Overlay.IsVisible = false;
-            InputField.InputEntry.Focus();
         }
         else if (animationSettings.OutputToInputAnimation is OutputToInputAnimation.Push)
         {
             InputField.TranslationY = 0;
             InputField.InputEntry.Text = ((CalculatorInputViewModel)InputField.BindingContext).Text;
-            Overlay.IsVisible = false;
-            InputField.InputEntry.Focus();
         }
+
+        ResetOverlay();
+        InputField.InputEntry.Focus();
+
         return Task.CompletedTask;
+    }
+
+    private void ResetOverlay()
+    {
+        Overlay.Opacity = 0;
+        Overlay.Scale = 1;
+        Overlay.TranslationX = 0;
+        Overlay.TranslationY = 0;
+        Overlay.Text = string.Empty;
     }
 }

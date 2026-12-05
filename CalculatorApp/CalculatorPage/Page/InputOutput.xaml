@@ -21,14 +21,10 @@
         <Label
             Grid.Row="0"
             x:Name="Overlay"
-            IsVisible="False"
-            VerticalOptions="End"
-            LineBreakMode="NoWrap"
+            Style="{StaticResource OutputOverlay}"
+            Opacity="0"
             AnchorX="1"
             AnchorY="1"
-            InputTransparent="True"
-            HorizontalTextAlignment="End"
-            Margin="10, 0, 10, 0"
-            BindingContext="{Binding InputViewModel}"/>
+            InputTransparent="True"/>
     </Grid>
 </contentButton:ContentButton>
