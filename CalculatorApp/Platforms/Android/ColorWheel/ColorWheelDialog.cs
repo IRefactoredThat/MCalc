@@ -77,7 +77,7 @@ public class ColorWheelDialog(AppearanceSettings appearanceSettings,
         hashPrefix.SetTextColor(primary.ToPlatform());
         hexRow.AddView(hashPrefix);
 
-        var initialHex = initialColor.ToHex();
+        var initialHex = initialColor.ToHex()[1..];
         var input = new CursorAwareEditText(activity)
         {
             Text = initialHex,
@@ -98,7 +98,7 @@ public class ColorWheelDialog(AppearanceSettings appearanceSettings,
         var syncingHex = false;
         hueView.ColorChanged += color =>
         {
-            var hex = color.ToHex();
+            var hex = color.ToHex()[1..];
             if (input.Text == hex || input.EditableText is null)
             {
                 return;
@@ -114,11 +114,18 @@ public class ColorWheelDialog(AppearanceSettings appearanceSettings,
                 return;
             }
 
-            var hex = args.Text?.ToString();
-            if (hex is null || hex.Length != 6 || !hex.All(char.IsAsciiHexDigit))
+            if (args.Text is null)
             {
                 return;
             }
+
+            var hex = args.Text?.ToString()?.ToUpperInvariant() ?? string.Empty;
+
+            if (hex.Length != 6 || !hex.All(char.IsAsciiHexDigit))
+            {
+                return;
+            }
+
             hueView.SetColor(Color.FromArgb($"#{hex}"));
         };
 
