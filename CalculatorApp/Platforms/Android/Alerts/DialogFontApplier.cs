@@ -1,3 +1,4 @@
+using _Microsoft.Android.Resource.Designer;
 using Android.App;
 using Android.Util;
 using Android.Views;
@@ -31,7 +32,7 @@ public static class DialogFontApplier
     {
         if (view is TextView textView)
         {
-            var isTitle = IsDialogTitle(textView);
+            var isTitle = textView.Id == ResourceConstant.Id.alertTitle;
             var fontFamily = typographySettings.AppFont;
             var fontSize = isTitle ? typographySettings.DialogTitleScale * TypographySettings.DialogTitleSize
                 : typographySettings.DialogTextScale * TypographySettings.DialogTextSize;
@@ -56,8 +57,4 @@ public static class DialogFontApplier
             }
         }
     }
-
-    private static bool IsDialogTitle(View view) =>
-        view.Id != View.NoId && view.Resources?
-            .GetResourceEntryName(view.Id) == "alertTitle";
 }
