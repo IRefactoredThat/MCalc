@@ -12,7 +12,6 @@
 		<Nullable>enable</Nullable>
 
 		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
-        <MauiAndroidSystemBarsUseMauiChrome>true</MauiAndroidSystemBarsUseMauiChrome>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 		<WarningsNotAsErrors>XC0045;</WarningsNotAsErrors>
 		<NoWarn>$(NoWarn);XAOBS001</NoWarn>
