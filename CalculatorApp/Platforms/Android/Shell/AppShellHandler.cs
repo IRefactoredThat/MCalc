@@ -3,8 +3,6 @@ using Microsoft.Maui.Controls.Handlers;
 using Microsoft.Maui.Controls.Platform.Compatibility;
 using Microsoft.Maui.Platform;
 using AToolbar = AndroidX.AppCompat.Widget.Toolbar;
-using Activity = Android.App.Activity;
-using Drawables = Android.Graphics.Drawables;
 
 namespace CalculatorApp.Platforms.Android.Shell;
 
