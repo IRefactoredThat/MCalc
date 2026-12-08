@@ -124,7 +124,6 @@ public class CalculatorInputHandler() : EntryHandler(InputMapper)
         base.ConnectHandler(platformView);
         platformView.SetPadding(0, 0, 0, 0);
         platformView.SetCursorVisible(true);
-        platformView.ShowSoftInputOnFocus = false;
         platformView.Background = null;
         platformView.LayoutChange += OnLayoutChange;
     }
