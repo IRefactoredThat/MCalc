@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using CalculatorApp.CalculatorPage.Input;
 using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.SettingsPage.Animations;

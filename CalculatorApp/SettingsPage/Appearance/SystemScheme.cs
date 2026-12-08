@@ -1,4 +1,3 @@
-using _Microsoft.Android.Resource.Designer;
 using Google.Android.Material.Color;
 using Google.Android.Material.Color.Utilities;
 
