@@ -17,9 +17,7 @@ public static class MaterialSymbols
     public const string SaveOptions = "\ue161";
     public const string Notifications = "\uefc1";
     public const string Dialogs = "\ue99f";
-    public const string Help = "\ue887";
     public const string Visibility = "\ue8f4";
-    public const string VisibilityOff = "\ue8f5";
     public const string GoToPage = "\ue5c8";
     public const string SystemFont = "\ueb94";
     public const string CustomFont = "\uf4f1";
@@ -53,7 +51,6 @@ public static class MaterialSymbols
     public const string DynamicColors = "\ue1bc";
     public const string Chroma = "\ue91c";
     public const string ColorStyle = "\ue23a";
-    public const string ManualSource = "\ue997";
     public const string CustomColors = "\ue3ae";
     public const string SeedSource = "\ue3b8";
     public const string ManualColor = "\ue9b4";
@@ -65,15 +62,10 @@ public static class MaterialSymbols
     public const string ResultAnimation = "\uf736";
     public const string Grid = "\uf79d";
     public const string CustomGrid = "\uf016";
-    public const string CarouselLayout = "\ue8eb";
-    public const string GridLayout = "\ue9b0";
-    public const string Expand = "\ue946";
-    public const string Collapse = "\ue944";
     public const string Spacing = "\ue5c3";
     public const string Shape = "\uf8d3";
     public const string App = "\ue7ba";
     public const string Bug = "\ue868";
-    public const string Error = "\ue000";
     public const string Code = "\ue86f";
     public const string Author = "\uf368";
 }
