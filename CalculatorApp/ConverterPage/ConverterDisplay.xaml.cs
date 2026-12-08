@@ -129,15 +129,12 @@ public partial class ConverterDisplay
         VisualStateManager.GoToState(row, state);
         VisualStateManager.GoToState(baseLabel, state);
 
-        // Replacing a TwoWay binding (handler specificity) with a OneWay binding
-        // (binding specificity) leaves the old binding live in MAUI, which makes every
-        // entry that was ever active keep mirroring InputText. Remove it explicitly.
+        // Replacing a TwoWay binding with a OneWay binding leaves the old binding, which makes every
+        // entry mirror InputText. Remove it explicitly.
         valueInput.RemoveBinding(Entry.TextProperty);
 
         if (isSelected)
         {
-            // The active entry edits the live input. Binding Text before CursorPosition
-            // keeps the caret from jumping to the end after a value update.
             valueInput.SetBinding(Entry.TextProperty,
                 new Binding(nameof(ConverterPageViewModel.InputText),
                     BindingMode.TwoWay));
