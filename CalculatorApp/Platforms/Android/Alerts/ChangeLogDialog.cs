@@ -189,11 +189,12 @@ public sealed class ChangeLogDialog(
         }
 
         dialog.Show();
-        if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } title)
+        if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } titleView)
         {
-            title.SetPadding(0, title.PaddingTop, 0, title.PaddingBottom);
-            title.LayoutParameters?.Width = ViewGroup.LayoutParams.MatchParent;
-            title.TextAlignment = TextAlignment.Center;
+            titleView.SetPadding(0, titleView.PaddingTop, 0, titleView.PaddingBottom);
+            titleView.LayoutParameters?.Width = ViewGroup.LayoutParams.MatchParent;
+            titleView.TextAlignment = TextAlignment.Center;
+            titleView.SetTextColor(onSurface.ToPlatform());
         }
 
         DialogFontApplier.Apply(dialog, fontManager, typographySettings);
