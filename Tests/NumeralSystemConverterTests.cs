@@ -1,0 +1,167 @@
+using System.Numerics;
+using Essentials.Numerics;
+
+namespace Tests;
+
+[TestFixture]
+public class NumeralSystemConverterTests
+{
+    [Test]
+    public void FormatZeroReturnsZeroForEverySystem()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(NumeralSystemConverter.Format(
+                BigInteger.Zero, NumeralSystem.Binary), Is.EqualTo("0"));
+            Assert.That(NumeralSystemConverter.Format(
+                BigInteger.Zero, NumeralSystem.Octal), Is.EqualTo("0"));
+            Assert.That(NumeralSystemConverter.Format(
+                BigInteger.Zero, NumeralSystem.Decimal), Is.EqualTo("0"));
+            Assert.That(NumeralSystemConverter.Format(
+                BigInteger.Zero, NumeralSystem.Hexadecimal), Is.EqualTo("0"));
+        });
+    }
+
+    [TestCase(255, NumeralSystem.Binary, "11111111")]
+    [TestCase(255, NumeralSystem.Octal, "377")]
+    [TestCase(255, NumeralSystem.Decimal, "255")]
+    [TestCase(255, NumeralSystem.Hexadecimal, "FF")]
+    [TestCase(-255, NumeralSystem.Decimal, "-255")]
+    public void FormatReturnsExpectedDigits(int value,
+        NumeralSystem numberBase, string expected)
+    {
+        Assert.That(NumeralSystemConverter.Format(new BigInteger(value), numberBase),
+            Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void FormatUsesTwosComplementForNegativeNonDecimalValues()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Binary),
+                Is.EqualTo("1111"));
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Octal),
+                Is.EqualTo("7"));
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Hexadecimal),
+                Is.EqualTo("F"));
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Binary),
+                Is.EqualTo("111100000001"));
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Octal),
+                Is.EqualTo("401"));
+            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Hexadecimal),
+                Is.EqualTo("F01"));
+        });
+    }
+
+    [Test]
+    public void FormatSupportsValuesLargerThanNativeIntegers()
+    {
+        var value = BigInteger.Pow(2, 100);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(NumeralSystemConverter.Format(
+                value, NumeralSystem.Hexadecimal),
+                Is.EqualTo("10000000000000000000000000"));
+            Assert.That(NumeralSystemConverter.Format(
+                value, NumeralSystem.Binary),
+                Is.EqualTo("1" + new string('0', 100)));
+        });
+    }
+
+    [TestCase(NumeralSystem.Binary, 2)]
+    [TestCase(NumeralSystem.Octal, 8)]
+    [TestCase(NumeralSystem.Decimal, 10)]
+    [TestCase(NumeralSystem.Hexadecimal, 16)]
+    public void GetRadixReturnsTheBaseOfTheSystem(
+        NumeralSystem numberBase, int expected)
+    {
+        Assert.That(NumeralSystemConverter.GetRadix(numberBase), Is.EqualTo(expected));
+    }
+
+    [TestCase('0', NumeralSystem.Binary, true, 0)]
+    [TestCase('1', NumeralSystem.Binary, true, 1)]
+    [TestCase('2', NumeralSystem.Binary, false, -1)]
+    [TestCase('7', NumeralSystem.Octal, true, 7)]
+    [TestCase('8', NumeralSystem.Octal, false, -1)]
+    [TestCase('9', NumeralSystem.Decimal, true, 9)]
+    [TestCase('A', NumeralSystem.Decimal, false, -1)]
+    [TestCase('A', NumeralSystem.Hexadecimal, true, 10)]
+    [TestCase('f', NumeralSystem.Hexadecimal, true, 15)]
+    [TestCase('G', NumeralSystem.Hexadecimal, false, -1)]
+    public void TryGetDigitReadsOnlyDigitsSupportedByTheSystem(
+        char character, NumeralSystem numberBase,
+        bool expectedResult, int expectedDigit)
+    {
+        var result = NumeralSystemConverter.TryGetDigit(
+            character, numberBase, out var digit);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result, Is.EqualTo(expectedResult));
+            Assert.That(digit, Is.EqualTo(expectedDigit));
+        });
+    }
+
+    [Test]
+    public void FormatInputConvertsFractionalValuesBetweenBases()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(NumeralSystemConverter.FormatInput(
+                "10.5", NumeralSystem.Decimal, NumeralSystem.Binary),
+                Is.EqualTo("1010.1"));
+            Assert.That(NumeralSystemConverter.FormatInput(
+                "A.8", NumeralSystem.Hexadecimal, NumeralSystem.Decimal),
+                Is.EqualTo("10.5"));
+            Assert.That(NumeralSystemConverter.FormatInput(
+                "-10.5", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                Is.EqualTo("-A.8"));
+            Assert.That(NumeralSystemConverter.FormatInput(
+                "-0.5", NumeralSystem.Decimal, NumeralSystem.Binary),
+                Is.EqualTo("-0.1"));
+            Assert.That(NumeralSystemConverter.FormatInput(
+                "-0.5", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                Is.EqualTo("-0.8"));
+        });
+    }
+
+    [Test]
+    public void FormatInputSignedKeepsSignForNegativeIntegers()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(NumeralSystemConverter.FormatInputSigned(
+                "-255", NumeralSystem.Decimal, NumeralSystem.Binary),
+                Is.EqualTo("-11111111"));
+            Assert.That(NumeralSystemConverter.FormatInputSigned(
+                "-255", NumeralSystem.Decimal, NumeralSystem.Octal),
+                Is.EqualTo("-377"));
+            Assert.That(NumeralSystemConverter.FormatInputSigned(
+                "-255", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                Is.EqualTo("-FF"));
+            Assert.That(NumeralSystemConverter.FormatInputSigned(
+                "-255", NumeralSystem.Decimal, NumeralSystem.Decimal),
+                Is.EqualTo("-255"));
+        });
+    }
+
+    [Test]
+    public void FormatInputSignedRoundTripsNegativeIntegersAcrossBases()
+    {
+        var hexadecimal = NumeralSystemConverter.FormatInputSigned(
+            "-255", NumeralSystem.Decimal, NumeralSystem.Hexadecimal);
+        var binary = NumeralSystemConverter.FormatInputSigned(
+            hexadecimal, NumeralSystem.Hexadecimal, NumeralSystem.Binary);
+        var restored = NumeralSystemConverter.FormatInputSigned(
+            binary, NumeralSystem.Binary, NumeralSystem.Decimal);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(hexadecimal, Is.EqualTo("-FF"));
+            Assert.That(binary, Is.EqualTo("-11111111"));
+            Assert.That(restored, Is.EqualTo("-255"));
+        });
+    }
+}
