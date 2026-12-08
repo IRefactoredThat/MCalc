@@ -17,9 +17,20 @@ internal sealed class CursorAwareEditText(Context context) : MauiAppCompatEditTe
 
     protected override void OnSelectionChanged(int selStart, int selEnd)
     {
+        var textLength = Text?.Length ?? 0;
+        var safeStart = int.Clamp(selStart, 0, textLength);
+        var safeEnd = int.Clamp(selEnd, 0, textLength);
+
+        if (safeStart != selStart || safeEnd != selEnd)
+        {
+            SetSelection(safeStart, safeEnd);
+            return;
+        }
+
         if (NormalizeCursorPosition != null && selStart == selEnd)
         {
-            var newPos = NormalizeCursorPosition.Invoke(selEnd);
+            var newPos = int.Clamp(
+                NormalizeCursorPosition.Invoke(selEnd), 0, textLength);
 
             if (newPos != selEnd)
             {
@@ -150,7 +161,9 @@ public class CalculatorInputHandler() : EntryHandler(InputMapper)
 
     private static void MapCursorPosition(CalculatorInputHandler handler, CalculatorInput view)
     {
-        handler.PlatformView.SetSelection(view.CursorPosition);
+        var textLength = handler.PlatformView.Text?.Length ?? 0;
+        var cursorPosition = int.Clamp(view.CursorPosition, 0, textLength);
+        handler.PlatformView.SetSelection(cursorPosition);
     }
 
     private static void MapNormalizePosition(CalculatorInputHandler handler,
