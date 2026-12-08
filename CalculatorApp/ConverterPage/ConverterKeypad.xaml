@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Grid
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
+    xmlns:converter="clr-namespace:CalculatorApp.ConverterPage"
+    x:Class="CalculatorApp.ConverterPage.ConverterKeypad"
+    x:DataType="converter:ConverterPageViewModel"
+    RowDefinitions="1*, 1*, 1*, 1*, 1*"
+    ColumnDefinitions="1*, 1*, 1*, 1*">
+    <buttons:CalculatorButton
+        x:Name="DigitA"
+        Grid.Row="1"
+        Grid.Column="0"
+        Style="{StaticResource SecondaryPreset}"
+        Text="A"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="A"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="DigitB"
+        Grid.Row="1"
+        Grid.Column="1"
+        Style="{StaticResource SecondaryPreset}"
+        Text="B"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="B"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="DigitC"
+        Grid.Row="1"
+        Grid.Column="2"
+        Style="{StaticResource SecondaryPreset}"
+        Text="C"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="C"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="DigitD"
+        Grid.Row="0"
+        Grid.Column="0"
+        Style="{StaticResource SecondaryPreset}"
+        Text="D"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="D"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="DigitE"
+        Grid.Row="0"
+        Grid.Column="1"
+        Style="{StaticResource SecondaryPreset}"
+        Text="E"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="E"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="DigitF"
+        Grid.Row="0"
+        Grid.Column="2"
+        Style="{StaticResource SecondaryPreset}"
+        Text="F"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="F"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        Grid.Row="3"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceBackPreset}"
+        Text="."
+        Command="{Binding AppendDecimalSeparatorCommand}"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        Grid.Row="0"
+        Grid.Column="3"
+        Style="{StaticResource ErrorPreset}"
+        Text="AC"
+        Command="{Binding ClearInputCommand}"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        Grid.Row="1"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceBackPreset}"
+        Text="⌫"
+        Command="{Binding DeleteDigitCommand}"
+        LongCommand="{Binding ClearInputCommand}"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit7"
+        Grid.Row="2"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="7"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="7"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit8"
+        Grid.Row="2"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="8"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="8"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit9"
+        Grid.Row="2"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="9"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="9"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit4"
+        Grid.Row="3"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="4"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="4"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit5"
+        Grid.Row="3"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="5"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="5"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit6"
+        Grid.Row="3"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="6"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="6"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        Grid.Row="2"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceBackPreset}"
+        Text="±"
+        Command="{Binding ToggleSignCommand}"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit1"
+        Grid.Row="4"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="1"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="1"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit2"
+        Grid.Row="4"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="2"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="2"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit3"
+        Grid.Row="4"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="3"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="3"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+    <buttons:CalculatorButton
+        x:Name="Digit0"
+        Grid.Row="4"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="0"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="0"
+        ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+        TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
+        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+</Grid>

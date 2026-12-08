@@ -21,9 +21,9 @@ public class CalculatorInput : Entry
             typeof(Func<int, int>),
             typeof(CalculatorInput));
 
-    public Func<int, int> NormalizePosition
+    public Func<int, int>? NormalizePosition
     {
-        get => (Func<int, int>)GetValue(NormalizePositionProperty);
+        get => (Func<int, int>?)GetValue(NormalizePositionProperty);
         set => SetValue(NormalizePositionProperty, value);
     }
 }

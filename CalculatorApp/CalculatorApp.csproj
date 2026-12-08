@@ -72,8 +72,6 @@
 		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
 		<PackageReference Include="Microsoft.Maui.Core" Version="11.0.10" />
-		<!-- The material Slider.Change event requires
-		     Xamarin.Google.Android.Material >= 1.14 -->
 	</ItemGroup>
 
 	<ItemGroup>
@@ -238,6 +236,14 @@
 	  <Compile Update="Platforms\Android\HueWheel\HueWheelDialog.cs">
 	    <ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
 	  </Compile>
+	  <Compile Update="Converter\ConverterDisplay.xaml.cs">
+	    <DependentUpon>ConverterDisplay.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
+	  <Compile Update="Converter\ConverterKeypad.xaml.cs">
+	    <DependentUpon>ConverterKeypad.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -348,6 +354,12 @@
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\Backup\BackupSetting.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="Converter\ConverterDisplay.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="Converter\ConverterKeypad.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	</ItemGroup>
