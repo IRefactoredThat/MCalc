@@ -7,6 +7,7 @@ using CalculatorApp.CalculatorPage.Input;
 using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.Output;
 using CalculatorApp.CalculatorPage.Page;
+using CalculatorApp.ConverterPage;
 using CalculatorApp.Platforms.Android.Alerts;
 using CalculatorApp.Platforms.Android.ColorWheel;
 using CalculatorApp.Platforms.Android.Extensions;
@@ -72,6 +73,7 @@ public static class ServiceCollectionExtensions
             .AddTransient<CalculatorInputViewModel>()
             .AddTransient<HistoryViewModel>()
             .AddTransient<CalculatorPageViewModel>()
+            .AddSingleton<ConverterPageViewModel>()
             .AddSingleton<MixedGridViewModel>()
             .AddSingleton<SimpleGridViewModel>()
             .AddTransient<CustomLayoutViewModel>()
@@ -80,6 +82,7 @@ public static class ServiceCollectionExtensions
 
     public static IServiceCollection AddPages(this IServiceCollection services) =>
         services.AddTransient<CalculatorGridPage>()
+            .AddTransient<ConverterPage.ConverterPage>()
             .AddTransient<ColorSettingsPage>()
             .AddTransient<ColorRoleSettingsPage>()
             .AddTransient<LightColorRoleSettingsPage>()

@@ -7,6 +7,7 @@
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:appearance="clr-namespace:CalculatorApp.SettingsPage.Appearance"
     xmlns:all="clr-namespace:CalculatorApp.SettingsPage.All"
+    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
     x:Class="CalculatorApp.Shell.AppShell"
     x:DataType="appearance:AppearanceSettings"
     BackgroundColor="{Binding ShellColor}">
@@ -20,6 +21,9 @@
     </Shell.ItemTemplate>
     <FlyoutItem Title="Calculator" Icon="{x:Static fonts:MaterialSymbols.Calculator}">
         <ShellContent ContentTemplate="{DataTemplate page:CalculatorGridPage}"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Converter" Icon="{x:Static fonts:MaterialSymbols.Converter}">
+        <ShellContent ContentTemplate="{DataTemplate converterPage:ConverterPage}"/>
     </FlyoutItem>
     <FlyoutItem Title="Settings" Icon="{x:Static fonts:MaterialSymbols.Settings}">
         <ShellContent ContentTemplate="{DataTemplate all:AllSettingsPage}"/>
