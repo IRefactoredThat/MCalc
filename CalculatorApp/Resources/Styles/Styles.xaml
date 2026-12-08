@@ -19,7 +19,8 @@
     xmlns:formatting="clr-namespace:CalculatorApp.SettingsPage.Formatting"
     xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
     xmlns:backup="clr-namespace:CalculatorApp.SettingsPage.Backup"
-    xmlns:colorWheelSetting="clr-namespace:CalculatorApp.SettingsPage.Colors.ColorWheelSetting">
+    xmlns:colorWheelSetting="clr-namespace:CalculatorApp.SettingsPage.Colors.ColorWheelSetting"
+    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage">
     <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
@@ -270,6 +271,110 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>
         <Setter Property="StrokeThickness" Value="0"/>
+    </Style>
+    <Style TargetType="converterPage:ConverterDisplay">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
+        <Setter Property="CornerRadius" Value="0, 0, 24, 24"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="Padding" Value="10, 8"/>
+    </Style>
+    <Style TargetType="converterPage:ConverterKeypad">
+        <Setter Property="SafeAreaEdges" Value="Container"/>
+    </Style>
+    <Style x:Key="ConverterDisplayRow" TargetType="contentButton:ContentButton">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="12, 2"/>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <Setter.Value>
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="SelectionStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="BackgroundColor"
+                                    Value="{DynamicResource SurfaceVariant}"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ConverterBaseLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <Setter.Value>
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="SelectionStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="TextColor"
+                                    Value="{DynamicResource OnSurfaceVariant}"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="TextColor"
+                                    Value="{DynamicResource Primary}"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ConverterValueInput" TargetType="input:CalculatorInput">
+        <Setter Property="CursorColor" Value="{DynamicResource Primary}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SettingGroupSubheaderSize}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+        <Setter Property="IsSpellCheckEnabled" Value="False"/>
+        <Setter Property="IsTextPredictionEnabled" Value="False"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="Margin" Value="0"/>
+    </Style>
+    <Style x:Key="ConverterValueLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource SettingGroupSubheaderSize}"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+        <Setter Property="HorizontalOptions" Value="End"/>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <Setter.Value>
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="SelectionStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="TextColor"
+                                    Value="{DynamicResource OnSurface}"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="TextColor"
+                                    Value="{DynamicResource Primary}"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter.Value>
+        </Setter>
     </Style>
     <Style x:Key="Pill" TargetType="BoxView">
         <Setter Property="Margin" Value="0, 20, 0, 10"/>
