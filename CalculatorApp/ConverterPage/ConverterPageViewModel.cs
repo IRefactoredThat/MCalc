@@ -3,6 +3,7 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using CalculatorApp.SettingsPage.Animations;
+using CalculatorApp.SettingsPage.Converter;
 using CalculatorApp.SettingsPage.Layout;
 using Essentials.Numerics;
 
@@ -19,6 +20,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 
     public AnimationSettings AnimationSettings { get; }
     public LayoutSettings LayoutSettings { get; }
+    public ConverterSettings ConverterSettings { get; }
 
     public NumeralSystem ActiveBase
     {
@@ -88,10 +90,11 @@ public class ConverterPageViewModel : INotifyPropertyChanged
     public ICommand AppendDecimalSeparatorCommand { get; }
 
     public ConverterPageViewModel(AnimationSettings animationSettings,
-        LayoutSettings layoutSettings)
+        LayoutSettings layoutSettings, ConverterSettings converterSettings)
     {
         AnimationSettings = animationSettings;
         LayoutSettings = layoutSettings;
+        ConverterSettings = converterSettings;
 
         AppendDigitCommand = new Command<string>(AppendDigit);
         DeleteDigitCommand = new Command(DeleteDigit);
@@ -122,7 +125,8 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         }
 
         return NumeralSystemConverter.FormatRational(
-            _numerator, _denominator, targetBase, useTwosComplement: true);
+            _numerator, _denominator, targetBase,
+            ConverterSettings.UseTwoComplement);
     }
 
     private void AppendDigit(string? digitText)
@@ -225,7 +229,8 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         if (numberBase != ActiveBase)
         {
             var converted = NumeralSystemConverter.FormatRational(
-                _numerator, _denominator, numberBase, useTwosComplement: false);
+                _numerator, _denominator, numberBase,
+                useTwosComplement: false);
 
             _input = converted;
             OnPropertyChanged(nameof(InputText));

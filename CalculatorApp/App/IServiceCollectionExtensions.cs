@@ -17,6 +17,7 @@ using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Base;
 using CalculatorApp.SettingsPage.Colors;
+using CalculatorApp.SettingsPage.Converter;
 using CalculatorApp.SettingsPage.CustomLayout;
 using CalculatorApp.SettingsPage.FontSize;
 using CalculatorApp.SettingsPage.Formatting;
@@ -56,6 +57,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<HistorySettings>()
             .AddSingleton<AnimationSettings>()
             .AddSingleton<LayoutSettings>()
+            .AddSingleton<ConverterSettings>()
             .AddSingleton<BackupSettings>()
             .AddSingleton<IReadOnlyList<IReload>>(sp =>
             [
@@ -65,6 +67,7 @@ public static class ServiceCollectionExtensions
                 sp.GetRequiredService<HistorySettings>(),
                 sp.GetRequiredService<AnimationSettings>(),
                 sp.GetRequiredService<LayoutSettings>(),
+                sp.GetRequiredService<ConverterSettings>(),
                 sp.GetRequiredService<BackupSettings>()
             ]);
 
@@ -96,6 +99,7 @@ public static class ServiceCollectionExtensions
             .AddTransient<TypographySettingsPage>()
             .AddTransient<HistorySettingsPage>()
             .AddTransient<LayoutSettingsPage>()
+            .AddTransient<ConverterSettingsPage>()
             .AddTransient<CustomLayoutSettingsPage>()
             .AddTransient<AppSettingsPage>()
             .AddTransient<BackupSettingsPage>();

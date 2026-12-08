@@ -3,6 +3,7 @@ using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Colors;
+using CalculatorApp.SettingsPage.Converter;
 using CalculatorApp.SettingsPage.CustomLayout;
 using CalculatorApp.SettingsPage.FontSize;
 using CalculatorApp.SettingsPage.Formatting;
@@ -36,6 +37,7 @@ public partial class AppShell
         Routing.RegisterRoute(nameof(AnimationSettingsPage), typeof(AnimationSettingsPage));
         Routing.RegisterRoute(nameof(BackupSettingsPage), typeof(BackupSettingsPage));
         Routing.RegisterRoute(nameof(LayoutSettingsPage), typeof(LayoutSettingsPage));
+        Routing.RegisterRoute(nameof(ConverterSettingsPage), typeof(ConverterSettingsPage));
         Routing.RegisterRoute(nameof(CustomLayoutSettingsPage), typeof(CustomLayoutSettingsPage));
         Routing.RegisterRoute(nameof(AppSettingsPage), typeof(AppSettingsPage));
 

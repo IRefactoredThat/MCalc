@@ -244,6 +244,10 @@
 	    <DependentUpon>ConverterKeypad.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
+	  <Compile Update="SettingsPage\Converter\ConverterSettingsPage.xaml.cs">
+	    <DependentUpon>ConverterSettingsPage.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -360,6 +364,9 @@
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="Converter\ConverterKeypad.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="SettingsPage\Converter\ConverterSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	</ItemGroup>
