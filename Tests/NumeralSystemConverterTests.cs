@@ -164,4 +164,78 @@ public class NumeralSystemConverterTests
             Assert.That(restored, Is.EqualTo("-255"));
         }
     }
+
+    [Test]
+    public void FormatRationalUsesConfiguredSeparators()
+    {
+        var numerator = new BigInteger(1234567);
+        var denominator = new BigInteger(100);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(NumeralSystemConverter.FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true, '.', ','),
+                Is.EqualTo("12,345.67"));
+            Assert.That(NumeralSystemConverter.FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true, ',', '.'),
+                Is.EqualTo("12.345,67"));
+            Assert.That(NumeralSystemConverter.FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true, '.', ' '),
+                Is.EqualTo("12 345.67"));
+        }
+    }
+
+    [Test]
+    public void FormatRationalGroupsNegativeIntegers()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(NumeralSystemConverter.FormatRational(
+                new BigInteger(-1234567), BigInteger.One,
+                NumeralSystem.Decimal, true, '.', ','),
+                Is.EqualTo("-1,234,567"));
+            Assert.That(NumeralSystemConverter.FormatRational(
+                new BigInteger(-1234567), new BigInteger(100),
+                NumeralSystem.Decimal, true, '.', ','),
+                Is.EqualTo("-12,345.67"));
+        }
+    }
+
+    [Test]
+    public void FormatRationalWithoutSeparatorsKeepsCanonicalOutput()
+    {
+        Assert.That(NumeralSystemConverter.FormatRational(
+            new BigInteger(1234567), new BigInteger(100), NumeralSystem.Decimal),
+            Is.EqualTo("12345.67"));
+    }
+
+    [Test]
+    public void TryParseRationalReadsConfiguredSeparators()
+    {
+        var result = NumeralSystemConverter.TryParseRational(
+            "12.345,67", NumeralSystem.Decimal, ',', '.',
+            out var numerator, out var denominator);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result, Is.True);
+            Assert.That(numerator, Is.EqualTo(new BigInteger(1234567)));
+            Assert.That(denominator, Is.EqualTo(new BigInteger(100)));
+        }
+    }
+
+    [Test]
+    public void TryParseRationalReadsSpaceThousandSeparator()
+    {
+        var result = NumeralSystemConverter.TryParseRational(
+            "1 234.5", NumeralSystem.Decimal, '.', ' ',
+            out var numerator, out var denominator);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result, Is.True);
+            Assert.That(numerator, Is.EqualTo(new BigInteger(12345)));
+            Assert.That(denominator, Is.EqualTo(new BigInteger(10)));
+        }
+    }
 }
