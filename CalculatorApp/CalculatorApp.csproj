@@ -240,12 +240,16 @@
 	    <DependentUpon>ConverterSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="App\AppShell.xaml.cs">
+	  <Compile Update="App\Visuals\App.xaml.cs">
+	    <DependentUpon>App.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
+	  <Compile Update="App\Visuals\AppShell.xaml.cs">
 	    <DependentUpon>AppShell.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="App\AppShellItem.xaml.cs">
-	    <DependentUpon>ShellItem.xaml</DependentUpon>
+	  <Compile Update="App\Visuals\AppShellItem.xaml.cs">
+	    <DependentUpon>AppShellItem.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
 	</ItemGroup>
@@ -363,10 +367,13 @@
 	  <MauiXaml Update="SettingsPage\Converter\ConverterSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
-	  <MauiXaml Update="App\AppShell.xaml">
+	  <MauiXaml Update="App\Visuals\App.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
-	  <MauiXaml Update="App\AppShellItem.xaml">
+	  <MauiXaml Update="App\Visuals\AppShell.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="App\Visuals\AppShellItem.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	</ItemGroup>

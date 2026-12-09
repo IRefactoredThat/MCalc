@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Maui;
+﻿using CalculatorApp.App.Extensions;
+using CommunityToolkit.Maui;
 
 namespace CalculatorApp.App;
 
@@ -10,7 +11,7 @@ public static class MauiProgram
             .CreateBuilder()
             .UseMauiCommunityToolkit()
             .RegisterFonts()
-            .UseMauiApp<App>()
+            .UseMauiApp<Base.App>()
             .ConfigureHandlers();
 
         builder.Services

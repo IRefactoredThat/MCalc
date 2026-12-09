@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace CalculatorApp.App;
+namespace CalculatorApp.App.Base;
 
 public partial class AppShellItem
 {

@@ -11,7 +11,7 @@ using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
 using CalculatorApp.SettingsPage.Typography;
 
-namespace CalculatorApp.App;
+namespace CalculatorApp.App.Base;
 
 public partial class AppShell
 {

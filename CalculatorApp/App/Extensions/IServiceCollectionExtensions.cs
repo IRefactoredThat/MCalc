@@ -11,12 +11,12 @@ using CalculatorApp.ConverterPage;
 using CalculatorApp.Platforms.Android.Appearance;
 using CalculatorApp.Platforms.Android.ColorWheel;
 using CalculatorApp.Platforms.Android.Extensions;
+using CalculatorApp.Platforms.Android.Menus;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.CustomLayout;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.Platforms.Android.Popups.Messages;
-using CalculatorApp.Platforms.Android.Menus;
 using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.App;
@@ -32,7 +32,7 @@ using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
 using CalculatorApp.SettingsPage.Typography;
 
-namespace CalculatorApp.App;
+namespace CalculatorApp.App.Extensions;
 
 public static class ServiceCollectionExtensions
 {

@@ -1,3 +1,4 @@
+using CalculatorApp.App.Base;
 using CalculatorApp.CalculatorPage.Input;
 using CalculatorApp.Platforms.Android.Handlers;
 using CalculatorApp.Platforms.Android.Shell;
@@ -6,7 +7,7 @@ using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.PlatformShared.Visuals.StepSlider;
 using CalculatorApp.SettingsPage.Typography;
 
-namespace CalculatorApp.App;
+namespace CalculatorApp.App.Extensions;
 
 public static class MauiAppBuilderExtensions
 {

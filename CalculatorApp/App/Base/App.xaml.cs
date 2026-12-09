@@ -3,7 +3,7 @@ using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Typography;
 
-namespace CalculatorApp.App;
+namespace CalculatorApp.App.Base;
 
 public partial class App
 {

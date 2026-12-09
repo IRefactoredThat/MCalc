@@ -8,7 +8,8 @@
     xmlns:all="clr-namespace:CalculatorApp.SettingsPage.All"
     xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
     xmlns:app="clr-namespace:CalculatorApp.App"
-    x:Class="CalculatorApp.App.AppShell"
+    xmlns:base="clr-namespace:CalculatorApp.App.Base"
+    x:Class="CalculatorApp.App.Base.AppShell"
     x:DataType="appearance:AppearanceSettings"
     BackgroundColor="{Binding ShellColor}">
     <Shell.FlyoutHeader>
@@ -16,7 +17,7 @@
     </Shell.FlyoutHeader>
     <Shell.ItemTemplate>
         <DataTemplate x:DataType="FlyoutItem">
-            <app:AppShellItem/>
+            <base:AppShellItem/>
         </DataTemplate>
     </Shell.ItemTemplate>
     <FlyoutItem Title="Calculator" Icon="{x:Static fonts:MaterialSymbols.Calculator}">
