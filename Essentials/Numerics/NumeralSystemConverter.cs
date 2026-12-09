@@ -57,6 +57,15 @@ public static class NumeralSystemConverter
     /// Parses an input string into a rational value.
     /// </summary>
     public static bool TryParseRational(string input, NumeralSystem sourceBase,
+        out BigInteger numerator, out BigInteger denominator) =>
+        TryParseRational(input, sourceBase, '.', '\0',
+            out numerator, out denominator);
+
+    /// <summary>
+    /// Parses an input string with the specified display separators into a rational value.
+    /// </summary>
+    public static bool TryParseRational(string input, NumeralSystem sourceBase,
+        char decimalSeparator, char thousandSeparator,
         out BigInteger numerator, out BigInteger denominator)
     {
         numerator = BigInteger.Zero;
@@ -67,8 +76,11 @@ public static class NumeralSystemConverter
             return true;
         }
 
-        var isNegative = input.StartsWith('-');
-        var unsignedInput = isNegative ? input[1..] : input;
+        var normalizedInput = NormalizeSeparators(
+            input, decimalSeparator, thousandSeparator);
+
+        var isNegative = normalizedInput.StartsWith('-');
+        var unsignedInput = isNegative ? normalizedInput[1..] : normalizedInput;
         var separatorIndex = unsignedInput.IndexOf('.');
 
         var integerText = separatorIndex >= 0
@@ -123,7 +135,15 @@ public static class NumeralSystemConverter
     /// Formats a rational value in the requested numeral system.
     /// </summary>
     public static string FormatRational(BigInteger numerator, BigInteger denominator,
-        NumeralSystem targetBase, bool useTwosComplement = true)
+        NumeralSystem targetBase, bool useTwosComplement = true) =>
+        FormatRational(numerator, denominator, targetBase, useTwosComplement, '.', '\0');
+
+    /// <summary>
+    /// Formats a rational value with the specified display separators.
+    /// </summary>
+    public static string FormatRational(BigInteger numerator, BigInteger denominator,
+        NumeralSystem targetBase, bool useTwosComplement,
+        char decimalSeparator, char thousandSeparator)
     {
         if (denominator.IsZero)
         {
@@ -148,9 +168,11 @@ public static class NumeralSystemConverter
 
         if (remainder.IsZero)
         {
-            return useTwosComplement
+            var formattedInteger = useTwosComplement
                 ? Format(signedInteger, targetBase)
                 : FormatSignedMagnitude(signedInteger, targetBase);
+
+            return ApplyGrouping(formattedInteger, thousandSeparator);
         }
 
         var formattedFraction = ConvertFractionRemainder(
@@ -158,13 +180,16 @@ public static class NumeralSystemConverter
 
         if (formattedFraction.Length == 0)
         {
-            return FormatSignedMagnitude(signedInteger, targetBase);
+            var formattedInteger = FormatSignedMagnitude(signedInteger, targetBase);
+
+            return ApplyGrouping(formattedInteger, thousandSeparator);
         }
 
-        var formattedInteger = FormatSignedMagnitude(signedInteger, targetBase);
+        var integerText = FormatSignedMagnitude(signedInteger, targetBase);
+        var groupedInteger = ApplyGrouping(integerText, thousandSeparator);
         var signPrefix = isNegative && absInteger.IsZero ? "-" : string.Empty;
 
-        return $"{signPrefix}{formattedInteger}.{formattedFraction}";
+        return $"{signPrefix}{groupedInteger}{decimalSeparator}{formattedFraction}";
     }
 
     private static string FormatInputCore(string input, NumeralSystem sourceBase,
@@ -238,6 +263,26 @@ public static class NumeralSystemConverter
 
     }
 
+    private static string NormalizeSeparators(string input,
+        char decimalSeparator, char thousandSeparator)
+    {
+        var hasThousandSeparator =
+            thousandSeparator != '\0' && thousandSeparator != decimalSeparator;
+        var builder = new StringBuilder(input.Length);
+
+        foreach (var character in input)
+        {
+            if (hasThousandSeparator && character == thousandSeparator)
+            {
+                continue;
+            }
+
+            builder.Append(character == decimalSeparator ? '.' : character);
+        }
+
+        return builder.ToString();
+    }
+
     private static BigInteger ParseInteger(string text, NumeralSystem numberBase)
     {
         var radix = GetRadix(numberBase);
@@ -299,6 +344,38 @@ public static class NumeralSystemConverter
         }
 
         return result.ToString().TrimEnd('0');
+    }
+
+    private static string ApplyGrouping(string value, char thousandSeparator)
+    {
+        if (thousandSeparator == '\0')
+        {
+            return value;
+        }
+
+        var startIndex = value.StartsWith('-') ? 1 : 0;
+        var digitCount = value.Length - startIndex;
+
+        if (digitCount <= 3)
+        {
+            return value;
+        }
+
+        var separatorCount = (digitCount - 1) / 3;
+        var builder = new StringBuilder(value.Length + separatorCount);
+        builder.Append(value, 0, startIndex);
+
+        for (var index = startIndex; index < value.Length; index++)
+        {
+            if (index > startIndex && (value.Length - index) % 3 == 0)
+            {
+                builder.Append(thousandSeparator);
+            }
+
+            builder.Append(value[index]);
+        }
+
+        return builder.ToString();
     }
 
     private static string FormatSignedMagnitude(BigInteger value, NumeralSystem numberBase)
