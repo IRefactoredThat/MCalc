@@ -20,17 +20,12 @@ internal static class BigIntegerExtensions
 
     public static BigInteger Pow10(int exponent)
     {
-        if (exponent < 0)
+        return exponent switch
         {
-            throw new ArgumentOutOfRangeException(nameof(exponent));
-        }
-
-        if (exponent >= CachedPowerCount)
-        {
-            return BigInteger.Pow(10, exponent);
-        }
-
-        return PowersOfTen.GetOrAdd(exponent, static value => BigInteger.Pow(10, value));
+            < 0 => throw new ArgumentOutOfRangeException(nameof(exponent)),
+            >= CachedPowerCount => BigInteger.Pow(10, exponent),
+            _ => PowersOfTen.GetOrAdd(exponent, static value => BigInteger.Pow(10, value))
+        };
     }
 
     /// <summary>
@@ -68,7 +63,7 @@ internal static class BigIntegerExtensions
 
     internal static BigInteger Ln10(int scale)
     {
-        if ((uint)scale >= CachedConstantCount)
+        if (scale >= CachedConstantCount)
         {
             return (10 * Pow10(scale)).Ln(scale);
         }
@@ -77,15 +72,10 @@ internal static class BigIntegerExtensions
             (10 * Pow10(value)).Ln(value));
     }
 
-    private static BigInteger SmallInteger(int value)
-    {
-        if ((uint)value >= CachedIntegerCount)
-        {
-            return new BigInteger(value);
-        }
-
-        return SmallIntegers.GetOrAdd(value, static item => new BigInteger(item));
-    }
+    private static BigInteger SmallInteger(int value) =>
+        value >= CachedIntegerCount ?
+            new BigInteger(value) :
+            SmallIntegers.GetOrAdd(value, static item => new BigInteger(item));
 
     extension(BigInteger scaled)
     {
