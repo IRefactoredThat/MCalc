@@ -5,6 +5,7 @@ using Android.Views;
 using Android.Widget;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
+using CalculatorApp.Services;
 using Microsoft.Maui.Platform;
 using AColor = Android.Graphics.Color;
 using ATypeface = Android.Graphics.Typeface;
@@ -16,12 +17,19 @@ using TypefaceStyle = Android.Graphics.TypefaceStyle;
 
 namespace CalculatorApp.Platforms.Android.Menus;
 
-public static class PopupMenu
+public sealed class AndroidPopupMenu(
+    AppearanceSettings appearanceSettings,
+    TypographySettings typographySettings,
+    IFontManager fontManager) : IPopupMenu
 {
-    public static void Show(Context context, AView anchor, AppearanceSettings appearanceSettings,
-        TypographySettings typographySettings, IFontManager fontManager,
-        IReadOnlyList<int> options, Action<int> onSelect)
+    public bool TryShow(VisualElement anchor, IReadOnlyList<int> options, Action<int> onSelect)
     {
+        if (Platform.CurrentActivity is not { } context ||
+            anchor.Handler?.PlatformView is not AView platformAnchor)
+        {
+            return false;
+        }
+
         var background = appearanceSettings.GetColorByName(nameof(MaterialScheme.SurfaceContainerHighest)).ToPlatform();
         var foreground = appearanceSettings.GetColorByName(nameof(MaterialScheme.OnSurface)).ToPlatform();
 
@@ -32,7 +40,7 @@ public static class PopupMenu
         drawable.SetColor(background);
         drawable.SetCornerRadius(30);
 
-        var width = Math.Max(anchor.Width, (int)context.ToPixels(140));
+        var width = Math.Max(platformAnchor.Width, (int)context.ToPixels(140));
         var adapter = new ThemedAdapter(context, [.. options.Select(option => option.ToString())],
             background, foreground, typeface, textSize);
         var listView = new AListView(context)
@@ -72,7 +80,8 @@ public static class PopupMenu
             popup.Dismiss();
         };
 
-        popup.ShowAsDropDown(anchor);
+        popup.ShowAsDropDown(platformAnchor);
+        return true;
     }
 
     private sealed class ThemedAdapter(

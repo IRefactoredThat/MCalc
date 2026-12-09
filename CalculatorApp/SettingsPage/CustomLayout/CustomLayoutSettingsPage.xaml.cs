@@ -1,29 +1,20 @@
 using CalculatorApp.SettingsPage.Animations;
-using CalculatorApp.Platforms.Android.Menus;
 using CalculatorApp.Services;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Typography;
-using View = Android.Views.View;
 
 namespace CalculatorApp.SettingsPage.CustomLayout;
 
 public partial class CustomLayoutSettingsPage
 {
     private readonly CustomLayoutViewModel _vm;
-    private readonly AppearanceSettings _appearanceSettings;
-    private readonly TypographySettings _typographySettings;
-    private readonly IFontManager _fontManager;
     private readonly ICustomLayoutDialog _customLayoutDialog;
+    private readonly IPopupMenu _popupMenu;
 
     public CustomLayoutSettingsPage(CustomLayoutViewModel customLayoutViewModel,
-        AnimationSettings animationSettings, AppearanceSettings appearanceSettings,
-        TypographySettings typographySettings, IFontManager fontManager,
-        ICustomLayoutDialog customLayoutDialog) : base(animationSettings)
+        AnimationSettings animationSettings, ICustomLayoutDialog customLayoutDialog,
+        IPopupMenu popupMenu) : base(animationSettings)
     {
-        _appearanceSettings = appearanceSettings;
-        _typographySettings = typographySettings;
-        _fontManager = fontManager;
         _customLayoutDialog = customLayoutDialog;
+        _popupMenu = popupMenu;
         InitializeComponent();
         BindingContext = customLayoutViewModel;
         _vm = customLayoutViewModel;
@@ -37,7 +28,7 @@ public partial class CustomLayoutSettingsPage
     private async void ShowEditor(CellEditorViewModel cell)
     {
         var page = new CellEditorPopupPage(_vm, cell,
-            _appearanceSettings, _typographySettings, _fontManager, _customLayoutDialog);
+            _customLayoutDialog, _popupMenu);
         await Navigation.PushModalAsync(page, true);
     }
 
@@ -57,12 +48,7 @@ public partial class CustomLayoutSettingsPage
 
     private void ShowNumberMenu(VisualElement anchor, IReadOnlyList<int> options, Action<int> onSelect)
     {
-        if (anchor.Handler?.PlatformView is View platformView &&
-            Platform.CurrentActivity is { } activity)
-        {
-            PopupMenu.Show(activity, platformView, _appearanceSettings,
-                _typographySettings, _fontManager, options, onSelect);
-        }
+        _popupMenu.TryShow(anchor, options, onSelect);
     }
 
     private void OnWidthClicked(object? sender, EventArgs e)

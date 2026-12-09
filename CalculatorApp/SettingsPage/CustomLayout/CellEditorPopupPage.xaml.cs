@@ -2,12 +2,8 @@ using AndroidX.RecyclerView.Widget;
 using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
 using CalculatorApp.SettingsPage.Layout;
-using CalculatorApp.SettingsPage.Typography;
 using CalculatorApp.SharedElements.ContentButton;
-using CalculatorApp.Platforms.Android.Menus;
 using CalculatorApp.Services;
-using CalculatorApp.SettingsPage.Appearance;
-using View = Android.Views.View;
 using MauiStyle = Microsoft.Maui.Controls.Style;
 
 namespace CalculatorApp.SettingsPage.CustomLayout;
@@ -17,23 +13,18 @@ public partial class CellEditorPopupPage
     private readonly CellEditorViewModel _cell;
     private bool _suppress;
     private bool _finalized;
-    private readonly AppearanceSettings _appearanceSettings;
-    private readonly TypographySettings _typographySettings;
-    private readonly IFontManager _fontManager;
     private readonly ICustomLayoutDialog _customLayoutDialog;
+    private readonly IPopupMenu _popupMenu;
 
     public CustomLayoutViewModel Owner { get; }
 
     public CellEditorPopupPage(CustomLayoutViewModel owner, CellEditorViewModel cell,
-        AppearanceSettings appearanceSettings, TypographySettings typographySettings,
-        IFontManager fontManager, ICustomLayoutDialog customLayoutDialog)
+        ICustomLayoutDialog customLayoutDialog, IPopupMenu popupMenu)
     {
         Owner = owner;
         _cell = cell;
-        _appearanceSettings = appearanceSettings;
-        _typographySettings = typographySettings;
-        _fontManager = fontManager;
         _customLayoutDialog = customLayoutDialog;
+        _popupMenu = popupMenu;
         InitializeComponent();
 
         SelectedItemsView.HandlerChanged += (_, _) =>
@@ -230,15 +221,10 @@ public partial class CellEditorPopupPage
     private void ShowRangeMenu(VisualElement anchor, IReadOnlyList<int> options,
         Action<int> onSelect, VerticalStackLayout fallbackList)
     {
-#if ANDROID
-        if (anchor.Handler?.PlatformView is View platformView &&
-            Platform.CurrentActivity is { } activity)
+        if (_popupMenu.TryShow(anchor, options, onSelect))
         {
-            PopupMenu.Show(activity, platformView,
-                _appearanceSettings, _typographySettings, _fontManager, options, onSelect);
             return;
         }
-#endif
         ToggleOptions(fallbackList);
     }
 
