@@ -36,83 +36,86 @@ namespace CalculatorApp.App.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddAndroidServices(this IServiceCollection services)
+    extension(IServiceCollection services)
     {
-        return services.AddSingleton<ISystemScheme, SystemScheme>()
-            .AddSingleton<ITextExtensions, TextExtensions>()
-            .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
-            .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
-            .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>()
-            .AddSingleton<IColorWheelDialog, ColorWheelDialog>()
-            .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>()
-            .AddSingleton<ICustomLayoutDialog, CustomLayoutDialogs>()
-            .AddSingleton<IPopupMenu, AndroidPopupMenu>();
+        public IServiceCollection AddAndroidServices()
+        {
+            return services.AddSingleton<ISystemScheme, SystemScheme>()
+                .AddSingleton<ITextExtensions, TextExtensions>()
+                .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
+                .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
+                .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>()
+                .AddSingleton<IColorWheelDialog, ColorWheelDialog>()
+                .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>()
+                .AddSingleton<ICustomLayoutDialog, CustomLayoutDialogs>()
+                .AddSingleton<IPopupMenu, AndroidPopupMenu>();
+        }
+
+        public IServiceCollection AddPersistence() =>
+            services.AddSingleton<Tokens>()
+                .AddSingleton<ExpressionEngine>()
+                .AddSingleton<Calculation>()
+                .AddSingleton<TokenConverter>()
+                .AddSingleton<NumberTokenConverter>()
+                .AddSingleton<HistoryStorage>()
+                .AddSingleton<CustomModelStorage>()
+                .AddSingleton<AppearanceSchemeStorage>()
+                .AddSingleton<IPreferences>(sp =>
+                    sp.GetRequiredService<SettingsPreferences>())
+                .AddSingleton<SettingsPreferences>();
+
+        public IServiceCollection AddSettings() =>
+            services.AddSingleton<AppearanceSettings>()
+                .AddSingleton<AppSettings>()
+                .AddSingleton<TypographySettings>()
+                .AddSingleton<FormattingSettings>()
+                .AddSingleton<HistorySettings>()
+                .AddSingleton<AnimationSettings>()
+                .AddSingleton<LayoutSettings>()
+                .AddSingleton<ConverterSettings>()
+                .AddSingleton<BackupSettings>()
+                .AddSingleton<IReadOnlyList<IReload>>(sp =>
+                [
+                    sp.GetRequiredService<AppearanceSettings>(),
+                    sp.GetRequiredService<TypographySettings>(),
+                    sp.GetRequiredService<FormattingSettings>(),
+                    sp.GetRequiredService<HistorySettings>(),
+                    sp.GetRequiredService<AnimationSettings>(),
+                    sp.GetRequiredService<LayoutSettings>(),
+                    sp.GetRequiredService<ConverterSettings>(),
+                    sp.GetRequiredService<BackupSettings>()
+                ]);
+
+        public IServiceCollection AddViewModels() =>
+            services.AddTransient<CalculatorOutputViewModel>()
+                .AddTransient<CalculatorInputViewModel>()
+                .AddTransient<HistoryViewModel>()
+                .AddTransient<CalculatorPageViewModel>()
+                .AddSingleton<ConverterPageViewModel>()
+                .AddSingleton<MixedGridViewModel>()
+                .AddSingleton<SimpleGridViewModel>()
+                .AddTransient<CustomLayoutViewModel>()
+                .AddTransient<BackupViewModel>();
+
+        public IServiceCollection AddPages() =>
+            services.AddTransient<CalculatorGridPage>()
+                .AddTransient<ConverterPage.ConverterPage>()
+                .AddTransient<ColorSettingsPage>()
+                .AddTransient<ColorRoleSettingsPage>()
+                .AddTransient<LightColorRoleSettingsPage>()
+                .AddTransient<AppearanceSettingsPage>()
+                .AddTransient<FontSizeSettingsPage>()
+                .AddTransient<NavigationFontSizeSettingsPage>()
+                .AddTransient<CalculatorFontSizeSettingsPage>()
+                .AddTransient<HistoryFontSizeSettingsPage>()
+                .AddTransient<SettingsFontSizeSettingsPage>()
+                .AddTransient<DialogAndCellEditorFontSizeSettingsPage>()
+                .AddTransient<TypographySettingsPage>()
+                .AddTransient<HistorySettingsPage>()
+                .AddTransient<LayoutSettingsPage>()
+                .AddTransient<ConverterSettingsPage>()
+                .AddTransient<CustomLayoutSettingsPage>()
+                .AddTransient<AppSettingsPage>()
+                .AddTransient<BackupSettingsPage>();
     }
-
-    public static IServiceCollection AddPersistence(this IServiceCollection services) =>
-        services.AddSingleton<Tokens>()
-            .AddSingleton<ExpressionEngine>()
-            .AddSingleton<Calculation>()
-            .AddSingleton<TokenConverter>()
-            .AddSingleton<NumberTokenConverter>()
-            .AddSingleton<HistoryStorage>()
-            .AddSingleton<CustomModelStorage>()
-            .AddSingleton<AppearanceSchemeStorage>()
-            .AddSingleton<IPreferences>(sp =>
-                sp.GetRequiredService<SettingsPreferences>())
-            .AddSingleton<SettingsPreferences>();
-
-    public static IServiceCollection AddSettings(this IServiceCollection services) =>
-        services.AddSingleton<AppearanceSettings>()
-            .AddSingleton<AppSettings>()
-            .AddSingleton<TypographySettings>()
-            .AddSingleton<FormattingSettings>()
-            .AddSingleton<HistorySettings>()
-            .AddSingleton<AnimationSettings>()
-            .AddSingleton<LayoutSettings>()
-            .AddSingleton<ConverterSettings>()
-            .AddSingleton<BackupSettings>()
-            .AddSingleton<IReadOnlyList<IReload>>(sp =>
-            [
-                sp.GetRequiredService<AppearanceSettings>(),
-                sp.GetRequiredService<TypographySettings>(),
-                sp.GetRequiredService<FormattingSettings>(),
-                sp.GetRequiredService<HistorySettings>(),
-                sp.GetRequiredService<AnimationSettings>(),
-                sp.GetRequiredService<LayoutSettings>(),
-                sp.GetRequiredService<ConverterSettings>(),
-                sp.GetRequiredService<BackupSettings>()
-            ]);
-
-    public static IServiceCollection AddViewModels(this IServiceCollection services) =>
-        services.AddTransient<CalculatorOutputViewModel>()
-            .AddTransient<CalculatorInputViewModel>()
-            .AddTransient<HistoryViewModel>()
-            .AddTransient<CalculatorPageViewModel>()
-            .AddSingleton<ConverterPageViewModel>()
-            .AddSingleton<MixedGridViewModel>()
-            .AddSingleton<SimpleGridViewModel>()
-            .AddTransient<CustomLayoutViewModel>()
-            .AddTransient<BackupViewModel>();
-
-    public static IServiceCollection AddPages(this IServiceCollection services) =>
-        services.AddTransient<CalculatorGridPage>()
-            .AddTransient<ConverterPage.ConverterPage>()
-            .AddTransient<ColorSettingsPage>()
-            .AddTransient<ColorRoleSettingsPage>()
-            .AddTransient<LightColorRoleSettingsPage>()
-            .AddTransient<AppearanceSettingsPage>()
-            .AddTransient<FontSizeSettingsPage>()
-            .AddTransient<NavigationFontSizeSettingsPage>()
-            .AddTransient<CalculatorFontSizeSettingsPage>()
-            .AddTransient<HistoryFontSizeSettingsPage>()
-            .AddTransient<SettingsFontSizeSettingsPage>()
-            .AddTransient<DialogAndCellEditorFontSizeSettingsPage>()
-            .AddTransient<TypographySettingsPage>()
-            .AddTransient<HistorySettingsPage>()
-            .AddTransient<LayoutSettingsPage>()
-            .AddTransient<ConverterSettingsPage>()
-            .AddTransient<CustomLayoutSettingsPage>()
-            .AddTransient<AppSettingsPage>()
-            .AddTransient<BackupSettingsPage>();
 }

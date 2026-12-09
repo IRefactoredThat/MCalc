@@ -11,28 +11,31 @@ namespace CalculatorApp.App.Extensions;
 
 public static class MauiAppBuilderExtensions
 {
-    public static MauiAppBuilder ConfigureHandlers(this MauiAppBuilder builder) =>
-        builder.ConfigureMauiHandlers(handlers =>
-        {
-            handlers.AddHandler<CalculatorInput, CalculatorInputHandler>()
-                .AddHandler<StepSlider, StepSliderHandler>()
-                .AddHandler<BottomSheet, BottomSheetHandler>()
-                .AddHandler<ContentButton, ContentButtonHandler>()
-                .AddHandler<AppShell, AppShellHandler>()
-                .AddHandler<ShellSection, AppShellSectionHandler>();
-        });
-
-    public static MauiAppBuilder RegisterFonts(this MauiAppBuilder builder) =>
-        builder.ConfigureFonts(fontCollection =>
-        {
-            foreach (var alias in Enum.GetNames<CustomFonts>())
+    extension(MauiAppBuilder builder)
+    {
+        public MauiAppBuilder ConfigureHandlers() =>
+            builder.ConfigureMauiHandlers(handlers =>
             {
-                fontCollection.AddFont($"{alias}.ttf", alias);
-            }
+                handlers.AddHandler<CalculatorInput, CalculatorInputHandler>()
+                    .AddHandler<StepSlider, StepSliderHandler>()
+                    .AddHandler<BottomSheet, BottomSheetHandler>()
+                    .AddHandler<ContentButton, ContentButtonHandler>()
+                    .AddHandler<AppShell, AppShellHandler>()
+                    .AddHandler<ShellSection, AppShellSectionHandler>();
+            });
 
-            fontCollection.AddFont($"{TypographySettings.Icons}.ttf",
-                TypographySettings.Icons);
-            fontCollection.AddFont($"{TypographySettings.IconsFilled}.ttf",
-                TypographySettings.IconsFilled);
-        });
+        public MauiAppBuilder RegisterFonts() =>
+            builder.ConfigureFonts(fontCollection =>
+            {
+                foreach (var alias in Enum.GetNames<CustomFonts>())
+                {
+                    fontCollection.AddFont($"{alias}.ttf", alias);
+                }
+
+                fontCollection.AddFont($"{TypographySettings.Icons}.ttf",
+                    TypographySettings.Icons);
+                fontCollection.AddFont($"{TypographySettings.IconsFilled}.ttf",
+                    TypographySettings.IconsFilled);
+            });
+    }
 }

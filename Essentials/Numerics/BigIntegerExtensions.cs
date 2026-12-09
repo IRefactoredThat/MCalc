@@ -40,38 +40,6 @@ internal static class BigIntegerExtensions
     public static long MaxBitsForScale(int scale) =>
         (long)Math.Ceiling((Number.MaxWholeDigits + scale) * Log2OfTen);
 
-    /// <summary>
-    /// Approximates whether <paramref name="scaled"/> would have more than
-    /// <see cref="Number.MaxWholeDigits"/> whole digits at <paramref name="scale"/>.
-    /// </summary>
-    /// <remarks>
-    /// The bit length is only an approximation, so the exact power of ten is
-    /// compared when the value is close to the boundary.
-    /// </remarks>
-    public static bool ExceedsWholeDigitLimit(this BigInteger scaled, int scale)
-    {
-        if (scaled.IsZero)
-        {
-            return false;
-        }
-
-        var absolute = BigInteger.Abs(scaled);
-        var bits = absolute.GetBitLength();
-        var maxBits = MaxBitsForScale(scale);
-
-        if (bits < maxBits)
-        {
-            return false;
-        }
-
-        if (bits > maxBits)
-        {
-            return true;
-        }
-
-        return absolute >= Pow10(Number.MaxWholeDigits + scale);
-    }
-
     internal static BigInteger Pi(int scale)
     {
         if (scale >= CachedConstantCount)
@@ -119,260 +87,294 @@ internal static class BigIntegerExtensions
         return SmallIntegers.GetOrAdd(value, static item => new BigInteger(item));
     }
 
-    public static BigInteger Exp(this BigInteger scaled, int scale)
+    extension(BigInteger scaled)
     {
-        var scaleFactor = Pow10(scale);
-
-        if (scaled.IsZero)
+        /// <summary>
+        /// Approximates whether <paramref name="scaled"/> would have more than
+        /// <see cref="Number.MaxWholeDigits"/> whole digits at <paramref name="scale"/>.
+        /// </summary>
+        /// <remarks>
+        /// The bit length is only an approximation, so the exact power of ten is
+        /// compared when the value is close to the boundary.
+        /// </remarks>
+        public bool ExceedsWholeDigitLimit(int scale)
         {
-            return scaleFactor;
+            if (scaled.IsZero)
+            {
+                return false;
+            }
+
+            var absolute = BigInteger.Abs(scaled);
+            var bits = absolute.GetBitLength();
+            var maxBits = MaxBitsForScale(scale);
+
+            if (bits < maxBits)
+            {
+                return false;
+            }
+
+            if (bits > maxBits)
+            {
+                return true;
+            }
+
+            return absolute >= Pow10(Number.MaxWholeDigits + scale);
+        }
+        public BigInteger Exp(int scale)
+        {
+            var scaleFactor = Pow10(scale);
+
+            if (scaled.IsZero)
+            {
+                return scaleFactor;
+            }
+
+            if (scaled < 0)
+            {
+                BigInteger positive;
+
+                try
+                {
+                    positive = (-scaled).Exp(scale);
+                }
+                catch (OverflowException)
+                {
+                    return BigInteger.Zero;
+                }
+
+                return (scaleFactor * scaleFactor).DivideRounded(positive);
+            }
+
+            var ln2 = Ln2(scale);
+            var exponent = scaled.DivideRounded(ln2);
+            var remainder = scaled - exponent * ln2;
+
+            if (exponent > MaxBitsForScale(scale) + 2 * scale + 2)
+            {
+                throw new OverflowException();
+            }
+
+            var term = scaleFactor;
+            var sum = scaleFactor;
+
+            for (var n = 1; ; n++)
+            {
+                term = (term * remainder).DivideRounded(scaleFactor);
+                term = term.DivideRounded(n);
+
+                if (term.IsZero)
+                {
+                    break;
+                }
+
+                sum += term;
+
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
+            }
+
+            if (exponent.IsZero)
+            {
+                return sum;
+            }
+
+            if (exponent > 0)
+            {
+                return sum << (int)exponent;
+            }
+
+            return sum.DivideRounded(BigInteger.One << (int)-exponent);
         }
 
-        if (scaled < 0)
+        public BigInteger Ln(int scale)
         {
-            BigInteger positive;
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(scaled);
 
-            try
-            {
-                positive = (-scaled).Exp(scale);
-            }
-            catch (OverflowException)
+            var scaleFactor = Pow10(scale);
+
+            if (scaled == scaleFactor)
             {
                 return BigInteger.Zero;
             }
 
-            return (scaleFactor * scaleFactor).DivideRounded(positive);
-        }
-
-        var ln2 = Ln2(scale);
-        var exponent = scaled.DivideRounded(ln2);
-        var remainder = scaled - exponent * ln2;
-
-        if (exponent > MaxBitsForScale(scale) + 2 * scale + 2)
-        {
-            throw new OverflowException();
-        }
-
-        var term = scaleFactor;
-        var sum = scaleFactor;
-
-        for (var n = 1; ; n++)
-        {
-            term = (term * remainder).DivideRounded(scaleFactor);
-            term = term.DivideRounded(n);
-
-            if (term.IsZero)
-            {
-                break;
-            }
-
-            sum += term;
-
-            if (n > scale * 2 + 100)
-            {
-                break;
-            }
-        }
-
-        if (exponent.IsZero)
-        {
-            return sum;
-        }
-
-        if (exponent > 0)
-        {
-            return sum << (int)exponent;
-        }
-
-        return sum.DivideRounded(BigInteger.One << (int)-exponent);
-    }
-
-    public static BigInteger Ln(this BigInteger scaled, int scale)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(scaled);
-
-        var scaleFactor = Pow10(scale);
-
-        if (scaled == scaleFactor)
-        {
-            return BigInteger.Zero;
-        }
-
-        var bits = scaled.GetBitLength() - scaleFactor.GetBitLength();
-        var exponent = (int)bits;
-
-        if (exponent > 1_000_000)
-        {
-            throw new OverflowException();
-        }
-
-        var mantissa = exponent >= 0
-            ? scaled.DivideRounded(BigInteger.One << exponent)
-            : scaled << -exponent;
-
-        while (mantissa < scaleFactor)
-        {
-            mantissa *= 2;
-            exponent--;
-
-            if (exponent < -1_000_000)
-            {
-                throw new OverflowException();
-            }
-        }
-
-        while (mantissa >= scaleFactor * 2)
-        {
-            mantissa = mantissa.DivideRounded(2);
-            exponent++;
+            var bits = scaled.GetBitLength() - scaleFactor.GetBitLength();
+            var exponent = (int)bits;
 
             if (exponent > 1_000_000)
             {
                 throw new OverflowException();
             }
-        }
 
-        // Bringing the mantissa into [0.75, 1.5) shrinks the series argument
-        // below 0.2, so the atanh series converges faster
-        if (mantissa + mantissa > scaleFactor * 3)
-        {
-            mantissa = mantissa.DivideRounded(2);
-            exponent++;
-        }
+            var mantissa = exponent >= 0
+                ? scaled.DivideRounded(BigInteger.One << exponent)
+                : scaled << -exponent;
 
-        var z = ((mantissa - scaleFactor) * scaleFactor).DivideRounded(mantissa + scaleFactor);
-        var logarithm = 2 * z.AtanhSeries(scale);
-
-        return logarithm + exponent *
-            Ln2(scale);
-    }
-
-    private static BigInteger AtanhSeries(this BigInteger z, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-        var squared = (z * z).DivideRounded(scaleFactor);
-        var term = z;
-        var sum = z;
-
-        for (var n = 1; ; n++)
-        {
-            term = (term * squared).DivideRounded(scaleFactor);
-
-            if (term.IsZero)
+            while (mantissa < scaleFactor)
             {
-                break;
+                mantissa *= 2;
+                exponent--;
+
+                if (exponent < -1_000_000)
+                {
+                    throw new OverflowException();
+                }
             }
 
-            var addition = term.DivideRounded(SmallInteger(2 * n + 1));
-
-            if (addition.IsZero)
+            while (mantissa >= scaleFactor * 2)
             {
-                break;
+                mantissa = mantissa.DivideRounded(2);
+                exponent++;
+
+                if (exponent > 1_000_000)
+                {
+                    throw new OverflowException();
+                }
             }
 
-            sum += addition;
-
-            if (n > scale * 2 + 100)
+            // Bringing the mantissa into [0.75, 1.5) shrinks the series argument
+            // below 0.2, so the atanh series converges faster
+            if (mantissa + mantissa > scaleFactor * 3)
             {
-                break;
+                mantissa = mantissa.DivideRounded(2);
+                exponent++;
+            }
+
+            var z = ((mantissa - scaleFactor) * scaleFactor).DivideRounded(mantissa + scaleFactor);
+            var logarithm = 2 * z.AtanhSeries(scale);
+
+            return logarithm + exponent *
+                Ln2(scale);
+        }
+
+        private BigInteger AtanhSeries(int scale)
+        {
+            var scaleFactor = Pow10(scale);
+            var squared = (scaled * scaled).DivideRounded(scaleFactor);
+            var term = scaled;
+            var sum = scaled;
+
+            for (var n = 1; ; n++)
+            {
+                term = (term * squared).DivideRounded(scaleFactor);
+
+                if (term.IsZero)
+                {
+                    break;
+                }
+
+                var addition = term.DivideRounded(SmallInteger(2 * n + 1));
+
+                if (addition.IsZero)
+                {
+                    break;
+                }
+
+                sum += addition;
+
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
+            }
+
+            return sum;
+        }
+
+        public BigInteger Sqrt(int scale)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(scaled);
+
+            if (scaled.IsZero)
+            {
+                return BigInteger.Zero;
+            }
+
+            const int guard = 4;
+            var workingScale = scale + 2 * guard;
+            var working = scaled * Pow10(2 * guard);
+            var root = (working * Pow10(workingScale)).IntegerSqrt();
+
+            return root.Rescale(workingScale, scale);
+        }
+
+        private BigInteger IntegerSqrt()
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(scaled);
+
+            if (scaled.IsZero)
+            {
+                return BigInteger.Zero;
+            }
+
+            var bits = (int)scaled.GetBitLength();
+            var estimate = BigInteger.One << ((bits + 1) / 2);
+
+            while (true)
+            {
+                var next = (estimate + scaled / estimate) >> 1;
+
+                if (next >= estimate)
+                {
+                    return estimate;
+                }
+
+                estimate = next;
             }
         }
 
-        return sum;
-    }
-
-    public static BigInteger Sqrt(this BigInteger scaled, int scale)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(scaled);
-
-        if (scaled.IsZero)
+        public BigInteger RootN(int root, int scale)
         {
-            return BigInteger.Zero;
-        }
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(root);
 
-        const int guard = 4;
-        var workingScale = scale + 2 * guard;
-        var working = scaled * Pow10(2 * guard);
-        var root = (working * Pow10(workingScale)).IntegerSqrt();
-
-        return root.Rescale(workingScale, scale);
-    }
-
-    private static BigInteger IntegerSqrt(this BigInteger value)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(value);
-
-        if (value.IsZero)
-        {
-            return BigInteger.Zero;
-        }
-
-        var bits = (int)value.GetBitLength();
-        var estimate = BigInteger.One << ((bits + 1) / 2);
-
-        while (true)
-        {
-            var next = (estimate + value / estimate) >> 1;
-
-            if (next >= estimate)
+            if (root == 1)
             {
-                return estimate;
+                return scaled;
             }
 
-            estimate = next;
-        }
-    }
-
-    public static BigInteger RootN(this BigInteger scaled, int root, int scale)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(root);
-
-        if (root == 1)
-        {
-            return scaled;
-        }
-
-        if (scaled < 0)
-        {
-            if (root % 2 == 0)
+            if (scaled < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(scaled));
+                if (root % 2 == 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(scaled));
+                }
+
+                return -(-scaled).RootN(root, scale);
             }
 
-            return -(-scaled).RootN(root, scale);
-        }
-
-        if (scaled.IsZero)
-        {
-            return BigInteger.Zero;
-        }
-
-        const int guard = 4;
-        var workingScale = scale + 2 * guard;
-        var working = scaled * Pow10(2 * guard);
-
-        var value = working * BigInteger.Pow(Pow10(workingScale), root - 1);
-        var rootValue = value.IntegerRoot(root);
-
-        return rootValue.Rescale(workingScale, scale);
-    }
-
-    private static BigInteger IntegerRoot(this BigInteger value, int root)
-    {
-        var bits = (int)value.GetBitLength();
-        var estimate = BigInteger.One << ((bits + root - 1) / root);
-
-        while (true)
-        {
-            var power = BigInteger.Pow(estimate, root - 1);
-            var next = ((root - 1) * estimate + value / power) / root;
-
-            if (next >= estimate)
+            if (scaled.IsZero)
             {
-                return estimate;
+                return BigInteger.Zero;
             }
 
-            estimate = next;
+            const int guard = 4;
+            var workingScale = scale + 2 * guard;
+            var working = scaled * Pow10(2 * guard);
+
+            var value = working * BigInteger.Pow(Pow10(workingScale), root - 1);
+            var rootValue = value.IntegerRoot(root);
+
+            return rootValue.Rescale(workingScale, scale);
+        }
+
+        private BigInteger IntegerRoot(int root)
+        {
+            var bits = (int)scaled.GetBitLength();
+            var estimate = BigInteger.One << ((bits + root - 1) / root);
+
+            while (true)
+            {
+                var power = BigInteger.Pow(estimate, root - 1);
+                var next = ((root - 1) * estimate + scaled / power) / root;
+
+                if (next >= estimate)
+                {
+                    return estimate;
+                }
+
+                estimate = next;
+            }
         }
     }
 
@@ -400,340 +402,343 @@ internal static class BigIntegerExtensions
         return (reduced.Rescale(reductionScale, scale), normalizedQuadrant);
     }
 
-    private static BigInteger SinSeries(this BigInteger reduced, int scale)
+    extension(BigInteger reduced)
     {
-        var scaleFactor = Pow10(scale);
-        var squared = (reduced * reduced).DivideRounded(scaleFactor);
-        var sineTerm = reduced;
-        var sineSum = reduced;
-
-        for (var n = 1; ; n++)
+        private BigInteger SinSeries(int scale)
         {
-            sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
-            sineTerm = sineTerm.DivideRounded(
-                SmallInteger(2 * n) * SmallInteger(2 * n + 1));
+            var scaleFactor = Pow10(scale);
+            var squared = (reduced * reduced).DivideRounded(scaleFactor);
+            var sineTerm = reduced;
+            var sineSum = reduced;
 
-            if (sineTerm.IsZero)
+            for (var n = 1; ; n++)
             {
-                break;
+                sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
+                sineTerm = sineTerm.DivideRounded(
+                    SmallInteger(2 * n) * SmallInteger(2 * n + 1));
+
+                if (sineTerm.IsZero)
+                {
+                    break;
+                }
+
+                sineSum += sineTerm;
+
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
             }
 
-            sineSum += sineTerm;
+            return sineSum;
+        }
 
-            if (n > scale * 2 + 100)
+        private BigInteger CosSeries(int scale)
+        {
+            var scaleFactor = Pow10(scale);
+            var squared = (reduced * reduced).DivideRounded(scaleFactor);
+            var cosineTerm = scaleFactor;
+            var cosineSum = scaleFactor;
+
+            for (var n = 1; ; n++)
             {
-                break;
-            }
-        }
+                cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
+                cosineTerm = cosineTerm.DivideRounded(
+                    SmallInteger(2 * n - 1) * SmallInteger(2 * n));
 
-        return sineSum;
-    }
+                if (cosineTerm.IsZero)
+                {
+                    break;
+                }
 
-    private static BigInteger CosSeries(this BigInteger reduced, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-        var squared = (reduced * reduced).DivideRounded(scaleFactor);
-        var cosineTerm = scaleFactor;
-        var cosineSum = scaleFactor;
+                cosineSum += cosineTerm;
 
-        for (var n = 1; ; n++)
-        {
-            cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
-            cosineTerm = cosineTerm.DivideRounded(
-                SmallInteger(2 * n - 1) * SmallInteger(2 * n));
-
-            if (cosineTerm.IsZero)
-            {
-                break;
-            }
-
-            cosineSum += cosineTerm;
-
-            if (n > scale * 2 + 100)
-            {
-                break;
-            }
-        }
-
-        return cosineSum;
-    }
-
-    public static BigInteger Sin(this BigInteger scaled, int scale)
-    {
-        if (scaled.IsZero)
-        {
-            return BigInteger.Zero;
-        }
-
-        var (reduced, quadrant) = ReduceAngle(scaled, scale);
-
-        return quadrant switch
-        {
-            0 => reduced.SinSeries(scale),
-            1 => reduced.CosSeries(scale),
-            2 => -reduced.SinSeries(scale),
-            _ => -reduced.CosSeries(scale)
-        };
-    }
-
-    public static BigInteger Cos(this BigInteger scaled, int scale)
-    {
-        if (scaled.IsZero)
-        {
-            return Pow10(scale);
-        }
-
-        var (reduced, quadrant) = ReduceAngle(scaled, scale);
-
-        return quadrant switch
-        {
-            0 => reduced.CosSeries(scale),
-            1 => -reduced.SinSeries(scale),
-            2 => -reduced.CosSeries(scale),
-            _ => reduced.SinSeries(scale)
-        };
-    }
-
-    private static (BigInteger Sine, BigInteger Cosine) SinCos(this BigInteger scaled, int scale)
-    {
-        if (scaled.IsZero)
-        {
-            return (BigInteger.Zero, Pow10(scale));
-        }
-
-        var (reduced, quadrant) = ReduceAngle(scaled, scale);
-        var scaleFactor = Pow10(scale);
-        var squared = (reduced * reduced).DivideRounded(scaleFactor);
-        var sineTerm = reduced;
-        var sineSum = reduced;
-        var cosineTerm = scaleFactor;
-        var cosineSum = scaleFactor;
-
-        for (var n = 1; ; n++)
-        {
-            sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
-            sineTerm = sineTerm.DivideRounded(
-                SmallInteger(2 * n) * SmallInteger(2 * n + 1));
-
-            cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
-            cosineTerm = cosineTerm.DivideRounded(
-                SmallInteger(2 * n - 1) * SmallInteger(2 * n));
-
-            if (sineTerm.IsZero && cosineTerm.IsZero)
-            {
-                break;
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
             }
 
-            sineSum += sineTerm;
-            cosineSum += cosineTerm;
-
-            if (n > scale * 2 + 100)
-            {
-                break;
-            }
+            return cosineSum;
         }
 
-        return quadrant switch
+        public BigInteger Sin(int scale)
         {
-            0 => (sineSum, cosineSum),
-            1 => (cosineSum, -sineSum),
-            2 => (-sineSum, -cosineSum),
-            _ => (-cosineSum, sineSum)
-        };
-    }
-
-    public static BigInteger Tan(this BigInteger scaled, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-        var (sine, cosine) = scaled.SinCos(scale);
-
-        return (sine * scaleFactor).DivideRounded(cosine);
-    }
-
-    public static BigInteger Cot(this BigInteger scaled, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-        var (sine, cosine) = scaled.SinCos(scale);
-
-        return (cosine * scaleFactor).DivideRounded(sine);
-    }
-
-    public static BigInteger Atan(this BigInteger scaled, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-
-        if (scaled.IsZero)
-        {
-            return BigInteger.Zero;
-        }
-
-        var negative = scaled < 0;
-        var value = BigInteger.Abs(scaled);
-        var reciprocal = value > scaleFactor;
-
-        if (reciprocal)
-        {
-            value = (scaleFactor * scaleFactor).DivideRounded(value);
-        }
-
-        var doublings = 0;
-        var reductionThreshold = scaleFactor / 16;
-
-        while (value > reductionThreshold)
-        {
-            var square = scaleFactor + (value * value).DivideRounded(scaleFactor);
-            var root = square.Sqrt(scale);
-            value = (value * scaleFactor).DivideRounded(scaleFactor + root);
-            doublings++;
-        }
-
-        var squared = (value * value).DivideRounded(scaleFactor);
-        var term = value;
-        var sum = value;
-
-        for (var n = 1; ; n++)
-        {
-            term = -(term * squared).DivideRounded(scaleFactor);
-            var addition = term.DivideRounded(SmallInteger(2 * n + 1));
-
-            if (addition.IsZero)
-            {
-                break;
-            }
-
-            sum += addition;
-
-            if (n > scale * 2 + 100)
-            {
-                break;
-            }
-        }
-
-        sum <<= doublings;
-
-        if (reciprocal)
-        {
-            sum = Pi(scale) / 2 - sum;
-        }
-
-        return negative ? -sum : sum;
-    }
-
-    public static BigInteger Atan2(this BigInteger y, BigInteger x, int scale)
-    {
-        if (x.IsZero)
-        {
-            if (y.IsZero)
+            if (reduced.IsZero)
             {
                 return BigInteger.Zero;
             }
 
-            return y > 0 ?
-                Pi(scale) / 2 :
-                -Pi(scale) / 2;
+            var (reduced1, quadrant) = ReduceAngle(reduced, scale);
+
+            return quadrant switch
+            {
+                0 => reduced1.SinSeries(scale),
+                1 => reduced1.CosSeries(scale),
+                2 => -reduced1.SinSeries(scale),
+                _ => -reduced1.CosSeries(scale)
+            };
         }
 
-        var quotient = (y * Pow10(scale)).DivideRounded(x);
-        var result = quotient.Atan(scale);
-
-        if (x < 0)
+        public BigInteger Cos(int scale)
         {
-            result += y >= 0 ?
-                Pi(scale) :
-                -Pi(scale);
+            if (reduced.IsZero)
+            {
+                return Pow10(scale);
+            }
+
+            var (reduced1, quadrant) = ReduceAngle(reduced, scale);
+
+            return quadrant switch
+            {
+                0 => reduced1.CosSeries(scale),
+                1 => -reduced1.SinSeries(scale),
+                2 => -reduced1.CosSeries(scale),
+                _ => reduced1.SinSeries(scale)
+            };
         }
 
-        return result;
-    }
-
-    public static BigInteger Atanh(this BigInteger scaled, int scale)
-    {
-        var scaleFactor = Pow10(scale);
-
-        if (BigInteger.Abs(scaled) >= scaleFactor)
+        private (BigInteger Sine, BigInteger Cosine) SinCos(int scale)
         {
-            throw new ArgumentOutOfRangeException(nameof(scaled));
+            if (reduced.IsZero)
+            {
+                return (BigInteger.Zero, Pow10(scale));
+            }
+
+            var (reduced1, quadrant) = ReduceAngle(reduced, scale);
+            var scaleFactor = Pow10(scale);
+            var squared = (reduced1 * reduced1).DivideRounded(scaleFactor);
+            var sineTerm = reduced1;
+            var sineSum = reduced1;
+            var cosineTerm = scaleFactor;
+            var cosineSum = scaleFactor;
+
+            for (var n = 1; ; n++)
+            {
+                sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
+                sineTerm = sineTerm.DivideRounded(
+                    SmallInteger(2 * n) * SmallInteger(2 * n + 1));
+
+                cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
+                cosineTerm = cosineTerm.DivideRounded(
+                    SmallInteger(2 * n - 1) * SmallInteger(2 * n));
+
+                if (sineTerm.IsZero && cosineTerm.IsZero)
+                {
+                    break;
+                }
+
+                sineSum += sineTerm;
+                cosineSum += cosineTerm;
+
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
+            }
+
+            return quadrant switch
+            {
+                0 => (sineSum, cosineSum),
+                1 => (cosineSum, -sineSum),
+                2 => (-sineSum, -cosineSum),
+                _ => (-cosineSum, sineSum)
+            };
         }
 
-        var ratio = ((scaleFactor + scaled) * scaleFactor).DivideRounded(scaleFactor - scaled);
-
-        return ratio.Ln(scale) / 2;
-    }
-
-    private static int IntegerDigits(this BigInteger value)
-    {
-        if (value.IsZero)
+        public BigInteger Tan(int scale)
         {
-            return 1;
+            var scaleFactor = Pow10(scale);
+            var (sine, cosine) = reduced.SinCos(scale);
+
+            return (sine * scaleFactor).DivideRounded(cosine);
         }
 
-        var absolute = BigInteger.Abs(value);
-        var estimate = (int)((absolute.GetBitLength() * 30_103) / 100_000) + 1;
-        var power = Pow10(estimate - 1);
-
-        while (absolute < power)
+        public BigInteger Cot(int scale)
         {
-            estimate--;
-            power /= 10;
+            var scaleFactor = Pow10(scale);
+            var (sine, cosine) = reduced.SinCos(scale);
+
+            return (cosine * scaleFactor).DivideRounded(sine);
         }
 
-        while (absolute >= power * 10)
+        public BigInteger Atan(int scale)
         {
-            estimate++;
-            power *= 10;
+            var scaleFactor = Pow10(scale);
+
+            if (reduced.IsZero)
+            {
+                return BigInteger.Zero;
+            }
+
+            var negative = reduced < 0;
+            var value = BigInteger.Abs(reduced);
+            var reciprocal = value > scaleFactor;
+
+            if (reciprocal)
+            {
+                value = (scaleFactor * scaleFactor).DivideRounded(value);
+            }
+
+            var doublings = 0;
+            var reductionThreshold = scaleFactor / 16;
+
+            while (value > reductionThreshold)
+            {
+                var square = scaleFactor + (value * value).DivideRounded(scaleFactor);
+                var root = square.Sqrt(scale);
+                value = (value * scaleFactor).DivideRounded(scaleFactor + root);
+                doublings++;
+            }
+
+            var squared = (value * value).DivideRounded(scaleFactor);
+            var term = value;
+            var sum = value;
+
+            for (var n = 1; ; n++)
+            {
+                term = -(term * squared).DivideRounded(scaleFactor);
+                var addition = term.DivideRounded(SmallInteger(2 * n + 1));
+
+                if (addition.IsZero)
+                {
+                    break;
+                }
+
+                sum += addition;
+
+                if (n > scale * 2 + 100)
+                {
+                    break;
+                }
+            }
+
+            sum <<= doublings;
+
+            if (reciprocal)
+            {
+                sum = Pi(scale) / 2 - sum;
+            }
+
+            return negative ? -sum : sum;
         }
 
-        return estimate;
-    }
-
-    public static BigInteger Rescale(this BigInteger scaled, int fromScale, int toScale)
-    {
-        if (fromScale == toScale)
+        public BigInteger Atan2(BigInteger x, int scale)
         {
-            return scaled;
+            if (x.IsZero)
+            {
+                if (reduced.IsZero)
+                {
+                    return BigInteger.Zero;
+                }
+
+                return reduced > 0 ?
+                    Pi(scale) / 2 :
+                    -Pi(scale) / 2;
+            }
+
+            var quotient = (reduced * Pow10(scale)).DivideRounded(x);
+            var result = quotient.Atan(scale);
+
+            if (x < 0)
+            {
+                result += reduced >= 0 ?
+                    Pi(scale) :
+                    -Pi(scale);
+            }
+
+            return result;
         }
 
-        if (fromScale < toScale)
+        public BigInteger Atanh(int scale)
         {
-            return scaled * Pow10(toScale - fromScale);
+            var scaleFactor = Pow10(scale);
+
+            if (BigInteger.Abs(reduced) >= scaleFactor)
+            {
+                throw new ArgumentOutOfRangeException(nameof(reduced));
+            }
+
+            var ratio = ((scaleFactor + reduced) * scaleFactor).DivideRounded(scaleFactor - reduced);
+
+            return ratio.Ln(scale) / 2;
         }
 
-        return scaled.DivideRounded(Pow10(fromScale - toScale));
-    }
-
-    public static BigInteger DivideRounded(this BigInteger numerator, BigInteger denominator)
-    {
-        if (denominator == 0)
+        private int IntegerDigits()
         {
-            throw new DivideByZeroException();
+            if (reduced.IsZero)
+            {
+                return 1;
+            }
+
+            var absolute = BigInteger.Abs(reduced);
+            var estimate = (int)((absolute.GetBitLength() * 30_103) / 100_000) + 1;
+            var power = Pow10(estimate - 1);
+
+            while (absolute < power)
+            {
+                estimate--;
+                power /= 10;
+            }
+
+            while (absolute >= power * 10)
+            {
+                estimate++;
+                power *= 10;
+            }
+
+            return estimate;
         }
 
-        var quotient = BigInteger.DivRem(numerator, denominator, out var remainder);
-
-        if (remainder == 0)
+        public BigInteger Rescale(int fromScale, int toScale)
         {
-            return quotient;
+            if (fromScale == toScale)
+            {
+                return reduced;
+            }
+
+            if (fromScale < toScale)
+            {
+                return reduced * Pow10(toScale - fromScale);
+            }
+
+            return reduced.DivideRounded(Pow10(fromScale - toScale));
         }
 
-        var isNegative = (numerator < 0) != (denominator < 0);
-
-        if (isNegative)
+        public BigInteger DivideRounded(BigInteger denominator)
         {
-            return quotient - (BigInteger.Abs(remainder) * 2 >= BigInteger.Abs(denominator)
+            if (denominator == 0)
+            {
+                throw new DivideByZeroException();
+            }
+
+            var quotient = BigInteger.DivRem(reduced, denominator, out var remainder);
+
+            if (remainder == 0)
+            {
+                return quotient;
+            }
+
+            var isNegative = (reduced < 0) != (denominator < 0);
+
+            if (isNegative)
+            {
+                return quotient - (BigInteger.Abs(remainder) * 2 >= BigInteger.Abs(denominator)
+                    ? BigInteger.One
+                    : BigInteger.Zero);
+            }
+
+            return quotient + (BigInteger.Abs(remainder) * 2 >= BigInteger.Abs(denominator)
                 ? BigInteger.One
                 : BigInteger.Zero);
         }
 
-        return quotient + (BigInteger.Abs(remainder) * 2 >= BigInteger.Abs(denominator)
-            ? BigInteger.One
-            : BigInteger.Zero);
-    }
+        public BigInteger FlooredRemainder(BigInteger right)
+        {
+            var remainder = BigInteger.Remainder(reduced, right);
 
-    public static BigInteger FlooredRemainder(this BigInteger left, BigInteger right)
-    {
-        var remainder = BigInteger.Remainder(left, right);
-
-        return !remainder.IsZero && remainder.Sign != right.Sign ?
-            remainder + right : remainder;
+            return !remainder.IsZero && remainder.Sign != right.Sign ?
+                remainder + right : remainder;
+        }
     }
 }
