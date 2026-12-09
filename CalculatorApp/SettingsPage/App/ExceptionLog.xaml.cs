@@ -1,4 +1,4 @@
-using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
+using CalculatorApp.Services;
 
 namespace CalculatorApp.SettingsPage.App;
 
@@ -9,12 +9,12 @@ public partial class ExceptionLog
     public static readonly BindableProperty ExceptionLogDialogProperty =
         BindableProperty.Create(
             nameof(ExceptionLogDialog),
-            typeof(ExceptionLogDialog),
+            typeof(IExceptionLogDialog),
             typeof(ExceptionLog));
 
-    public ExceptionLogDialog ExceptionLogDialog
+    public IExceptionLogDialog ExceptionLogDialog
     {
-        get => (ExceptionLogDialog)GetValue(ExceptionLogDialogProperty);
+        get => (IExceptionLogDialog)GetValue(ExceptionLogDialogProperty);
         set => SetValue(ExceptionLogDialogProperty, value);
     }
 

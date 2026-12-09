@@ -1,4 +1,3 @@
-using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Animations;
 
@@ -8,7 +7,7 @@ public partial class AppSettingsPage
 {
     public AppSettingsPage(AnimationSettings animationSettings,
         AppSettings exceptionHandler,
-        ExceptionLogDialog exceptionLogDialog,
+        IExceptionLogDialog exceptionLogDialog,
         IChangeLogDialog changeLogDialog) : base(animationSettings)
     {
         InitializeComponent();

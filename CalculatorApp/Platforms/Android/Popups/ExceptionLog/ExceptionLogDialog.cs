@@ -5,6 +5,7 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using CalculatorApp.Platforms.Android.Common;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
@@ -22,7 +23,7 @@ public class ExceptionLogDialog(
     AppSettings appSettings,
     AppearanceSettings appearanceSettings,
     TypographySettings typographySettings,
-    IFontManager fontManager)
+    IFontManager fontManager) : IExceptionLogDialog
 {
     public void ShowExceptionLog()
     {

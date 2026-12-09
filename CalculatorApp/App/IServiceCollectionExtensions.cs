@@ -41,7 +41,8 @@ public static class ServiceCollectionExtensions
             .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
             .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
             .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>()
-            .AddSingleton<IColorWheelDialog, ColorWheelDialog>();
+            .AddSingleton<IColorWheelDialog, ColorWheelDialog>()
+            .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>();
     }
 
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
@@ -51,7 +52,6 @@ public static class ServiceCollectionExtensions
             .AddSingleton<TokenConverter>()
             .AddSingleton<NumberTokenConverter>()
             .AddSingleton<HistoryStorage>()
-            .AddSingleton<ExceptionLogDialog>()
             .AddSingleton<CustomModelStorage>()
             .AddSingleton<AppearanceSchemeStorage>()
             .AddSingleton<IPreferences>(sp =>
