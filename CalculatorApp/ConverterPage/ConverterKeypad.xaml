@@ -78,7 +78,7 @@
         Grid.Row="3"
         Grid.Column="3"
         Style="{StaticResource SurfaceBackPreset}"
-        Text="."
+        Text="{Binding DecimalSeparatorText}"
         Command="{Binding AppendDecimalSeparatorCommand}"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"

@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Converter;
+using CalculatorApp.SettingsPage.Formatting;
 using CalculatorApp.SettingsPage.Layout;
 using Essentials.Numerics;
 
@@ -21,6 +22,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
     public AnimationSettings AnimationSettings { get; }
     public LayoutSettings LayoutSettings { get; }
     public ConverterSettings ConverterSettings { get; }
+    public FormattingSettings FormattingSettings { get; }
 
     public NumeralSystem ActiveBase
     {
@@ -40,7 +42,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 
     public string InputText
     {
-        get => _input;
+        get => FormatDisplay(_input);
         set
         {
             var normalized = NormalizeInputText(value);
@@ -53,29 +55,22 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             _input = normalized;
             UpdateCanonicalValue();
             OnPropertyChanged();
-            CursorPosition = ClampCursorPosition(_cursorPosition);
+            SetCursorPosition(_cursorPosition);
             OnValueChanged();
         }
     }
 
     public int CursorPosition
     {
-        get => _cursorPosition;
-        set
-        {
-            var clamped = ClampCursorPosition(value);
-
-            if (_cursorPosition == clamped)
-            {
-                return;
-            }
-
-            _cursorPosition = clamped;
-            OnPropertyChanged();
-        }
+        get => ConverterTextFormatter.ToDisplayPosition(
+            InputText, _cursorPosition, ThousandSeparator);
+        set => SetCursorPosition(ConverterTextFormatter.ToCanonicalPosition(
+            InputText, value, ThousandSeparator));
     }
 
     public Func<int, int> NormalizePosition => NormalizeCursorPosition;
+
+    public string DecimalSeparatorText => DecimalSeparator.ToString();
 
     public string Binary => FormatForDisplay(NumeralSystem.Binary);
     public string Octal => FormatForDisplay(NumeralSystem.Octal);
@@ -89,12 +84,17 @@ public class ConverterPageViewModel : INotifyPropertyChanged
     public ICommand SelectBaseCommand { get; }
     public ICommand AppendDecimalSeparatorCommand { get; }
 
+    private char DecimalSeparator => (char)FormattingSettings.DecimalSeparator;
+    private char ThousandSeparator => (char)FormattingSettings.ThousandSeparator;
+
     public ConverterPageViewModel(AnimationSettings animationSettings,
-        LayoutSettings layoutSettings, ConverterSettings converterSettings)
+        LayoutSettings layoutSettings, ConverterSettings converterSettings,
+        FormattingSettings formattingSettings)
     {
         AnimationSettings = animationSettings;
         LayoutSettings = layoutSettings;
         ConverterSettings = converterSettings;
+        FormattingSettings = formattingSettings;
 
         AppendDigitCommand = new Command<string>(AppendDigit);
         DeleteDigitCommand = new Command(DeleteDigit);
@@ -117,17 +117,16 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(Hexadecimal));
     }
 
-    private string FormatForDisplay(NumeralSystem targetBase)
-    {
-        if (targetBase == ActiveBase)
-        {
-            return _input;
-        }
+    private string FormatForDisplay(NumeralSystem targetBase) =>
+        targetBase == ActiveBase
+            ? FormatDisplay(_input)
+            : NumeralSystemConverter.FormatRational(
+                _numerator, _denominator, targetBase,
+                ConverterSettings.UseTwoComplement,
+                DecimalSeparator, ThousandSeparator);
 
-        return NumeralSystemConverter.FormatRational(
-            _numerator, _denominator, targetBase,
-            ConverterSettings.UseTwoComplement);
-    }
+    private string FormatDisplay(string value) =>
+        ConverterTextFormatter.Format(value, DecimalSeparator, ThousandSeparator);
 
     private void AppendDigit(string? digitText)
     {
@@ -143,7 +142,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         }
 
         var digit = char.ToUpperInvariant(digitText[0]).ToString();
-        var cursorPosition = NormalizeCursorPosition(_cursorPosition);
+        var cursorPosition = ClampCanonicalPosition(_cursorPosition);
         var unsignedInput = _input.StartsWith('-') ? _input[1..] : _input;
 
         if (unsignedInput == "0" && !_input.Contains('.'))
@@ -164,7 +163,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             return;
         }
 
-        var cursorPosition = NormalizeCursorPosition(_cursorPosition);
+        var cursorPosition = ClampCanonicalPosition(_cursorPosition);
 
         if (cursorPosition == 0)
         {
@@ -183,7 +182,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 
     private void DeleteDigit()
     {
-        var cursorPosition = NormalizeCursorPosition(_cursorPosition);
+        var cursorPosition = ClampCanonicalPosition(_cursorPosition);
 
         if (cursorPosition == 0)
         {
@@ -211,7 +210,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 
     private void ToggleSign()
     {
-        var cursorPosition = NormalizeCursorPosition(_cursorPosition);
+        var cursorPosition = ClampCanonicalPosition(_cursorPosition);
 
         if (_input.StartsWith('-'))
         {
@@ -222,10 +221,13 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         SetInput("-" + _input, cursorPosition + 1);
     }
 
-    private void SelectBase(NumeralSystem numberBase) => SelectBase(numberBase, _cursorPosition);
+    private void SelectBase(NumeralSystem numberBase) => SelectBase(numberBase, CursorPosition);
 
-    public void SelectBase(NumeralSystem numberBase, int cursorPosition)
+    public void SelectBase(NumeralSystem numberBase, int displayCursorPosition)
     {
+        var cursorPosition = ConverterTextFormatter.ToCanonicalPosition(
+            InputText, displayCursorPosition, ThousandSeparator);
+
         if (numberBase != ActiveBase)
         {
             var converted = NumeralSystemConverter.FormatRational(
@@ -237,7 +239,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             ActiveBase = numberBase;
         }
 
-        CursorPosition = ClampCursorPosition(cursorPosition);
+        SetCursorPosition(cursorPosition);
     }
 
     private void SetInput(string value, int cursorPosition)
@@ -245,8 +247,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         _input = value.Length == 0 ? "0" : value;
         UpdateCanonicalValue();
         OnPropertyChanged(nameof(InputText));
-        CursorPosition = ClampCursorPosition(cursorPosition);
-        OnPropertyChanged(nameof(CursorPosition));
+        SetCursorPosition(cursorPosition);
         OnValueChanged();
     }
 
@@ -256,23 +257,35 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             _input, ActiveBase, out _numerator, out _denominator);
     }
 
-    private int NormalizeCursorPosition(int cursorPosition)
+    private void SetCursorPosition(int cursorPosition)
     {
-        var clamped = ClampCursorPosition(cursorPosition);
-        CursorPosition = clamped;
-
-        return clamped;
+        _cursorPosition = ClampCanonicalPosition(cursorPosition);
+        OnPropertyChanged(nameof(CursorPosition));
     }
 
-    private int ClampCursorPosition(int cursorPosition)
+    private int NormalizeCursorPosition(int displayPosition)
+    {
+        var text = InputText;
+        var cursorPosition = ConverterTextFormatter.ToCanonicalPosition(
+            text, displayPosition, ThousandSeparator);
+        var clamped = ClampCanonicalPosition(cursorPosition);
+
+        return ConverterTextFormatter.ToDisplayPosition(
+            text, clamped, ThousandSeparator);
+    }
+
+    private int ClampCanonicalPosition(int cursorPosition)
     {
         var clamped = Math.Clamp(cursorPosition, 0, _input.Length);
 
         return _input.StartsWith('-') && clamped == 0 ? 1 : clamped;
     }
 
-    private static string NormalizeInputText(string? value) =>
-        string.IsNullOrEmpty(value) ? "0" : value.ToUpperInvariant();
+    private string NormalizeInputText(string? value) =>
+        string.IsNullOrEmpty(value)
+            ? "0"
+            : ConverterTextFormatter.ToCanonical(
+                value, DecimalSeparator, ThousandSeparator).ToUpperInvariant();
 
     private static int CountDigits(string value) =>
         value.Count(character => character != '.' && character != '-');
