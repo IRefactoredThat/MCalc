@@ -12,7 +12,7 @@ public class UserMessageDisplayer(
 
     public void ShowMessage(string message, Action? onConfirmed)
     {
-        Platforms.Android.Alerts.UserMessageDisplayer.ShowAndroidMessage(
+        Platforms.Android.Popups.Messages.UserMessageDisplayer.ShowAndroidMessage(
             fontManager,
             appearanceSettings,
             typographySettings,

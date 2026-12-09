@@ -4,6 +4,7 @@ using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
@@ -15,7 +16,7 @@ using DialogButtonType = Android.Content.DialogButtonType;
 using Orientation = Android.Widget.Orientation;
 using ResourceStyle = Android.Resource.Style;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 
 public class ExceptionLogDialog(
     AppSettings appSettings,

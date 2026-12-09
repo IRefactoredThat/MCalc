@@ -2,6 +2,7 @@ using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.CustomLayout;
 using CalculatorApp.SettingsPage.Typography;
@@ -12,7 +13,7 @@ using Application = Microsoft.Maui.Controls.Application;
 using DialogButtonType = Android.Content.DialogButtonType;
 using ResourceStyle = Android.Resource.Style;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.CustomLayout;
 
 public static class CustomLayoutDialogs
 {

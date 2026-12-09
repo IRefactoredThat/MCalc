@@ -1,4 +1,5 @@
-using CalculatorApp.Platforms.Android.Alerts;
+using CalculatorApp.Platforms.Android.Popups.ChangeLog;
+using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.SettingsPage.Animations;
 
 namespace CalculatorApp.SettingsPage.App;

@@ -2,12 +2,13 @@ using _Microsoft.Android.Resource.Designer;
 using Android.Content;
 using Android.Views;
 using Android.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Microsoft.Maui.Platform;
 using AView = Android.Views.View;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ChangeLog;
 
 public sealed class ReleaseNoteAdapter(
     Context context,

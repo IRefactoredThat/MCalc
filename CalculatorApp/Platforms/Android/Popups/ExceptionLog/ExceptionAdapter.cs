@@ -5,6 +5,7 @@ using Android.Util;
 using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Shape;
@@ -13,7 +14,7 @@ using Orientation = Android.Widget.Orientation;
 using View = Android.Views.View;
 using Attribute = Android.Resource.Attribute;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 
 public sealed class ExceptionViewHolder(
     View itemView,

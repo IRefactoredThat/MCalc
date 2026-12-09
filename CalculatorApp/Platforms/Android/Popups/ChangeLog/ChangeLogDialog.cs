@@ -2,6 +2,7 @@ using _Microsoft.Android.Resource.Designer;
 using Android.App;
 using Android.Views;
 using Android.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Dialog;
@@ -14,7 +15,7 @@ using DialogButtonType = Android.Content.DialogButtonType;
 using ResourceStyle = Android.Resource.Style;
 using TextAlignment = Android.Views.TextAlignment;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ChangeLog;
 
 public sealed class ChangeLogDialog(
     AppearanceSettings appearanceSettings,

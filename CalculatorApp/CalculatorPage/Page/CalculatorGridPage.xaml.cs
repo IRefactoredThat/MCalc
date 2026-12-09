@@ -1,5 +1,6 @@
-﻿using CalculatorApp.Platforms.Android.Alerts;
-using CalculatorApp.Platforms.Android.Extensions;
+﻿using CalculatorApp.Platforms.Android.Extensions;
+using CalculatorApp.Platforms.Android.Popups.ChangeLog;
+using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.CalculatorPage.Page;

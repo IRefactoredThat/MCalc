@@ -4,7 +4,7 @@ using CalculatorApp.SettingsPage.Appearance;
 using Microsoft.Maui.Platform;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ChangeLog;
 
 public static class ReleaseNotesFormatter
 {

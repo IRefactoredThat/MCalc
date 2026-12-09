@@ -1,4 +1,4 @@
-using CalculatorApp.Platforms.Android.Alerts;
+using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 
 namespace CalculatorApp.SettingsPage.App;
 

@@ -1,6 +1,7 @@
 using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Widget;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Dialog;
@@ -10,7 +11,7 @@ using Id = Android.Resource.Id;
 using ResourceStyle = Android.Resource.Style;
 using DialogButtonType = Android.Content.DialogButtonType;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.History;
 
 public class ClearHistoryDialog(AppearanceSettings appearanceSettings, TypographySettings typographySettings,
     IFontManager fontManager)

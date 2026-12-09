@@ -1,4 +1,4 @@
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.ChangeLog;
 
 public sealed class ReleaseNote
 {

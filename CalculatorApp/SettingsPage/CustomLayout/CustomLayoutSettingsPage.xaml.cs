@@ -1,5 +1,6 @@
 using CalculatorApp.SettingsPage.Animations;
-using CalculatorApp.Platforms.Android.Alerts;
+using CalculatorApp.Platforms.Android.Menus;
+using CalculatorApp.Platforms.Android.Popups.CustomLayout;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using View = Android.Views.View;

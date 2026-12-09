@@ -10,7 +10,7 @@ using View = Android.Views.View;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 using Id = Android.Resource.Id;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Popups.Messages;
 
 public static class UserMessageDisplayer
 {

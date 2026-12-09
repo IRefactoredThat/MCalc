@@ -4,7 +4,7 @@ using Android.Text;
 using Android.Util;
 using Android.Views;
 using Android.Widget;
-using CalculatorApp.Platforms.Android.Alerts;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.Platforms.Android.Handlers;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;

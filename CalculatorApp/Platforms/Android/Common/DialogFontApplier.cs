@@ -8,7 +8,7 @@ using Font = Microsoft.Maui.Font;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 using View = Android.Views.View;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Common;
 
 public static class DialogFontApplier
 {

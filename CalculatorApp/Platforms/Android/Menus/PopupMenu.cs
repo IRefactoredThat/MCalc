@@ -14,7 +14,7 @@ using Font = Microsoft.Maui.Font;
 using ResourceLayout = Android.Resource.Layout;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 
-namespace CalculatorApp.Platforms.Android.Alerts;
+namespace CalculatorApp.Platforms.Android.Menus;
 
 public static class PopupMenu
 {
