@@ -6,6 +6,7 @@ using Android.Views;
 using Android.Widget;
 using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.Platforms.Android.Handlers;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Dialog;
@@ -18,7 +19,7 @@ using ResourceStyle = Android.Resource.Style;
 namespace CalculatorApp.Platforms.Android.ColorWheel;
 
 public class ColorWheelDialog(AppearanceSettings appearanceSettings,
-    TypographySettings typographySettings, IFontManager fontManager)
+    TypographySettings typographySettings, IFontManager fontManager) : IColorWheelDialog
 {
     private const double WheelSize = 220;
 

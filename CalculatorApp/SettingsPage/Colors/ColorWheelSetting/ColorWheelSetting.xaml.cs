@@ -1,4 +1,4 @@
-using CalculatorApp.Platforms.Android.ColorWheel;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 
 namespace CalculatorApp.SettingsPage.Colors.ColorWheelSetting;
@@ -14,12 +14,12 @@ public partial class ColorWheelSetting
     public static readonly BindableProperty ColorWheelDialogProperty =
         BindableProperty.Create(
             nameof(ColorWheelDialog),
-            typeof(ColorWheelDialog),
+            typeof(IColorWheelDialog),
             typeof(ColorWheelSetting));
 
-    public ColorWheelDialog ColorWheelDialog
+    public IColorWheelDialog ColorWheelDialog
     {
-        get => (ColorWheelDialog)GetValue(ColorWheelDialogProperty);
+        get => (IColorWheelDialog)GetValue(ColorWheelDialogProperty);
         set => SetValue(ColorWheelDialogProperty, value);
     }
 

@@ -1,4 +1,4 @@
-using CalculatorApp.Platforms.Android.ColorWheel;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Appearance;
 
@@ -6,7 +6,7 @@ namespace CalculatorApp.SettingsPage.Colors;
 
 public partial class ColorRoleSettingsPage
 {
-    public ColorWheelDialog ColorWheelDialog { get; }
+    public IColorWheelDialog ColorWheelDialog { get; }
     public IReadOnlyList<ColorRole> ColorRoles { get; }
 
     public static readonly BindableProperty PresetProperty =
@@ -24,12 +24,12 @@ public partial class ColorRoleSettingsPage
     }
 
     public ColorRoleSettingsPage(AppearanceSettings appearanceSettings,
-        AnimationSettings animationSettings, ColorWheelDialog colorWheelDialog)
+        AnimationSettings animationSettings, IColorWheelDialog colorWheelDialog)
         : this(appearanceSettings, animationSettings, colorWheelDialog,
             appearanceSettings.DarkColorRoles, true) { }
 
     protected ColorRoleSettingsPage(AppearanceSettings appearanceSettings,
-        AnimationSettings animationSettings, ColorWheelDialog colorWheelDialog,
+        AnimationSettings animationSettings, IColorWheelDialog colorWheelDialog,
         IReadOnlyList<ColorRole> colorRoles, bool isDarkPalette)
         : base(animationSettings)
     {
