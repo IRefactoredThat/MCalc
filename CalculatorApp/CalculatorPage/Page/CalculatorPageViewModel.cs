@@ -11,6 +11,7 @@ using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Formatting;
 using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
+using CalculatorApp.Services;
 using Essentials.Calculator;
 
 namespace CalculatorApp.CalculatorPage.Page;
@@ -21,7 +22,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
 
     private readonly Tokens _tokens;
     private readonly ExpressionEngine _engine;
-    private readonly UserMessageDisplayer _userMessageDisplayer;
+    private readonly IUserMessageDisplayer _userMessageDisplayer;
     private bool _isAnimating;
     private int _outputVersion;
 
@@ -65,7 +66,7 @@ public class CalculatorPageViewModel : INotifyPropertyChanged
         CalculatorOutputViewModel outputViewModel, FormattingSettings formattingSettings,
         HistoryViewModel historyViewModel, HistorySettings historySettings,
         AnimationSettings animationSettings, LayoutSettings layoutSettings,
-        UserMessageDisplayer userMessageDisplayer, Tokens tokens, ExpressionEngine engine)
+        IUserMessageDisplayer userMessageDisplayer, Tokens tokens, ExpressionEngine engine)
     {
         FormattingSettings = formattingSettings;
         AnimationSettings = animationSettings;

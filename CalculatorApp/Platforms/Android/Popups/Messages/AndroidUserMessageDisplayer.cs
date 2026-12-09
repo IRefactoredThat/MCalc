@@ -1,23 +1,22 @@
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 
-namespace CalculatorApp.CalculatorPage.Page;
+namespace CalculatorApp.Platforms.Android.Popups.Messages;
 
-public class UserMessageDisplayer(
+public sealed class AndroidUserMessageDisplayer(
     AppearanceSettings appearanceSettings,
     TypographySettings typographySettings,
-    IFontManager fontManager)
+    IFontManager fontManager) : IUserMessageDisplayer
 {
     private const int MessageVisibilityDuration = 2500;
 
-    public void ShowMessage(string message, Action? onConfirmed)
-    {
-        Platforms.Android.Popups.Messages.UserMessageDisplayer.ShowAndroidMessage(
+    public void ShowMessage(string message, Action? onConfirmed) =>
+        UserMessageDisplayer.ShowAndroidMessage(
             fontManager,
             appearanceSettings,
             typographySettings,
             message,
             onConfirmed,
             MessageVisibilityDuration);
-    }
 }

@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows.Input;
 using Android.Runtime;
-using CalculatorApp.CalculatorPage.Page;
+using CalculatorApp.Services;
 
 namespace CalculatorApp.SettingsPage.App;
 
@@ -35,11 +35,11 @@ public class AppSettings
         FileSystem.AppDataDirectory, "errors.json");
 
     private bool _handlingException;
-    public UserMessageDisplayer UserMessageDisplayer { get; }
+    public IUserMessageDisplayer UserMessageDisplayer { get; }
     public ObservableCollection<CapturedException> Exceptions { get; }
     public ICommand CopyErrorsCommand { get; }
 
-    public AppSettings(UserMessageDisplayer userMessageDisplayer)
+    public AppSettings(IUserMessageDisplayer userMessageDisplayer)
     {
         UserMessageDisplayer = userMessageDisplayer;
         CopyErrorsCommand = new Command(CopyErrors);

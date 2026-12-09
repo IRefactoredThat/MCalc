@@ -14,6 +14,7 @@ using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
+using CalculatorApp.Platforms.Android.Popups.Messages;
 using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.App;
@@ -28,7 +29,6 @@ using CalculatorApp.SettingsPage.Formatting;
 using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
 using CalculatorApp.SettingsPage.Typography;
-using UserMessageDisplayer = CalculatorApp.CalculatorPage.Page.UserMessageDisplayer;
 
 namespace CalculatorApp.App;
 
@@ -37,7 +37,8 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddAndroidServices(this IServiceCollection services)
     {
         return services.AddSingleton<ISystemScheme, SystemScheme>()
-            .AddSingleton<ITextExtensions, TextExtensions>();
+            .AddSingleton<ITextExtensions, TextExtensions>()
+            .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>();
     }
 
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
@@ -88,8 +89,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<MixedGridViewModel>()
             .AddSingleton<SimpleGridViewModel>()
             .AddTransient<CustomLayoutViewModel>()
-            .AddTransient<BackupViewModel>()
-            .AddTransient<UserMessageDisplayer>();
+            .AddTransient<BackupViewModel>();
 
     public static IServiceCollection AddPages(this IServiceCollection services) =>
         services.AddTransient<CalculatorGridPage>()

@@ -4,7 +4,7 @@ using CalculatorApp.CalculatorPage.History.Converters;
 using CalculatorApp.CalculatorPage.History.Storage;
 using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
-using CalculatorApp.CalculatorPage.Page;
+using CalculatorApp.Services;
 using CommunityToolkit.Maui.Storage;
 
 namespace CalculatorApp.SettingsPage.Backup;
@@ -12,7 +12,7 @@ namespace CalculatorApp.SettingsPage.Backup;
 public class BackupViewModel
 {
     private readonly IReadOnlyList<IReload> _reloadableSettings;
-    private readonly UserMessageDisplayer _userMessageDisplayer;
+    private readonly IUserMessageDisplayer _userMessageDisplayer;
     private readonly HistoryStorage _historyStorage;
     private readonly CustomModelStorage _modelStorage;
     private readonly BackupFileJsonContext _jsonContext;
@@ -115,7 +115,7 @@ public class BackupViewModel
         }
     }
 
-    public BackupViewModel(UserMessageDisplayer userMessageDisplayer,
+    public BackupViewModel(IUserMessageDisplayer userMessageDisplayer,
         HistoryStorage historyStorage,
         CustomModelStorage modelStorage,
         IReadOnlyList<IReload> reloadableSettings,
