@@ -8,11 +8,13 @@ using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.Output;
 using CalculatorApp.CalculatorPage.Page;
 using CalculatorApp.ConverterPage;
+using CalculatorApp.Platforms.Android.Appearance;
 using CalculatorApp.Platforms.Android.ColorWheel;
 using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Appearance;
@@ -32,6 +34,11 @@ namespace CalculatorApp.App;
 
 public static class ServiceCollectionExtensions
 {
+    public static IServiceCollection AddAndroidServices(this IServiceCollection services)
+    {
+        return services.AddSingleton<ISystemScheme, SystemScheme>();
+    }
+
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
         services.AddSingleton<Tokens>()
             .AddSingleton<ExpressionEngine>()
@@ -39,7 +46,6 @@ public static class ServiceCollectionExtensions
             .AddSingleton<TokenConverter>()
             .AddSingleton<NumberTokenConverter>()
             .AddSingleton<HistoryStorage>()
-            .AddSingleton<SystemScheme>()
             .AddSingleton<ClearHistoryDialog>()
             .AddSingleton<ColorWheelDialog>()
             .AddSingleton<ExceptionLogDialog>()

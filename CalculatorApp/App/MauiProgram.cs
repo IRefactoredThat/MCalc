@@ -17,7 +17,10 @@ public static class MauiProgram
             .AddPersistence()
             .AddSettings()
             .AddViewModels()
-            .AddPages();
+            .AddPages()
+#if ANDROID
+            .AddAndroidServices();
+#endif
 
         return builder.Build();
     }

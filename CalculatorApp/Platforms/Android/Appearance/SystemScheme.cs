@@ -1,9 +1,13 @@
+using CalculatorApp.Services;
+using CalculatorApp.SettingsPage.Appearance;
 using Google.Android.Material.Color;
 using Google.Android.Material.Color.Utilities;
+using Res = Android.Content.Res;
+using Application = Android.App.Application;
 
-namespace CalculatorApp.SettingsPage.Appearance;
+namespace CalculatorApp.Platforms.Android.Appearance;
 
-public sealed class SystemScheme
+public sealed class SystemScheme : ISystemScheme
 {
     private const double ErrorHue = 25.0;
     private const double ErrorChroma = 84.0;
@@ -27,7 +31,7 @@ public sealed class SystemScheme
     {
         _light = _dark = null;
 
-        var resources = Android.App.Application.Context.Resources!;
+        var resources = Application.Context.Resources!;
 
         _isAvailable = DynamicColors.IsDynamicColorAvailable
             && GetPalette(resources, "system_accent1_500", out _primary)
@@ -37,11 +41,19 @@ public sealed class SystemScheme
             && GetPalette(resources, "system_neutral2_500", out _neutralVariant);
     }
 
-    public MaterialScheme? ToScheme(bool isDark) => !_isAvailable ? null
-        : isDark ? _dark ??= new MaterialScheme(Colors(true), _neutral)
-        : _light ??= new MaterialScheme(Colors(false), _neutral);
+    public MaterialScheme? ToScheme(bool isDark)
+    {
+        if (!_isAvailable)
+        {
+            return null;
+        }
 
-    private static bool GetPalette(Android.Content.Res.Resources resources,
+        return isDark ?
+            _dark ??= new MaterialScheme(Colors(true), _neutral) :
+            _light ??= new MaterialScheme(Colors(false), _neutral);
+    }
+
+    private static bool GetPalette(Res.Resources resources,
         string name, out TonalPalette palette)
     {
         var id = resources.GetIdentifier(name, "color", "android");

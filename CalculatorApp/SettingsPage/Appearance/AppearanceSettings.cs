@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Base;
 using Google.Android.Material.Color.Utilities;
@@ -15,7 +16,7 @@ public enum Style { Vibrant, TonalSpot, Expressive,
 public enum ColorMode { Derived, Manual }
 
 public class AppearanceSettings(IPreferences preferences,
-    SystemScheme systemScheme, AppearanceSchemeStorage schemeStorage) :
+    ISystemScheme systemScheme, AppearanceSchemeStorage schemeStorage) :
     INotifyPropertyChanged, IReload
 {
     private const double ContrastLevel = 0.0;
