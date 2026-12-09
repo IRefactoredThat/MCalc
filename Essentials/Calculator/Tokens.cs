@@ -10,6 +10,11 @@ public interface IToken
 public abstract class OperatorToken : IToken
 {
     public abstract string Value { get; }
+    public override string ToString() => string.Create(Value.Length, Value, static (destination, source) =>
+    {
+        destination[0] = char.ToUpperInvariant(source[0]);
+        source.AsSpan(1).CopyTo(destination[1..]);
+    });
 }
 
 public sealed class NumberToken : IToken, IEquatable<NumberToken>

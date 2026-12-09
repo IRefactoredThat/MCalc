@@ -143,11 +143,11 @@ public class NumberTests
             Assert.That(Error(Number.One.DivideWith(Number.Zero)),
                 Is.TypeOf<ZeroDivision>());
             Assert.That(Error(Number.NegativeOne.Sqrt()),
-                Is.TypeOf<InvalidOperation>());
+                Is.TypeOf<NegativeSquareRoot>());
             Assert.That(Error(Number.Zero.Ln()),
-                Is.TypeOf<InvalidOperation>());
+                Is.TypeOf<LogarithmDomainError>());
             Assert.That(Error(Number.CreateUnsafe(-3).Factorial()),
-                Is.TypeOf<InvalidOperation>());
+                Is.TypeOf<FactorialDomainError>());
         }
     }
 
@@ -157,23 +157,23 @@ public class NumberTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(Error(Number.Zero.Coth()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(CothToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(CothToken.Instance));
             Assert.That(Error(Number.Zero.Csch()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(CschToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(CschToken.Instance));
             Assert.That(Error(Number.One.Acoth()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AcothToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AcothToken.Instance));
             Assert.That(Error(Number.Zero.Asech()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AsechToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AsechToken.Instance));
             Assert.That(Error(Number.CreateUnsafe(2).Asech()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AsechToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AsechToken.Instance));
             Assert.That(Error(Number.Zero.Acsch()),
-                Is.TypeOf<InvalidOperation>().With
-                    .Property(nameof(InvalidOperation.Operator)).EqualTo(AcschToken.Instance));
+                Is.TypeOf<HyperbolicDomainError>().With
+                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AcschToken.Instance));
         }
     }
 
@@ -395,9 +395,9 @@ public class NumberTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(Error(Decimal(-0.5m).Factorial()),
-                Is.TypeOf<InvalidOperation>());
+                Is.TypeOf<FactorialDomainError>());
             Assert.That(Error(Decimal(2.5m).Factorial()),
-                Is.TypeOf<InvalidOperation>());
+                Is.TypeOf<FactorialDomainError>());
         }
     });
 

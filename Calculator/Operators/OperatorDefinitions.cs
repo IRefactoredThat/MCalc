@@ -104,6 +104,10 @@ internal static class OperatorApplication
         {
             return operation(state);
         }
+        catch (DivideByZeroException)
+        {
+            return new UndefinedAtAngle(token);
+        }
         catch (OverflowException)
         {
             return new NumberOverflow(token);

@@ -516,7 +516,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("(-3)!");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<FactorialDomainError>());
     }
 
     [Test]
@@ -524,7 +524,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("0-0.5!");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<FactorialDomainError>());
     }
 
     [Test]
@@ -532,7 +532,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("0.5!");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<FactorialDomainError>());
     }
 
     [Test]
@@ -540,7 +540,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("p!");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<FactorialDomainError>());
     }
 
     [Test]
@@ -572,7 +572,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("sqrt(0-1)");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<NegativeSquareRoot>());
     }
 
     [Test]
@@ -612,7 +612,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("ln(0)");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<LogarithmDomainError>());
     }
 
     [Test]
@@ -620,7 +620,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("ln(0-1)");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<LogarithmDomainError>());
     }
 
     [Test]
@@ -644,7 +644,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("log(0)");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<LogarithmDomainError>());
     }
 
     [Test]
@@ -652,7 +652,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("log(0-1)");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<LogarithmDomainError>());
     }
 
     [Test]
@@ -690,7 +690,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type(source);
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.InstanceOf<DomainError>());
     }
 
     [Test]
@@ -810,13 +810,16 @@ public class ExpressionEvaluatingTests
         Assert.That(_session.Value(), Is.EqualTo(Number.Parse(expected, CultureInfo.InvariantCulture)));
     }
 
-    [Test]
-    public void Tan90DegreesIsInvalidOperation()
+    [TestCase("tan(90)")]
+    [TestCase("sec(90)")]
+    [TestCase("cot(0)")]
+    [TestCase("csc(0)")]
+    public void OperatorUndefinedAtAnAngleIsRejected(string source)
     {
         _session.Mode = AngleMode.DEG;
-        _session.Type("tan(90)");
+        _session.Type(source);
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<UndefinedAtAngle>());
     }
 
     [Test]
@@ -1003,7 +1006,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("0^-1");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<ZeroToNegativePower>());
     }
 
     [Test]
@@ -1154,7 +1157,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("6/0");
 
-        Assert.That(_session.Error(), Is.TypeOf<InvalidOperation>());
+        Assert.That(_session.Error(), Is.TypeOf<ZeroDivision>());
     }
 
     [Test]

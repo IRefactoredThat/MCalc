@@ -115,7 +115,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(Zero) <= 0)
         {
-            return new InvalidOperation(LnToken.Instance);
+            return new LogarithmDomainError();
         }
 
         var scale = WorkingScale;
@@ -127,7 +127,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(Zero) <= 0)
         {
-            return new InvalidOperation(LogToken.Instance);
+            return new LogarithmDomainError();
         }
 
         var scale = WorkingScale;
@@ -149,7 +149,7 @@ public readonly partial struct Number
 
             if (other.CompareExactTo(Zero) < 0)
             {
-                return new InvalidOperation(CaretToken.Instance);
+                return new ZeroToNegativePower();
             }
 
             return Zero;
@@ -162,7 +162,7 @@ public readonly partial struct Number
 
         if (CompareExactTo(Zero) < 0)
         {
-            return new InvalidOperation(CaretToken.Instance);
+            return new NegativeBaseWithFractionalPower();
         }
 
         var scale = WorkingScale;
@@ -273,7 +273,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(Zero) < 0)
         {
-            return new InvalidOperation(SqrtToken.Instance);
+            return new NegativeSquareRoot();
         }
 
         var scale = WorkingScale;
@@ -396,7 +396,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) < 0 || CompareExactTo(One) > 0)
         {
-            return new InvalidOperation(AsinToken.Instance);
+            return new InverseTrigonometricDomainError(AsinToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -418,7 +418,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) < 0 || CompareExactTo(One) > 0)
         {
-            return new InvalidOperation(AcosToken.Instance);
+            return new InverseTrigonometricDomainError(AcosToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -532,7 +532,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(One) < 0)
         {
-            return new InvalidOperation(AcoshToken.Instance);
+            return new HyperbolicDomainError(AcoshToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -549,7 +549,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) <= 0 || CompareExactTo(One) >= 0)
         {
-            return new InvalidOperation(AtanhToken.Instance);
+            return new HyperbolicDomainError(AtanhToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -637,7 +637,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) < 0)
         {
-            return new InvalidOperation(AsecToken.Instance);
+            return new InverseTrigonometricDomainError(AsecToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -659,7 +659,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) < 0)
         {
-            return new InvalidOperation(AcscToken.Instance);
+            return new InverseTrigonometricDomainError(AcscToken.Instance);
         }
 
         var scale = WorkingScale;
@@ -681,7 +681,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new InvalidOperation(CothToken.Instance);
+            return new HyperbolicDomainError(CothToken.Instance);
         }
 
         return One.DivideWith(Tanh());
@@ -693,7 +693,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new InvalidOperation(CschToken.Instance);
+            return new HyperbolicDomainError(CschToken.Instance);
         }
 
         return One.DivideWith(Sinh());
@@ -703,7 +703,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) <= 0)
         {
-            return new InvalidOperation(AcothToken.Instance);
+            return new HyperbolicDomainError(AcothToken.Instance);
         }
 
         return One.DivideWith(this)
@@ -714,7 +714,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(Zero) <= 0 || CompareExactTo(One) > 0)
         {
-            return new InvalidOperation(AsechToken.Instance);
+            return new HyperbolicDomainError(AsechToken.Instance);
         }
 
         return One.DivideWith(this)
@@ -725,7 +725,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new InvalidOperation(AcschToken.Instance);
+            return new HyperbolicDomainError(AcschToken.Instance);
         }
 
         return One.DivideWith(this)
@@ -736,7 +736,7 @@ public readonly partial struct Number
     {
         if (!IsInteger() || CompareExactTo(Zero) < 0)
         {
-            return new InvalidOperation(ExclamationMarkToken.Instance);
+            return new FactorialDomainError();
         }
 
         var count = ToBigInteger();

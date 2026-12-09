@@ -22,7 +22,7 @@ internal static class OperatorCatalog
 
         new(DivToken.Instance, 20, false,
             static (left, right) => right.IsZero()
-                ? new InvalidOperation(DivToken.Instance)
+                ? new ZeroDivision()
                 : OperatorApplication.Apply(DivToken.Instance, left.DivideWith, right)),
 
         new(CaretToken.Instance, 30, true,
