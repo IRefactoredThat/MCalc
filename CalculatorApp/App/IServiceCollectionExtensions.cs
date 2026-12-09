@@ -39,7 +39,8 @@ public static class ServiceCollectionExtensions
         return services.AddSingleton<ISystemScheme, SystemScheme>()
             .AddSingleton<ITextExtensions, TextExtensions>()
             .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
-            .AddSingleton<IChangeLogDialog, ChangeLogDialog>();
+            .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
+            .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>();
     }
 
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
@@ -49,7 +50,6 @@ public static class ServiceCollectionExtensions
             .AddSingleton<TokenConverter>()
             .AddSingleton<NumberTokenConverter>()
             .AddSingleton<HistoryStorage>()
-            .AddSingleton<ClearHistoryDialog>()
             .AddSingleton<ColorWheelDialog>()
             .AddSingleton<ExceptionLogDialog>()
             .AddSingleton<CustomModelStorage>()
