@@ -3,6 +3,7 @@ using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
 using CalculatorApp.Platforms.Android.Common;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.CustomLayout;
 using CalculatorApp.SettingsPage.Typography;
@@ -15,10 +16,12 @@ using ResourceStyle = Android.Resource.Style;
 
 namespace CalculatorApp.Platforms.Android.Popups.CustomLayout;
 
-public static class CustomLayoutDialogs
+public sealed class CustomLayoutDialogs(
+    AppearanceSettings appearanceSettings,
+    TypographySettings typographySettings,
+    IFontManager fontManager) : ICustomLayoutDialog
 {
-    public static void ShowPreview(CustomLayoutViewModel viewModel,
-        AppearanceSettings appearanceSettings, TypographySettings typographySettings, IFontManager fontManager)
+    public void ShowPreview(CustomLayoutViewModel viewModel)
     {
         var activity = Platform.CurrentActivity;
         var mauiContext = Application.Current?.Windows[0].Handler?.MauiContext ??

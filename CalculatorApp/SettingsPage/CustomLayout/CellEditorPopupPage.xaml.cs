@@ -5,7 +5,7 @@ using CalculatorApp.SettingsPage.Layout;
 using CalculatorApp.SettingsPage.Typography;
 using CalculatorApp.SharedElements.ContentButton;
 using CalculatorApp.Platforms.Android.Menus;
-using CalculatorApp.Platforms.Android.Popups.CustomLayout;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using View = Android.Views.View;
 using MauiStyle = Microsoft.Maui.Controls.Style;
@@ -20,17 +20,20 @@ public partial class CellEditorPopupPage
     private readonly AppearanceSettings _appearanceSettings;
     private readonly TypographySettings _typographySettings;
     private readonly IFontManager _fontManager;
+    private readonly ICustomLayoutDialog _customLayoutDialog;
 
     public CustomLayoutViewModel Owner { get; }
 
     public CellEditorPopupPage(CustomLayoutViewModel owner, CellEditorViewModel cell,
-        AppearanceSettings appearanceSettings, TypographySettings typographySettings, IFontManager fontManager)
+        AppearanceSettings appearanceSettings, TypographySettings typographySettings,
+        IFontManager fontManager, ICustomLayoutDialog customLayoutDialog)
     {
         Owner = owner;
         _cell = cell;
         _appearanceSettings = appearanceSettings;
         _typographySettings = typographySettings;
         _fontManager = fontManager;
+        _customLayoutDialog = customLayoutDialog;
         InitializeComponent();
 
         SelectedItemsView.HandlerChanged += (_, _) =>
@@ -429,6 +432,6 @@ public partial class CellEditorPopupPage
     private void OnPreviewClicked(object? sender, EventArgs e)
     {
         Owner.SyncModel();
-        CustomLayoutDialogs.ShowPreview(Owner, _appearanceSettings, _typographySettings, _fontManager);
+        _customLayoutDialog.ShowPreview(Owner);
     }
 }

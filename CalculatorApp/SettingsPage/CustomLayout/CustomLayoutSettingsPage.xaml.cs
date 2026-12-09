@@ -1,6 +1,6 @@
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.Platforms.Android.Menus;
-using CalculatorApp.Platforms.Android.Popups.CustomLayout;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using View = Android.Views.View;
@@ -13,14 +13,17 @@ public partial class CustomLayoutSettingsPage
     private readonly AppearanceSettings _appearanceSettings;
     private readonly TypographySettings _typographySettings;
     private readonly IFontManager _fontManager;
+    private readonly ICustomLayoutDialog _customLayoutDialog;
 
     public CustomLayoutSettingsPage(CustomLayoutViewModel customLayoutViewModel,
         AnimationSettings animationSettings, AppearanceSettings appearanceSettings,
-        TypographySettings typographySettings, IFontManager fontManager) : base(animationSettings)
+        TypographySettings typographySettings, IFontManager fontManager,
+        ICustomLayoutDialog customLayoutDialog) : base(animationSettings)
     {
         _appearanceSettings = appearanceSettings;
         _typographySettings = typographySettings;
         _fontManager = fontManager;
+        _customLayoutDialog = customLayoutDialog;
         InitializeComponent();
         BindingContext = customLayoutViewModel;
         _vm = customLayoutViewModel;
@@ -28,13 +31,13 @@ public partial class CustomLayoutSettingsPage
 
     private void OnPreviewClicked(object? sender, EventArgs e)
     {
-        CustomLayoutDialogs.ShowPreview(_vm, _appearanceSettings, _typographySettings, _fontManager);
+        _customLayoutDialog.ShowPreview(_vm);
     }
 
     private async void ShowEditor(CellEditorViewModel cell)
     {
         var page = new CellEditorPopupPage(_vm, cell,
-            _appearanceSettings, _typographySettings, _fontManager);
+            _appearanceSettings, _typographySettings, _fontManager, _customLayoutDialog);
         await Navigation.PushModalAsync(page, true);
     }
 

@@ -12,6 +12,7 @@ using CalculatorApp.Platforms.Android.Appearance;
 using CalculatorApp.Platforms.Android.ColorWheel;
 using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
+using CalculatorApp.Platforms.Android.Popups.CustomLayout;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.Platforms.Android.Popups.Messages;
@@ -42,7 +43,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
             .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>()
             .AddSingleton<IColorWheelDialog, ColorWheelDialog>()
-            .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>();
+            .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>()
+            .AddSingleton<ICustomLayoutDialog, CustomLayoutDialogs>();
     }
 
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
