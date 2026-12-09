@@ -1,6 +1,6 @@
 using CalculatorApp.SettingsPage.Appearance;
 
-namespace CalculatorApp.Services;
+namespace CalculatorApp.PlatformShared.Services;
 
 public interface ISystemScheme
 {

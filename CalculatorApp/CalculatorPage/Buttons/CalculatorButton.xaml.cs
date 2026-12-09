@@ -1,7 +1,7 @@
+using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Layout;
 using CalculatorApp.SettingsPage.Typography;
-using CalculatorApp.SharedElements.ContentButton;
 
 namespace CalculatorApp.CalculatorPage.Buttons;
 

@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.SettingsPage.Types.PageNavigation"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.Types.PageNavigation.PageNavigationSetting"
     x:Name="Root"
     x:DataType="pageNavigation:PageNavigationSetting"

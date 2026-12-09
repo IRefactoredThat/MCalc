@@ -1,4 +1,4 @@
-using CalculatorApp.SharedElements.ContentButton;
+using CalculatorApp.PlatformShared.Visuals.ContentButton;
 
 namespace CalculatorApp.SettingsPage.Types.Options;
 

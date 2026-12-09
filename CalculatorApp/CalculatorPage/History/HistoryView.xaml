@@ -6,7 +6,7 @@
     xmlns:history="clr-namespace:CalculatorApp.CalculatorPage.History"
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:converters="clr-namespace:CalculatorApp.CalculatorPage.History.Converters"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.CalculatorPage.History.HistoryView"
     x:DataType="page:CalculatorPageViewModel"
     RowDefinitions="Auto, Auto, 1*"

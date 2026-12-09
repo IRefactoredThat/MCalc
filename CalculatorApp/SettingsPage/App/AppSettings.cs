@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows.Input;
 using Android.Runtime;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.SettingsPage.App;
 

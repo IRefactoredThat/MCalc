@@ -1,9 +1,9 @@
 using AndroidX.RecyclerView.Widget;
 using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
+using CalculatorApp.PlatformShared.Services;
+using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.SettingsPage.Layout;
-using CalculatorApp.SharedElements.ContentButton;
-using CalculatorApp.Services;
 using MauiStyle = Microsoft.Maui.Controls.Style;
 
 namespace CalculatorApp.SettingsPage.CustomLayout;

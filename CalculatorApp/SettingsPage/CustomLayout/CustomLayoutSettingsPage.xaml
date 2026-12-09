@@ -6,7 +6,7 @@
     xmlns:customLayout="clr-namespace:CalculatorApp.SettingsPage.CustomLayout"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.CustomLayout.CustomLayoutSettingsPage"
     x:Name="DerivedRoot"
     x:DataType="customLayout:CustomLayoutViewModel"

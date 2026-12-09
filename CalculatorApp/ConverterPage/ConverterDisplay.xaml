@@ -2,10 +2,10 @@
 <contentButton:ContentButton
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:input="clr-namespace:CalculatorApp.CalculatorPage.Input"
     xmlns:numerics="clr-namespace:Essentials.Numerics;assembly=Essentials"
     xmlns:converter="clr-namespace:CalculatorApp.ConverterPage"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.ConverterPage.ConverterDisplay"
     x:DataType="converter:ConverterPageViewModel">
     <Grid RowDefinitions="*, *, *, *" RowSpacing="4">

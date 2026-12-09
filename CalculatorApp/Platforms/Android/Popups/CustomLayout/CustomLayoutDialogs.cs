@@ -3,7 +3,7 @@ using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
 using CalculatorApp.Platforms.Android.Common;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.CustomLayout;
 using CalculatorApp.SettingsPage.Typography;

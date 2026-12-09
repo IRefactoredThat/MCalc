@@ -3,7 +3,7 @@ using Microsoft.Maui.Platform;
 using Android.Views;
 using AndroidX.CoordinatorLayout.Widget;
 using AndroidX.Core.View;
-using CalculatorApp.SharedElements.BottomSheet;
+using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 using Google.Android.Material.BottomSheet;
 using Microsoft.Maui.Handlers;
 using View = Android.Views.View;

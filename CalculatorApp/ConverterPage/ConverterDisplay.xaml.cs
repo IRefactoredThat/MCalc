@@ -1,5 +1,5 @@
 using CalculatorApp.CalculatorPage.Input;
-using CalculatorApp.SharedElements.ContentButton;
+using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using Essentials.Numerics;
 
 namespace CalculatorApp.ConverterPage;

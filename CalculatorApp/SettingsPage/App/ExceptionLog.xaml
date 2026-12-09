@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:app="clr-namespace:CalculatorApp.SettingsPage.App"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.App.ExceptionLog"
     x:Name="Root"
     x:DataType="app:AppSettings"

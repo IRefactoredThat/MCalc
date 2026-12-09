@@ -1,4 +1,4 @@
-namespace CalculatorApp.SharedElements.ContentButton;
+namespace CalculatorApp.PlatformShared.Visuals.ContentButton;
 
 public class ScaleBehavior : Behavior<ContentButton>
 {

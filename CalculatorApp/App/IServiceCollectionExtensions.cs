@@ -17,7 +17,7 @@ using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.Platforms.Android.Popups.Messages;
 using CalculatorApp.Platforms.Android.Menus;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.App;
 using CalculatorApp.SettingsPage.Appearance;

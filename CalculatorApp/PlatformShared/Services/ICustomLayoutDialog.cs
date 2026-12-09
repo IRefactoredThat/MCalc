@@ -1,6 +1,6 @@
 using CalculatorApp.SettingsPage.CustomLayout;
 
-namespace CalculatorApp.Services;
+namespace CalculatorApp.PlatformShared.Services;
 
 public interface ICustomLayoutDialog
 {

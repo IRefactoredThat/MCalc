@@ -1,5 +1,5 @@
 using Android.Content;
-using CalculatorApp.SharedElements.StepSlider;
+using CalculatorApp.PlatformShared.Visuals.StepSlider;
 using Google.Android.Material.Slider;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;

@@ -5,7 +5,7 @@
     xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
     xmlns:customLayout="clr-namespace:CalculatorApp.SettingsPage.CustomLayout"
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.CustomLayout.CellEditorPopupPage"
     x:DataType="customLayout:CellEditorPopupPage"
     x:Name="Root"

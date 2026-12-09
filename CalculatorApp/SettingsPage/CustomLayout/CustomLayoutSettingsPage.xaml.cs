@@ -1,5 +1,5 @@
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Animations;
-using CalculatorApp.Services;
 
 namespace CalculatorApp.SettingsPage.CustomLayout;
 

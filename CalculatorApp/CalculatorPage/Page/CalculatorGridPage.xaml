@@ -6,8 +6,8 @@
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:history="clr-namespace:CalculatorApp.CalculatorPage.History"
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
-    xmlns:bottomSheet="clr-namespace:CalculatorApp.SharedElements.BottomSheet"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
     x:Class="CalculatorApp.CalculatorPage.Page.CalculatorGridPage"
     x:DataType="page:CalculatorPageViewModel">
     <Shell.TitleView>

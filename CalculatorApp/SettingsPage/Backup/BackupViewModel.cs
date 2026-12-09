@@ -4,7 +4,7 @@ using CalculatorApp.CalculatorPage.History.Converters;
 using CalculatorApp.CalculatorPage.History.Storage;
 using CalculatorApp.CalculatorPage.MainGrid.Models;
 using CalculatorApp.CalculatorPage.MainGrid.Parts;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CommunityToolkit.Maui.Storage;
 
 namespace CalculatorApp.SettingsPage.Backup;

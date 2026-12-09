@@ -7,11 +7,11 @@ using CalculatorApp.CalculatorPage.Buttons;
 using CalculatorApp.CalculatorPage.History;
 using CalculatorApp.CalculatorPage.Input;
 using CalculatorApp.CalculatorPage.Output;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Formatting;
 using CalculatorApp.SettingsPage.History;
 using CalculatorApp.SettingsPage.Layout;
-using CalculatorApp.Services;
 using Essentials.Calculator;
 
 namespace CalculatorApp.CalculatorPage.Page;

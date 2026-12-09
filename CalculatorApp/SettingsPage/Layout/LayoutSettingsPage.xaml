@@ -2,7 +2,6 @@
 <base:SettingsBasePage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:base="clr-namespace:CalculatorApp.SettingsPage.Base"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:layout="clr-namespace:CalculatorApp.SettingsPage.Layout"
@@ -14,6 +13,7 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
     xmlns:options="clr-namespace:CalculatorApp.SettingsPage.Types.Options"
     xmlns:toggle="clr-namespace:CalculatorApp.SettingsPage.Types.Toggle"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.Layout.LayoutSettingsPage"
     x:Name="DerivedRoot"
     x:DataType="layout:LayoutSettings"

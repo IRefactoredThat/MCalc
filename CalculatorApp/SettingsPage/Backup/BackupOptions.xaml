@@ -2,8 +2,8 @@
 
 <contentButton:ContentButton xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                             xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
                              xmlns:backup="clr-namespace:CalculatorApp.SettingsPage.Backup"
+                             xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
                              x:Class="CalculatorApp.SettingsPage.Backup.BackupOptions"
                              x:Name="Root" x:DataType="backup:BackupViewModel">
     <Grid RowDefinitions="Auto, Auto, Auto"

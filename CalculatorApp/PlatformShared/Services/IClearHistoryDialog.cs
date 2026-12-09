@@ -1,4 +1,4 @@
-namespace CalculatorApp.Services;
+namespace CalculatorApp.PlatformShared.Services;
 
 public interface IClearHistoryDialog
 {

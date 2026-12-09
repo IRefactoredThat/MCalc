@@ -1,8 +1,8 @@
 using CalculatorApp.Platforms.Android.Behaviors;
+using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Types.Expandable;
 using CalculatorApp.SettingsPage.Types.Options;
-using CalculatorApp.SharedElements.ContentButton;
 
 namespace CalculatorApp.SettingsPage.Base;
 

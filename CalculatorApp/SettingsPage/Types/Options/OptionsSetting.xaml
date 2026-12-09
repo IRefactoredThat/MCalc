@@ -3,8 +3,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:options="clr-namespace:CalculatorApp.SettingsPage.Types.Options"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.SettingsPage.Types.Options.OptionsSetting"
     x:Name="Root"
     x:DataType="options:OptionsSetting">

@@ -1,4 +1,4 @@
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.SettingsPage.App;
 

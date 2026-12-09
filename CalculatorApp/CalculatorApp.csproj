@@ -380,6 +380,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="PlatformShared\" />
 	  <Folder Include="Resources\Images\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AdditionalFiles Include="Shell\AppShell.xaml" />
+	  <AdditionalFiles Include="Shell\ShellItem.xaml" />
 	</ItemGroup>
 </Project>

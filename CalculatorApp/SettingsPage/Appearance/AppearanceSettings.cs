@@ -1,6 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Base;
 using Google.Android.Material.Color.Utilities;

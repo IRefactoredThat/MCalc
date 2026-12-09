@@ -1,4 +1,4 @@
-namespace CalculatorApp.SharedElements.StepSlider;
+namespace CalculatorApp.PlatformShared.Visuals.StepSlider;
 
 public class StepSlider : Slider
 {

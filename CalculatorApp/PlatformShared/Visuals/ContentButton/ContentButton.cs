@@ -1,7 +1,7 @@
 using System.Windows.Input;
 using CalculatorApp.SettingsPage.Animations;
 
-namespace CalculatorApp.SharedElements.ContentButton;
+namespace CalculatorApp.PlatformShared.Visuals.ContentButton;
 
 public class ContentButton : ContentView
 {

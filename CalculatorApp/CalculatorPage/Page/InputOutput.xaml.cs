@@ -1,5 +1,5 @@
 using CalculatorApp.CalculatorPage.Input;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Typography;
 

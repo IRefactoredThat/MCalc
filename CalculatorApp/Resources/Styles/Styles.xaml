@@ -14,13 +14,13 @@
     xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
     xmlns:toggle="clr-namespace:CalculatorApp.SettingsPage.Types.Toggle"
     xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
-    xmlns:contentButton="clr-namespace:CalculatorApp.SharedElements.ContentButton"
-    xmlns:bottomSheet="clr-namespace:CalculatorApp.SharedElements.BottomSheet"
     xmlns:formatting="clr-namespace:CalculatorApp.SettingsPage.Formatting"
     xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
     xmlns:backup="clr-namespace:CalculatorApp.SettingsPage.Backup"
     xmlns:colorWheelSetting="clr-namespace:CalculatorApp.SettingsPage.Colors.ColorWheelSetting"
-    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage">
+    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet">
     <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>

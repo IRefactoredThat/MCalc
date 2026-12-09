@@ -1,6 +1,6 @@
 using Android.Graphics;
 using Android.Text;
-using CalculatorApp.Services;
+using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.Platforms.Android.Extensions;

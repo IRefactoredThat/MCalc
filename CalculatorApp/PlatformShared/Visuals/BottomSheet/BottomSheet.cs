@@ -1,4 +1,4 @@
-namespace CalculatorApp.SharedElements.BottomSheet;
+namespace CalculatorApp.PlatformShared.Visuals.BottomSheet;
 
 public class BottomSheet : ContentView
 {
