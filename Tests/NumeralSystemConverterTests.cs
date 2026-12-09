@@ -238,4 +238,80 @@ public class NumeralSystemConverterTests
             Assert.That(denominator, Is.EqualTo(new BigInteger(10)));
         }
     }
+
+    private static void AtPrecision(int precision, Action action)
+    {
+        var previous = Number.Precision;
+
+        try
+        {
+            Number.Precision = precision;
+            action();
+        }
+        finally
+        {
+            Number.Precision = previous;
+        }
+    }
+
+    [Test]
+    public void FormatRationalRoundsResultsToTheConfiguredPrecision() =>
+        AtPrecision(5, () =>
+        {
+            // 0x3E.FFFFFF is 62.999999940395355224609375 in decimal.
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("63"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
+                    NumeralSystem.Octal), Is.EqualTo("77"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
+                    NumeralSystem.Binary), Is.EqualTo("111111"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
+                    NumeralSystem.Hexadecimal), Is.EqualTo("3F"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(62999999), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("63"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(62999999), new BigInteger(1000000),
+                    NumeralSystem.Hexadecimal), Is.EqualTo("3F"));
+            }
+        });
+
+    [Test]
+    public void FormatRationalRoundsHalfAwayFromZero() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(1234565), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("1.23457"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(-1234565), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("-1.23457"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(1234564), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("1.23456"));
+            }
+        });
+
+    [Test]
+    public void FormatRationalCarriesRoundedFractionsIntoTheIntegerPart() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(9999999), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("10"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(-9999999), new BigInteger(1000000),
+                    NumeralSystem.Decimal), Is.EqualTo("-10"));
+            }
+        });
 }

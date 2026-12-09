@@ -156,6 +156,8 @@ public static class NumeralSystemConverter
             denominator = -denominator;
         }
 
+        (numerator, denominator) = RoundToPrecision(numerator, denominator);
+
         var integerPart = BigInteger.DivRem(numerator, denominator, out var remainder);
         if (remainder.Sign < 0)
         {
@@ -322,6 +324,16 @@ public static class NumeralSystemConverter
 
         return numerator.IsZero ? string.Empty :
             ConvertFractionRemainder(numerator, denominator, targetBase);
+    }
+
+    // Rounding to avoid precision errors
+    private static (BigInteger Numerator, BigInteger Denominator) RoundToPrecision(
+        BigInteger numerator, BigInteger denominator)
+    {
+        var scaleFactor = BigIntegerExtensions.Pow10(Number.Precision);
+        var scaled = (numerator * scaleFactor).DivideRounded(denominator);
+
+        return (scaled, scaleFactor);
     }
 
     private static string ConvertFractionRemainder(BigInteger numerator,
