@@ -3,6 +3,7 @@ using Android.App;
 using Android.Views;
 using Android.Widget;
 using CalculatorApp.Platforms.Android.Common;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Dialog;
@@ -20,7 +21,7 @@ namespace CalculatorApp.Platforms.Android.Popups.ChangeLog;
 public sealed class ChangeLogDialog(
     AppearanceSettings appearanceSettings,
     TypographySettings typographySettings,
-    IFontManager fontManager)
+    IFontManager fontManager) : IChangeLogDialog
 {
     public async void ShowChangeLogs()
     {

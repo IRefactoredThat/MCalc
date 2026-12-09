@@ -1,4 +1,4 @@
-using CalculatorApp.Platforms.Android.Popups.ChangeLog;
+using CalculatorApp.Services;
 
 namespace CalculatorApp.SettingsPage.App;
 
@@ -9,12 +9,12 @@ public partial class ChangeLogSetting
     public static readonly BindableProperty ChangeLogDialogProperty =
         BindableProperty.Create(
             nameof(ChangeLogDialog),
-            typeof(ChangeLogDialog),
+            typeof(IChangeLogDialog),
             typeof(ChangeLogSetting));
 
-    public ChangeLogDialog ChangeLogDialog
+    public IChangeLogDialog ChangeLogDialog
     {
-        get => (ChangeLogDialog)GetValue(ChangeLogDialogProperty);
+        get => (IChangeLogDialog)GetValue(ChangeLogDialogProperty);
         set => SetValue(ChangeLogDialogProperty, value);
     }
 

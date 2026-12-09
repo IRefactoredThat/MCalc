@@ -1,5 +1,4 @@
 ﻿using CalculatorApp.Services;
-using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.SettingsPage.Typography;
 
@@ -12,7 +11,7 @@ public partial class CalculatorGridPage
     private const double InputOutputCornerRadius = 40;
 
     private readonly Action _clearAction;
-    private readonly ChangeLogDialog _changeLogDialog;
+    private readonly IChangeLogDialog _changeLogDialog;
     private readonly IPreferences _preferences;
     private bool _isLandscape;
 
@@ -20,7 +19,7 @@ public partial class CalculatorGridPage
         TypographySettings typographySettings,
         ITextExtensions textExtensions,
         ClearHistoryDialog clearHistoryDialog,
-        ChangeLogDialog changeLogDialog,
+        IChangeLogDialog changeLogDialog,
         IPreferences preferences)
     {
         InitializeComponent();
