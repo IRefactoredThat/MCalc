@@ -2,7 +2,6 @@
 using CalculatorApp.SettingsPage.Appearance;
 using CalculatorApp.SettingsPage.Backup;
 using CalculatorApp.SettingsPage.Typography;
-using CalculatorApp.Shell;
 
 namespace CalculatorApp.App;
 

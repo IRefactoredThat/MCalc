@@ -115,14 +115,6 @@
 	    <DependentUpon>DependableOptions.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="Shell\AppShell.xaml.cs">
-	    <DependentUpon>AppShell.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="Shell\ShellItem.xaml.cs">
-	    <DependentUpon>CalculatorFlyoutItem.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="CalculatorPage\Buttons\Backspace\BackspaceButton.xaml.cs">
 	    <DependentUpon>BackspaceButton.xaml</DependentUpon>
 	    <SubType>Code</SubType>
@@ -248,6 +240,14 @@
 	    <DependentUpon>ConverterSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
+	  <Compile Update="App\AppShell.xaml.cs">
+	    <DependentUpon>AppShell.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
+	  <Compile Update="App\AppShellItem.xaml.cs">
+	    <DependentUpon>ShellItem.xaml</DependentUpon>
+	    <SubType>Code</SubType>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -273,12 +273,6 @@
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="UIComponents\DependableOptionsSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="Shell\AppShell.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="Shell\ShellItem.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="CalculatorPage\Buttons\Backspace\BackspaceButton.xaml">
@@ -369,6 +363,12 @@
 	  <MauiXaml Update="SettingsPage\Converter\ConverterSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
+	  <MauiXaml Update="App\AppShell.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="App\AppShellItem.xaml">
+	    <SubType>Designer</SubType>
+	  </MauiXaml>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -382,10 +382,5 @@
 	<ItemGroup>
 	  <Folder Include="PlatformShared\" />
 	  <Folder Include="Resources\Images\" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <AdditionalFiles Include="Shell\AppShell.xaml" />
-	  <AdditionalFiles Include="Shell\ShellItem.xaml" />
 	</ItemGroup>
 </Project>

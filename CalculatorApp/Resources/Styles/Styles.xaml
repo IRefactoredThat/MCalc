@@ -6,7 +6,6 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:input="clr-namespace:CalculatorApp.CalculatorPage.Input"
     xmlns:output="clr-namespace:CalculatorApp.CalculatorPage.Output"
-    xmlns:shell="clr-namespace:CalculatorApp.Shell"
     xmlns:openExternalApp="clr-namespace:CalculatorApp.SettingsPage.Types.OpenExternalApp"
     xmlns:options="clr-namespace:CalculatorApp.SettingsPage.Types.Options"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.SettingsPage.Types.PageNavigation"
@@ -20,7 +19,8 @@
     xmlns:colorWheelSetting="clr-namespace:CalculatorApp.SettingsPage.Colors.ColorWheelSetting"
     xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
-    xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet">
+    xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
+    xmlns:app="clr-namespace:CalculatorApp.App">
     <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
@@ -167,11 +167,11 @@
     <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>
     </Style>
-    <Style TargetType="shell:AppShell">
+    <Style TargetType="app:AppShell">
         <Setter Property="FlyoutBackground" Value="{DynamicResource Surface}"/>
         <Setter Property="FlyoutBehavior" Value="Flyout"/>
     </Style>
-    <Style TargetType="shell:ShellItem">
+    <Style TargetType="app:AppShellItem">
         <Setter Property="VisualStateManager.VisualStateGroups">
             <Setter.Value>
                 <VisualStateGroupList>

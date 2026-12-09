@@ -1,12 +1,10 @@
 using System.ComponentModel;
 
-namespace CalculatorApp.Shell;
+namespace CalculatorApp.App;
 
-using Shell = Microsoft.Maui.Controls.Shell;
-
-public partial class ShellItem
+public partial class AppShellItem
 {
-    public ShellItem() => InitializeComponent();
+    public AppShellItem() => InitializeComponent();
 
     protected override void OnBindingContextChanged()
     {

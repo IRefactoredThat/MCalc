@@ -5,7 +5,6 @@ using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.PlatformShared.Visuals.StepSlider;
 using CalculatorApp.SettingsPage.Typography;
-using CalculatorApp.Shell;
 
 namespace CalculatorApp.App;
 
