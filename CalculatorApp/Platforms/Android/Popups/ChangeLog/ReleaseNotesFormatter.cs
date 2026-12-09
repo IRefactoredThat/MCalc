@@ -1,6 +1,6 @@
 using Android.Text;
 using Android.Text.Style;
-using CalculatorApp.SettingsPage.Appearance;
+using CalculatorApp.Pages.Settings.Appearance;
 using Microsoft.Maui.Platform;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 

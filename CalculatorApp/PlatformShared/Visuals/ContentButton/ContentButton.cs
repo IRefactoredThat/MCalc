@@ -1,5 +1,5 @@
 using System.Windows.Input;
-using CalculatorApp.SettingsPage.Animations;
+using CalculatorApp.Pages.Settings.Animations;
 
 namespace CalculatorApp.PlatformShared.Visuals.ContentButton;
 

@@ -1,5 +1,5 @@
+using CalculatorApp.Pages.Settings.Appearance;
 using CalculatorApp.PlatformShared.Services;
-using CalculatorApp.SettingsPage.Appearance;
 using Google.Android.Material.Color;
 using Google.Android.Material.Color.Utilities;
 using Res = Android.Content.Res;

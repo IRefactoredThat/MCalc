@@ -1,15 +1,15 @@
-﻿using CalculatorApp.SettingsPage.Animations;
-using CalculatorApp.SettingsPage.App;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Backup;
-using CalculatorApp.SettingsPage.Colors;
-using CalculatorApp.SettingsPage.Converter;
-using CalculatorApp.SettingsPage.CustomLayout;
-using CalculatorApp.SettingsPage.FontSize;
-using CalculatorApp.SettingsPage.Formatting;
-using CalculatorApp.SettingsPage.History;
-using CalculatorApp.SettingsPage.Layout;
-using CalculatorApp.SettingsPage.Typography;
+﻿using CalculatorApp.Pages.Settings.Animations;
+using CalculatorApp.Pages.Settings.App;
+using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Backup;
+using CalculatorApp.Pages.Settings.Colors;
+using CalculatorApp.Pages.Settings.Converter;
+using CalculatorApp.Pages.Settings.CustomLayout;
+using CalculatorApp.Pages.Settings.FontSize;
+using CalculatorApp.Pages.Settings.Formatting;
+using CalculatorApp.Pages.Settings.History;
+using CalculatorApp.Pages.Settings.Layout;
+using CalculatorApp.Pages.Settings.Typography;
 
 namespace CalculatorApp.App.Base;
 

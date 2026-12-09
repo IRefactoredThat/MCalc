@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:SettingsBasePage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
+    xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
+    xmlns:appearance="clr-namespace:CalculatorApp.Pages.Settings.Appearance"
+    xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
+    xmlns:layout="clr-namespace:CalculatorApp.Pages.Settings.Layout"
+    xmlns:animations="clr-namespace:CalculatorApp.Pages.Settings.Animations"
+    xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
+    xmlns:formatting="clr-namespace:CalculatorApp.Pages.Settings.Formatting"
+    xmlns:history="clr-namespace:CalculatorApp.Pages.Settings.History"
+    xmlns:converter="clr-namespace:CalculatorApp.Pages.Settings.Converter"
+    xmlns:app="clr-namespace:CalculatorApp.Pages.Settings.App"
+    x:Class="CalculatorApp.Pages.Settings.All.AllSettingsPage"
+    Header="Settings">
+    <base:SettingsBasePage.SettingsContent>
+        <VerticalStackLayout>
+            <Label Style="{StaticResource SettingSubheader}" Text="General"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Theme"
+                Description="Global app appearance"
+                Icon="{x:Static fonts:MaterialSymbols.Theme}"
+                Route="{x:Type appearance:AppearanceSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Typography"
+                Description="Font-related settings"
+                Icon="{x:Static fonts:MaterialSymbols.Typography}"
+                Route="{x:Type typography:TypographySettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Layout"
+                Description="Element shapes and positions"
+                Icon="{x:Static fonts:MaterialSymbols.Layout}"
+                Route="{x:Type layout:LayoutSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Animations"
+                Description="Interaction and motion"
+                Icon="{x:Static fonts:MaterialSymbols.Animation}"
+                Route="{x:Type animations:AnimationSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Backup"
+                Description="Import and export app data"
+                Icon="{x:Static fonts:MaterialSymbols.Backup}"
+                Route="{x:Type backup:BackupSettingsPage}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Numbers"
+                Description="Result formatting and number appearance"
+                Icon="{x:Static fonts:MaterialSymbols.Numbers}"
+                Route="{x:Type formatting:FormattingSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="History"
+                Description="Save calculation results"
+                Icon="{x:Static fonts:MaterialSymbols.History}"
+                Route="{x:Type history:HistorySettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Converter"
+                Description="Numeral system conversion options"
+                Icon="{x:Static fonts:MaterialSymbols.Converter}"
+                Route="{x:Type converter:ConverterSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Development"
+                Description="App info and bug reports"
+                Icon="{x:Static fonts:MaterialSymbols.App}"
+                Route="{x:Type app:AppSettingsPage}"/>
+        </VerticalStackLayout>
+    </base:SettingsBasePage.SettingsContent>
+</base:SettingsBasePage>

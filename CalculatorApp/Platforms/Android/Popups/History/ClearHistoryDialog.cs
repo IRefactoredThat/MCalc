@@ -1,10 +1,10 @@
 using _Microsoft.Android.Resource.Designer;
 using Android.Content.Res;
 using Android.Widget;
+using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.PlatformShared.Services;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Typography;
 using Google.Android.Material.Dialog;
 using Google.Android.Material.Shape;
 using Microsoft.Maui.Platform;

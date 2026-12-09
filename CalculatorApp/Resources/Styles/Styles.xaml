@@ -2,26 +2,26 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:typography="clr-namespace:CalculatorApp.SettingsPage.Typography"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:input="clr-namespace:CalculatorApp.CalculatorPage.Input"
-    xmlns:output="clr-namespace:CalculatorApp.CalculatorPage.Output"
-    xmlns:openExternalApp="clr-namespace:CalculatorApp.SettingsPage.Types.OpenExternalApp"
-    xmlns:options="clr-namespace:CalculatorApp.SettingsPage.Types.Options"
-    xmlns:pageNavigation="clr-namespace:CalculatorApp.SettingsPage.Types.PageNavigation"
-    xmlns:stepSlider="clr-namespace:CalculatorApp.SettingsPage.Types.StepSlider"
-    xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
-    xmlns:toggle="clr-namespace:CalculatorApp.SettingsPage.Types.Toggle"
-    xmlns:display="clr-namespace:CalculatorApp.CalculatorPage.MainGrid.Display"
-    xmlns:formatting="clr-namespace:CalculatorApp.SettingsPage.Formatting"
-    xmlns:buttons="clr-namespace:CalculatorApp.CalculatorPage.Buttons"
-    xmlns:backup="clr-namespace:CalculatorApp.SettingsPage.Backup"
-    xmlns:colorWheelSetting="clr-namespace:CalculatorApp.SettingsPage.Colors.ColorWheelSetting"
-    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
     xmlns:app="clr-namespace:CalculatorApp.App"
-    xmlns:base="clr-namespace:CalculatorApp.App.Base">
+    xmlns:base="clr-namespace:CalculatorApp.App.Base"
+    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
+    xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
+    xmlns:output="clr-namespace:CalculatorApp.Pages.Calculator.Output"
+    xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
+    xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
+    xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
+    xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
+    xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
+    xmlns:openExternalApp="clr-namespace:CalculatorApp.Pages.Settings.Types.OpenExternalApp"
+    xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
+    xmlns:colorWheelSetting="clr-namespace:CalculatorApp.Pages.Settings.Colors.ColorWheelSetting"
+    xmlns:formatting="clr-namespace:CalculatorApp.Pages.Settings.Formatting"
+    xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup">
     <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
@@ -273,13 +273,13 @@
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>
         <Setter Property="StrokeThickness" Value="0"/>
     </Style>
-    <Style TargetType="converterPage:ConverterDisplay">
+    <Style TargetType="converter:ConverterDisplay">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 24, 24"/>
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="Padding" Value="10, 8"/>
     </Style>
-    <Style TargetType="converterPage:ConverterKeypad">
+    <Style TargetType="converter:ConverterKeypad">
         <Setter Property="SafeAreaEdges" Value="Container"/>
     </Style>
     <Style x:Key="ConverterDisplayRow" TargetType="contentButton:ContentButton">

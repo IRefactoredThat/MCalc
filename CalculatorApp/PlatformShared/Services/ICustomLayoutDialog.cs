@@ -1,4 +1,4 @@
-using CalculatorApp.SettingsPage.CustomLayout;
+using CalculatorApp.Pages.Settings.CustomLayout;
 
 namespace CalculatorApp.PlatformShared.Services;
 

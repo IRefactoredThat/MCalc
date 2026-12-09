@@ -1,11 +1,11 @@
 using CalculatorApp.App.Base;
-using CalculatorApp.CalculatorPage.Input;
+using CalculatorApp.Pages.Calculator.Input;
+using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Platforms.Android.Handlers;
 using CalculatorApp.Platforms.Android.Shell;
 using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.PlatformShared.Visuals.StepSlider;
-using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.App.Extensions;
 

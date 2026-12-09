@@ -1,6 +1,6 @@
+using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.PlatformShared.Services;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.Platforms.Android.Popups.Messages;
 

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:SettingsBasePage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
+    xmlns:appearance="clr-namespace:CalculatorApp.Pages.Settings.Appearance"
+    xmlns:expandable="clr-namespace:CalculatorApp.Pages.Settings.Types.Expandable"
+    xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
+    xmlns:colorWheelSetting="clr-namespace:CalculatorApp.Pages.Settings.Colors.ColorWheelSetting"
+    xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
+    x:Class="CalculatorApp.Pages.Settings.Colors.ColorSettingsPage"
+    x:DataType="appearance:AppearanceSettings"
+    Header="Derived colors">
+    <base:SettingsBasePage.SettingsContent>
+        <VerticalStackLayout>
+            <expandable:ExpandableToggleSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Dynamic colors"
+                Description="Determine colors scheme from wallpaper"
+                Icon="{x:Static fonts:MaterialSymbols.DynamicColors}"
+                ToggledBehavior="ShowContentWhenToggledOff"
+                ExpandableView="{x:Reference CustomSeedOptions}"
+                IsToggled="{Binding DynamicColors}"/>
+            <VerticalStackLayout x:Name="CustomSeedOptions">
+                <options:OptionsSetting
+                    CornerRadius="5, 5, 5, 5"
+                    Name="Color style"
+                    Description="Change style of the scheme"
+                    Icon="{x:Static fonts:MaterialSymbols.ColorStyle}"
+                    SelectedOption="{Binding Style}"/>
+                <colorWheelSetting:ColorWheelSetting
+                    CornerRadius="5, 5, 5, 5"
+                    Name="Custom color"
+                    Description="Select desired seed color"
+                    Icon="{x:Static fonts:MaterialSymbols.ManualColor}"
+                    Color="{Binding SeedColor}"
+                    x:Name="HexColorSetting"/>
+            </VerticalStackLayout>
+            <stepSlider:StepSliderSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Chroma"
+                Description="Adjust color intensity"
+                Icon="{x:Static fonts:MaterialSymbols.Chroma}"
+                Maximum="{x:Static appearance:AppearanceSettings.MaxSurfaceChroma}"
+                Minimum="{x:Static appearance:AppearanceSettings.MinSurfaceChroma}"
+                Step="{x:Static appearance:AppearanceSettings.SurfaceChromaStep}"
+                ResetValue="{x:Static appearance:AppearanceSettings.DefaultSurfaceChroma}"
+                Value="{Binding SurfaceChroma}"/>
+        </VerticalStackLayout>
+    </base:SettingsBasePage.SettingsContent>
+</base:SettingsBasePage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<contentButton:ContentButton xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                             xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+                             xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
+                             x:Class="CalculatorApp.Pages.Settings.Backup.BackupOptions"
+                             x:Name="Root" x:DataType="backup:BackupViewModel">
+    <Grid RowDefinitions="Auto, Auto, Auto"
+          ColumnDefinitions="Auto, *, Auto"
+          Padding="0, 10, 0, 10">
+        <Label
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            Style="{StaticResource SettingsIcon}"
+            Text="{Binding Source={x:Reference Root}, Path=Icon}" />
+        <Label
+            Grid.Row="0"
+            Grid.Column="1"
+            Style="{StaticResource SettingName}"
+            Text="{Binding Source={x:Reference Root}, Path=Name}" />
+        <Label
+            Grid.Row="1"
+            Grid.Column="1"
+            Style="{StaticResource SettingDescription}"
+            Text="{Binding Source={x:Reference Root}, Path=Description}" />
+        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3">
+            <Grid RowDefinitions="1*, 1*, 1*" ColumnDefinitions="Auto, Auto">
+                <CheckBox Grid.Row="0" Grid.Column="0"
+                          Margin="0, 4, 0, 4"
+                          IsChecked="{Binding BackupSettings.BackupPreferences}"/>
+                <Label Grid.Row="0" Grid.Column="1"
+                       Style="{StaticResource OptionBackup}" Text="Preferences">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleBackupPreferencesCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <CheckBox Grid.Row="1" Grid.Column="0"
+                          Margin="0, 4, 0, 4"
+                          IsChecked="{Binding BackupSettings.BackupHistory}"/>
+                <Label Grid.Row="1" Grid.Column="1"
+                       Style="{StaticResource OptionBackup}" Text="History">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleBackupHistoryCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <CheckBox Grid.Row="2" Grid.Column="0"
+                          Margin="0, 4, 0, 4"
+                          IsChecked="{Binding BackupSettings.BackupCustomModel}"/>
+                <Label Grid.Row="2" Grid.Column="1"
+                       Style="{StaticResource OptionBackup}" Text="Custom model">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleBackupCustomModelCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</contentButton:ContentButton>

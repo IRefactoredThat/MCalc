@@ -1,7 +1,7 @@
-﻿using CalculatorApp.SettingsPage.App;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Backup;
-using CalculatorApp.SettingsPage.Typography;
+﻿using CalculatorApp.Pages.Settings.App;
+using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Backup;
+using CalculatorApp.Pages.Settings.Typography;
 
 namespace CalculatorApp.App.Base;
 

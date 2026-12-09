@@ -3,12 +3,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:page="clr-namespace:CalculatorApp.CalculatorPage.Page"
-    xmlns:appearance="clr-namespace:CalculatorApp.SettingsPage.Appearance"
-    xmlns:all="clr-namespace:CalculatorApp.SettingsPage.All"
-    xmlns:converterPage="clr-namespace:CalculatorApp.ConverterPage"
     xmlns:app="clr-namespace:CalculatorApp.App"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
+    xmlns:appearance="clr-namespace:CalculatorApp.Pages.Settings.Appearance"
+    xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
+    xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
+    xmlns:all="clr-namespace:CalculatorApp.Pages.Settings.All"
     x:Class="CalculatorApp.App.Base.AppShell"
     x:DataType="appearance:AppearanceSettings"
     BackgroundColor="{Binding ShellColor}">
@@ -24,7 +24,7 @@
         <ShellContent ContentTemplate="{DataTemplate page:CalculatorGridPage}"/>
     </FlyoutItem>
     <FlyoutItem Title="Converter" Icon="{x:Static fonts:MaterialSymbols.Converter}">
-        <ShellContent ContentTemplate="{DataTemplate converterPage:ConverterPage}"/>
+        <ShellContent ContentTemplate="{DataTemplate converter:ConverterPage}"/>
     </FlyoutItem>
     <FlyoutItem Title="Settings" Icon="{x:Static fonts:MaterialSymbols.Settings}">
         <ShellContent ContentTemplate="{DataTemplate all:AllSettingsPage}"/>

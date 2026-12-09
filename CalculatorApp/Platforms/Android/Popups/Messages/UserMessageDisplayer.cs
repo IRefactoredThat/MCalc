@@ -1,8 +1,8 @@
 using _Microsoft.Android.Resource.Designer;
 using Android.Util;
 using Android.Widget;
-using CalculatorApp.SettingsPage.Appearance;
-using CalculatorApp.SettingsPage.Typography;
+using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Typography;
 using Google.Android.Material.Snackbar;
 using Microsoft.Maui.Platform;
 using Font = Microsoft.Maui.Font;

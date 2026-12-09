@@ -143,32 +143,12 @@
 	    <DependentUpon>CalculatorGridPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\Typography\TypographySettingsPage.xaml.cs">
-	    <DependentUpon>TypographySettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="SettingsPage\FormattingSettings\FormattingSettingsPage.xaml.cs">
 	    <DependentUpon>FormattingSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\Types\OpenExternalApp\OpenExternalAppSetting.xaml.cs">
-	    <DependentUpon>OpenExternalAppSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Types\Options\OptionsSetting.xaml.cs">
-	    <DependentUpon>OptionsSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Types\PageNavigation\PageNavigationSetting.xaml.cs">
-	    <DependentUpon>PageNavigationSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="SettingsPage\Types\ToggleSetting\ToggleSetting.xaml.cs">
 	    <DependentUpon>ToggleSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Base\SettingsBasePage.xaml.cs">
-	    <DependentUpon>SettingsBasePage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
 	  <Compile Update="SettingsPage\Types\ColorPicker\ColorChooser.xaml.cs">
@@ -179,31 +159,11 @@
 	    <DependentUpon>ColorPreset.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\Colors\ColorSettingsPage.xaml.cs">
-	    <DependentUpon>AppearanceSettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Appearance\AppearanceSettingsPage.xaml.cs">
-	    <DependentUpon>ColorSettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="Platforms\Android\Handlers\StepSliderHandler.cs">
 	    <ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
 	  </Compile>
 	  <Compile Update="SettingsPage\Types\ExpandableToggle\ExpandableToggleSetting.xaml.cs">
 	    <DependentUpon>ExpandableToggleSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\CustomLayout\CustomLayoutSettingsPage.xaml.cs">
-	    <DependentUpon>LayoutSettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\App\AppSettingsPage.xaml.cs">
-	    <DependentUpon>AnimationSettingsPage.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Formatting\NumberPreview.xaml.cs">
-	    <DependentUpon>NumberPreview.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
 	  <Compile Update="CalculatorPage\Buttons\CalculatorButton.xaml.cs">
@@ -218,10 +178,6 @@
 	    <DependentUpon>ExportSetting.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
-	  <Compile Update="SettingsPage\Backup\BackupSetting.xaml.cs">
-	    <DependentUpon>BackupSetting.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
 	  <Compile Update="Platforms\Android\HueWheel\WeelView.cs">
 	    <ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
 	  </Compile>
@@ -234,10 +190,6 @@
 	  </Compile>
 	  <Compile Update="Converter\ConverterKeypad.xaml.cs">
 	    <DependentUpon>ConverterKeypad.xaml</DependentUpon>
-	    <SubType>Code</SubType>
-	  </Compile>
-	  <Compile Update="SettingsPage\Converter\ConverterSettingsPage.xaml.cs">
-	    <DependentUpon>ConverterSettingsPage.xaml</DependentUpon>
 	    <SubType>Code</SubType>
 	  </Compile>
 	  <Compile Update="App\Visuals\App.xaml.cs">
@@ -304,25 +256,10 @@
 	    <SubType>Designer</SubType>
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Typography\TypographySettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\FormattingSettings\FormattingSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Types\OpenExternalApp\OpenExternalAppSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Types\Options\OptionsSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Types\PageNavigation\PageNavigationSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\Types\ToggleSetting\ToggleSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Base\SettingsBasePage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\Types\ColorPicker\ColorChooser.xaml">
@@ -331,22 +268,7 @@
 	  <MauiXaml Update="SettingsPage\Types\ColorPicker\ColorPreset.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Colors\ColorSettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Appearance\AppearanceSettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
 	  <MauiXaml Update="SettingsPage\Types\ExpandableToggle\ExpandableToggleSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\CustomLayout\CustomLayoutSettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\App\AppSettingsPage.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Formatting\NumberPreview.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="CalculatorPage\Buttons\CalculatorButton.xaml">
@@ -355,16 +277,10 @@
 	  <MauiXaml Update="SettingsPage\Types\Export\ExportSetting.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Backup\BackupSetting.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
 	  <MauiXaml Update="Converter\ConverterDisplay.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="Converter\ConverterKeypad.xaml">
-	    <SubType>Designer</SubType>
-	  </MauiXaml>
-	  <MauiXaml Update="SettingsPage\Converter\ConverterSettingsPage.xaml">
 	    <SubType>Designer</SubType>
 	  </MauiXaml>
 	  <MauiXaml Update="App\Visuals\App.xaml">
@@ -375,6 +291,15 @@
 	  </MauiXaml>
 	  <MauiXaml Update="App\Visuals\AppShellItem.xaml">
 	    <SubType>Designer</SubType>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\CalculatorPage\Input\CalculatorInputField.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\CalculatorPage\Output\CalculatorOutputField.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\CalculatorPage\Page\CalculatorGridPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
 
@@ -387,7 +312,61 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="Pages\" />
 	  <Folder Include="PlatformShared\" />
 	  <Folder Include="Resources\Images\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AdditionalFiles Include="Pages\Calculator\Buttons\CalculatorButton.xaml" />
+	  <AdditionalFiles Include="Pages\Calculator\History\HistoryView.xaml" />
+	  <AdditionalFiles Include="Pages\Calculator\Input\CalculatorInputField.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </AdditionalFiles>
+	  <AdditionalFiles Include="Pages\Calculator\MainGrid\Display\CalculatorGrid.xaml" />
+	  <AdditionalFiles Include="Pages\Calculator\Output\CalculatorOutput.xaml" />
+	  <AdditionalFiles Include="Pages\Calculator\Output\CalculatorOutputField.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </AdditionalFiles>
+	  <AdditionalFiles Include="Pages\Calculator\Page\CalculatorGridPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </AdditionalFiles>
+	  <AdditionalFiles Include="Pages\Calculator\Page\InputOutput.xaml" />
+	  <AdditionalFiles Include="Pages\Converter\ConverterDisplay.xaml" />
+	  <AdditionalFiles Include="Pages\Converter\ConverterKeypad.xaml" />
+	  <AdditionalFiles Include="Pages\Converter\ConverterPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\All\AllSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Animations\AnimationSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Appearance\AppearanceSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\App\AppSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\App\ChangeLogSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\App\ExceptionLog.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Backup\BackupOptions.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Backup\BackupSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Backup\BackupSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Base\SettingsBasePage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Colors\ColorRoleSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Colors\ColorSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Colors\ColorWheelSetting\ColorWheelSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Converter\ConverterSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\CustomLayout\CellEditorPopupPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\CustomLayout\CustomLayoutPreviewView.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\CustomLayout\CustomLayoutSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\CalculatorFontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\DialogAndCellEditorFontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\FontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\HistoryFontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\NavigationFontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\FontSize\SettingsFontSizeSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Formatting\FormattingSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Formatting\NumberPreview.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\History\HistorySettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Layout\LayoutSettingsPage.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\OpenExternalApp\OpenExternalAppSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\Options\OptionsSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\PageNavigation\PageNavigationSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\StepSlider\StepSliderSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\Toggle\ToggleSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Typography\TypographySettingsPage.xaml" />
 	</ItemGroup>
 </Project>

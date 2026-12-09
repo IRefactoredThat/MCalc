@@ -1,4 +1,4 @@
-using CalculatorApp.CalculatorPage.Input;
+using CalculatorApp.Pages.Calculator.Input;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 

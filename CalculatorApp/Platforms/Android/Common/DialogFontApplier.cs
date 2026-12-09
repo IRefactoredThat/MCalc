@@ -3,7 +3,7 @@ using Android.App;
 using Android.Util;
 using Android.Views;
 using Android.Widget;
-using CalculatorApp.SettingsPage.Typography;
+using CalculatorApp.Pages.Settings.Typography;
 using Font = Microsoft.Maui.Font;
 using TypefaceStyle = Android.Graphics.TypefaceStyle;
 using View = Android.Views.View;

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentButton:ContentButton
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:numerics="clr-namespace:Essentials.Numerics;assembly=Essentials"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
+    xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
+    x:Class="CalculatorApp.Pages.Converter.ConverterDisplay"
+    x:DataType="converter:ConverterPageViewModel">
+    <Grid RowDefinitions="*, *, *, *" RowSpacing="4">
+        <contentButton:ContentButton
+            x:Name="HexadecimalRow"
+            Grid.Row="0"
+            Style="{StaticResource ConverterDisplayRow}"
+            Command="{Binding SelectBaseCommand}"
+            CommandParameter="{x:Static numerics:NumeralSystem.Hexadecimal}">
+            <Grid ColumnDefinitions="44, *">
+                <Label
+                    x:Name="HexadecimalBaseLabel"
+                    Style="{StaticResource ConverterBaseLabel}"
+                    Text="HEX"/>
+                <ScrollView
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never">
+                    <input:CalculatorInput
+                        x:Name="HexadecimalValueInput"
+                        Style="{StaticResource ConverterValueInput}"
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="End"/>
+                </ScrollView>
+            </Grid>
+        </contentButton:ContentButton>
+        <contentButton:ContentButton
+            x:Name="DecimalRow"
+            Grid.Row="1"
+            Style="{StaticResource ConverterDisplayRow}"
+            Command="{Binding SelectBaseCommand}"
+            CommandParameter="{x:Static numerics:NumeralSystem.Decimal}">
+            <Grid ColumnDefinitions="44, *">
+                <Label
+                    x:Name="DecimalBaseLabel"
+                    Style="{StaticResource ConverterBaseLabel}"
+                    Text="DEC"/>
+                <ScrollView
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never">
+                    <input:CalculatorInput
+                        x:Name="DecimalValueInput"
+                        Style="{StaticResource ConverterValueInput}"
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="End"/>
+                </ScrollView>
+            </Grid>
+        </contentButton:ContentButton>
+        <contentButton:ContentButton
+            x:Name="OctalRow"
+            Grid.Row="2"
+            Style="{StaticResource ConverterDisplayRow}"
+            Command="{Binding SelectBaseCommand}"
+            CommandParameter="{x:Static numerics:NumeralSystem.Octal}">
+            <Grid ColumnDefinitions="44, *">
+                <Label
+                    x:Name="OctalBaseLabel"
+                    Style="{StaticResource ConverterBaseLabel}"
+                    Text="OCT"/>
+                <ScrollView
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never">
+                    <input:CalculatorInput
+                        x:Name="OctalValueInput"
+                        Style="{StaticResource ConverterValueInput}"
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="End"/>
+                </ScrollView>
+            </Grid>
+        </contentButton:ContentButton>
+        <contentButton:ContentButton
+            x:Name="BinaryRow"
+            Grid.Row="3"
+            Style="{StaticResource ConverterDisplayRow}"
+            Command="{Binding SelectBaseCommand}"
+            CommandParameter="{x:Static numerics:NumeralSystem.Binary}">
+            <Grid ColumnDefinitions="44, *">
+                <Label
+                    x:Name="BinaryBaseLabel"
+                    Style="{StaticResource ConverterBaseLabel}"
+                    Text="BIN"/>
+                <ScrollView
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never">
+                    <input:CalculatorInput
+                        x:Name="BinaryValueInput"
+                        Style="{StaticResource ConverterValueInput}"
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="End"/>
+                </ScrollView>
+            </Grid>
+        </contentButton:ContentButton>
+    </Grid>
+</contentButton:ContentButton>
