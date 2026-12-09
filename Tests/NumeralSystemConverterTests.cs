@@ -9,7 +9,7 @@ public class NumeralSystemConverterTests
     [Test]
     public void FormatZeroReturnsZeroForEverySystem()
     {
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(NumeralSystemConverter.Format(
                 BigInteger.Zero, NumeralSystem.Binary), Is.EqualTo("0"));
@@ -19,7 +19,7 @@ public class NumeralSystemConverterTests
                 BigInteger.Zero, NumeralSystem.Decimal), Is.EqualTo("0"));
             Assert.That(NumeralSystemConverter.Format(
                 BigInteger.Zero, NumeralSystem.Hexadecimal), Is.EqualTo("0"));
-        });
+        }
     }
 
     [TestCase(255, NumeralSystem.Binary, "11111111")]
@@ -37,7 +37,7 @@ public class NumeralSystemConverterTests
     [Test]
     public void FormatUsesTwosComplementForNegativeNonDecimalValues()
     {
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Binary),
                 Is.EqualTo("1111"));
@@ -51,7 +51,7 @@ public class NumeralSystemConverterTests
                 Is.EqualTo("401"));
             Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Hexadecimal),
                 Is.EqualTo("F01"));
-        });
+        }
     }
 
     [Test]
@@ -59,7 +59,7 @@ public class NumeralSystemConverterTests
     {
         var value = BigInteger.Pow(2, 100);
 
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(NumeralSystemConverter.Format(
                 value, NumeralSystem.Hexadecimal),
@@ -67,7 +67,7 @@ public class NumeralSystemConverterTests
             Assert.That(NumeralSystemConverter.Format(
                 value, NumeralSystem.Binary),
                 Is.EqualTo("1" + new string('0', 100)));
-        });
+        }
     }
 
     [TestCase(NumeralSystem.Binary, 2)]
@@ -97,17 +97,17 @@ public class NumeralSystemConverterTests
         var result = NumeralSystemConverter.TryGetDigit(
             character, numberBase, out var digit);
 
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(result, Is.EqualTo(expectedResult));
             Assert.That(digit, Is.EqualTo(expectedDigit));
-        });
+        }
     }
 
     [Test]
     public void FormatInputConvertsFractionalValuesBetweenBases()
     {
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(NumeralSystemConverter.FormatInput(
                 "10.5", NumeralSystem.Decimal, NumeralSystem.Binary),
@@ -124,13 +124,13 @@ public class NumeralSystemConverterTests
             Assert.That(NumeralSystemConverter.FormatInput(
                 "-0.5", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                 Is.EqualTo("-0.8"));
-        });
+        }
     }
 
     [Test]
     public void FormatInputSignedKeepsSignForNegativeIntegers()
     {
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(NumeralSystemConverter.FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Binary),
@@ -144,7 +144,7 @@ public class NumeralSystemConverterTests
             Assert.That(NumeralSystemConverter.FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Decimal),
                 Is.EqualTo("-255"));
-        });
+        }
     }
 
     [Test]
@@ -157,11 +157,11 @@ public class NumeralSystemConverterTests
         var restored = NumeralSystemConverter.FormatInputSigned(
             binary, NumeralSystem.Binary, NumeralSystem.Decimal);
 
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(hexadecimal, Is.EqualTo("-FF"));
             Assert.That(binary, Is.EqualTo("-11111111"));
             Assert.That(restored, Is.EqualTo("-255"));
-        });
+        }
     }
 }
