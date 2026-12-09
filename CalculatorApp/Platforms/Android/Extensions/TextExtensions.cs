@@ -1,10 +1,11 @@
 using Android.Graphics;
 using Android.Text;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.Platforms.Android.Extensions;
 
-public class TextExtensions(TypographySettings typographySettings)
+public class TextExtensions(TypographySettings typographySettings) : ITextExtensions
 {
     private readonly Dictionary<string, TextPaint> _paintCache = new();
 

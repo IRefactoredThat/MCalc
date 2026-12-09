@@ -1,4 +1,4 @@
-﻿using CalculatorApp.Platforms.Android.Extensions;
+﻿using CalculatorApp.Services;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.SettingsPage.Typography;
@@ -18,7 +18,7 @@ public partial class CalculatorGridPage
 
     public CalculatorGridPage(CalculatorPageViewModel pageViewModel,
         TypographySettings typographySettings,
-        TextExtensions textExtensions,
+        ITextExtensions textExtensions,
         ClearHistoryDialog clearHistoryDialog,
         ChangeLogDialog changeLogDialog,
         IPreferences preferences)

@@ -1,9 +1,9 @@
-using CalculatorApp.Platforms.Android.Extensions;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Typography;
 
 namespace CalculatorApp.CalculatorPage.Input;
 
-public class AutoFontSizeBehavior(TextExtensions textExtensions) : Behavior<Entry>
+public class AutoFontSizeBehavior(ITextExtensions textExtensions) : Behavior<Entry>
 {
     private Entry _entry = null!;
     private VisualElement? _container;

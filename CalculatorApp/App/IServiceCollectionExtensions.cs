@@ -36,7 +36,8 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddAndroidServices(this IServiceCollection services)
     {
-        return services.AddSingleton<ISystemScheme, SystemScheme>();
+        return services.AddSingleton<ISystemScheme, SystemScheme>()
+            .AddSingleton<ITextExtensions, TextExtensions>();
     }
 
     public static IServiceCollection AddPersistence(this IServiceCollection services) =>
@@ -60,7 +61,6 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<AppearanceSettings>()
             .AddSingleton<AppSettings>()
             .AddSingleton<TypographySettings>()
-            .AddSingleton<TextExtensions>()
             .AddSingleton<FormattingSettings>()
             .AddSingleton<HistorySettings>()
             .AddSingleton<AnimationSettings>()

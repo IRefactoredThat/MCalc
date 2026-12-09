@@ -1,5 +1,5 @@
 using CalculatorApp.CalculatorPage.Input;
-using CalculatorApp.Platforms.Android.Extensions;
+using CalculatorApp.Services;
 using CalculatorApp.SettingsPage.Animations;
 using CalculatorApp.SettingsPage.Typography;
 
@@ -14,7 +14,7 @@ public interface IInputOutput
 public partial class InputOutput : IInputOutput
 {
     private TypographySettings _typographySettings = null!;
-    private TextExtensions _textExtensions = null!;
+    private ITextExtensions _textExtensions = null!;
 
     public InputOutput()
     {
@@ -27,7 +27,7 @@ public partial class InputOutput : IInputOutput
         InputField.InputEntry.Focus();
     }
 
-    public void Initialize(TypographySettings typographySettings, TextExtensions textExtensions)
+    public void Initialize(TypographySettings typographySettings, ITextExtensions textExtensions)
     {
         _typographySettings = typographySettings;
         _textExtensions = textExtensions;
