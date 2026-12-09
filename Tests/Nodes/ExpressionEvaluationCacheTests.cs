@@ -2,8 +2,9 @@ using Calculator.ExpressionModel;
 using Essentials.Calculator;
 using Essentials.Numerics;
 using Essentials.ResultType;
+using Tests.Tokens;
 
-namespace Tests;
+namespace Tests.Nodes;
 
 [TestFixture]
 public class ExpressionEvaluationCacheTests

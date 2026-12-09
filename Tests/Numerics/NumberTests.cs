@@ -5,7 +5,7 @@ using Essentials.ErrorType;
 using Essentials.Numerics;
 using Essentials.ResultType;
 
-namespace Tests;
+namespace Tests.Numerics;
 
 [TestFixture]
 public class NumberTests

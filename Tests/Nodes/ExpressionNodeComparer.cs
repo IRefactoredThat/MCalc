@@ -1,6 +1,6 @@
 using Calculator.ExpressionModel;
 
-namespace Tests;
+namespace Tests.Nodes;
 
 internal sealed class ExpressionNodeComparer : IEqualityComparer<ExpressionNode>
 {

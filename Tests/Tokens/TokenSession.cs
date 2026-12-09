@@ -1,17 +1,16 @@
 using System.Globalization;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionModel;
-using Calculator.ExpressionParsing;
-using Essentials.ErrorType;
 using Essentials.Calculator;
+using Essentials.ErrorType;
 using Essentials.Numerics;
 using Essentials.ResultType;
 
-namespace Tests;
+namespace Tests.Tokens;
 
 internal sealed class TokenSession
 {
-    private readonly Tokens _tokens = new();
+    private readonly Calculator.ExpressionParsing.Tokens _tokens = new();
     private readonly ExpressionEngine _engine = new();
 
     public DecimalSeparator DecimalSeparator { get; set; } = DecimalSeparator.Period;

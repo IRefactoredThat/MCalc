@@ -5,8 +5,9 @@ using Essentials.Calculator;
 using Essentials.ErrorType;
 using Essentials.Numerics;
 using Essentials.ResultType;
+using Tests.Tokens;
 
-namespace Tests;
+namespace Tests.Nodes;
 
 [TestFixture]
 public class ExpressionParsingTests

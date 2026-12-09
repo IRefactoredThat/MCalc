@@ -1,7 +1,7 @@
 ﻿using Essentials.Calculator;
 using NumberValue = Essentials.Numerics.Number;
 
-namespace Tests;
+namespace Tests.Tokens;
 
 [TestFixture]
 public class TokenizationTests

@@ -1,7 +1,7 @@
 using System.Numerics;
 using Essentials.Numerics;
 
-namespace Tests;
+namespace Tests.Numerics;
 
 [TestFixture]
 public class NumeralSystemConverterTests
