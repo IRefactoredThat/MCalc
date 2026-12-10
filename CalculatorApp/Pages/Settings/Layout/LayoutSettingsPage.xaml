@@ -12,7 +12,6 @@
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
     xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
-    xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
     x:Class="CalculatorApp.Pages.Settings.Layout.LayoutSettingsPage"
     x:Name="DerivedRoot"
     x:DataType="layout:LayoutSettings"
@@ -27,7 +26,7 @@
                 <display:CalculatorLayoutPreview
                     Style="{StaticResource LayoutPreviewCanvas}"
                     ButtonSpacing="{Binding ButtonSpacing}"
-                    ButtonShape="{Binding ButtonShape}"
+                    Roundness="{Binding Roundness}"
                     GridViewModel="{Binding GridViewModel}"/>
             </contentButton:ContentButton>
             <expandable:ExpandableOptionsSetting
@@ -64,12 +63,17 @@
                 Step="{x:Static layout:LayoutSettings.ButtonSpacingStep}"
                 ResetValue="{x:Static layout:LayoutSettings.DefaultButtonSpacing}"
                 Value="{Binding ButtonSpacing}"/>
-            <options:OptionsSetting
+            <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Button shape"
-                Description="Change button shape"
+                Name="Roundness"
+                Description="Adjust how round buttons are"
                 Icon="{x:Static fonts:MaterialSymbols.Shape}"
-                SelectedOption="{Binding ButtonShape}"/>
+                IsPercent="True"
+                Maximum="{x:Static layout:LayoutSettings.MaxRoundness}"
+                Minimum="{x:Static layout:LayoutSettings.MinRoundness}"
+                Step="{x:Static layout:LayoutSettings.RoundnessStep}"
+                ResetValue="{x:Static layout:LayoutSettings.DefaultRoundness}"
+                Value="{Binding Roundness}"/>
         </VerticalStackLayout>
     </base:SettingsBasePage.SettingsContent>
 </base:SettingsBasePage>

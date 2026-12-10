@@ -18,7 +18,7 @@
         CommandParameter="A"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="DigitB"
         Grid.Row="1"
@@ -29,7 +29,7 @@
         CommandParameter="B"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="DigitC"
         Grid.Row="1"
@@ -40,7 +40,7 @@
         CommandParameter="C"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="DigitD"
         Grid.Row="0"
@@ -51,7 +51,7 @@
         CommandParameter="D"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="DigitE"
         Grid.Row="0"
@@ -62,7 +62,7 @@
         CommandParameter="E"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="DigitF"
         Grid.Row="0"
@@ -73,7 +73,7 @@
         CommandParameter="F"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         Grid.Row="3"
         Grid.Column="3"
@@ -82,7 +82,7 @@
         Command="{Binding AppendDecimalSeparatorCommand}"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         Grid.Row="0"
         Grid.Column="3"
@@ -91,7 +91,7 @@
         Command="{Binding ClearInputCommand}"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         Grid.Row="1"
         Grid.Column="3"
@@ -101,7 +101,7 @@
         LongCommand="{Binding ClearInputCommand}"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit7"
         Grid.Row="2"
@@ -112,7 +112,7 @@
         CommandParameter="7"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit8"
         Grid.Row="2"
@@ -123,7 +123,7 @@
         CommandParameter="8"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit9"
         Grid.Row="2"
@@ -134,7 +134,7 @@
         CommandParameter="9"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit4"
         Grid.Row="3"
@@ -145,7 +145,7 @@
         CommandParameter="4"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit5"
         Grid.Row="3"
@@ -156,7 +156,7 @@
         CommandParameter="5"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit6"
         Grid.Row="3"
@@ -167,7 +167,7 @@
         CommandParameter="6"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         Grid.Row="2"
         Grid.Column="3"
@@ -176,7 +176,7 @@
         Command="{Binding ToggleSignCommand}"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit1"
         Grid.Row="4"
@@ -187,7 +187,7 @@
         CommandParameter="1"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit2"
         Grid.Row="4"
@@ -198,7 +198,7 @@
         CommandParameter="2"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit3"
         Grid.Row="4"
@@ -209,7 +209,7 @@
         CommandParameter="3"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
         x:Name="Digit0"
         Grid.Row="4"
@@ -220,5 +220,5 @@
         CommandParameter="0"
         ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
-        ButtonShape="{Binding LayoutSettings.ButtonShape}"/>
+        Roundness="{Binding LayoutSettings.Roundness}"/>
 </Grid>

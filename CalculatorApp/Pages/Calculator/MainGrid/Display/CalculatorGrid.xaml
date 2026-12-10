@@ -27,9 +27,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
             <buttons:CalculatorButton
@@ -47,9 +47,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
             <buttons:CalculatorButton
@@ -66,9 +66,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
             <buttons:CalculatorButton
@@ -85,9 +85,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                 Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                 Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
             <buttons:CalculatorButton
@@ -102,9 +102,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="NumbersButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -120,9 +120,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -138,9 +138,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -156,9 +156,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
         <DataTemplate x:Key="SecondaryButton"
                       x:DataType="buttons:ICalculatorButtonViewModel">
@@ -175,9 +175,9 @@
                 TransitionAnimation="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                ButtonShape="{Binding Source={x:Reference Grid},
+                Roundness="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.ButtonShape}"/>
+                Path=BindingContext.LayoutSettings.Roundness}"/>
         </DataTemplate>
     </display:CalculatorLayout.Resources>
     <display:CalculatorLayout.Selector>

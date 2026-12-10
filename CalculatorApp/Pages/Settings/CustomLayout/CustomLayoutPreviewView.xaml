@@ -11,7 +11,7 @@
             Style="{StaticResource LayoutPreviewCanvas}"
             GridViewModel="{Binding CustomGridViewModel}"
             ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"
-            ButtonShape="{Binding LayoutSettings.ButtonShape}"
+            Roundness="{Binding LayoutSettings.Roundness}"
             ShowCellColors="True"/>
     </Border>
 </ContentView>

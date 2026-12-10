@@ -22,12 +22,6 @@ public enum LayoutItemCategory
     Special,
 }
 
-public enum ButtonShape
-{
-    Circle,
-    Square,
-}
-
 public class LayoutSettings(
     IPreferences preferences,
     CustomModelStorage customModelStorage,
@@ -81,6 +75,11 @@ public class LayoutSettings(
     public const double DefaultButtonSpacing = 10;
     public const double ButtonSpacingStep = 0.5;
 
+    public const double MinRoundness = 0;
+    public const double MaxRoundness = 1;
+    public const double DefaultRoundness = 1;
+    public const double RoundnessStep = 0.05;
+
     public double ButtonSpacing
     {
         get;
@@ -115,13 +114,13 @@ public class LayoutSettings(
         }
     }
 
-    public ButtonShape ButtonShape
+    public double Roundness
     {
         get;
         set
         {
-            field = value;
-            preferences.Set(nameof(ButtonShape), (int)ButtonShape);
+            field = Math.Clamp(value, MinRoundness, MaxRoundness);
+            preferences.Set(nameof(Roundness), field);
             OnPropertyChanged();
         }
     }
@@ -132,7 +131,7 @@ public class LayoutSettings(
         GridLayout = (GridLayout)preferences.Get(nameof(GridLayout), 0);
         ActiveCategory = (LayoutItemCategory)preferences.Get(nameof(ActiveCategory), 0);
         ButtonSpacing = preferences.Get(nameof(ButtonSpacing), DefaultButtonSpacing);
-        ButtonShape = (ButtonShape)preferences.Get(nameof(ButtonShape), 0);
+        Roundness = preferences.Get(nameof(Roundness), DefaultRoundness);
         IncludeACButton = preferences.Get(nameof(IncludeACButton), false);
         OnPropertyChanged(nameof(GridViewModel));
     }

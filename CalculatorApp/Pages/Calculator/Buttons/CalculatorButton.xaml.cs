@@ -94,21 +94,21 @@ public partial class CalculatorButton
         set => SetValue(TransitionAnimationProperty, value);
     }
 
-    public static readonly BindableProperty ButtonShapeProperty =
+    public static readonly BindableProperty RoundnessProperty =
         BindableProperty.Create(
-            nameof(ButtonShape),
-            typeof(ButtonShape),
+            nameof(Roundness),
+            typeof(double),
             typeof(ContentButton),
-            defaultValue: ButtonShape.Circle,
-            propertyChanged: OnButtonShapeChanged);
+            defaultValue: LayoutSettings.DefaultRoundness,
+            propertyChanged: OnRoundnessChanged);
 
-    public ButtonShape ButtonShape
+    public double Roundness
     {
-        get => (ButtonShape)GetValue(ButtonShapeProperty);
-        set => SetValue(ButtonShapeProperty, value);
+        get => (double)GetValue(RoundnessProperty);
+        set => SetValue(RoundnessProperty, value);
     }
 
-    private static void OnButtonShapeChanged(BindableObject bindable, object oldValue, object newValue)
+    private static void OnRoundnessChanged(BindableObject bindable, object oldValue, object newValue)
     {
         if (bindable is not CalculatorButton button)
         {
@@ -130,12 +130,9 @@ public partial class CalculatorButton
 
     private void UpdateCornerRadius()
     {
-        CornerRadius = ButtonShape switch
-        {
-            ButtonShape.Circle => new CornerRadius(Math.Min(Width, Height) / 2),
-            ButtonShape.Square => 0,
-            _ => throw new ArgumentOutOfRangeException(nameof(ButtonShape),
-                "Invalid button shape")
-        };
+        var maxRadius = Math.Min(Width, Height) / 2;
+        CornerRadius = new CornerRadius(
+            Math.Clamp(Roundness, LayoutSettings.MinRoundness, LayoutSettings.MaxRoundness) *
+            maxRadius);
     }
 }

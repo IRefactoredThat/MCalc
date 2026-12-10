@@ -46,18 +46,18 @@ public sealed class CalculatorLayoutPreview : GraphicsView
         set => SetValue(ButtonSpacingProperty, value);
     }
 
-    public static readonly BindableProperty ButtonShapeProperty =
+    public static readonly BindableProperty RoundnessProperty =
         BindableProperty.Create(
-            nameof(ButtonShape),
-            typeof(ButtonShape),
+            nameof(Roundness),
+            typeof(double),
             typeof(CalculatorLayoutPreview),
-            ButtonShape.Circle,
+            LayoutSettings.DefaultRoundness,
             propertyChanged: OnVisualPropertyChanged);
 
-    public ButtonShape ButtonShape
+    public double Roundness
     {
-        get => (ButtonShape)GetValue(ButtonShapeProperty);
-        set => SetValue(ButtonShapeProperty, value);
+        get => (double)GetValue(RoundnessProperty);
+        set => SetValue(RoundnessProperty, value);
     }
 
     public static readonly BindableProperty ShowCellColorsProperty =
@@ -184,17 +184,17 @@ public sealed class CalculatorLayoutPreview : GraphicsView
                 }
 
                 DrawPart(canvas, cellRect, part, range, isLandscape, spacing,
-                    owner.ButtonShape, colors, font);
+                    owner.Roundness, colors, font);
             }
         }
 
         private static void DrawPart(ICanvas canvas, RectF rect, GridViewModelPart part,
-            CellRange range, bool isLandscape, float spacing, ButtonShape shape,
+            CellRange range, bool isLandscape, float spacing, double roundness,
             PreviewColors colors, IFont font)
         {
             if (part.CanBeShownAsSingleButton(out var single))
             {
-                DrawButton(canvas, rect, single, shape, colors, font);
+                DrawButton(canvas, rect, single, roundness, colors, font);
                 return;
             }
 
@@ -228,15 +228,15 @@ public sealed class CalculatorLayoutPreview : GraphicsView
                     rect.Y + row * (itemHeight + spacing),
                     itemWidth,
                     itemHeight);
-                DrawButton(canvas, itemRect, items[i], shape, colors, font);
+                DrawButton(canvas, itemRect, items[i], roundness, colors, font);
             }
         }
 
         private static void DrawButton(ICanvas canvas, RectF rect, IBaseButtonViewModel model,
-            ButtonShape shape, PreviewColors colors, IFont font)
+            double roundness, PreviewColors colors, IFont font)
         {
             var (background, foreground) = ResolveButtonColors(model, colors);
-            var radius = GetCornerRadius(rect, shape);
+            var radius = GetCornerRadius(rect, roundness);
 
             canvas.FillColor = background;
             canvas.FillRoundedRectangle(rect, radius);
@@ -269,10 +269,11 @@ public sealed class CalculatorLayoutPreview : GraphicsView
                 new GraphicsFont(fontFamily);
         }
 
-        private static float GetCornerRadius(RectF rect, ButtonShape shape)
+        private static float GetCornerRadius(RectF rect, double roundness)
         {
-            var min = Math.Min(rect.Width, rect.Height);
-            return shape == ButtonShape.Circle ? min / 2f : 0f;
+            var maxRadius = Math.Min(rect.Width, rect.Height) / 2f;
+            return (float)Math.Clamp(roundness,
+                LayoutSettings.MinRoundness, LayoutSettings.MaxRoundness) * maxRadius;
         }
 
         private static (Color Background, Color Foreground) ResolveButtonColors(

@@ -15,7 +15,7 @@
             <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape,
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness,
                         x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
@@ -25,7 +25,7 @@
             <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -34,7 +34,7 @@
             <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource PrimaryPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -43,7 +43,7 @@
             <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -52,7 +52,7 @@
             <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource ErrorPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -61,7 +61,7 @@
             <DataTemplate x:Key="NumberButton" x:DataType="buttons:ICalculatorButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceFrontPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -70,7 +70,7 @@
             <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -79,7 +79,7 @@
             <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SecondaryPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
@@ -88,7 +88,7 @@
             <DataTemplate x:Key="SecondaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"
-                        ButtonShape="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.ButtonShape, x:DataType='customLayout:CellEditorPopupPage'}"
+                        Roundness="{Binding Source={x:Reference Root}, Path=Owner.LayoutSettings.Roundness, x:DataType='customLayout:CellEditorPopupPage'}"
                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
                     <Button Text="✕" Clicked="OnRemoveItemClicked"
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
