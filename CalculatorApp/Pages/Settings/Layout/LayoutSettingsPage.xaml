@@ -6,7 +6,6 @@
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:layout="clr-namespace:CalculatorApp.Pages.Settings.Layout"
-    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
     xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
     xmlns:expandable="clr-namespace:CalculatorApp.Pages.Settings.Types.Expandable"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
@@ -18,117 +17,6 @@
     x:Name="DerivedRoot"
     x:DataType="layout:LayoutSettings"
     Header="Layout">
-    <ContentPage.Resources>
-        <ResourceDictionary>
-            <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
-                <buttons:CalculatorButton
-                    Text="{Binding Text}"
-                    Style="{StaticResource SurfaceBackPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    Path=AnimationSettings.CalculatorClickAnimation, x:DataType='base:SettingsBasePage'}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    Path=BindingContext.ButtonShape, x:DataType='layout:LayoutSettingsPage'}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceFrontPreset}"
-                    Text="{Binding Text}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage', Path=BindingContext.ButtonShape}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
-                <buttons:CalculatorButton
-                    Text="{Binding Text}"
-                    Style="{StaticResource PrimaryPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource ErrorPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="NumberButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceFrontPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SecondaryPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <DataTemplate x:Key="SecondaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
-                <buttons:CalculatorButton
-                    Style="{StaticResource SurfaceBackPreset}"
-                    ClickAnimation="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='base:SettingsBasePage',
-                    Path=AnimationSettings.CalculatorClickAnimation}"
-                    ButtonShape="{Binding Source={x:Reference DerivedRoot},
-                    x:DataType='layout:LayoutSettingsPage',
-                    Path=BindingContext.ButtonShape}"
-                    Text="{Binding Text}"/>
-            </DataTemplate>
-            <display:CalculatorButtonSelector
-                x:Key="ButtonSelector"
-                AngleModeButtonTemplate="{StaticResource AngleModeButton}"
-                BackspaceButtonTemplate="{StaticResource BackspaceButton}"
-                EqualButtonTemplate="{StaticResource EqualButton}"
-                InverseButtonTemplate="{StaticResource InverseButton}"
-                ClearButtonTemplate="{StaticResource ClearButton}"
-                NumberButtonTemplate="{StaticResource NumberButton}"
-                PrimaryButtonTemplate="{StaticResource PrimaryButton}"
-                SecondaryButtonTemplate="{StaticResource SecondaryButton}"
-                TrigButtonTemplate="{StaticResource TrigButton}"/>
-        </ResourceDictionary>
-    </ContentPage.Resources>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <contentButton:ContentButton
@@ -136,9 +24,10 @@
                 CornerRadius="15, 15, 5, 5"
                 HeightRequest="{Binding Source={x:Reference DerivedRoot},
                 Path=LayoutHeight, x:DataType='base:SettingsBasePage'}">
-                <display:CalculatorLayout
-                    Selector="{StaticResource ButtonSelector}"
+                <display:CalculatorLayoutPreview
+                    Style="{StaticResource LayoutPreviewCanvas}"
                     ButtonSpacing="{Binding ButtonSpacing}"
+                    ButtonShape="{Binding ButtonShape}"
                     GridViewModel="{Binding GridViewModel}"/>
             </contentButton:ContentButton>
             <expandable:ExpandableOptionsSetting

@@ -7,7 +7,18 @@ namespace CalculatorApp.Pages.Calculator.Buttons;
 
 public partial class CalculatorButton
 {
-    private const double MaxFontFactor = 0.6;
+    private static double GetFontSize(double width, double height) =>
+        Math.Min(width, height) * 0.6d;
+
+    public static double GetFontSize(double width, double height, string text) =>
+        Math.Max(
+            TypographySettings.GetCurrentSize(
+                nameof(TypographySettings.ButtonMinFontSize),
+                TypographySettings.ButtonMinFontSize),
+            GetFontSize(width, height) * GetTextScale(text));
+
+    private static double GetTextScale(string text) =>
+        text.Length < 2 ? 1 : Math.Sqrt(2) / Math.Sqrt(text.Length);
 
     public CalculatorButton() => InitializeComponent();
 
@@ -114,17 +125,8 @@ public partial class CalculatorButton
         UpdateFontSize();
     }
 
-    private void UpdateFontSize()
-    {
-        var scale = Label.Text.Length < 2 ? 1 :
-            Math.Sqrt(2) / Math.Sqrt(Label.Text.Length);
-        var baseSize = Math.Min(Width, Height) * MaxFontFactor;
-        Label.FontSize = Math.Max(
-            TypographySettings.GetCurrentSize(
-                nameof(TypographySettings.ButtonMinFontSize),
-                TypographySettings.ButtonMinFontSize),
-            baseSize * scale);
-    }
+    private void UpdateFontSize() =>
+        Label.FontSize = GetFontSize(Width, Height, Label.Text);
 
     private void UpdateCornerRadius()
     {

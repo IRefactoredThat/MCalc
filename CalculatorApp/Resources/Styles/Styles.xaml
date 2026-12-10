@@ -449,6 +449,9 @@
     <Style x:Key="LayoutPreview" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
+    <Style x:Key="LayoutPreviewCanvas" TargetType="display:CalculatorLayoutPreview">
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+    </Style>
     <Style x:Key="CustomLayoutSection" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
