@@ -38,7 +38,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             typeof(double),
             typeof(CalculatorLayoutPreview),
             10d,
-            propertyChanged: OnVisualPropertyChanged);
+            propertyChanged: OnButtonSpacingChanged);
 
     public double ButtonSpacing
     {
@@ -52,7 +52,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             typeof(double),
             typeof(CalculatorLayoutPreview),
             LayoutSettings.DefaultRoundness,
-            propertyChanged: OnVisualPropertyChanged);
+            propertyChanged: OnRoundnessChanged);
 
     public double Roundness
     {
@@ -66,7 +66,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             typeof(bool),
             typeof(CalculatorLayoutPreview),
             false,
-            propertyChanged: OnVisualPropertyChanged);
+            propertyChanged: OnShowCellColorsChanged);
 
     public bool ShowCellColors
     {
@@ -79,7 +79,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             nameof(FontFamily),
             typeof(string),
             typeof(CalculatorLayoutPreview),
-            propertyChanged: OnVisualPropertyChanged);
+            propertyChanged: OnFontFamilyChanged);
 
     public string? FontFamily
     {
@@ -107,7 +107,19 @@ public sealed class CalculatorLayoutPreview : GraphicsView
         preview.Invalidate();
     }
 
-    private static void OnVisualPropertyChanged(BindableObject bindable, object oldValue, object newValue)
+    private static void OnButtonSpacingChanged(
+        BindableObject bindable, object oldValue, object newValue) => InvalidatePreview(bindable);
+
+    private static void OnRoundnessChanged(
+        BindableObject bindable, object oldValue, object newValue) => InvalidatePreview(bindable);
+
+    private static void OnShowCellColorsChanged(
+        BindableObject bindable, object oldValue, object newValue) => InvalidatePreview(bindable);
+
+    private static void OnFontFamilyChanged(
+        BindableObject bindable, object oldValue, object newValue) => InvalidatePreview(bindable);
+
+    private static void InvalidatePreview(BindableObject bindable)
     {
         if (bindable is CalculatorLayoutPreview preview)
         {
