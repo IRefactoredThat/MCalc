@@ -81,7 +81,6 @@ public class ConverterPageViewModel : INotifyPropertyChanged
     public ICommand DeleteDigitCommand { get; }
     public ICommand ClearInputCommand { get; }
     public ICommand ToggleSignCommand { get; }
-    public ICommand SelectBaseCommand { get; }
     public ICommand AppendDecimalSeparatorCommand { get; }
 
     private char DecimalSeparator => (char)FormattingSettings.DecimalSeparator;
@@ -100,7 +99,6 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         DeleteDigitCommand = new Command(DeleteDigit);
         ClearInputCommand = new Command(ClearInput);
         ToggleSignCommand = new Command(ToggleSign);
-        SelectBaseCommand = new Command<NumeralSystem>(SelectBase);
         AppendDecimalSeparatorCommand = new Command(AppendDecimalSeparator);
     }
 
@@ -221,8 +219,6 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         SetInput("-" + _input, cursorPosition + 1);
     }
 
-    private void SelectBase(NumeralSystem numberBase) => SelectBase(numberBase, CursorPosition);
-
     public void SelectBase(NumeralSystem numberBase, int displayCursorPosition)
     {
         var cursorPosition = ConverterTextFormatter.ToCanonicalPosition(
@@ -232,7 +228,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         {
             var converted = NumeralSystemConverter.FormatRational(
                 _numerator, _denominator, numberBase,
-                useTwosComplement: false);
+                ConverterSettings.UseTwoComplement);
 
             _input = converted;
             OnPropertyChanged(nameof(InputText));

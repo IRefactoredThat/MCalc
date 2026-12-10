@@ -156,19 +156,16 @@ public static class NumeralSystemConverter
             denominator = -denominator;
         }
 
-        (numerator, denominator) = RoundToPrecision(numerator, denominator);
-
-        var integerPart = BigInteger.DivRem(numerator, denominator, out var remainder);
-        if (remainder.Sign < 0)
-        {
-            remainder = -remainder;
-        }
-
         var isNegative = numerator.Sign < 0;
-        var absInteger = BigInteger.Abs(integerPart);
-        var signedInteger = isNegative ? -absInteger : absInteger;
+        var radix = GetRadix(targetBase);
+        var scaleFactor = BigInteger.Pow(radix, Number.Precision);
+        var roundedMagnitude = (BigInteger.Abs(numerator) * scaleFactor)
+            .DivideRounded(denominator);
+        var integerPart = BigInteger.DivRem(
+            roundedMagnitude, scaleFactor, out var fractionalPart);
+        var signedInteger = isNegative ? -integerPart : integerPart;
 
-        if (remainder.IsZero)
+        if (fractionalPart.IsZero)
         {
             var formattedInteger = useTwosComplement
                 ? Format(signedInteger, targetBase)
@@ -177,19 +174,10 @@ public static class NumeralSystemConverter
             return ApplyGrouping(formattedInteger, thousandSeparator);
         }
 
-        var formattedFraction = ConvertFractionRemainder(
-            BigInteger.Abs(remainder), denominator, targetBase);
-
-        if (formattedFraction.Length == 0)
-        {
-            var formattedInteger = FormatSignedMagnitude(signedInteger, targetBase);
-
-            return ApplyGrouping(formattedInteger, thousandSeparator);
-        }
-
+        var formattedFraction = FormatFraction(fractionalPart, targetBase);
         var integerText = FormatSignedMagnitude(signedInteger, targetBase);
         var groupedInteger = ApplyGrouping(integerText, thousandSeparator);
-        var signPrefix = isNegative && absInteger.IsZero ? "-" : string.Empty;
+        var signPrefix = isNegative && integerPart.IsZero ? "-" : string.Empty;
 
         return $"{signPrefix}{groupedInteger}{decimalSeparator}{formattedFraction}";
     }
@@ -326,14 +314,20 @@ public static class NumeralSystemConverter
             ConvertFractionRemainder(numerator, denominator, targetBase);
     }
 
-    // Rounding to avoid precision errors
-    private static (BigInteger Numerator, BigInteger Denominator) RoundToPrecision(
-        BigInteger numerator, BigInteger denominator)
+    private static string FormatFraction(BigInteger fractionalPart,
+        NumeralSystem numberBase)
     {
-        var scaleFactor = BigIntegerExtensions.Pow10(Number.Precision);
-        var scaled = (numerator * scaleFactor).DivideRounded(denominator);
+        var radix = GetRadix(numberBase);
+        var result = new StringBuilder(Number.Precision);
 
-        return (scaled, scaleFactor);
+        for (var index = Number.Precision - 1; index >= 0; index--)
+        {
+            var placeValue = BigInteger.Pow(radix, index);
+            var digit = BigInteger.DivRem(fractionalPart, placeValue, out fractionalPart);
+            result.Append(Digits[(int)digit]);
+        }
+
+        return result.ToString().TrimEnd('0');
     }
 
     private static string ConvertFractionRemainder(BigInteger numerator,

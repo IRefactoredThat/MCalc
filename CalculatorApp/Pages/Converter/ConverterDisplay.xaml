@@ -2,7 +2,6 @@
 <contentButton:ContentButton
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:numerics="clr-namespace:Essentials.Numerics;assembly=Essentials"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
     xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
@@ -13,8 +12,7 @@
             x:Name="HexadecimalRow"
             Grid.Row="0"
             Style="{StaticResource ConverterDisplayRow}"
-            Command="{Binding SelectBaseCommand}"
-            CommandParameter="{x:Static numerics:NumeralSystem.Hexadecimal}">
+            Clicked="OnHexadecimalClicked">
             <Grid ColumnDefinitions="44, *">
                 <Label
                     x:Name="HexadecimalBaseLabel"
@@ -37,8 +35,7 @@
             x:Name="DecimalRow"
             Grid.Row="1"
             Style="{StaticResource ConverterDisplayRow}"
-            Command="{Binding SelectBaseCommand}"
-            CommandParameter="{x:Static numerics:NumeralSystem.Decimal}">
+            Clicked="OnDecimalClicked">
             <Grid ColumnDefinitions="44, *">
                 <Label
                     x:Name="DecimalBaseLabel"
@@ -61,8 +58,7 @@
             x:Name="OctalRow"
             Grid.Row="2"
             Style="{StaticResource ConverterDisplayRow}"
-            Command="{Binding SelectBaseCommand}"
-            CommandParameter="{x:Static numerics:NumeralSystem.Octal}">
+            Clicked="OnOctalClicked">
             <Grid ColumnDefinitions="44, *">
                 <Label
                     x:Name="OctalBaseLabel"
@@ -85,8 +81,7 @@
             x:Name="BinaryRow"
             Grid.Row="3"
             Style="{StaticResource ConverterDisplayRow}"
-            Command="{Binding SelectBaseCommand}"
-            CommandParameter="{x:Static numerics:NumeralSystem.Binary}">
+            Clicked="OnBinaryClicked">
             <Grid ColumnDefinitions="44, *">
                 <Label
                     x:Name="BinaryBaseLabel"

@@ -86,6 +86,10 @@ public partial class ConverterKeypad
         UpdateDigitState(DigitD, 13, radix);
         UpdateDigitState(DigitE, 14, radix);
         UpdateDigitState(DigitF, 15, radix);
+
+        var canToggleSign = numberBase is NumeralSystem.Decimal;
+        SignButton.IsEnabled = canToggleSign;
+        SignButton.Opacity = canToggleSign ? 1 : DisabledOpacity;
     }
 
     private static void UpdateDigitState(CalculatorButton button,

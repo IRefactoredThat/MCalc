@@ -169,6 +169,7 @@
         TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
         Roundness="{Binding LayoutSettings.Roundness}"/>
     <buttons:CalculatorButton
+        x:Name="SignButton"
         Grid.Row="2"
         Grid.Column="3"
         Style="{StaticResource SurfaceBackPreset}"

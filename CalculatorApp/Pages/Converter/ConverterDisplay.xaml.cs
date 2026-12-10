@@ -6,7 +6,7 @@ namespace CalculatorApp.Pages.Converter;
 
 public partial class ConverterDisplay
 {
-    private ConverterPageViewModel? _viewModel;
+    private ConverterPageViewModel _viewModel = null!;
 
     public ConverterDisplay()
     {
@@ -16,7 +16,20 @@ public partial class ConverterDisplay
         DecimalValueInput.Focused += OnDecimalFocused;
         OctalValueInput.Focused += OnOctalFocused;
         BinaryValueInput.Focused += OnBinaryFocused;
-        UpdateSelection(ActiveBase);
+    }
+
+    private void OnLoaded(object? sender, EventArgs e)
+    {
+        var input = ActiveBase switch
+        {
+            NumeralSystem.Binary => BinaryValueInput,
+            NumeralSystem.Octal => OctalValueInput,
+            NumeralSystem.Decimal => DecimalValueInput,
+            NumeralSystem.Hexadecimal => HexadecimalValueInput,
+            _ => throw new ArgumentException("Invalid active base", nameof(ActiveBase))
+        };
+
+        input.Focus();
     }
 
     public static readonly BindableProperty ActiveBaseProperty =
@@ -48,41 +61,38 @@ public partial class ConverterDisplay
     protected override void OnBindingContextChanged()
     {
         base.OnBindingContextChanged();
-        _viewModel = BindingContext as ConverterPageViewModel;
-        UpdateSelection(ActiveBase);
+        _viewModel = (ConverterPageViewModel)BindingContext;
+        UpdateSelection(_viewModel.ActiveBase);
     }
 
-    private void OnLoaded(object? sender, EventArgs e)
-    {
-        FocusActiveInput(ActiveBase);
-    }
+    private void OnHexadecimalClicked(object? sender, EventArgs e) =>
+        HexadecimalValueInput.Focus();
+
+    private void OnDecimalClicked(object? sender, EventArgs e) =>
+        DecimalValueInput.Focus();
+
+    private void OnOctalClicked(object? sender, EventArgs e) =>
+        OctalValueInput.Focus();
+
+    private void OnBinaryClicked(object? sender, EventArgs e) =>
+        BinaryValueInput.Focus();
 
     private void OnHexadecimalFocused(object? sender, FocusEventArgs e) =>
-        SelectBaseFromFocus(NumeralSystem.Hexadecimal, HexadecimalValueInput);
+        SelectBase(NumeralSystem.Hexadecimal, HexadecimalValueInput);
 
     private void OnDecimalFocused(object? sender, FocusEventArgs e) =>
-        SelectBaseFromFocus(NumeralSystem.Decimal, DecimalValueInput);
+        SelectBase(NumeralSystem.Decimal, DecimalValueInput);
 
     private void OnOctalFocused(object? sender, FocusEventArgs e) =>
-        SelectBaseFromFocus(NumeralSystem.Octal, OctalValueInput);
+        SelectBase(NumeralSystem.Octal, OctalValueInput);
 
     private void OnBinaryFocused(object? sender, FocusEventArgs e) =>
-        SelectBaseFromFocus(NumeralSystem.Binary, BinaryValueInput);
+        SelectBase(NumeralSystem.Binary, BinaryValueInput);
 
-    private void SelectBaseFromFocus(NumeralSystem numberBase, CalculatorInput input)
+    private void SelectBase(NumeralSystem numberBase, CalculatorInput input)
     {
-        if (_viewModel is not { } viewModel || numberBase == viewModel.ActiveBase)
-        {
-            return;
-        }
-
-        Dispatcher.Dispatch(() =>
-        {
-            if (_viewModel is { } current && current.ActiveBase != numberBase)
-            {
-                current.SelectBase(numberBase, input.CursorPosition);
-            }
-        });
+        _viewModel.SelectBase(numberBase, input.CursorPosition);
+        ActiveBase = numberBase;
     }
 
     private void UpdateSelection(NumeralSystem numberBase)
@@ -99,28 +109,7 @@ public partial class ConverterDisplay
         SetSelectedState(BinaryRow, BinaryBaseLabel, BinaryValueInput,
             nameof(ConverterPageViewModel.Binary),
             numberBase is NumeralSystem.Binary);
-
-        if (IsLoaded)
-        {
-            FocusActiveInput(numberBase);
-        }
     }
-
-    private void FocusActiveInput(NumeralSystem numberBase)
-    {
-        var input = GetInput(numberBase);
-
-        Dispatcher.Dispatch(() => input.Focus());
-    }
-
-    private CalculatorInput GetInput(NumeralSystem numberBase) => numberBase switch
-    {
-        NumeralSystem.Hexadecimal => HexadecimalValueInput,
-        NumeralSystem.Decimal => DecimalValueInput,
-        NumeralSystem.Octal => OctalValueInput,
-        NumeralSystem.Binary => BinaryValueInput,
-        _ => throw new ArgumentOutOfRangeException(nameof(numberBase), numberBase, null)
-    };
 
     private void SetSelectedState(ContentButton row, Label baseLabel,
         CalculatorInput valueInput, string displayProperty, bool isSelected)
@@ -141,7 +130,7 @@ public partial class ConverterDisplay
             valueInput.SetBinding(Entry.CursorPositionProperty,
                 new Binding(nameof(ConverterPageViewModel.CursorPosition),
                     BindingMode.TwoWay));
-            valueInput.NormalizePosition = _viewModel?.NormalizePosition;
+            valueInput.NormalizePosition = _viewModel.NormalizePosition;
         }
         else
         {
