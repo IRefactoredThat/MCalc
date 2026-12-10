@@ -5,7 +5,6 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
-    xmlns:app="clr-namespace:CalculatorApp.App"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
     xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
     xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
