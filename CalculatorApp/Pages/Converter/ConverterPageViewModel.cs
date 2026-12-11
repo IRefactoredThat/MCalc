@@ -121,6 +121,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             : NumeralSystemConverter.FormatRational(
                 _numerator, _denominator, targetBase,
                 ConverterSettings.UseTwoComplement,
+                ConverterSettings.UseRepeatingParentheses,
                 DecimalSeparator, ThousandSeparator);
 
     private string FormatDisplay(string value) =>
@@ -228,7 +229,8 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         {
             var converted = NumeralSystemConverter.FormatRational(
                 _numerator, _denominator, numberBase,
-                ConverterSettings.UseTwoComplement);
+                ConverterSettings.UseTwoComplement,
+                ConverterSettings.UseRepeatingParentheses);
 
             _input = converted;
             OnPropertyChanged(nameof(InputText));

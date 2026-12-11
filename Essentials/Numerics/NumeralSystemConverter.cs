@@ -43,16 +43,18 @@ public static class NumeralSystemConverter
     /// Formats an input string from <paramref name="sourceBase"/> in <paramref name="targetBase"/>.
     /// </summary>
     public static string FormatInput(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase) =>
-        FormatInputCore(input, sourceBase, targetBase, useTwosComplement: true);
+        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
+        FormatInputCore(input, sourceBase, targetBase,
+            useTwosComplement: true, useRepeatingParentheses);
 
     /// <summary>
     /// Formats an input string from <paramref name="sourceBase"/> in
     /// <paramref name="targetBase"/> using a leading sign for negative integers.
     /// </summary>
     public static string FormatInputSigned(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase) =>
-        FormatInputCore(input, sourceBase, targetBase, useTwosComplement: false);
+        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
+        FormatInputCore(input, sourceBase, targetBase,
+            useTwosComplement: false, useRepeatingParentheses);
 
     /// <summary>
     /// Parses an input string into a rational value.
@@ -139,14 +141,27 @@ public static class NumeralSystemConverter
     /// Formats a rational value in the requested numeral system.
     /// </summary>
     public static string FormatRational(BigInteger numerator, BigInteger denominator,
-        NumeralSystem targetBase, bool useTwosComplement = true) =>
-        FormatRational(numerator, denominator, targetBase, useTwosComplement, '.', '\0');
+        NumeralSystem targetBase, bool useTwosComplement = true,
+        bool useRepeatingParentheses = true) =>
+        FormatRational(numerator, denominator, targetBase, useTwosComplement,
+            useRepeatingParentheses, '.', '\0');
 
     /// <summary>
     /// Formats a rational value with the specified display separators.
     /// </summary>
     public static string FormatRational(BigInteger numerator, BigInteger denominator,
         NumeralSystem targetBase, bool useTwosComplement,
+        char decimalSeparator, char thousandSeparator) =>
+        FormatRational(numerator, denominator, targetBase, useTwosComplement,
+            useRepeatingParentheses: true, decimalSeparator, thousandSeparator);
+
+    /// <summary>
+    /// Formats a rational value with the specified display separators and
+    /// repeating-digit display option.
+    /// </summary>
+    public static string FormatRational(BigInteger numerator, BigInteger denominator,
+        NumeralSystem targetBase, bool useTwosComplement,
+        bool useRepeatingParentheses,
         char decimalSeparator, char thousandSeparator)
     {
         if (denominator.IsZero)
@@ -178,7 +193,7 @@ public static class NumeralSystemConverter
         }
 
         var formattedFraction = ConvertFractionRemainder(
-            fractionalPart, scaleFactor, targetBase);
+            fractionalPart, scaleFactor, targetBase, useRepeatingParentheses);
 
         if (formattedFraction.Length == 0)
         {
@@ -195,11 +210,13 @@ public static class NumeralSystemConverter
     }
 
     private static string FormatInputCore(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase, bool useTwosComplement)
+        NumeralSystem targetBase, bool useTwosComplement,
+        bool useRepeatingParentheses)
     {
         TryParseRational(input, sourceBase, out var numerator, out var denominator);
 
-        return FormatRational(numerator, denominator, targetBase, useTwosComplement);
+        return FormatRational(numerator, denominator, targetBase,
+            useTwosComplement, useRepeatingParentheses);
     }
 
     /// <summary>
@@ -325,13 +342,48 @@ public static class NumeralSystemConverter
     }
 
     private static string ConvertFractionRemainder(BigInteger numerator,
-        BigInteger denominator, NumeralSystem targetBase)
+        BigInteger denominator, NumeralSystem targetBase, bool useRepeatingParentheses)
     {
         if (numerator.IsZero)
         {
             return string.Empty;
         }
 
+        return useRepeatingParentheses
+            ? ConvertFractionRemainderWithCycles(numerator, denominator, targetBase)
+            : ConvertFractionRemainderWithoutCycles(numerator, denominator, targetBase);
+    }
+
+    private static string ConvertFractionRemainderWithoutCycles(BigInteger numerator,
+        BigInteger denominator, NumeralSystem targetBase)
+    {
+        var targetRadix = GetRadix(targetBase);
+        var digits = ArrayPool<char>.Shared.Rent(MaxFractionDigits);
+
+        try
+        {
+            var digitCount = 0;
+            var remaining = numerator;
+
+            while (digitCount < MaxFractionDigits && !remaining.IsZero)
+            {
+                remaining *= targetRadix;
+                var digit = BigInteger.DivRem(remaining, denominator, out remaining);
+                digits[digitCount] = Digits[(int)digit];
+                digitCount++;
+            }
+
+            return new string(digits, 0, digitCount);
+        }
+        finally
+        {
+            ArrayPool<char>.Shared.Return(digits);
+        }
+    }
+
+    private static string ConvertFractionRemainderWithCycles(BigInteger numerator,
+        BigInteger denominator, NumeralSystem targetBase)
+    {
         var targetRadix = GetRadix(targetBase);
         var digits = ArrayPool<char>.Shared.Rent(MaxFractionDigits);
         var remainders = ArrayPool<BigInteger>.Shared.Rent(MaxFractionDigits);
@@ -343,16 +395,7 @@ public static class NumeralSystemConverter
 
             while (digitCount < MaxFractionDigits && !remaining.IsZero)
             {
-                var cycleStart = -1;
-
-                for (var index = 0; index < digitCount; index++)
-                {
-                    if (remainders[index] == remaining)
-                    {
-                        cycleStart = index;
-                        break;
-                    }
-                }
+                var cycleStart = FindCycleStart(remainders, digitCount, remaining);
 
                 if (cycleStart >= 0)
                 {
@@ -373,6 +416,20 @@ public static class NumeralSystemConverter
             ArrayPool<char>.Shared.Return(digits);
             ArrayPool<BigInteger>.Shared.Return(remainders, clearArray: true);
         }
+    }
+
+    private static int FindCycleStart(BigInteger[] remainders, int digitCount,
+        BigInteger remaining)
+    {
+        for (var index = 0; index < digitCount; index++)
+        {
+            if (remainders[index] == remaining)
+            {
+                return index;
+            }
+        }
+
+        return -1;
     }
 
     private static string FormatRepeatingFraction(char[] digits,

@@ -24,8 +24,21 @@ public class ConverterSettings(IPreferences preferences) : INotifyPropertyChange
         }
     }
 
+    public bool UseRepeatingParentheses
+    {
+        get;
+        set
+        {
+            field = value;
+            preferences.Set(nameof(UseRepeatingParentheses), value);
+            OnPropertyChanged();
+        }
+    }
+
     public void Reload()
     {
         UseTwoComplement = preferences.Get(nameof(UseTwoComplement), true);
+        UseRepeatingParentheses = preferences.Get(
+            nameof(UseRepeatingParentheses), true);
     }
 }

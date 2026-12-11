@@ -29,6 +29,7 @@ public static class MaterialSymbols
     public const string Numbers = "\ueb8d";
     public const string Converter = "\ue8d4";
     public const string TwosComplement = "\ue401";
+    public const string Repeat = "\ue040";
     public const string Settings = "\ue8b8";
     public const string Calculator = "\uea5f";
     public const string DynamicFontSize = "\ue245";

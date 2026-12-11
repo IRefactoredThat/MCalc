@@ -204,6 +204,27 @@ public class NumeralSystemConverterTests
         });
 
     [Test]
+    public void FormatRationalCanDisableRepeatingParentheses() =>
+        AtPrecision(5, () =>
+        {
+            var truncated = "0.1" +
+                new string('9', NumeralSystemConverter.MaxFractionDigits - 1);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(10),
+                    NumeralSystem.Hexadecimal,
+                    useRepeatingParentheses: false),
+                    Is.EqualTo(truncated));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "0.1", NumeralSystem.Decimal, NumeralSystem.Hexadecimal,
+                    useRepeatingParentheses: false),
+                    Is.EqualTo(truncated));
+            }
+        });
+
+    [Test]
     public void FormatInputRoundTripsRepeatingFractionNotation() =>
         AtPrecision(5, () =>
         {
