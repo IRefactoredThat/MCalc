@@ -14,7 +14,7 @@ public static class NumeralSystemConverter
     public const int MaxDigits = Number.MaxWholeDigits;
 
     /// <summary>
-    /// Maximum number of fractional digits shown after base conversion.
+    /// Maximum number of fractional digits expanded after base conversion.
     /// </summary>
     public const int MaxFractionDigits = Number.MaxPrecision;
 
@@ -122,12 +122,6 @@ public static class NumeralSystemConverter
         numerator = numerator * fractionDenominator + (isNegative ? -fractionNumerator : fractionNumerator);
         denominator = fractionDenominator;
 
-        if (numerator.IsZero && isNegative)
-        {
-            // Preserve negative zero as a sign-only marker by returning zero; sign is
-            // represented by the input text. Callers should use the text for this case.
-        }
-
         return true;
     }
 
@@ -157,8 +151,7 @@ public static class NumeralSystemConverter
         }
 
         var isNegative = numerator.Sign < 0;
-        var radix = GetRadix(targetBase);
-        var scaleFactor = BigInteger.Pow(radix, Number.Precision);
+        var scaleFactor = BigIntegerExtensions.Pow10(Number.Precision);
         var roundedMagnitude = (BigInteger.Abs(numerator) * scaleFactor)
             .DivideRounded(denominator);
         var integerPart = BigInteger.DivRem(
@@ -174,7 +167,16 @@ public static class NumeralSystemConverter
             return ApplyGrouping(formattedInteger, thousandSeparator);
         }
 
-        var formattedFraction = FormatFraction(fractionalPart, targetBase);
+        var formattedFraction = ConvertFractionRemainder(
+            fractionalPart, scaleFactor, targetBase);
+
+        if (formattedFraction.Length == 0)
+        {
+            var formattedInteger = FormatSignedMagnitude(signedInteger, targetBase);
+
+            return ApplyGrouping(formattedInteger, thousandSeparator);
+        }
+
         var integerText = FormatSignedMagnitude(signedInteger, targetBase);
         var groupedInteger = ApplyGrouping(integerText, thousandSeparator);
         var signPrefix = isNegative && integerPart.IsZero ? "-" : string.Empty;
@@ -185,48 +187,9 @@ public static class NumeralSystemConverter
     private static string FormatInputCore(string input, NumeralSystem sourceBase,
         NumeralSystem targetBase, bool useTwosComplement)
     {
-        if (string.IsNullOrEmpty(input) || input == "-")
-        {
-            return "0";
-        }
+        TryParseRational(input, sourceBase, out var numerator, out var denominator);
 
-        var isNegative = input.StartsWith('-');
-        var unsignedInput = isNegative ? input[1..] : input;
-        var separatorIndex = unsignedInput.IndexOf('.');
-
-        var integerText = separatorIndex >= 0
-            ? unsignedInput[..separatorIndex]
-            : unsignedInput;
-        var fractionText = separatorIndex >= 0
-            ? unsignedInput[(separatorIndex + 1)..]
-            : string.Empty;
-
-        if (integerText.Length == 0)
-        {
-            integerText = "0";
-        }
-
-        var integerValue = ParseInteger(integerText, sourceBase);
-        var signedInteger = isNegative ? -integerValue : integerValue;
-
-        if (fractionText.Length == 0)
-        {
-            return useTwosComplement
-                ? Format(signedInteger, targetBase)
-                : FormatSignedMagnitude(signedInteger, targetBase);
-        }
-
-        var formattedFraction = ConvertFraction(fractionText, sourceBase, targetBase);
-
-        if (formattedFraction.Length == 0)
-        {
-            return FormatSignedMagnitude(signedInteger, targetBase);
-        }
-
-        var formattedInteger = FormatSignedMagnitude(signedInteger, targetBase);
-        var signPrefix = isNegative && integerValue.IsZero ? "-" : string.Empty;
-
-        return $"{signPrefix}{formattedInteger}.{formattedFraction}";
+        return FormatRational(numerator, denominator, targetBase, useTwosComplement);
     }
 
     /// <summary>
@@ -258,11 +221,19 @@ public static class NumeralSystemConverter
     {
         var hasThousandSeparator =
             thousandSeparator != '\0' && thousandSeparator != decimalSeparator;
+
+        if (!hasThousandSeparator)
+        {
+            return decimalSeparator == '.' || !input.Contains(decimalSeparator)
+                ? input
+                : input.Replace(decimalSeparator, '.');
+        }
+
         var builder = new StringBuilder(input.Length);
 
         foreach (var character in input)
         {
-            if (hasThousandSeparator && character == thousandSeparator)
+            if (character == thousandSeparator)
             {
                 continue;
             }
@@ -291,45 +262,6 @@ public static class NumeralSystemConverter
         return value;
     }
 
-    private static string ConvertFraction(string fractionText,
-        NumeralSystem sourceBase, NumeralSystem targetBase)
-    {
-        var sourceRadix = GetRadix(sourceBase);
-
-        var numerator = BigInteger.Zero;
-        var denominator = BigInteger.One;
-
-        foreach (var character in fractionText)
-        {
-            if (!TryGetDigit(character, sourceBase, out var digit))
-            {
-                continue;
-            }
-
-            numerator = numerator * sourceRadix + digit;
-            denominator *= sourceRadix;
-        }
-
-        return numerator.IsZero ? string.Empty :
-            ConvertFractionRemainder(numerator, denominator, targetBase);
-    }
-
-    private static string FormatFraction(BigInteger fractionalPart,
-        NumeralSystem numberBase)
-    {
-        var radix = GetRadix(numberBase);
-        var result = new StringBuilder(Number.Precision);
-
-        for (var index = Number.Precision - 1; index >= 0; index--)
-        {
-            var placeValue = BigInteger.Pow(radix, index);
-            var digit = BigInteger.DivRem(fractionalPart, placeValue, out fractionalPart);
-            result.Append(Digits[(int)digit]);
-        }
-
-        return result.ToString().TrimEnd('0');
-    }
-
     private static string ConvertFractionRemainder(BigInteger numerator,
         BigInteger denominator, NumeralSystem targetBase)
     {
@@ -339,7 +271,7 @@ public static class NumeralSystemConverter
         }
 
         var targetRadix = GetRadix(targetBase);
-        var result = new StringBuilder();
+        var result = new StringBuilder(MaxFractionDigits);
         var remaining = numerator;
 
         for (var index = 0; index < MaxFractionDigits && !remaining.IsZero; index++)
@@ -393,16 +325,16 @@ public static class NumeralSystemConverter
 
         var radix = GetRadix(numberBase);
         var remaining = BigInteger.Abs(value);
+        var isNegative = value.Sign < 0;
         var reversed = new StringBuilder();
 
         while (!remaining.IsZero)
         {
-            var digit = (int)(remaining % radix);
-            reversed.Append(Digits[digit]);
-            remaining /= radix;
+            remaining = BigInteger.DivRem(remaining, radix, out var remainder);
+            reversed.Append(Digits[(int)remainder]);
         }
 
-        if (value.Sign < 0)
+        if (isNegative)
         {
             reversed.Append('-');
         }
@@ -420,18 +352,11 @@ public static class NumeralSystemConverter
             _ => 1,
         };
 
-        var width = groupBits;
-        while (true)
-        {
-            var min = -BigInteger.One << (width - 1);
-            var max = (BigInteger.One << (width - 1)) - 1;
-            if (value >= min && value <= max)
-            {
-                break;
-            }
-
-            width += groupBits;
-        }
+        var magnitude = BigInteger.Abs(value);
+        var bitLength = (int)magnitude.GetBitLength();
+        var isPowerOfTwo = (magnitude & (magnitude - BigInteger.One)).IsZero;
+        var requiredWidth = isPowerOfTwo ? bitLength : bitLength + 1;
+        var width = (requiredWidth + groupBits - 1) / groupBits * groupBits;
 
         var unsignedValue = (BigInteger.One << width) + value;
         var digits = numberBase switch
@@ -444,16 +369,15 @@ public static class NumeralSystemConverter
 
         var radix = GetRadix(numberBase);
         var remaining = unsignedValue;
-        var reversed = new StringBuilder();
+        var characters = new char[digits];
 
-        for (var index = 0; index < digits; index++)
+        for (var index = digits - 1; index >= 0; index--)
         {
-            var digit = (int)(remaining % radix);
-            reversed.Append(Digits[digit]);
-            remaining /= radix;
+            remaining = BigInteger.DivRem(remaining, radix, out var remainder);
+            characters[index] = Digits[(int)remainder];
         }
 
-        return Reverse(reversed);
+        return new string(characters);
     }
 
     private static string Reverse(StringBuilder reversed)

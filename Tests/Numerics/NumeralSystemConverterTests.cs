@@ -128,6 +128,61 @@ public class NumeralSystemConverterTests
     }
 
     [Test]
+    public void FormatInputRoundsFractionsLikeFormatRational() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "10.5", NumeralSystem.Decimal, NumeralSystem.Binary),
+                    Is.EqualTo("1010.1"));
+                Assert.That(NumeralSystemConverter.FormatInputSigned(
+                    "-0.5", NumeralSystem.Decimal, NumeralSystem.Binary),
+                    Is.EqualTo("-0.1"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "62.999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Is.EqualTo("3F"));
+                Assert.That(NumeralSystemConverter.FormatInputSigned(
+                    "-62.999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Is.EqualTo("-3F"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "-255.0", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Is.EqualTo("F01"));
+            }
+        });
+
+    [Test]
+    public void FormatInputRoundsAtTheDecimalPrecisionForEveryBase() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                // Five decimal digits stay below the precision threshold, so no
+                // target base may carry into the integer part.
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.99", NumeralSystem.Decimal, NumeralSystem.Binary),
+                    Does.StartWith("1100010."));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.99999", NumeralSystem.Decimal, NumeralSystem.Octal),
+                    Does.StartWith("142."));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.99999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Does.StartWith("62."));
+
+                // Past the fifth decimal digit all bases round up to 99.
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.9999999", NumeralSystem.Decimal, NumeralSystem.Binary),
+                    Is.EqualTo("1100011"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.9999999", NumeralSystem.Decimal, NumeralSystem.Octal),
+                    Is.EqualTo("143"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "98.9999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Is.EqualTo("63"));
+            }
+        });
+
+    [Test]
     public void FormatInputSignedKeepsSignForNegativeIntegers()
     {
         using (Assert.EnterMultipleScope())
@@ -258,7 +313,6 @@ public class NumeralSystemConverterTests
     public void FormatRationalRoundsResultsToTheConfiguredPrecision() =>
         AtPrecision(5, () =>
         {
-            // 0x3E.FFFFFF is 62.999999940395355224609375 in decimal.
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(NumeralSystemConverter.FormatRational(
