@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Numerics;
 using System.Text;
 
@@ -80,7 +81,9 @@ public static class NumeralSystemConverter
             input, decimalSeparator, thousandSeparator);
 
         var isNegative = normalizedInput.StartsWith('-');
-        var unsignedInput = isNegative ? normalizedInput[1..] : normalizedInput;
+        var unsignedInput = isNegative
+            ? normalizedInput.AsSpan(1)
+            : normalizedInput.AsSpan();
         var separatorIndex = unsignedInput.IndexOf('.');
 
         var integerText = separatorIndex >= 0
@@ -88,38 +91,45 @@ public static class NumeralSystemConverter
             : unsignedInput;
         var fractionText = separatorIndex >= 0
             ? unsignedInput[(separatorIndex + 1)..]
-            : string.Empty;
-
-        if (integerText.Length == 0)
-        {
-            integerText = "0";
-        }
+            : ReadOnlySpan<char>.Empty;
 
         var integerValue = ParseInteger(integerText, sourceBase);
         numerator = isNegative ? -integerValue : integerValue;
         denominator = BigInteger.One;
 
-        if (fractionText.Length == 0)
+        if (fractionText.IsEmpty)
         {
             return true;
         }
 
         var sourceRadix = GetRadix(sourceBase);
-        var fractionNumerator = BigInteger.Zero;
-        var fractionDenominator = BigInteger.One;
 
-        foreach (var character in fractionText)
+        if (TryGetRepeatingParts(fractionText,
+            out var prefixLength, out var cycleStart, out var cycleLength))
         {
-            if (!TryGetDigit(character, sourceBase, out var digit))
-            {
-                continue;
-            }
+            var (prefixValue, prefixCount) = ParseDigits(
+                fractionText[..prefixLength], sourceBase);
+            var (cycleValue, cycleCount) = ParseDigits(
+                fractionText.Slice(cycleStart, cycleLength), sourceBase);
 
-            fractionNumerator = fractionNumerator * sourceRadix + digit;
-            fractionDenominator *= sourceRadix;
+            if (cycleCount > 0)
+            {
+                var cycleBase = BigInteger.Pow(sourceRadix, cycleCount) - BigInteger.One;
+                var prefixBase = BigInteger.Pow(sourceRadix, prefixCount);
+
+                denominator = prefixBase * cycleBase;
+                numerator = numerator * denominator +
+                    (isNegative ? -1 : 1) * (prefixValue * cycleBase + cycleValue);
+
+                return true;
+            }
         }
 
-        numerator = numerator * fractionDenominator + (isNegative ? -fractionNumerator : fractionNumerator);
+        var (fractionValue, fractionCount) = ParseDigits(fractionText, sourceBase);
+        var fractionDenominator = BigInteger.Pow(sourceRadix, fractionCount);
+
+        numerator = numerator * fractionDenominator +
+            (isNegative ? -fractionValue : fractionValue);
         denominator = fractionDenominator;
 
         return true;
@@ -244,7 +254,8 @@ public static class NumeralSystemConverter
         return builder.ToString();
     }
 
-    private static BigInteger ParseInteger(string text, NumeralSystem numberBase)
+    private static BigInteger ParseInteger(ReadOnlySpan<char> text,
+        NumeralSystem numberBase)
     {
         var radix = GetRadix(numberBase);
         var value = BigInteger.Zero;
@@ -262,6 +273,57 @@ public static class NumeralSystemConverter
         return value;
     }
 
+    private static (BigInteger Value, int Count) ParseDigits(
+        ReadOnlySpan<char> text, NumeralSystem numberBase)
+    {
+        var radix = GetRadix(numberBase);
+        var value = BigInteger.Zero;
+        var count = 0;
+
+        foreach (var character in text)
+        {
+            if (!TryGetDigit(character, numberBase, out var digit))
+            {
+                continue;
+            }
+
+            value = value * radix + digit;
+            count++;
+        }
+
+        return (value, count);
+    }
+
+    private static bool TryGetRepeatingParts(ReadOnlySpan<char> fractionText,
+        out int prefixLength, out int cycleStart, out int cycleLength)
+    {
+        prefixLength = 0;
+        cycleStart = 0;
+        cycleLength = 0;
+
+        var openIndex = fractionText.IndexOf('(');
+
+        if (openIndex < 0 ||
+            fractionText[(openIndex + 1)..].IndexOf('(') >= 0)
+        {
+            return false;
+        }
+
+        var closeIndex = fractionText.IndexOf(')');
+
+        if (closeIndex != fractionText.Length - 1 ||
+            closeIndex <= openIndex)
+        {
+            return false;
+        }
+
+        prefixLength = openIndex;
+        cycleStart = openIndex + 1;
+        cycleLength = closeIndex - openIndex - 1;
+
+        return true;
+    }
+
     private static string ConvertFractionRemainder(BigInteger numerator,
         BigInteger denominator, NumeralSystem targetBase)
     {
@@ -271,18 +333,61 @@ public static class NumeralSystemConverter
         }
 
         var targetRadix = GetRadix(targetBase);
-        var result = new StringBuilder(MaxFractionDigits);
-        var remaining = numerator;
+        var digits = ArrayPool<char>.Shared.Rent(MaxFractionDigits);
+        var remainders = ArrayPool<BigInteger>.Shared.Rent(MaxFractionDigits);
 
-        for (var index = 0; index < MaxFractionDigits && !remaining.IsZero; index++)
+        try
         {
-            remaining *= targetRadix;
-            var digit = BigInteger.DivRem(remaining, denominator, out remaining);
-            result.Append(Digits[(int)digit]);
-        }
+            var digitCount = 0;
+            var remaining = numerator;
 
-        return result.ToString().TrimEnd('0');
+            while (digitCount < MaxFractionDigits && !remaining.IsZero)
+            {
+                var cycleStart = -1;
+
+                for (var index = 0; index < digitCount; index++)
+                {
+                    if (remainders[index] == remaining)
+                    {
+                        cycleStart = index;
+                        break;
+                    }
+                }
+
+                if (cycleStart >= 0)
+                {
+                    return FormatRepeatingFraction(digits, digitCount, cycleStart);
+                }
+
+                remainders[digitCount] = remaining;
+                remaining *= targetRadix;
+                var digit = BigInteger.DivRem(remaining, denominator, out remaining);
+                digits[digitCount] = Digits[(int)digit];
+                digitCount++;
+            }
+
+            return new string(digits, 0, digitCount);
+        }
+        finally
+        {
+            ArrayPool<char>.Shared.Return(digits);
+            ArrayPool<BigInteger>.Shared.Return(remainders, clearArray: true);
+        }
     }
+
+    private static string FormatRepeatingFraction(char[] digits,
+        int digitCount, int cycleStart) =>
+        string.Create(digitCount + 2,
+            (Digits: digits, DigitCount: digitCount, CycleStart: cycleStart),
+            static (span, state) =>
+            {
+                state.Digits.AsSpan(0, state.CycleStart).CopyTo(span);
+                span[state.CycleStart] = '(';
+                state.Digits.AsSpan(state.CycleStart,
+                    state.DigitCount - state.CycleStart)
+                    .CopyTo(span[(state.CycleStart + 1)..]);
+                span[^1] = ')';
+            });
 
     private static string ApplyGrouping(string value, char thousandSeparator)
     {

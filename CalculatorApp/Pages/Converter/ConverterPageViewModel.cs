@@ -284,5 +284,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
                 value, DecimalSeparator, ThousandSeparator).ToUpperInvariant();
 
     private static int CountDigits(string value) =>
-        value.Count(character => character != '.' && character != '-');
+        value.Count(character =>
+            character != '.' && character != '-' &&
+            character != '(' && character != ')');
 }

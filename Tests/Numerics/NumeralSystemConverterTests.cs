@@ -183,6 +183,106 @@ public class NumeralSystemConverterTests
         });
 
     [Test]
+    public void FormatRationalShowsRepeatingFractionDigits() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(10),
+                    NumeralSystem.Binary), Is.EqualTo("0.0(0011)"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(10),
+                    NumeralSystem.Octal), Is.EqualTo("0.0(6314)"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(10),
+                    NumeralSystem.Decimal), Is.EqualTo("0.1"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(10),
+                    NumeralSystem.Hexadecimal), Is.EqualTo("0.1(9)"));
+            }
+        });
+
+    [Test]
+    public void FormatInputRoundTripsRepeatingFractionNotation() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "0.0(0011)", NumeralSystem.Binary, NumeralSystem.Decimal),
+                    Is.EqualTo("0.1"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "0.0(6314)", NumeralSystem.Octal, NumeralSystem.Decimal),
+                    Is.EqualTo("0.1"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "0.1(9)", NumeralSystem.Hexadecimal, NumeralSystem.Decimal),
+                    Is.EqualTo("0.1"));
+            }
+        });
+
+    [Test]
+    public void TryParseRationalReadsRepeatingFractionNotation()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.0(0011)", NumeralSystem.Binary,
+                out var binaryNumerator, out var binaryDenominator), Is.True);
+            Assert.That(binaryNumerator, Is.EqualTo(new BigInteger(3)));
+            Assert.That(binaryDenominator, Is.EqualTo(new BigInteger(30)));
+
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.0(6314)", NumeralSystem.Octal,
+                out var octalNumerator, out var octalDenominator), Is.True);
+            Assert.That(octalNumerator, Is.EqualTo(new BigInteger(3276)));
+            Assert.That(octalDenominator, Is.EqualTo(new BigInteger(32760)));
+
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.1(9)", NumeralSystem.Hexadecimal,
+                out var hexadecimalNumerator,
+                out var hexadecimalDenominator), Is.True);
+            Assert.That(hexadecimalNumerator, Is.EqualTo(new BigInteger(24)));
+            Assert.That(hexadecimalDenominator, Is.EqualTo(new BigInteger(240)));
+        }
+    }
+
+    [Test]
+    public void TryParseRationalTreatsInvalidParenthesesAsLiteralCharacters()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            // Missing either parenthesis no longer marks a repeating cycle.
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.0(0011", NumeralSystem.Binary,
+                out var missingCloseNumerator, out var missingCloseDenominator),
+                Is.True);
+            Assert.That(missingCloseNumerator, Is.EqualTo(new BigInteger(3)));
+            Assert.That(missingCloseDenominator, Is.EqualTo(new BigInteger(32)));
+
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.00011)", NumeralSystem.Binary,
+                out var missingOpenNumerator, out var missingOpenDenominator),
+                Is.True);
+            Assert.That(missingOpenNumerator, Is.EqualTo(new BigInteger(3)));
+            Assert.That(missingOpenDenominator, Is.EqualTo(new BigInteger(32)));
+
+            // Only one trailing group is treated as repeating notation.
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.1(9)(9)", NumeralSystem.Hexadecimal,
+                out var multipleNumerator, out var multipleDenominator), Is.True);
+            Assert.That(multipleNumerator, Is.EqualTo(new BigInteger(409)));
+            Assert.That(multipleDenominator, Is.EqualTo(new BigInteger(4096)));
+
+            Assert.That(NumeralSystemConverter.TryParseRational(
+                "0.(9)1", NumeralSystem.Hexadecimal,
+                out var trailingNumerator, out var trailingDenominator), Is.True);
+            Assert.That(trailingNumerator, Is.EqualTo(new BigInteger(145)));
+            Assert.That(trailingDenominator, Is.EqualTo(new BigInteger(256)));
+        }
+    }
+
+    [Test]
     public void FormatInputSignedKeepsSignForNegativeIntegers()
     {
         using (Assert.EnterMultipleScope())
