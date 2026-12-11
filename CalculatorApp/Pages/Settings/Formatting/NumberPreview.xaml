@@ -7,7 +7,7 @@
     x:Class="CalculatorApp.Pages.Settings.Formatting.NumberPreview"
     x:Name="Root"
     x:DataType="numberPreview:NumberPreview">
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, 1*">
         <IndicatorView
             x:Name="IndicatorView"
             Grid.Row="0"

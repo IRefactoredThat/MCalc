@@ -23,10 +23,10 @@
         <VerticalStackLayout>
             <VerticalStackLayout Spacing="12">
                 <Label Text="Grid size" Style="{StaticResource SettingSubheader}"/>
-                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="8">
                     <contentButton:ContentButton x:Name="HeightField" Style="{StaticResource CustomLayoutSection}"
                                                  CornerRadius="15" Clicked="OnHeightClicked" Padding="12">
-                        <Grid ColumnDefinitions="*, Auto">
+                        <Grid ColumnDefinitions="1*, Auto">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Rows" Style="{StaticResource SettingName}"/>
                                 <Label Text="{Binding UnitHeight, StringFormat='{}{0}'}"
@@ -37,7 +37,7 @@
                     </contentButton:ContentButton>
                     <contentButton:ContentButton x:Name="WidthField" Grid.Column="1" Style="{StaticResource CustomLayoutSection}"
                                                  Clicked="OnWidthClicked" CornerRadius="15" Padding="12">
-                        <Grid ColumnDefinitions="*, Auto">
+                        <Grid ColumnDefinitions="1*, Auto">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Columns" Style="{StaticResource SettingName}"/>
                                 <Label Text="{Binding UnitWidth, StringFormat='{}{0}'}"
@@ -49,7 +49,7 @@
                 </Grid>
 
                 <Label Text="Cells" Style="{StaticResource SettingSubheader}"/>
-                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="8">
                     <Button Style="{StaticResource CustomLayoutButton}" Text="Add cell" Clicked="OnAddCellClicked"/>
                     <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}"
                             Text="Clear all" Command="{Binding ClearAllCommand}"/>
@@ -66,7 +66,7 @@
                     <DataTemplate x:DataType="customLayout:CellEditorViewModel">
                         <Border StrokeShape="RoundRectangle 12" Padding="12" Margin="0, 0, 0, 2"
                                 BackgroundColor="{Binding DisplayColor}" Opacity="0.85">
-                            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="8">
+                            <Grid ColumnDefinitions="1*, Auto, Auto" ColumnSpacing="8">
                                 <VerticalStackLayout Spacing="2">
                                     <Label Text="{Binding Title}" Style="{StaticResource SettingName}"/>
                                     <Label Text="{Binding Summary}" Style="{StaticResource SettingDescription}"/>

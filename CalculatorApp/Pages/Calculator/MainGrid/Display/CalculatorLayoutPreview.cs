@@ -37,7 +37,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             nameof(ButtonSpacing),
             typeof(double),
             typeof(CalculatorLayoutPreview),
-            10d,
+            LayoutSettings.DefaultButtonSpacing,
             propertyChanged: OnButtonSpacingChanged);
 
     public double ButtonSpacing

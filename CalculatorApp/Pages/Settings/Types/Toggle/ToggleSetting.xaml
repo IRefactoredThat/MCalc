@@ -8,7 +8,7 @@
     x:Name="Root"
     x:DataType="toggle:ToggleSetting"
     Clicked="OnClicked">
-    <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="Auto, *, Auto" Padding="0, 10, 0, 10">
+    <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="Auto, 1*, Auto" Padding="0, 10, 0, 10">
         <Label
             Grid.Row="0"
             Grid.RowSpan="2"

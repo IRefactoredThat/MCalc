@@ -8,7 +8,7 @@
     x:Class="CalculatorApp.Pages.Settings.Types.Options.OptionsSetting"
     x:Name="Root"
     x:DataType="options:OptionsSetting">
-    <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="Auto, *" Padding="0, 10, 0, 10">
+    <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="Auto, 1*" Padding="0, 10, 0, 10">
         <Label
             Grid.Row="0"
             Grid.RowSpan="2"

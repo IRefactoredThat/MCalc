@@ -34,7 +34,7 @@ public partial class StepSliderSetting
             typeof(double),
             typeof(StepSliderSetting),
             defaultBindingMode: BindingMode.TwoWay,
-            propertyChanged: OnValueTextDependencyChanged);
+            propertyChanged: OnValueChanged);
 
     public double Value
     {
@@ -48,7 +48,7 @@ public partial class StepSliderSetting
             typeof(bool),
             typeof(StepSliderSetting),
             false,
-            propertyChanged: OnValueTextDependencyChanged);
+            propertyChanged: OnIsPercentChanged);
 
     public bool IsPercent
     {
@@ -59,8 +59,15 @@ public partial class StepSliderSetting
     public string ValueText =>
         IsPercent ? $"{Value * 100:0.##}%" : $"{Value:0.##}";
 
-    private static void OnValueTextDependencyChanged(
-        BindableObject bindable, object oldValue, object newValue)
+    private static void OnValueChanged(
+        BindableObject bindable, object oldValue, object newValue) =>
+        UpdateValueText(bindable);
+
+    private static void OnIsPercentChanged(
+        BindableObject bindable, object oldValue, object newValue) =>
+        UpdateValueText(bindable);
+
+    private static void UpdateValueText(BindableObject bindable)
     {
         if (bindable is not StepSliderSetting sliderSetting)
         {

@@ -7,7 +7,7 @@
                              x:Class="CalculatorApp.Pages.Settings.Backup.BackupOptions"
                              x:Name="Root" x:DataType="backup:BackupViewModel">
     <Grid RowDefinitions="Auto, Auto, Auto"
-          ColumnDefinitions="Auto, *, Auto"
+          ColumnDefinitions="Auto, 1*, Auto"
           Padding="0, 10, 0, 10">
         <Label
             Grid.Row="0"

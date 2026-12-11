@@ -267,6 +267,17 @@ applies to values such as `CornerRadius`, `Padding`, `Margin`, `RowDefinitions`,
 
 Do not put the values together, e.g. `CornerRadius="15,15,5,5"`.
 
+### Grid star sizing
+
+Always write the number in star-sized rows/columns, even for a single share. Use `1*`,
+never a bare `*`.
+
+```xml
+<Grid RowDefinitions="Auto, 1*, Auto" ColumnDefinitions="1*, 1*"/>
+```
+
+Use explicit proportions when the ratio is not `1` (`0.25*, 0.75*`, `1*, 3*`, `1.5*, 1*`).
+
 ### Indentation & attribute layout
 
 - One nesting level = **4 spaces**;

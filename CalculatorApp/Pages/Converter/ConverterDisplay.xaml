@@ -7,13 +7,13 @@
     xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
     x:Class="CalculatorApp.Pages.Converter.ConverterDisplay"
     x:DataType="converter:ConverterPageViewModel">
-    <Grid RowDefinitions="*, *, *, *" RowSpacing="4">
+    <Grid RowDefinitions="1*, 1*, 1*, 1*" RowSpacing="4">
         <contentButton:ContentButton
             x:Name="HexadecimalRow"
             Grid.Row="0"
             Style="{StaticResource ConverterDisplayRow}"
             Clicked="OnHexadecimalClicked">
-            <Grid ColumnDefinitions="44, *">
+            <Grid ColumnDefinitions="44, 1*">
                 <Label
                     x:Name="HexadecimalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
@@ -36,7 +36,7 @@
             Grid.Row="1"
             Style="{StaticResource ConverterDisplayRow}"
             Clicked="OnDecimalClicked">
-            <Grid ColumnDefinitions="44, *">
+            <Grid ColumnDefinitions="44, 1*">
                 <Label
                     x:Name="DecimalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
@@ -59,7 +59,7 @@
             Grid.Row="2"
             Style="{StaticResource ConverterDisplayRow}"
             Clicked="OnOctalClicked">
-            <Grid ColumnDefinitions="44, *">
+            <Grid ColumnDefinitions="44, 1*">
                 <Label
                     x:Name="OctalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
@@ -82,7 +82,7 @@
             Grid.Row="3"
             Style="{StaticResource ConverterDisplayRow}"
             Clicked="OnBinaryClicked">
-            <Grid ColumnDefinitions="44, *">
+            <Grid ColumnDefinitions="44, 1*">
                 <Label
                     x:Name="BinaryBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"

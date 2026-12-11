@@ -8,7 +8,7 @@
     x:Name="Root"
     Style="{StaticResource ChangeLogHeader}"
     Clicked="OnClicked">
-    <Grid ColumnDefinitions="Auto, *, Auto"
+    <Grid ColumnDefinitions="Auto, 1*, Auto"
           RowDefinitions="Auto, Auto"
           Padding="0, 10, 0, 10">
         <Label

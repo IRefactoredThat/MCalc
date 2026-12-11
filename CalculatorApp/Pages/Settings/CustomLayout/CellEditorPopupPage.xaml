@@ -107,18 +107,18 @@
                 TrigButtonTemplate="{StaticResource TrigButton}"/>
         </ResourceDictionary>
     </ContentPage.Resources>
-    <Grid RowDefinitions="Auto, *, Auto, Auto" Padding="16" RowSpacing="2">
+    <Grid RowDefinitions="Auto, 1*, Auto, Auto" Padding="16" RowSpacing="2">
         <VerticalStackLayout Grid.Row="0" Spacing="2">
             <contentButton:ContentButton Style="{StaticResource CustomLayoutSection}"
                                          CornerRadius="15, 15, 5, 5" Padding="12">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Cell range" Style="{StaticResource SettingName}"/>
-                    <Grid ColumnDefinitions="*, *, *, *" ColumnSpacing="6">
+                    <Grid ColumnDefinitions="1*, 1*, 1*, 1*" ColumnSpacing="6">
                         <VerticalStackLayout Spacing="2">
                             <Label Text="Row" Style="{StaticResource CustomLayoutRangeLabel}"/>
                             <contentButton:ContentButton x:Name="RowField" Style="{StaticResource CustomLayoutField}"
                                                          Clicked="OnRowHeaderClicked">
-                                <Grid ColumnDefinitions="*, Auto">
+                                <Grid ColumnDefinitions="1*, Auto">
                                     <Label x:Name="RowValueLabel" Text="0" VerticalOptions="Center"/>
                                     <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                                 </Grid>
@@ -129,7 +129,7 @@
                             <Label Text="Col" Style="{StaticResource CustomLayoutRangeLabel}"/>
                             <contentButton:ContentButton x:Name="ColumnField" Style="{StaticResource CustomLayoutField}"
                                                          Clicked="OnColumnHeaderClicked">
-                                <Grid ColumnDefinitions="*, Auto">
+                                <Grid ColumnDefinitions="1*, Auto">
                                     <Label x:Name="ColumnValueLabel" Text="0" VerticalOptions="Center"/>
                                     <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                                 </Grid>
@@ -140,7 +140,7 @@
                             <Label Text="Row span" Style="{StaticResource CustomLayoutRangeLabel}"/>
                             <contentButton:ContentButton x:Name="RowSpanField" Style="{StaticResource CustomLayoutField}"
                                                          Clicked="OnRowSpanHeaderClicked">
-                                <Grid ColumnDefinitions="*, Auto">
+                                <Grid ColumnDefinitions="1*, Auto">
                                     <Label x:Name="RowSpanValueLabel" Text="1" VerticalOptions="Center"/>
                                     <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                                 </Grid>
@@ -151,7 +151,7 @@
                             <Label Text="Column span" Style="{StaticResource CustomLayoutRangeLabel}"/>
                             <contentButton:ContentButton x:Name="ColumnSpanField" Style="{StaticResource CustomLayoutField}"
                                                          Clicked="OnColumnSpanHeaderClicked">
-                                <Grid ColumnDefinitions="*, Auto">
+                                <Grid ColumnDefinitions="1*, Auto">
                                     <Label x:Name="ColumnSpanValueLabel" Text="1" VerticalOptions="Center"/>
                                     <Label Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                                 </Grid>
@@ -163,7 +163,7 @@
             </contentButton:ContentButton>
 
             <Border Style="{StaticResource CustomLayoutPanel}" StrokeShape="RoundRectangle 5, 5, 5, 5" Padding="12, 10">
-                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
+                <Grid ColumnDefinitions="Auto, 1*" ColumnSpacing="8">
                     <Label Text="Layout mode" Style="{StaticResource SettingName}" VerticalOptions="Center"/>
                     <FlexLayout x:Name="ModeOptionsList" Grid.Column="1" Wrap="Wrap" JustifyContent="End" AlignItems="Center"/>
                 </Grid>
@@ -172,7 +172,7 @@
 
         <Border Grid.Row="1" Style="{StaticResource CustomLayoutPanel}"
                 StrokeShape="RoundRectangle 5, 5, 15, 15" Padding="12">
-            <Grid RowDefinitions="Auto, *" RowSpacing="8">
+            <Grid RowDefinitions="Auto, 1*" RowSpacing="8">
                 <Label Text="Selected items (drag to reorder)" Style="{StaticResource SettingName}"/>
                 <CollectionView Grid.Row="1" x:Name="SelectedItemsView" CanReorderItems="True" SelectionMode="None"
                                 ItemTemplate="{StaticResource ItemButtonSelector}">
@@ -204,7 +204,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Grid Grid.Row="3" ColumnDefinitions="Auto, *" ColumnSpacing="8">
+        <Grid Grid.Row="3" ColumnDefinitions="Auto, 1*" ColumnSpacing="8">
             <Button Style="{StaticResource CustomLayoutIconButton}" Clicked="OnPreviewClicked"/>
             <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Done" Clicked="OnDoneClicked"/>
         </Grid>
