@@ -7,7 +7,7 @@
 <p align="center"><big>A clean, high-precision calculator and numeral-system converter for Android, built with .NET 11 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="App version 1.3.0">
+  <img src="https://img.shields.io/badge/version-1.4.0-blue" alt="App version 1.4.0">
   <img src="https://img.shields.io/badge/Android_API-24%2B-green" alt="Minimum Android API 24">
   <img src="https://img.shields.io/badge/source_lines-26.8k-informational" alt="26.8 thousand tracked C# and XAML source lines">
 </p>
