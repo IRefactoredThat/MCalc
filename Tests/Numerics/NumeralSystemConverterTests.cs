@@ -183,6 +183,65 @@ public class NumeralSystemConverterTests
         });
 
     [Test]
+    public void FormatRationalKeepsFractionDigitsWithinPrecision() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "75.666", NumeralSystem.Decimal, NumeralSystem.Binary),
+                    Is.EqualTo("1001011.10101"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "75.666", NumeralSystem.Decimal, NumeralSystem.Octal),
+                    Is.EqualTo("113.52477"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "75.666", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
+                    Is.EqualTo("4B.A(A7EF9DB22D0E5604189374BC6)"));
+                Assert.That(NumeralSystemConverter.FormatInput(
+                    "75.666", NumeralSystem.Decimal, NumeralSystem.Decimal),
+                    Is.EqualTo("75.666"));
+            }
+        });
+
+    [Test]
+    public void FormatRationalTrimsTrailingZeroDigits() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(3),
+                    NumeralSystem.Binary), Is.EqualTo("0.0101"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    new BigInteger(7), new BigInteger(9),
+                    NumeralSystem.Binary), Is.EqualTo("0.11"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(9),
+                    NumeralSystem.Octal), Is.EqualTo("0.0707"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(13),
+                    NumeralSystem.Hexadecimal), Is.EqualTo("0.13B1"));
+            }
+        });
+
+    [Test]
+    public void FormatRationalShowsCyclesLongerThanPrecision() =>
+        AtPrecision(5, () =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(25),
+                    NumeralSystem.Binary),
+                    Is.EqualTo("0.(00001010001111010111)"));
+                Assert.That(NumeralSystemConverter.FormatRational(
+                    BigInteger.One, new BigInteger(25),
+                    NumeralSystem.Octal),
+                    Is.EqualTo("0.(02436560507534121727)"));
+            }
+        });
+
+    [Test]
     public void FormatRationalShowsRepeatingFractionDigits() =>
         AtPrecision(5, () =>
         {
@@ -208,7 +267,7 @@ public class NumeralSystemConverterTests
         AtPrecision(5, () =>
         {
             var truncated = "0.1" +
-                new string('9', NumeralSystemConverter.MaxFractionDigits - 1);
+                new string('9', Number.MaxPrecision - 1);
 
             using (Assert.EnterMultipleScope())
             {

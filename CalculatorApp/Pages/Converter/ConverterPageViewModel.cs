@@ -135,7 +135,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             return;
         }
 
-        if (CountDigits(_input) >= NumeralSystemConverter.MaxDigits)
+        if (CountDigits(_input) >= Number.MaxPrecision)
         {
             return;
         }

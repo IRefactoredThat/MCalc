@@ -9,16 +9,6 @@ namespace Essentials.Numerics;
 /// </summary>
 public static class NumeralSystemConverter
 {
-    /// <summary>
-    /// Maximum number of digits accepted by the converter.
-    /// </summary>
-    public const int MaxDigits = Number.MaxWholeDigits;
-
-    /// <summary>
-    /// Maximum number of fractional digits expanded after base conversion.
-    /// </summary>
-    public const int MaxFractionDigits = Number.MaxPrecision;
-
     private const string Digits = "0123456789ABCDEF";
 
     /// <summary>
@@ -358,22 +348,28 @@ public static class NumeralSystemConverter
         BigInteger denominator, NumeralSystem targetBase)
     {
         var targetRadix = GetRadix(targetBase);
-        var digits = ArrayPool<char>.Shared.Rent(MaxFractionDigits);
+        var digits = ArrayPool<char>.Shared.Rent(Number.MaxPrecision);
 
         try
         {
             var digitCount = 0;
             var remaining = numerator;
 
-            while (digitCount < MaxFractionDigits && !remaining.IsZero)
+            while (digitCount < Number.MaxPrecision && !remaining.IsZero)
             {
                 remaining *= targetRadix;
                 var digit = BigInteger.DivRem(remaining, denominator, out remaining);
-                digits[digitCount] = Digits[(int)digit];
-                digitCount++;
+                digits[digitCount++] = Digits[(int)digit];
             }
 
-            return new string(digits, 0, digitCount);
+            var length = Math.Min(digitCount, Number.MaxPrecision);
+
+            while (length > 0 && digits[length - 1] == '0')
+            {
+                length--;
+            }
+
+            return new string(digits, 0, length);
         }
         finally
         {
@@ -385,15 +381,15 @@ public static class NumeralSystemConverter
         BigInteger denominator, NumeralSystem targetBase)
     {
         var targetRadix = GetRadix(targetBase);
-        var digits = ArrayPool<char>.Shared.Rent(MaxFractionDigits);
-        var remainders = ArrayPool<BigInteger>.Shared.Rent(MaxFractionDigits);
+        var digits = ArrayPool<char>.Shared.Rent(Number.MaxPrecision);
+        var remainders = ArrayPool<BigInteger>.Shared.Rent(Number.MaxPrecision);
 
         try
         {
             var digitCount = 0;
             var remaining = numerator;
 
-            while (digitCount < MaxFractionDigits && !remaining.IsZero)
+            while (!remaining.IsZero)
             {
                 var cycleStart = FindCycleStart(remainders, digitCount, remaining);
 
@@ -402,14 +398,26 @@ public static class NumeralSystemConverter
                     return FormatRepeatingFraction(digits, digitCount, cycleStart);
                 }
 
+                if (digitCount == Number.MaxPrecision)
+                {
+                    break;
+                }
+
                 remainders[digitCount] = remaining;
                 remaining *= targetRadix;
                 var digit = BigInteger.DivRem(remaining, denominator, out remaining);
-                digits[digitCount] = Digits[(int)digit];
-                digitCount++;
+                digits[digitCount++] = Digits[(int)digit];
             }
 
-            return new string(digits, 0, digitCount);
+            // Keep only the configured precision, cycles are shown in full.
+            var length = Math.Min(digitCount, Number.Precision);
+
+            while (length > 0 && digits[length - 1] == '0')
+            {
+                length--;
+            }
+
+            return new string(digits, 0, length);
         }
         finally
         {
