@@ -4,12 +4,12 @@
 
 <h1 align="center">MCalc</h1>
 
-<p align="center"><big>A clean, high-precision calculator for Android, built with .NET 10 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
+<p align="center"><big>A clean, high-precision calculator and numeral-system converter for Android, built with .NET 11 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="App version 1.3.0">
-  <img src="https://img.shields.io/badge/Android_API-23%2B-green" alt="Minimum Android API 23">
-  <img src="https://img.shields.io/badge/source_lines-23.6k-informational" alt="23.6 thousand tracked C# and XAML source lines">
+  <img src="https://img.shields.io/badge/Android_API-24%2B-green" alt="Minimum Android API 24">
+  <img src="https://img.shields.io/badge/source_lines-26.8k-informational" alt="26.8 thousand tracked C# and XAML source lines">
 </p>
 
 <h2 align="center">Download</h2>
@@ -32,10 +32,22 @@
 - **Angle modes** - switch between radians (RAD) and degrees (DEG)
 - **Constants** - built-in `π` and `e`
 
+### Numeral System Converter
+
+- **Four bases at once** - binary, octal, decimal, and hexadecimal fields stay in sync as you type
+- **Tap to switch** - pick any field as the active base and keep the value intact while switching
+- **Fractional conversion** - convert values with fractional parts, not just whole numbers
+- **Repeating digits** - show recurring fractional digits in parentheses like `0.1(9)`, or turn the notation off
+- **Two's complement** - represent negative values in non-decimal bases using two's complement
+- **Shared formatting** - follows your decimal and thousand separator settings
+
 ### Customizable Keypad
 
 - **Three layouts** - `Simple` (classic phone layout), `Mixed` (adds scientific keys), or `Custom`
-- **Fully custom layouts** - design your own keypad in the spreadsheet-style layout editor. Place any function on any cell, arrange keys to your liking, and save it (will be further worked on)
+- **Fully custom layouts** - design your own keypad in the spreadsheet-style layout editor: set the grid size, place any function on any cell, and span cells across multiple rows or columns
+- **Subgrid or carousel cells** - lay out each cell's buttons as a regular subgrid or as a carousel
+- **Drag to reorder** - arrange the buttons inside a cell by dragging, then preview the layout before using it
+- **Spacing and roundness** - adjust the gap between buttons and how round they are across all layouts
 - **Inverse functions at a tap** - toggle between trigonometric and hyperbolic functions and their inverses without cluttering the UI
 
 ### Appearance & Theming
