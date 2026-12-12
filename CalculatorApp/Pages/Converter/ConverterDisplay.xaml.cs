@@ -6,7 +6,7 @@ namespace CalculatorApp.Pages.Converter;
 
 public partial class ConverterDisplay
 {
-    private ConverterPageViewModel _viewModel = null!;
+    private ConverterPageViewModel? _viewModel;
 
     public ConverterDisplay()
     {
@@ -91,7 +91,7 @@ public partial class ConverterDisplay
 
     private void SelectBase(NumeralSystem numberBase, CalculatorInput input)
     {
-        _viewModel.SelectBase(numberBase, input.CursorPosition);
+        _viewModel?.SelectBase(numberBase, input.CursorPosition);
         ActiveBase = numberBase;
     }
 
@@ -130,7 +130,7 @@ public partial class ConverterDisplay
             valueInput.SetBinding(Entry.CursorPositionProperty,
                 new Binding(nameof(ConverterPageViewModel.CursorPosition),
                     BindingMode.TwoWay));
-            valueInput.NormalizePosition = _viewModel.NormalizePosition;
+            valueInput.NormalizePosition = _viewModel?.NormalizePosition;
         }
         else
         {
