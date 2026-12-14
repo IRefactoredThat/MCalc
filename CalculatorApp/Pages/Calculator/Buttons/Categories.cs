@@ -130,13 +130,23 @@ public class DecimalSeparatorButtonViewModel :
     public DecimalSeparatorButtonViewModel(FormattingSettings formattingSettings)
     {
         Separator = formattingSettings.DecimalSeparator;
-        formattingSettings.PropertyChanged += (_, args) =>
+
+        var weakSelf = new WeakReference<DecimalSeparatorButtonViewModel>(this);
+        PropertyChangedEventHandler? handler = null;
+        handler = (sender, args) =>
         {
+            if (!weakSelf.TryGetTarget(out var self))
+            {
+                ((FormattingSettings)sender!).PropertyChanged -= handler;
+                return;
+            }
+
             if (args.PropertyName == nameof(FormattingSettings.DecimalSeparator))
             {
-                Separator = formattingSettings.DecimalSeparator;
+                self.Separator = ((FormattingSettings)sender!).DecimalSeparator;
             }
         };
+        formattingSettings.PropertyChanged += handler;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
