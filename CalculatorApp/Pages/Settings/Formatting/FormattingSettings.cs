@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Settings.Backup;
 using Essentials.Calculator;
 using Essentials.Numerics;
@@ -27,12 +26,9 @@ public class FormattingSettings(IPreferences preferences) :
         {
             field = value;
             preferences.Set(nameof(DecimalSeparator), (int)value);
-            DecimalSeparatorButtonViewModel.Separator = value;
             OnPropertyChanged();
         }
     }
-
-    public DecimalSeparatorButtonViewModel DecimalSeparatorButtonViewModel { get; } = new();
 
     public ThousandSeparator ThousandSeparator
     {

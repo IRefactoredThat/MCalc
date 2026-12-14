@@ -1,25 +1,25 @@
 using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.MainGrid.Cells;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
-using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.Layout;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Calculator.MainGrid.Models;
 
-public class MixedGridViewModel(FormattingSettings formattingSettings) : IGridViewModel
+public class MixedGridViewModel(DecimalSeparatorButtonViewModel decimalSeparator) : IGridViewModel
 {
-   private Dictionary<CellRange, GridViewModelPart> _parts =
-        new Dictionary<CellRange, GridViewModelPart>()
+   private readonly Dictionary<CellRange, GridViewModelPart> _parts =
+        new()
         {
-            [new CellRange(0, 0, 1, 4)] = new(SubgridLayoutMode.Grid, columnSpanExtension: 1)
-            {
+            [new CellRange(0, 0, 1, 4)] =
+            [
+                with(SubgridLayoutMode.Grid, columnSpanExtension: 1),
                 new SecondaryButtonViewModel(token: ExclamationMarkToken.Instance),
                 new SecondaryButtonViewModel(token: CaretToken.Instance),
                 new SecondaryButtonViewModel(token: SqrtToken.Instance),
                 new SecondaryButtonViewModel(token: PiToken.Instance),
                 new SecondaryButtonViewModel(token: EToken.Instance)
-            },
+            ],
             [new CellRange(1, 0, 1, 1)] = new(SubgridLayoutMode.Grid)
             {
                 new AngleModeButtonViewModel()
@@ -93,7 +93,7 @@ public class MixedGridViewModel(FormattingSettings formattingSettings) : IGridVi
                 new NumberButtonViewModel(NumberToken.Three),
                 new PrimaryButtonViewModel(DivToken.Instance),
 
-                formattingSettings.DecimalSeparatorButtonViewModel,
+                decimalSeparator,
                 new NumberButtonViewModel(NumberToken.Zero),
                 new BackspaceButtonViewModel(),
                 new EqualButtonViewModel()

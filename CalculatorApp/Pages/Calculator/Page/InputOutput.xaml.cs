@@ -5,12 +5,6 @@ using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.Pages.Calculator.Page;
 
-public interface IInputOutput
-{
-    Task AnimateResultPreTransition(AnimationSettings animationSettings);
-    Task AnimateResultPostTransition(AnimationSettings animationSettings);
-}
-
 public partial class InputOutput : IInputOutput
 {
     private TypographySettings _typographySettings = null!;

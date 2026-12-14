@@ -11,13 +11,13 @@ public partial class HistoryView
     public static readonly BindableProperty PageViewModelProperty =
         BindableProperty.Create(
             nameof(PageViewModel),
-            typeof(CalculatorPageViewModel),
+            typeof(CalculatorPageViewModelBase),
             typeof(HistoryView),
             propertyChanged: OnPageViewModelChanged);
 
-    public CalculatorPageViewModel PageViewModel
+    public CalculatorPageViewModelBase PageViewModel
     {
-        get => (CalculatorPageViewModel)GetValue(PageViewModelProperty);
+        get => (CalculatorPageViewModelBase)GetValue(PageViewModelProperty);
         set => SetValue(PageViewModelProperty, value);
     }
 
@@ -28,12 +28,12 @@ public partial class HistoryView
             return;
         }
 
-        if (oldValue is CalculatorPageViewModel { HistoryViewModel: var oldModel })
+        if (oldValue is CalculatorPageViewModelBase { HistoryViewModel: var oldModel })
         {
             oldModel.Items.CollectionChanged -= historyView.OnItemsCollectionChanged;
         }
 
-        if (newValue is CalculatorPageViewModel { HistoryViewModel: var newModel })
+        if (newValue is CalculatorPageViewModelBase { HistoryViewModel: var newModel })
         {
             historyView.Overlay.Opacity = newModel.Items.Count == 0 ? 1 : 0;
             newModel.Items.CollectionChanged += historyView.OnItemsCollectionChanged;

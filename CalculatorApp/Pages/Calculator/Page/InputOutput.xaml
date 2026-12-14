@@ -7,7 +7,7 @@
     xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
     xmlns:output="clr-namespace:CalculatorApp.Pages.Calculator.Output"
     x:Class="CalculatorApp.Pages.Calculator.Page.InputOutput"
-    x:DataType="page:CalculatorPageViewModel"
+    x:DataType="page:CalculatorPageViewModelBase"
     x:Name="Grid">
     <Grid RowDefinitions="1.5*, 1*">
         <input:CalculatorInputField

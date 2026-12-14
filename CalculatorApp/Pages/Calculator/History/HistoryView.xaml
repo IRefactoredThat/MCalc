@@ -8,7 +8,7 @@
     xmlns:converters="clr-namespace:CalculatorApp.Pages.Calculator.History.Converters"
     xmlns:history="clr-namespace:CalculatorApp.Pages.Calculator.History"
     x:Class="CalculatorApp.Pages.Calculator.History.HistoryView"
-    x:DataType="page:CalculatorPageViewModel"
+    x:DataType="page:CalculatorPageViewModelBase"
     RowDefinitions="Auto, Auto, 1*"
     RowSpacing="15"
     x:Name="History">

@@ -87,18 +87,26 @@ public class CalculatorLayout : Grid
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
-        EnsureLayout(width, height);
+
+        if (width > 0 && height > 0)
+        {
+            EnsureLayout(width, height);
+        }
     }
 
     private void EnsureLayout(double width, double height)
     {
         if (width <= 0 || height <= 0 || GridViewModel is not { } model)
+        {
             return;
+        }
 
         var isLandscape = width > height;
 
         if (_hasBuilt && _isLandscape == isLandscape)
+        {
             return;
+        }
 
         _isLandscape = isLandscape;
         _hasBuilt = true;

@@ -1,15 +1,13 @@
 using CalculatorApp.Pages.Calculator.Buttons;
-using CalculatorApp.Pages.Settings.Formatting;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Settings.Layout;
 
 public static class LayoutExtensions
 {
-    public static IBaseButtonViewModel[] Create(
-        FormattingSettings formattingSettings) =>
+    public static IBaseButtonViewModel[] Create(DecimalSeparatorButtonViewModel decimalSeparator) =>
         [
-            formattingSettings.DecimalSeparatorButtonViewModel,
+            decimalSeparator,
             new NumberButtonViewModel(NumberToken.Zero),
             new NumberButtonViewModel(NumberToken.One),
             new NumberButtonViewModel(NumberToken.Two),

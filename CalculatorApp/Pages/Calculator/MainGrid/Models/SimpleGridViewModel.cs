@@ -1,25 +1,26 @@
 using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.MainGrid.Cells;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
-using CalculatorApp.Pages.Settings.Formatting;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Calculator.MainGrid.Models;
 
-public class SimpleGridViewModel(FormattingSettings formattingSettings) : IGridViewModel
+public class SimpleGridViewModel(DecimalSeparatorButtonViewModel decimalSeparator) : IGridViewModel
 {
-    private Dictionary<CellRange, GridViewModelPart> _parts =
+    private readonly Dictionary<CellRange, GridViewModelPart> _parts =
         new()
         {
-            [new CellRange(0, 0, 1, 4)] = new(SubgridLayoutMode.Grid)
-            {
+            [new CellRange(0, 0, 1, 4)] =
+            [
+                with(SubgridLayoutMode.Grid),
                 new PrimaryButtonViewModel(OpenBracketToken.Instance),
                 new PrimaryButtonViewModel(PercentToken.Instance),
                 new PrimaryButtonViewModel(ClosedBracketToken.Instance),
-                new PrimaryButtonViewModel(DivToken.Instance),
-            },
-            [new CellRange(1, 0, 4, 4)] = new(SubgridLayoutMode.Grid)
-            {
+                new PrimaryButtonViewModel(DivToken.Instance)
+            ],
+            [new CellRange(1, 0, 4, 4)] =
+            [
+                with(SubgridLayoutMode.Grid),
                 new NumberButtonViewModel(NumberToken.Seven),
                 new NumberButtonViewModel(NumberToken.Eight),
                 new NumberButtonViewModel(NumberToken.Nine),
@@ -35,11 +36,11 @@ public class SimpleGridViewModel(FormattingSettings formattingSettings) : IGridV
                 new NumberButtonViewModel(NumberToken.Three),
                 new PrimaryButtonViewModel(PlusToken.Instance),
 
-                formattingSettings.DecimalSeparatorButtonViewModel,
+                decimalSeparator,
                 new NumberButtonViewModel(NumberToken.Zero),
                 new BackspaceButtonViewModel(),
                 new EqualButtonViewModel()
-            }
+            ]
         };
 
     public event EventHandler<PartChangedEventArgs>? PartChanged;

@@ -2,7 +2,6 @@ using System.Text.Json;
 using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
 using CalculatorApp.Pages.Settings.Backup;
-using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.Layout;
 
 namespace CalculatorApp.Pages.Calculator.MainGrid.Models;
@@ -15,9 +14,9 @@ public class CustomModelStorage : IStorage<CustomGridViewModel>
 
     public IBaseButtonViewModel[] Pool { get; }
 
-    public CustomModelStorage(FormattingSettings formattingSettings)
+    public CustomModelStorage(DecimalSeparatorButtonViewModel decimalSeparator)
     {
-        Pool = LayoutExtensions.Create(formattingSettings);
+        Pool = LayoutExtensions.Create(decimalSeparator);
         _context = new CustomGridViewModelJsonContext(new JsonSerializerOptions
         {
             Converters = { new GridPartJsonConverter(Pool) },

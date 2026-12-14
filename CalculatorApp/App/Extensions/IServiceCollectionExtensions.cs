@@ -1,5 +1,6 @@
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
+using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.History;
 using CalculatorApp.Pages.Calculator.History.Converters;
 using CalculatorApp.Pages.Calculator.History.Storage;
@@ -8,6 +9,7 @@ using CalculatorApp.Pages.Calculator.MainGrid.Models;
 using CalculatorApp.Pages.Calculator.Output;
 using CalculatorApp.Pages.Calculator.Page;
 using CalculatorApp.Pages.Converter;
+using CalculatorApp.Pages.Programmer;
 using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.App;
 using CalculatorApp.Pages.Settings.Appearance;
@@ -53,6 +55,7 @@ public static class ServiceCollectionExtensions
 
         public IServiceCollection AddPersistence() =>
             services.AddSingleton<Tokens>()
+                .AddSingleton<ProgrammerTokens>()
                 .AddSingleton<ExpressionEngine>()
                 .AddSingleton<Calculation>()
                 .AddSingleton<TokenConverter>()
@@ -69,6 +72,7 @@ public static class ServiceCollectionExtensions
                 .AddSingleton<AppSettings>()
                 .AddSingleton<TypographySettings>()
                 .AddSingleton<FormattingSettings>()
+                .AddTransient<DecimalSeparatorButtonViewModel>()
                 .AddSingleton<HistorySettings>()
                 .AddSingleton<AnimationSettings>()
                 .AddSingleton<LayoutSettings>()
@@ -92,14 +96,17 @@ public static class ServiceCollectionExtensions
                 .AddTransient<HistoryViewModel>()
                 .AddTransient<CalculatorPageViewModel>()
                 .AddSingleton<ConverterPageViewModel>()
-                .AddSingleton<MixedGridViewModel>()
-                .AddSingleton<SimpleGridViewModel>()
+                .AddTransient<ProgrammerPageViewModel>()
+                .AddTransient<MixedGridViewModel>()
+                .AddTransient<SimpleGridViewModel>()
                 .AddTransient<CustomLayoutViewModel>()
+                .AddTransient<ProgrammerGridViewModel>()
                 .AddTransient<BackupViewModel>();
 
         public IServiceCollection AddPages() =>
             services.AddTransient<CalculatorGridPage>()
                 .AddTransient<ConverterPage>()
+                .AddTransient<ProgrammerPage>()
                 .AddTransient<ColorSettingsPage>()
                 .AddTransient<ColorRoleSettingsPage>()
                 .AddTransient<LightColorRoleSettingsPage>()
