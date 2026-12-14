@@ -98,7 +98,7 @@ public readonly partial struct Number
             ? format.NumberGroupSeparator[0]
             : '\0';
 
-        return ToString(numberBase, decimalSeparator: format.NumberDecimalSeparator[0],
+        return ToString(numberBase, useTwosComplement: true, useRepeatingParentheses: true, decimalSeparator: format.NumberDecimalSeparator[0],
             thousandSeparator: thousandSeparator);
     }
 }

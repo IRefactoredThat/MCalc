@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Essentials.Numerics;
 
 namespace Essentials.Calculator;
 
@@ -43,6 +44,12 @@ public sealed class NumberToken : IToken, IEquatable<NumberToken>
     public static readonly NumberToken Seven = new("7", DecimalSeparator.Period);
     public static readonly NumberToken Eight = new("8", DecimalSeparator.Period);
     public static readonly NumberToken Nine = new("9", DecimalSeparator.Period);
+    public static readonly NumberToken Ten = new("A", DecimalSeparator.Period);
+    public static readonly NumberToken Eleven = new("B", DecimalSeparator.Period);
+    public static readonly NumberToken Twelve = new("C", DecimalSeparator.Period);
+    public static readonly NumberToken Thirteen = new("D", DecimalSeparator.Period);
+    public static readonly NumberToken Fourteen = new("E", DecimalSeparator.Period);
+    public static readonly NumberToken Fifteen = new("F", DecimalSeparator.Period);
 
     public bool Equals(NumberToken? other) => Value == other?.Value;
 
