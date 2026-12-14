@@ -8,6 +8,7 @@ public class CalculatorButtonSelector : DataTemplateSelector
     public DataTemplate BackspaceButtonTemplate { get; set; } = null!;
     public DataTemplate EqualButtonTemplate { get; set; } = null!;
     public DataTemplate InverseButtonTemplate { get; set; } = null!;
+    public DataTemplate CycleBaseButtonTemplate { get; set; } = null!;
     public DataTemplate ClearButtonTemplate { get; set; } = null!;
     public DataTemplate NumberButtonTemplate { get; set; } = null!;
     public DataTemplate PrimaryButtonTemplate { get; set; } = null!;
@@ -21,6 +22,7 @@ public class CalculatorButtonSelector : DataTemplateSelector
             BackspaceButtonViewModel => BackspaceButtonTemplate,
             EqualButtonViewModel => EqualButtonTemplate,
             InverseButtonViewModel => InverseButtonTemplate,
+            CycleBaseViewModel => CycleBaseButtonTemplate,
             NumberButtonViewModel => NumberButtonTemplate,
             PrimaryButtonViewModel => PrimaryButtonTemplate,
             SecondaryButtonViewModel => SecondaryButtonTemplate,

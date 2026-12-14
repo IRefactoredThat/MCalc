@@ -125,8 +125,14 @@ public partial class CalculatorButton
         UpdateFontSize();
     }
 
-    private void UpdateFontSize() =>
+    private void UpdateFontSize()
+    {
+        if (Label.Text is null)
+        {
+            return;
+        }
         Label.FontSize = GetFontSize(Width, Height, Label.Text);
+    }
 
     private void UpdateCornerRadius()
     {

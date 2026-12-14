@@ -68,5 +68,6 @@ public static class MaterialSymbols
     public const string App = "\ue7ba";
     public const string Bug = "\ue868";
     public const string Code = "\ue86f";
+    public const string Programmer = "\uf84d";
     public const string Author = "\uf368";
 }

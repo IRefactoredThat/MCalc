@@ -35,6 +35,13 @@
     <Style x:Key="SurfaceFrontPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainer}"/>
     </Style>
+    <Style x:Key="NumberButtonPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource SurfaceFrontPreset}">
+        <Style.Triggers>
+            <Trigger TargetType="buttons:CalculatorButton" Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.3"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     <Style x:Key="ErrorPreset" TargetType="buttons:CalculatorButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
@@ -277,6 +284,38 @@
         <Setter Property="CornerRadius" Value="0, 0, 24, 24"/>
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="Padding" Value="10, 8"/>
+    </Style>
+    <FontImageSource x:Key="ProgrammingBaseIcon"
+        Glyph="{x:Static fonts:MaterialSymbols.Numbers}"
+        FontFamily="{x:Static typography:TypographySettings.Icons}"
+        Size="{DynamicResource IconSize}"
+        Color="{DynamicResource OnSurfaceVariant}"/>
+    <Style x:Key="ProgrammingInput" TargetType="input:CalculatorInput">
+        <Setter Property="CursorColor" Value="{DynamicResource Outline}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource InputSize}"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+        <Setter Property="IsSpellCheckEnabled" Value="False"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalOptions" Value="End"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="Margin" Value="0"/>
+    </Style>
+    <Style x:Key="ProgrammingOverlay" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalOptions" Value="End"/>
+        <Setter Property="Margin" Value="10, 0"/>
+    </Style>
+    <Style x:Key="ProgrammingResult" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Outline}"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalOptions" Value="End"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
     </Style>
     <Style TargetType="converter:ConverterKeypad">
         <Setter Property="SafeAreaEdges" Value="Container"/>
