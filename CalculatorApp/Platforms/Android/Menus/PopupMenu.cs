@@ -17,7 +17,7 @@ using TypefaceStyle = Android.Graphics.TypefaceStyle;
 
 namespace CalculatorApp.Platforms.Android.Menus;
 
-public sealed class AndroidPopupMenu(
+public sealed class PopupMenu(
     AppearanceSettings appearanceSettings,
     TypographySettings typographySettings,
     IFontManager fontManager) : IPopupMenu

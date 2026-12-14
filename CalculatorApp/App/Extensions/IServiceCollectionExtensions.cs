@@ -45,12 +45,12 @@ public static class ServiceCollectionExtensions
             return services.AddSingleton<ISystemScheme, SystemScheme>()
                 .AddSingleton<ITextExtensions, TextExtensions>()
                 .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
-                .AddSingleton<IChangeLogDialog, ChangeLogDialog>()
-                .AddSingleton<IClearHistoryDialog, ClearHistoryDialog>()
-                .AddSingleton<IColorWheelDialog, ColorWheelDialog>()
-                .AddSingleton<IExceptionLogDialog, ExceptionLogDialog>()
-                .AddSingleton<ICustomLayoutDialog, CustomLayoutDialogs>()
-                .AddSingleton<IPopupMenu, AndroidPopupMenu>();
+                .AddTransient<IChangeLogDialog, ChangeLogDialog>()
+                .AddTransient<IClearHistoryDialog, ClearHistoryDialog>()
+                .AddTransient<IColorWheelDialog, ColorWheelDialog>()
+                .AddTransient<IExceptionLogDialog, ExceptionLogDialog>()
+                .AddTransient<ICustomLayoutDialog, CustomLayoutDialogs>()
+                .AddTransient<IPopupMenu, PopupMenu>();
         }
 
         public IServiceCollection AddPersistence() =>
@@ -58,8 +58,8 @@ public static class ServiceCollectionExtensions
                 .AddSingleton<ProgrammerTokens>()
                 .AddSingleton<ExpressionEngine>()
                 .AddSingleton<Calculation>()
-                .AddSingleton<TokenConverter>()
-                .AddSingleton<NumberTokenConverter>()
+                .AddTransient<TokenConverter>()
+                .AddTransient<NumberTokenConverter>()
                 .AddSingleton<HistoryStorage>()
                 .AddSingleton<CustomModelStorage>()
                 .AddSingleton<AppearanceSchemeStorage>()
