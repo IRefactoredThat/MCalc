@@ -1,4 +1,5 @@
 using System.Text;
+using CalculatorApp.Pages.Shared.Formatting;
 
 namespace CalculatorApp.Pages.Converter;
 
@@ -9,34 +10,19 @@ internal static class ConverterTextFormatter
     public static string Format(string value,
         char decimalSeparator, char thousandSeparator)
     {
-        var decimalIndex = value.IndexOf(CanonicalDecimalSeparator);
-        var integerEnd = decimalIndex >= 0 ? decimalIndex : value.Length;
-        var signLength = value.StartsWith('-') ? 1 : 0;
-        var integerLength = integerEnd - signLength;
-        var separatorCount = thousandSeparator == '\0' || integerLength <= 3
-            ? 0
-            : (integerLength - 1) / 3;
-
-        var builder = new StringBuilder(value.Length + separatorCount);
-        builder.Append(value, 0, signLength);
-
-        for (var index = signLength; index < integerEnd; index++)
+        var integerLength = value.IndexOf(CanonicalDecimalSeparator);
+        if (integerLength < 0)
         {
-            if (thousandSeparator != '\0' &&
-                integerLength > 3 &&
-                index > signLength &&
-                (integerEnd - index) % 3 == 0)
-            {
-                builder.Append(thousandSeparator);
-            }
-
-            builder.Append(value[index]);
+            integerLength = value.Length;
         }
 
-        if (decimalIndex >= 0)
+        var builder = new StringBuilder(value.Length + value.Length / 3);
+        builder.AppendGroupedInteger(value.AsSpan(0, integerLength), thousandSeparator);
+
+        if (integerLength < value.Length)
         {
             builder.Append(decimalSeparator);
-            builder.Append(value, decimalIndex + 1, value.Length - decimalIndex - 1);
+            builder.Append(value, integerLength + 1, value.Length - integerLength - 1);
         }
 
         return builder.ToString();

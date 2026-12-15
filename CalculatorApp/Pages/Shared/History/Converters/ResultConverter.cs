@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using CalculatorApp.Pages.Settings.Formatting;
+using CalculatorApp.Pages.Shared.Formatting;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Shared.History.Converters;
@@ -36,12 +37,6 @@ public class ResultConverter : BindableObject, IValueConverter
     public static StringBuilder FormatNumber(ReadOnlySpan<char> number,
         FormattingSettings formattingSettings, StringBuilder builder)
     {
-        if (number is ['-', .. var unsignedNumber])
-        {
-            builder.Append('-');
-            number = unsignedNumber;
-        }
-
         var integerLength = number.IndexOfAny(
             (char)DecimalSeparator.Period, (char)DecimalSeparator.Comma, 'E');
         if (integerLength < 0)
@@ -49,40 +44,15 @@ public class ResultConverter : BindableObject, IValueConverter
             integerLength = number.Length;
         }
 
-        var firstGroup = integerLength % 3;
-        if (firstGroup == 0)
-        {
-            firstGroup = 3;
-        }
-
-        for (var offset = 0; offset < integerLength; offset++)
-        {
-            builder.Append(number[offset]);
-
-            var isGroupEnd =
-                offset + 1 < integerLength &&
-                ((offset + 1 == firstGroup) ||
-                 ((offset + 1 > firstGroup) &&
-                  ((offset + 1 - firstGroup) % 3 == 0)));
-
-            if (isGroupEnd)
-            {
-                builder.Append((char)formattingSettings.ThousandSeparator);
-            }
-        }
+        builder.AppendGroupedInteger(number[..integerLength],
+            (char)formattingSettings.ThousandSeparator);
 
         if (integerLength < number.Length)
         {
             builder.Append(number[integerLength] == 'E'
                 ? 'E'
                 : (char)formattingSettings.DecimalSeparator);
-        }
-
-        var startIndex = integerLength + 1;
-
-        if (startIndex < number.Length)
-        {
-            builder.Append(number[startIndex..]);
+            builder.Append(number[(integerLength + 1)..]);
         }
 
         return builder;

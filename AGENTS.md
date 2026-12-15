@@ -602,7 +602,7 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 | `Pages/Calculator/` | Calculator page and its view model only |
 | `Pages/Converter/` | Converter page, display and keypad |
 | `Pages/Programmer/` | Programmer page, its view model and grid model |
-| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` |
+| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping) |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
 | `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Common/` |
@@ -630,8 +630,16 @@ and evaluation. A page variant changes behavior only through `protected virtual`
 `abstract` hooks (`GridViewModel`, `CurrentAngleMode`, `CurrentNumeralSystem`,
 `FormatResult`); it does not copy the evaluation flow.
 
-- Page layout switching between portrait and landscape goes through
-  `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
+- Every display + keypad page (calculator, programmer, converter) switches between
+  portrait and landscape with `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
+  In portrait the display keeps the corner radius from its style.
+- Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`). It applies
+  `ButtonSpacing`, `Roundness`, `ClickAnimation` and `TransitionAnimation` to every
+  `CalculatorButton` it holds, so bind those once on the keypad, never per button.
+- A disabled `CalculatorButton` dims through the `CalculatorButtonText` style trigger;
+  code only sets `IsEnabled`.
+- The converter keeps its own string-based view model (`ConverterPageViewModel`): it has
+  no tokens or evaluation, so it does not derive from `CalculatorPageViewModelBase`.
 - Each page has its own token set (`Tokens`, `ProgrammerTokens`) registered as a
   singleton and passed into the base.
 - Button view models implement `IBaseButtonViewModel` (`Text`, `Category`, default
