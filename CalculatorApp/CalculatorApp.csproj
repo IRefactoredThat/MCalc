@@ -318,7 +318,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AdditionalFiles Include="Pages\Calculator\Buttons\CalculatorButton.xaml" />
 	  <AdditionalFiles Include="Pages\Calculator\History\HistoryView.xaml" />
 	  <AdditionalFiles Include="Pages\Calculator\Input\CalculatorInputField.xaml">
 	    <Generator>MSBuild:Compile</Generator>

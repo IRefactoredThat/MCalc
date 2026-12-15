@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
     xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
@@ -21,18 +22,27 @@
     xmlns:colorWheelSetting="clr-namespace:CalculatorApp.Pages.Settings.Colors.ColorWheelSetting"
     xmlns:formatting="clr-namespace:CalculatorApp.Pages.Settings.Formatting"
     xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup">
-    <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton">
+    <Style TargetType="textButton:TextButton" ApplyToDerivedTypes="True">
+        <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
+    </Style>
+    <Style x:Key="CalculatorButtonText" TargetType="buttons:CalculatorButton">
+        <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+    </Style>
+    <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
     </Style>
-    <Style x:Key="SecondaryPreset" TargetType="buttons:CalculatorButton">
+    <Style x:Key="SecondaryPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
     </Style>
-    <Style x:Key="SurfaceBackPreset" TargetType="buttons:CalculatorButton">
+    <Style x:Key="SurfaceBackPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerLow}"/>
     </Style>
-    <Style x:Key="SurfaceFrontPreset" TargetType="buttons:CalculatorButton">
+    <Style x:Key="SurfaceFrontPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainer}"/>
     </Style>
     <Style x:Key="NumberButtonPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource SurfaceFrontPreset}">
@@ -42,18 +52,12 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <Style x:Key="ErrorPreset" TargetType="buttons:CalculatorButton">
+    <Style x:Key="ErrorPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
     </Style>
     <Style TargetType="display:CalculatorLayout" ApplyToDerivedTypes="True">
         <Setter Property="SafeAreaEdges" Value="Container"/>
-    </Style>
-    <Style x:Key="CalculatorButtonLabel" TargetType="Label">
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
-        <Setter Property="HorizontalTextAlignment" Value="Center"/>
-        <Setter Property="VerticalTextAlignment" Value="Center"/>
     </Style>
     <Style x:Key="Icon" TargetType="Label">
         <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
