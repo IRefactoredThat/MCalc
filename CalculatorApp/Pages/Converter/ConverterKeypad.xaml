@@ -17,7 +17,7 @@
         x:Name="DigitA"
         Grid.Row="1"
         Grid.Column="0"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="A"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="A"/>
@@ -25,7 +25,7 @@
         x:Name="DigitB"
         Grid.Row="1"
         Grid.Column="1"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="B"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="B"/>
@@ -33,7 +33,7 @@
         x:Name="DigitC"
         Grid.Row="1"
         Grid.Column="2"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="C"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="C"/>
@@ -41,7 +41,7 @@
         x:Name="DigitD"
         Grid.Row="0"
         Grid.Column="0"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="D"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="D"/>
@@ -49,7 +49,7 @@
         x:Name="DigitE"
         Grid.Row="0"
         Grid.Column="1"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="E"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="E"/>
@@ -57,14 +57,14 @@
         x:Name="DigitF"
         Grid.Row="0"
         Grid.Column="2"
-        Style="{StaticResource SecondaryPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="F"
         Command="{Binding AppendDigitCommand}"
         CommandParameter="F"/>
     <buttons:CalculatorButton
         Grid.Row="3"
         Grid.Column="3"
-        Style="{StaticResource SurfaceBackPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="{Binding DecimalSeparatorText}"
         Command="{Binding AppendDecimalSeparatorCommand}"/>
     <buttons:CalculatorButton
@@ -76,7 +76,7 @@
     <buttons:CalculatorButton
         Grid.Row="1"
         Grid.Column="3"
-        Style="{StaticResource SurfaceBackPreset}"
+        Style="{StaticResource SurfaceFrontPreset}"
         Text="⌫"
         Command="{Binding DeleteDigitCommand}"
         LongCommand="{Binding ClearInputCommand}"/>
