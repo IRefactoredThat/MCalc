@@ -11,8 +11,8 @@ public sealed class SystemScheme : ISystemScheme
 {
     private const double ErrorHue = 25.0;
     private const double ErrorChroma = 84.0;
-    private static readonly TonalPalette ErrorPalette =
-        TonalPalette.FromHueAndChroma(ErrorHue, ErrorChroma)!;
+    private static readonly Lazy<TonalPalette> ErrorPalette =
+        new(() => TonalPalette.FromHueAndChroma(ErrorHue, ErrorChroma)!);
 
     private TonalPalette _primary = null!;
     private TonalPalette _secondary = null!;
@@ -24,12 +24,22 @@ public sealed class SystemScheme : ISystemScheme
     private MaterialScheme? _dark;
 
     private bool _isAvailable;
-
-    public SystemScheme() => UpdatePalettes();
+    private bool _palettesLoaded;
 
     public void UpdatePalettes()
     {
+        _palettesLoaded = false;
         _light = _dark = null;
+    }
+
+    private void LoadPalettes()
+    {
+        if (_palettesLoaded)
+        {
+            return;
+        }
+
+        _palettesLoaded = true;
 
         var resources = Application.Context.Resources!;
 
@@ -43,6 +53,8 @@ public sealed class SystemScheme : ISystemScheme
 
     public MaterialScheme? ToScheme(bool isDark)
     {
+        LoadPalettes();
+
         if (!_isAvailable)
         {
             return null;
@@ -70,7 +82,7 @@ public sealed class SystemScheme : ISystemScheme
 
     private static int Tone(TonalPalette palette, int tone) => palette.Tone(tone);
 
-    private static int Error(int tone) => Tone(ErrorPalette, tone);
+    private static int Error(int tone) => Tone(ErrorPalette.Value, tone);
 
     private Dictionary<string, int> Colors(bool isDark) => new()
     {
