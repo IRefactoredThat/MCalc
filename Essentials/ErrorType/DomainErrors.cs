@@ -90,3 +90,18 @@ public record UndefinedAtAngle(OperatorToken Operator) : DomainError(
             $"{Operator} isn't defined at multiples of 180° (π).",
         _ => $"{Operator} isn't defined at that angle.",
     });
+
+/// <summary>
+/// Represents a domain error. Occurs when a bitwise operation is applied to a
+/// non-whole number.
+/// </summary>
+/// <param name="Operator">The bitwise operator that was used.</param>
+public record BitwiseDomainError(OperatorToken Operator) : DomainError(
+    $"{Operator} needs a whole number.");
+
+/// <summary>
+/// Represents a domain error. Occurs when a shift amount is invalid.
+/// </summary>
+/// <param name="Operator">The shift operator that was used.</param>
+public record ShiftDomainError(OperatorToken Operator) : DomainError(
+    $"{Operator} needs a non-negative whole number shift amount.");
