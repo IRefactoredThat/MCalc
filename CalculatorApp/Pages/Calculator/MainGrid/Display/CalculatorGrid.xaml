@@ -8,6 +8,9 @@
     x:Class="CalculatorApp.Pages.Calculator.MainGrid.Display.CalculatorGrid"
     x:Name="Grid"
     ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"
+    Roundness="{Binding LayoutSettings.Roundness}"
+    ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+    TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}"
     GridViewModel="{Binding GridViewModel}"
     x:DataType="page:CalculatorPageViewModelBase">
     <display:CalculatorLayout.Resources>
@@ -20,16 +23,7 @@
                 Path=BindingContext.ToggleAngleModeCommand}"
                 Text="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AngleMode}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Path=BindingContext.AngleMode}"/>
         </DataTemplate>
         <DataTemplate x:Key="BackspaceButton" x:DataType="buttons:BackspaceButtonViewModel">
             <buttons:CalculatorButton
@@ -40,16 +34,7 @@
                 Path=BindingContext.ClearInputCommand}"
                 Command="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.DeleteTokenCommand}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Path=BindingContext.DeleteTokenCommand}"/>
         </DataTemplate>
         <DataTemplate x:Key="EqualButton" x:DataType="buttons:EqualButtonViewModel">
             <buttons:CalculatorButton
@@ -59,16 +44,7 @@
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.EvaluateCommand}"
                 CommandParameter="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorGrid', Path=InputOutput}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                x:DataType='display:CalculatorGrid', Path=InputOutput}"/>
         </DataTemplate>
         <DataTemplate x:Key="InverseButton" x:DataType="buttons:InverseButtonViewModel">
             <buttons:CalculatorButton
@@ -78,16 +54,7 @@
                 Path=BindingContext.ToggleInverseModeCommand}"
                 Text="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.InverseMode}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                 Path=BindingContext.LayoutSettings.Roundness}"/>
+                Path=BindingContext.InverseMode}"/>
         </DataTemplate>
         <DataTemplate x:Key="CycleBaseButton"
                       x:DataType="buttons:CycleBaseViewModel">
@@ -98,16 +65,7 @@
                 Path=BindingContext.CycleBaseCommand}"
                 Text="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.ActiveBaseText}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Path=BindingContext.ActiveBaseText}"/>
         </DataTemplate>
         <DataTemplate x:Key="ClearButton" x:DataType="buttons:ClearButtonViewModel">
             <buttons:CalculatorButton
@@ -115,16 +73,7 @@
                 Text="{Binding Text}"
                 Command="{Binding Source={x:Reference Grid},
                 x:DataType='display:CalculatorLayout',
-                Path=BindingContext.ClearInputCommand}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Path=BindingContext.ClearInputCommand}"/>
         </DataTemplate>
         <DataTemplate x:Key="NumbersButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -134,16 +83,7 @@
                 Path=BindingContext.AppendTokenCommand}"
                 CommandParameter="{Binding Token}"
                 Text="{Binding Text}"
-                IsEnabled="{Binding IsEnabled}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                IsEnabled="{Binding IsEnabled}"/>
         </DataTemplate>
         <DataTemplate x:Key="TrigButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -152,16 +92,7 @@
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AppendTokenCommand}"
                 CommandParameter="{Binding Token}"
-                Text="{Binding Text}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Text="{Binding Text}"/>
         </DataTemplate>
         <DataTemplate x:Key="PrimaryButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
@@ -170,16 +101,7 @@
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AppendTokenCommand}"
                 CommandParameter="{Binding Token}"
-                Text="{Binding Text}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Text="{Binding Text}"/>
         </DataTemplate>
         <DataTemplate x:Key="SecondaryButton"
                       x:DataType="buttons:ICalculatorButtonViewModel">
@@ -189,16 +111,7 @@
                 x:DataType='display:CalculatorLayout',
                 Path=BindingContext.AppendTokenCommand}"
                 CommandParameter="{Binding Token}"
-                Text="{Binding Text}"
-                ClickAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorClickAnimation}"
-                TransitionAnimation="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.AnimationSettings.CalculatorTransitionAnimation}"
-                Roundness="{Binding Source={x:Reference Grid},
-                x:DataType='display:CalculatorLayout',
-                Path=BindingContext.LayoutSettings.Roundness}"/>
+                Text="{Binding Text}"/>
         </DataTemplate>
     </display:CalculatorLayout.Resources>
     <display:CalculatorLayout.Selector>

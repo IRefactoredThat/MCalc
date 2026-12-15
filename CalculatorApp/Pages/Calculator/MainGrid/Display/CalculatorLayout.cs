@@ -2,7 +2,9 @@ using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.MainGrid.Cells;
 using CalculatorApp.Pages.Calculator.MainGrid.Models;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
+using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Appearance;
+using CalculatorApp.Pages.Settings.Layout;
 
 namespace CalculatorApp.Pages.Calculator.MainGrid.Display;
 
@@ -57,6 +59,72 @@ public class CalculatorLayout : Grid
     {
         get => (bool)GetValue(EnableCarouselTapsProperty);
         set => SetValue(EnableCarouselTapsProperty, value);
+    }
+
+    public static readonly BindableProperty ClickAnimationProperty =
+        BindableProperty.Create(
+            nameof(ClickAnimation),
+            typeof(ClickAnimation),
+            typeof(CalculatorLayout),
+            defaultValue: ClickAnimation.None,
+            propertyChanged: OnClickAnimationChanged);
+
+    public ClickAnimation ClickAnimation
+    {
+        get => (ClickAnimation)GetValue(ClickAnimationProperty);
+        set => SetValue(ClickAnimationProperty, value);
+    }
+
+    private static void OnClickAnimationChanged(BindableObject bindable,
+        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
+
+    public static readonly BindableProperty TransitionAnimationProperty =
+        BindableProperty.Create(
+            nameof(TransitionAnimation),
+            typeof(TransitionAnimation),
+            typeof(CalculatorLayout),
+            defaultValue: TransitionAnimation.None,
+            propertyChanged: OnTransitionAnimationChanged);
+
+    public TransitionAnimation TransitionAnimation
+    {
+        get => (TransitionAnimation)GetValue(TransitionAnimationProperty);
+        set => SetValue(TransitionAnimationProperty, value);
+    }
+
+    private static void OnTransitionAnimationChanged(BindableObject bindable,
+        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
+
+    public static readonly BindableProperty RoundnessProperty =
+        BindableProperty.Create(
+            nameof(Roundness),
+            typeof(double),
+            typeof(CalculatorLayout),
+            defaultValue: LayoutSettings.DefaultRoundness,
+            propertyChanged: OnRoundnessChanged);
+
+    public double Roundness
+    {
+        get => (double)GetValue(RoundnessProperty);
+        set => SetValue(RoundnessProperty, value);
+    }
+
+    private static void OnRoundnessChanged(BindableObject bindable,
+        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
+
+    private void ApplyButtonSettings()
+    {
+        foreach (var button in this.GetVisualTreeDescendants().OfType<CalculatorButton>())
+        {
+            ApplyButtonSettings(button);
+        }
+    }
+
+    private void ApplyButtonSettings(CalculatorButton button)
+    {
+        button.ClickAnimation = ClickAnimation;
+        button.TransitionAnimation = TransitionAnimation;
+        button.Roundness = Roundness;
     }
 
     public static readonly BindableProperty ShowCellColorsProperty =
@@ -363,6 +431,11 @@ public class CalculatorLayout : Grid
         Grid.SetColumnSpan(view, columnSpan);
 
         view.BindingContext = model;
+
+        if (view is CalculatorButton button)
+        {
+            ApplyButtonSettings(button);
+        }
 
         target.Children.Add(view);
         return view;
