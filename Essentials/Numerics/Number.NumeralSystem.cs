@@ -1,23 +1,7 @@
-using System.Globalization;
-using System.Numerics;
-
 namespace Essentials.Numerics;
 
 public readonly partial struct Number
 {
-    /// <summary>
-    /// Parses a value written in the specified numeral system using the current precision.
-    /// </summary>
-    public static Number Parse(string value, NumeralSystem numberBase)
-    {
-        if (!TryParse(value, numberBase, out var result))
-        {
-            throw new FormatException($"The input string '{value}' was not in a correct format.");
-        }
-
-        return result;
-    }
-
     /// <summary>
     /// Tries to parse a value written in the specified numeral system using the current precision.
     /// </summary>
@@ -86,19 +70,5 @@ public readonly partial struct Number
         return NumeralSystemConverter.FormatRational(
             _scaled, scaleFactor, numberBase, useTwosComplement,
             useRepeatingParentheses, decimalSeparator, thousandSeparator);
-    }
-
-    /// <summary>
-    /// Formats this value in the specified numeral system using invariant separators.
-    /// </summary>
-    public string ToString(NumeralSystem numberBase, IFormatProvider? provider)
-    {
-        var format = NumberFormatInfo.GetInstance(provider);
-        var thousandSeparator = format.NumberGroupSeparator.Length == 1
-            ? format.NumberGroupSeparator[0]
-            : '\0';
-
-        return ToString(numberBase, useTwosComplement: true, useRepeatingParentheses: true, decimalSeparator: format.NumberDecimalSeparator[0],
-            thousandSeparator: thousandSeparator);
     }
 }
