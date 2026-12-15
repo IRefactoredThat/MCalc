@@ -50,7 +50,7 @@ public static class DisplayKeypadLayout
             SetPosition(keypad, row: 0, column: 1);
             if (overlay is not null)
             {
-                SetPosition(overlay, row: 0, column: 1);
+                ApplyOverlay(overlay, isLandscape);
             }
 
             keypad.Margin = new Thickness(5, 0, 0, 0);
@@ -65,10 +65,22 @@ public static class DisplayKeypadLayout
         SetPosition(keypad, row: 1, column: 0);
         if (overlay is not null)
         {
-            SetPosition(overlay, row: 1, column: 0);
+            ApplyOverlay(overlay, isLandscape);
         }
 
         keypad.Margin = new Thickness(0, 10, 0, 0);
+    }
+
+    public static void ApplyOverlay(View overlay, bool isLandscape)
+    {
+        if (isLandscape)
+        {
+            SetPosition(overlay, row: 0, column: 1);
+        }
+        else
+        {
+            SetPosition(overlay, row: 1, column: 0);
+        }
     }
 
     private static void SetPosition(View view, int row, int column)

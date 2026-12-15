@@ -1,3 +1,4 @@
+using CalculatorApp.Pages.Calculator.History;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.PlatformShared.Services;
 
@@ -10,6 +11,7 @@ public partial class CalculatorGridPage
     private readonly Action _clearAction;
     private readonly IChangeLogDialog _changeLogDialog;
     private readonly IPreferences _preferences;
+    private readonly HistorySheet _historySheet;
     private bool _isLandscape;
 
     public CalculatorGridPage(
@@ -27,6 +29,7 @@ public partial class CalculatorGridPage
             () => pageViewModel.HistoryViewModel.DeleteAllCommand.Execute(null));
         _changeLogDialog = changeLogDialog;
         _preferences = preferences;
+        _historySheet = new HistorySheet(RootGrid, pageViewModel);
         InputOutput.Initialize(typographySettings, textExtensions);
     }
 
@@ -50,11 +53,12 @@ public partial class CalculatorGridPage
     {
         base.OnSizeAllocated(width, height);
         _isLandscape = DisplayKeypadLayout.TryApply(
-            RootGrid, InputOutput, CalculatorGridView, BottomSheet, _isLandscape, width, height);
+            RootGrid, InputOutput, CalculatorGridView, _historySheet.Sheet, _isLandscape,
+            width, height);
     }
 
     private void OnHistoryButtonClicked(object? sender, EventArgs e) =>
-        BottomSheet.IsOpen = !BottomSheet.IsOpen;
+        _historySheet.Toggle(_isLandscape);
 
     private void OnClearHistoryClicked(object? sender, EventArgs e) =>
         _clearAction.Invoke();
