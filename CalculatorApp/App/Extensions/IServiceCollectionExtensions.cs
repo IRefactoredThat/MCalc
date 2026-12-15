@@ -38,6 +38,26 @@ namespace CalculatorApp.App.Extensions;
 
 public static class ServiceCollectionExtensions
 {
+    // The calculator and programmer pages each get their own tokens, engine, result,
+    // history file and input/output/history view models, resolved by these keys.
+    private const string CalculatorKey = nameof(CalculatorPageViewModel);
+    private const string ProgrammerKey = nameof(ProgrammerPageViewModel);
+
+    private static CalculatorInputViewModel CreateInputViewModel(
+        IServiceProvider services, object? key) =>
+        new(services.GetRequiredKeyedService<Tokens>(key),
+            services.GetRequiredService<FormattingSettings>());
+
+    private static CalculatorOutputViewModel CreateOutputViewModel(
+        IServiceProvider services, object? key) =>
+        new(services.GetRequiredService<FormattingSettings>(),
+            services.GetRequiredKeyedService<Calculation>(key));
+
+    private static HistoryViewModel CreateHistoryViewModel(
+        IServiceProvider services, object? key) =>
+        new(services.GetRequiredKeyedService<HistoryStorage>(key),
+            services.GetRequiredService<HistorySettings>());
+
     extension(IServiceCollection services)
     {
         public IServiceCollection AddAndroidServices()
@@ -54,11 +74,16 @@ public static class ServiceCollectionExtensions
         }
 
         public IServiceCollection AddPersistence() =>
-            services.AddSingleton<Tokens>()
-                .AddSingleton<ProgrammerTokens>()
-                .AddSingleton<ExpressionEngine>()
-                .AddSingleton<Calculation>()
-                .AddSingleton<HistoryStorage>()
+            services.AddKeyedSingleton<Tokens>(CalculatorKey)
+                .AddKeyedSingleton<Tokens>(ProgrammerKey)
+                .AddKeyedSingleton(CalculatorKey,
+                    (_, _) => new HistoryStorage(HistoryStorage.CalculatorFileName))
+                .AddKeyedSingleton(ProgrammerKey,
+                    (_, _) => new HistoryStorage(HistoryStorage.ProgrammerFileName))
+                .AddKeyedSingleton<ExpressionEngine>(CalculatorKey)
+                .AddKeyedSingleton<ExpressionEngine>(ProgrammerKey)
+                .AddKeyedSingleton<Calculation>(CalculatorKey)
+                .AddKeyedSingleton<Calculation>(ProgrammerKey)
                 .AddSingleton<CustomModelStorage>()
                 .AddSingleton<AppearanceSchemeStorage>()
                 .AddSingleton<IPreferences>(sp =>
@@ -89,9 +114,12 @@ public static class ServiceCollectionExtensions
                 ]);
 
         public IServiceCollection AddViewModels() =>
-            services.AddTransient<CalculatorOutputViewModel>()
-                .AddTransient<CalculatorInputViewModel>()
-                .AddTransient<HistoryViewModel>()
+            services.AddKeyedTransient(CalculatorKey, CreateInputViewModel)
+                .AddKeyedTransient(ProgrammerKey, CreateInputViewModel)
+                .AddKeyedTransient(CalculatorKey, CreateOutputViewModel)
+                .AddKeyedTransient(ProgrammerKey, CreateOutputViewModel)
+                .AddKeyedTransient(CalculatorKey, CreateHistoryViewModel)
+                .AddKeyedTransient(ProgrammerKey, CreateHistoryViewModel)
                 .AddTransient<CalculatorPageViewModel>()
                 .AddSingleton<ConverterPageViewModel>()
                 .AddTransient<ProgrammerPageViewModel>()

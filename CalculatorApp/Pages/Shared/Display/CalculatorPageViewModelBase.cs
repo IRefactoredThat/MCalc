@@ -73,8 +73,6 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         AppendTokenCommand = new Command<IToken>(AppendTokenToInput);
         AppendExpressionCommand = new Command<string>(AppendExpression);
         AppendResultCommand = new Command<string>(AppendResult);
-
-        InputViewModel.Bind(tokens);
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>

@@ -7,18 +7,13 @@ namespace CalculatorApp.Pages.Shared.Input;
 
 public class CalculatorInputViewModel : INotifyPropertyChanged
 {
-    private Tokens _tokens = null!;
+    private readonly Tokens _tokens;
     private readonly FormattingSettings _formattingSettings;
 
-    public CalculatorInputViewModel(FormattingSettings formattingSettings)
-    {
-        _formattingSettings = formattingSettings;
-        Text = string.Empty;
-    }
-
-    public void Bind(Tokens tokens)
+    public CalculatorInputViewModel(Tokens tokens, FormattingSettings formattingSettings)
     {
         _tokens = tokens;
+        _formattingSettings = formattingSettings;
         Position = _tokens.DisplayPosition;
         Text = _tokens.GetTextInfo(Position,
             _formattingSettings.ThousandSeparator, _formattingSettings.DecimalSeparator).Text;

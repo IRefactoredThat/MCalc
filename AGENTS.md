@@ -640,8 +640,13 @@ and evaluation. A page variant changes behavior only through `protected virtual`
   code only sets `IsEnabled`.
 - The converter keeps its own string-based view model (`ConverterPageViewModel`): it has
   no tokens or evaluation, so it does not derive from `CalculatorPageViewModelBase`.
-- Each page has its own token set (`Tokens`, `ProgrammerTokens`) registered as a
-  singleton and passed into the base.
+- The calculator and programmer pages each have their own `Tokens`, `ExpressionEngine`,
+  `Calculation` and `HistoryStorage` (keyed singletons) and their own
+  `CalculatorInputViewModel`, `CalculatorOutputViewModel` and `HistoryViewModel`
+  (keyed transients). The key is the page view model name (`nameof(CalculatorPageViewModel)`,
+  `nameof(ProgrammerPageViewModel)`); consumers take them with
+  `[FromKeyedServices(nameof(...))]`. Do not subclass a type only to get a second
+  instance.
 - Button view models implement `IBaseButtonViewModel` (`Text`, `Category`, default
   `IsEnabled => true`, default no-op `NumeralSystemChange`). Token-backed buttons add
   `ICalculatorButtonViewModel.Token`. Fixed buttons are stateless classes with
@@ -839,7 +844,7 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
 
   | Kind | Lifetime |
   |---|---|
-  | `*Settings`, `*Storage`, token sets, `ExpressionEngine`, `IPreferences` | singleton |
+  | `*Settings`, `*Storage`, `Tokens`/`ExpressionEngine`/`Calculation` (keyed per page), `IPreferences` | singleton |
   | page/feature view models | transient (`ConverterPageViewModel` is a singleton so converter state survives navigation) |
   | grid models (`SimpleGridViewModel`, `MixedGridViewModel`) | registered transient, but `LayoutSettings` (a singleton) holds the one instance the app uses |
   | pages | transient |
@@ -865,7 +870,7 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
   `Display.Initialize(...)`.
 - The only place that resolves services by hand is the factory lambda in a
   registration (`IPreferences` → `SettingsPreferences`, the `IReadOnlyList<IReload>`
-  list).
+  list, the keyed `Create{Input,Output,History}ViewModel` factories).
 - Adding a settings domain touches: the `*Settings` class (`AddSettings()` + the
   `IReload` list), the page (`AddPages()` + `Routing.RegisterRoute` in `AppShell`), a
   `PageNavigationSetting` on `AllSettingsPage` or the parent page, and the implicit/keyed

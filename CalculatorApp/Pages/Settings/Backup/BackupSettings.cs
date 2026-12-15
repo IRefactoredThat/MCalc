@@ -10,7 +10,8 @@ namespace CalculatorApp.Pages.Settings.Backup;
 
 public record BackupFile(Preference[]? Preferences,
     CustomGridViewModel? CustomGridViewModel,
-    ObservableCollection<HistoryItem>? HistoryItems);
+    ObservableCollection<HistoryItem>? HistoryItems,
+    ObservableCollection<HistoryItem>? ProgrammerHistoryItems);
 
 [JsonSerializable(typeof(BackupFile))]
 internal sealed partial class BackupFileJsonContext : JsonSerializerContext { }

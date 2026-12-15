@@ -1,11 +1,14 @@
 using System.Text.Json;
 using System.Windows.Input;
+using CalculatorApp.Pages.Calculator;
+using CalculatorApp.Pages.Programmer;
 using CalculatorApp.Pages.Shared.History.Storage;
 using CalculatorApp.Pages.Shared.Keypad.Models;
 using CalculatorApp.Pages.Shared.Keypad.Parts;
 using CalculatorApp.Pages.Settings.Appearance;
 using CalculatorApp.PlatformShared.Services;
 using CommunityToolkit.Maui.Storage;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CalculatorApp.Pages.Settings.Backup;
 
@@ -14,6 +17,7 @@ public class BackupViewModel
     private readonly IReadOnlyList<IReload> _reloadableSettings;
     private readonly IUserMessageDisplayer _userMessageDisplayer;
     private readonly HistoryStorage _historyStorage;
+    private readonly HistoryStorage _programmerHistoryStorage;
     private readonly CustomModelStorage _modelStorage;
     private readonly AppearanceSettings _appearanceSettings;
     private readonly BackupFileJsonContext _jsonContext;
@@ -81,6 +85,10 @@ public class BackupViewModel
         {
             _historyStorage.Save(historyItems);
         }
+        if (BackupSettings.BackupHistory && backup.ProgrammerHistoryItems is { } programmerHistoryItems)
+        {
+            _programmerHistoryStorage.Save(programmerHistoryItems);
+        }
 
         foreach (var service in _reloadableSettings)
         {
@@ -105,7 +113,9 @@ public class BackupViewModel
                 CustomGridViewModel: BackupSettings.BackupCustomModel ?
                     _modelStorage.Get() : null,
                 HistoryItems: BackupSettings.BackupHistory ?
-                    _historyStorage.Get() : null
+                    _historyStorage.Get() : null,
+                ProgrammerHistoryItems: BackupSettings.BackupHistory ?
+                    _programmerHistoryStorage.Get() : null
             );
 
             await using var stream = File.Create(BackupSettings.BackupCachedPath);
@@ -122,7 +132,8 @@ public class BackupViewModel
     }
 
     public BackupViewModel(IUserMessageDisplayer userMessageDisplayer,
-        HistoryStorage historyStorage,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] HistoryStorage historyStorage,
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] HistoryStorage programmerHistoryStorage,
         CustomModelStorage modelStorage,
         AppearanceSettings appearanceSettings,
         IReadOnlyList<IReload> reloadableSettings,
@@ -130,6 +141,7 @@ public class BackupViewModel
     {
         _userMessageDisplayer = userMessageDisplayer;
         _historyStorage = historyStorage;
+        _programmerHistoryStorage = programmerHistoryStorage;
         _modelStorage = modelStorage;
         _appearanceSettings = appearanceSettings;
         _reloadableSettings = reloadableSettings;

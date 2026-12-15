@@ -9,26 +9,29 @@ namespace CalculatorApp.Pages.Shared.History.Storage;
 [JsonSerializable(typeof(ObservableCollection<HistoryItem>))]
 internal sealed partial class HistoryJsonContext : JsonSerializerContext { }
 
-public class HistoryStorage : IStorage<ObservableCollection<HistoryItem>>
+public class HistoryStorage(string fileName) : IStorage<ObservableCollection<HistoryItem>>
 {
+    public const string CalculatorFileName = "history.json";
+    public const string ProgrammerFileName = "programmer_history.json";
+
     private static readonly HistoryJsonContext Context = HistoryJsonContext.Default;
-    private static readonly string HistoryPath = Path.Combine(FileSystem.AppDataDirectory, "history.json");
+    private readonly string _historyPath = Path.Combine(FileSystem.AppDataDirectory, fileName);
 
     public ObservableCollection<HistoryItem> Get()
     {
-        if (!File.Exists(HistoryPath))
+        if (!File.Exists(_historyPath))
         {
             return [];
         }
 
         try
         {
-            using var stream = File.OpenRead(HistoryPath);
+            using var stream = File.OpenRead(_historyPath);
             return JsonSerializer.Deserialize(stream, Context.ObservableCollectionHistoryItem)!;
         }
         catch (JsonException)
         {
-            File.Delete(HistoryPath);
+            File.Delete(_historyPath);
             return [];
         }
     }
@@ -37,13 +40,13 @@ public class HistoryStorage : IStorage<ObservableCollection<HistoryItem>>
     {
         var json = JsonSerializer.Serialize(items,
             Context.ObservableCollectionHistoryItem);
-        await File.WriteAllTextAsync(HistoryPath, json);
+        await File.WriteAllTextAsync(_historyPath, json);
     }
 
     public void Save(ObservableCollection<HistoryItem> items)
     {
         var json = JsonSerializer.Serialize(items,
             Context.ObservableCollectionHistoryItem);
-        File.WriteAllText(HistoryPath, json);
+        File.WriteAllText(_historyPath, json);
     }
 }

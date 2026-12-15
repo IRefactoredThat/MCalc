@@ -11,6 +11,7 @@ using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Numerics;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CalculatorApp.Pages.Programmer;
 
@@ -50,15 +51,15 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
     public ProgrammerPageViewModel(
         FormattingSettings formattingSettings,
         AnimationSettings animationSettings,
-        CalculatorInputViewModel inputViewModel,
-        CalculatorOutputViewModel outputViewModel,
-        HistoryViewModel historyViewModel,
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] CalculatorInputViewModel inputViewModel,
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] CalculatorOutputViewModel outputViewModel,
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] HistoryViewModel historyViewModel,
         HistorySettings historySettings,
         LayoutSettings layoutSettings,
         ProgrammerGridViewModel gridViewModel,
         IUserMessageDisplayer userMessageDisplayer,
-        ProgrammerTokens tokens,
-        ExpressionEngine engine)
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] Tokens tokens,
+        [FromKeyedServices(nameof(ProgrammerPageViewModel))] ExpressionEngine engine)
         : base(tokens, engine, userMessageDisplayer, formattingSettings, animationSettings,
             inputViewModel, outputViewModel, historyViewModel, historySettings, layoutSettings)
     {

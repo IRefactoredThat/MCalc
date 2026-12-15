@@ -13,6 +13,7 @@ using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Calculator;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CalculatorApp.Pages.Calculator;
 
@@ -46,16 +47,16 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
     protected override AngleMode CurrentAngleMode => AngleMode;
 
     public CalculatorPageViewModel(
-        CalculatorInputViewModel inputViewModel,
-        CalculatorOutputViewModel outputViewModel,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] CalculatorInputViewModel inputViewModel,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] CalculatorOutputViewModel outputViewModel,
         FormattingSettings formattingSettings,
-        HistoryViewModel historyViewModel,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] HistoryViewModel historyViewModel,
         HistorySettings historySettings,
         AnimationSettings animationSettings,
         LayoutSettings layoutSettings,
         IUserMessageDisplayer userMessageDisplayer,
-        Tokens tokens,
-        ExpressionEngine engine)
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] Tokens tokens,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] ExpressionEngine engine)
         : base(tokens, engine, userMessageDisplayer, formattingSettings, animationSettings,
             inputViewModel, outputViewModel, historyViewModel, historySettings, layoutSettings)
     {
