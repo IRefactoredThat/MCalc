@@ -4,6 +4,7 @@ using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
 using CalculatorApp.Pages.Calculator.History;
+using CalculatorApp.Pages.Calculator.History.Converters;
 using CalculatorApp.Pages.Calculator.Input;
 using CalculatorApp.Pages.Calculator.MainGrid.Models;
 using CalculatorApp.Pages.Calculator.Output;
@@ -40,7 +41,8 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
     public ICommand DeleteTokenCommand { get; }
     public ICommand EvaluateCommand { get; }
     public ICommand AppendTokenCommand { get; }
-    public ICommand AppendTokensCommand { get; }
+    public ICommand AppendExpressionCommand { get; }
+    public ICommand AppendResultCommand { get; }
 
     protected CalculatorPageViewModelBase(
         Tokens tokens,
@@ -69,7 +71,8 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         DeleteTokenCommand = new Command(DeleteToken);
         EvaluateCommand = new Command<IInputOutput>(Evaluate);
         AppendTokenCommand = new Command<IToken>(AppendTokenToInput);
-        AppendTokensCommand = new Command<IReadOnlyList<IToken>>(AppendTokensToInput);
+        AppendExpressionCommand = new Command<string>(AppendExpression);
+        AppendResultCommand = new Command<string>(AppendResult);
 
         InputViewModel.Bind(tokens);
     }
@@ -129,11 +132,8 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
             if (HistorySettings.HistoryEnabled)
             {
-                HistoryViewModel.InsertCommand.Execute(new HistoryItem
-                {
-                    Expression = [.._tokens],
-                    Result = resultToken
-                });
+                HistoryViewModel.InsertCommand.Execute(
+                    new HistoryItem(_tokens.ToTokenText(), resultToken.Value));
             }
 
             await inputOutput.AnimateResultPreTransition(AnimationSettings);
@@ -154,16 +154,20 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         UpdateOutput();
     }
 
-    private void AppendTokensToInput(IReadOnlyList<IToken> tokens)
+    private void AppendExpression(string tokenText)
     {
         if (_isAnimating)
         {
             return;
         }
 
+        IToken[] tokens = [.. tokenText.ToTokens(FormattingSettings.DecimalSeparator)];
         InputViewModel.AddTokensAtCursor(tokens);
         UpdateOutput();
     }
+
+    private void AppendResult(string result) =>
+        AppendTokenToInput(result.ToNumberToken(FormattingSettings.DecimalSeparator));
 
     private void DeleteToken()
     {

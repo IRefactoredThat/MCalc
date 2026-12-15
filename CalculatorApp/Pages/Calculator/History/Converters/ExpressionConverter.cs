@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using CalculatorApp.Pages.Settings.Formatting;
-using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Calculator.History.Converters;
 
@@ -23,20 +22,35 @@ public class ExpressionConverter : BindableObject, IValueConverter
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (value is not IReadOnlyList<IToken> tokens)
+        if (value is not string tokenText)
         {
             return string.Empty;
         }
 
-        return tokens.Aggregate(_buffer, (current, token) =>
-            token is NumberToken number ?
-                ResultConverter.FormatNumberToken(number, FormattingSettings, current)
-                : current.Append(token.Value), finalBuilder =>
+        var text = tokenText.AsSpan();
+
+        foreach (var tokenRange in text.Split(TokenTextExtensions.TokenSeparator))
         {
-            var result = finalBuilder.ToString();
-            finalBuilder.Clear();
-            return result;
-        });
+            var tokenValue = text[tokenRange];
+
+            if (tokenValue.IsEmpty)
+            {
+                continue;
+            }
+
+            if (TokenTextExtensions.IsOperatorToken(tokenValue))
+            {
+                _buffer.Append(tokenValue);
+            }
+            else
+            {
+                ResultConverter.FormatNumber(tokenValue, FormattingSettings, _buffer);
+            }
+        }
+
+        var expression = _buffer.ToString();
+        _buffer.Clear();
+        return expression;
     }
 
     public object ConvertBack(

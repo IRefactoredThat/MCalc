@@ -54,7 +54,7 @@
                             Text="{Binding Expression, Converter=
                             {StaticResource ExpressionConverter}}"
                             Command="{Binding Source={x:Reference History},
-                            Path=PageViewModel.AppendTokensCommand,
+                            Path=PageViewModel.AppendExpressionCommand,
                             x:DataType='history:HistoryView'}"
                             CommandParameter="{Binding Expression}"/>
                     </ScrollView>
@@ -68,7 +68,7 @@
                             Style="{StaticResource HistoryItem}"
                             Text="{Binding Result, Converter={StaticResource ResultConverter}}"
                             Command="{Binding Source={x:Reference History},
-                            x:DataType='history:HistoryView', Path=PageViewModel.AppendTokenCommand}"
+                            x:DataType='history:HistoryView', Path=PageViewModel.AppendResultCommand}"
                             CommandParameter="{Binding Result}"/>
                     </ScrollView>
                 </Grid>

@@ -1,6 +1,5 @@
 using System.Text.Json;
 using System.Windows.Input;
-using CalculatorApp.Pages.Calculator.History.Converters;
 using CalculatorApp.Pages.Calculator.History.Storage;
 using CalculatorApp.Pages.Calculator.MainGrid.Models;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
@@ -127,8 +126,6 @@ public class BackupViewModel
         CustomModelStorage modelStorage,
         AppearanceSettings appearanceSettings,
         IReadOnlyList<IReload> reloadableSettings,
-        TokenConverter tokenConverter,
-        NumberTokenConverter numberTokenConverter,
         BackupSettings backupSettings)
     {
         _userMessageDisplayer = userMessageDisplayer;
@@ -141,8 +138,6 @@ public class BackupViewModel
             Converters =
             {
                 new GridPartJsonConverter(modelStorage.Pool),
-                tokenConverter,
-                numberTokenConverter,
             },
         });
         BackupSettings = backupSettings;

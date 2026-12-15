@@ -2,7 +2,6 @@ using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
 using CalculatorApp.Pages.Calculator.Buttons;
 using CalculatorApp.Pages.Calculator.History;
-using CalculatorApp.Pages.Calculator.History.Converters;
 using CalculatorApp.Pages.Calculator.History.Storage;
 using CalculatorApp.Pages.Calculator.Input;
 using CalculatorApp.Pages.Calculator.MainGrid.Models;
@@ -58,8 +57,6 @@ public static class ServiceCollectionExtensions
                 .AddSingleton<ProgrammerTokens>()
                 .AddSingleton<ExpressionEngine>()
                 .AddSingleton<Calculation>()
-                .AddTransient<TokenConverter>()
-                .AddTransient<NumberTokenConverter>()
                 .AddSingleton<HistoryStorage>()
                 .AddSingleton<CustomModelStorage>()
                 .AddSingleton<AppearanceSchemeStorage>()
