@@ -1,7 +1,42 @@
+using CalculatorApp.Pages.Settings.Animations;
+
 namespace CalculatorApp.PlatformShared.Visuals.ContentButton;
 
-public class ScaleBehavior : Behavior<ContentButton>
+public class ScaleBehavior : Behavior<VisualElement>
 {
+    public static ScaleBehavior? Apply(VisualElement element,
+        ScaleBehavior? previous, ClickAnimation clickAnimation)
+    {
+        if (previous is not null)
+        {
+            element.Behaviors.Remove(previous);
+        }
+
+        var behavior = clickAnimation switch
+        {
+            ClickAnimation.Scale => new ScaleBehavior
+            {
+                PressedScale = 0.98,
+                PressedEasing = Easing.CubicOut,
+                ReleasedEasing = Easing.CubicInOut
+            },
+            ClickAnimation.Spring => new ScaleBehavior
+            {
+                PressedScale = 0.9,
+                PressedEasing = Easing.CubicOut,
+                ReleasedEasing = Easing.SpringOut
+            },
+            _ => null
+        };
+
+        if (behavior is not null)
+        {
+            element.Behaviors.Add(behavior);
+        }
+
+        return behavior;
+    }
+
     public static readonly BindableProperty IsEnabledProperty =
         BindableProperty.Create(
             nameof(IsEnabled),
@@ -91,37 +126,46 @@ public class ScaleBehavior : Behavior<ContentButton>
         set => SetValue(ReleasedEasingProperty, value);
     }
 
-    protected override void OnAttachedTo(ContentButton button)
+    protected override void OnAttachedTo(VisualElement element)
     {
-        base.OnAttachedTo(button);
+        base.OnAttachedTo(element);
+        if (element is not IPressableButton button)
+        {
+            return;
+        }
+
         button.Pressed += OnButtonPressed;
         button.Released += OnButtonReleased;
     }
 
-    protected override void OnDetachingFrom(ContentButton button)
+    protected override void OnDetachingFrom(VisualElement element)
     {
-        button.Pressed -= OnButtonPressed;
-        button.Released -= OnButtonReleased;
-        base.OnDetachingFrom(button);
+        if (element is IPressableButton button)
+        {
+            button.Pressed -= OnButtonPressed;
+            button.Released -= OnButtonReleased;
+        }
+
+        base.OnDetachingFrom(element);
     }
 
     private async void OnButtonPressed(object? sender, EventArgs e)
     {
-        if (!IsEnabled || sender is not ContentButton button)
+        if (!IsEnabled || sender is not VisualElement element)
         {
             return;
         }
 
-        await button.ScaleToAsync(PressedScale, PressedLength, PressedEasing);
+        await element.ScaleToAsync(PressedScale, PressedLength, PressedEasing);
     }
 
     private async void OnButtonReleased(object? sender, EventArgs e)
     {
-        if (!IsEnabled || sender is not ContentButton button)
+        if (!IsEnabled || sender is not VisualElement element)
         {
             return;
         }
 
-        await button.ScaleToAsync(ReleasedScale, ReleasedLength, ReleasedEasing);
+        await element.ScaleToAsync(ReleasedScale, ReleasedLength, ReleasedEasing);
     }
 }

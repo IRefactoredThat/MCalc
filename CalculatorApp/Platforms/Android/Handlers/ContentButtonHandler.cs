@@ -1,39 +1,11 @@
-using Android.Views;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using Google.Android.Material.Shape;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 using View = Android.Views.View;
-using Object = Java.Lang.Object;
 using Attribute = Android.Resource.Attribute;
 
 namespace CalculatorApp.Platforms.Android.Handlers;
-
-internal sealed class CardTouchListener(ContentButton button) :
-    Object, View.IOnTouchListener
-{
-    public bool OnTouch(View? v, MotionEvent? e)
-    {
-        if (v?.Clickable != true)
-        {
-            return false;
-        }
-
-        switch (e?.ActionMasked)
-        {
-            case MotionEventActions.Down:
-                button.SendPressed();
-                break;
-
-            case MotionEventActions.Up:
-            case MotionEventActions.Cancel:
-                button.SendReleased();
-                break;
-        }
-
-        return false;
-    }
-}
 
 public class ContentButtonHandler() :
     ViewHandler<ContentButton, ContentCardView>(Mapper)
@@ -61,7 +33,7 @@ public class ContentButtonHandler() :
 
         card.Click += OnCardClick;
         card.LongClick += OnCardLongClick;
-        card.SetOnTouchListener(new CardTouchListener(VirtualView));
+        card.SetOnTouchListener(new PressTouchListener(VirtualView));
         return card;
     }
 

@@ -3,7 +3,7 @@ using CalculatorApp.Pages.Settings.Animations;
 
 namespace CalculatorApp.PlatformShared.Visuals.ContentButton;
 
-public class ContentButton : ContentView
+public class ContentButton : ContentView, IPressableButton
 {
     public static readonly BindableProperty CornerRadiusProperty =
         BindableProperty.Create(
@@ -140,32 +140,8 @@ public class ContentButton : ContentView
             return;
         }
 
-        if (button._scaleBehavior is { } previous)
-        {
-            button.Behaviors.Remove(previous);
-        }
-
-        button._scaleBehavior = clickAnimation switch
-        {
-            ClickAnimation.Scale => new ScaleBehavior
-            {
-                PressedScale = 0.98,
-                PressedEasing = Easing.CubicOut,
-                ReleasedEasing = Easing.CubicInOut
-            },
-            ClickAnimation.Spring => new ScaleBehavior
-            {
-                PressedScale = 0.9,
-                PressedEasing = Easing.CubicOut,
-                ReleasedEasing = Easing.SpringOut
-            },
-            _ => null
-        };
-
-        if (button._scaleBehavior is { } behavior)
-        {
-            button.Behaviors.Add(behavior);
-        }
+        button._scaleBehavior = ScaleBehavior.Apply(button,
+            button._scaleBehavior, clickAnimation);
     }
 
     public event EventHandler? Released;
