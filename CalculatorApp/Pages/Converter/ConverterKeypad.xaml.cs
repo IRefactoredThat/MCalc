@@ -5,39 +5,10 @@ namespace CalculatorApp.Pages.Converter;
 
 public partial class ConverterKeypad
 {
-    private const double DisabledOpacity = 0.3;
-
     public ConverterKeypad()
     {
         InitializeComponent();
         UpdateDigitStates(ActiveBase);
-    }
-
-    public static readonly BindableProperty ButtonSpacingProperty =
-        BindableProperty.Create(
-            nameof(ButtonSpacing),
-            typeof(double),
-            typeof(ConverterKeypad),
-            propertyChanged: OnButtonSpacingChanged);
-
-    public double ButtonSpacing
-    {
-        get => (double)GetValue(ButtonSpacingProperty);
-        set => SetValue(ButtonSpacingProperty, value);
-    }
-
-    private static void OnButtonSpacingChanged(BindableObject bindable,
-        object? oldValue, object? newValue)
-    {
-        if (bindable is not ConverterKeypad keypad ||
-            newValue is not double spacing)
-        {
-            return;
-        }
-
-        keypad.Padding = new Thickness(spacing);
-        keypad.ColumnSpacing = spacing;
-        keypad.RowSpacing = spacing;
     }
 
     public static readonly BindableProperty ActiveBaseProperty =
@@ -55,16 +26,8 @@ public partial class ConverterKeypad
     }
 
     private static void OnActiveBaseChanged(BindableObject bindable,
-        object? oldValue, object? newValue)
-    {
-        if (bindable is not ConverterKeypad keypad ||
-            newValue is not NumeralSystem numberBase)
-        {
-            return;
-        }
-
-        keypad.UpdateDigitStates(numberBase);
-    }
+        object? oldValue, object? newValue) =>
+        ((ConverterKeypad)bindable).UpdateDigitStates((NumeralSystem)newValue!);
 
     private void UpdateDigitStates(NumeralSystem numberBase)
     {
@@ -87,16 +50,9 @@ public partial class ConverterKeypad
         UpdateDigitState(DigitE, 14, radix);
         UpdateDigitState(DigitF, 15, radix);
 
-        var canToggleSign = numberBase is NumeralSystem.Decimal;
-        SignButton.IsEnabled = canToggleSign;
-        SignButton.Opacity = canToggleSign ? 1 : DisabledOpacity;
+        SignButton.IsEnabled = numberBase is NumeralSystem.Decimal;
     }
 
-    private static void UpdateDigitState(CalculatorButton button,
-        int digit, int radix)
-    {
-        var isEnabled = digit < radix;
-        button.IsEnabled = isEnabled;
-        button.Opacity = isEnabled ? 1 : DisabledOpacity;
-    }
+    private static void UpdateDigitState(CalculatorButton button, int digit, int radix) =>
+        button.IsEnabled = digit < radix;
 }

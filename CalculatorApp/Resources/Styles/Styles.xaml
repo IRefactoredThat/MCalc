@@ -30,6 +30,11 @@
     <Style x:Key="CalculatorButtonText" TargetType="buttons:CalculatorButton">
         <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Style.Triggers>
+            <Trigger TargetType="buttons:CalculatorButton" Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.3"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <Style x:Key="PrimaryPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
@@ -45,18 +50,11 @@
     <Style x:Key="SurfaceFrontPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainer}"/>
     </Style>
-    <Style x:Key="NumberButtonPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource SurfaceFrontPreset}">
-        <Style.Triggers>
-            <Trigger TargetType="buttons:CalculatorButton" Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.3"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
     <Style x:Key="ErrorPreset" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource CalculatorButtonText}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
     </Style>
-    <Style TargetType="keypad:CalculatorLayout" ApplyToDerivedTypes="True">
+    <Style TargetType="keypad:KeypadLayout" ApplyToDerivedTypes="True">
         <Setter Property="SafeAreaEdges" Value="Container"/>
     </Style>
     <Style x:Key="Icon" TargetType="Label">
@@ -323,9 +321,6 @@
         <Setter Property="HorizontalTextAlignment" Value="End"/>
         <Setter Property="VerticalOptions" Value="End"/>
         <Setter Property="LineBreakMode" Value="NoWrap"/>
-    </Style>
-    <Style TargetType="converter:ConverterKeypad">
-        <Setter Property="SafeAreaEdges" Value="Container"/>
     </Style>
     <Style x:Key="ConverterDisplayRow" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="Transparent"/>

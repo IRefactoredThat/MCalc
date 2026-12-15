@@ -77,7 +77,7 @@
         </DataTemplate>
         <DataTemplate x:Key="NumbersButton" x:DataType="buttons:ICalculatorButtonViewModel">
             <buttons:CalculatorButton
-                Style="{StaticResource NumberButtonPreset}"
+                Style="{StaticResource SurfaceFrontPreset}"
                 Command="{Binding Source={x:Reference Grid},
                 x:DataType='keypad:CalculatorLayout',
                 Path=BindingContext.AppendTokenCommand}"

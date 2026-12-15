@@ -13,7 +13,6 @@
         <converterPage:ConverterKeypad
             x:Name="Keypad"
             Grid.Row="1"
-            ActiveBase="{Binding ActiveBase}"
-            ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"/>
+            ActiveBase="{Binding ActiveBase}"/>
     </Grid>
 </ContentPage>

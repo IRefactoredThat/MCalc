@@ -2,13 +2,11 @@ using CalculatorApp.Pages.Shared.Buttons;
 using CalculatorApp.Pages.Shared.Keypad.Cells;
 using CalculatorApp.Pages.Shared.Keypad.Models;
 using CalculatorApp.Pages.Shared.Keypad.Parts;
-using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Appearance;
-using CalculatorApp.Pages.Settings.Layout;
 
 namespace CalculatorApp.Pages.Shared.Keypad.Display;
 
-public class CalculatorLayout : Grid
+public class CalculatorLayout : KeypadLayout
 {
     public static readonly BindableProperty SelectorProperty =
         BindableProperty.Create(
@@ -22,32 +20,6 @@ public class CalculatorLayout : Grid
         set => SetValue(SelectorProperty, value);
     }
 
-    public static readonly BindableProperty ButtonSpacingProperty =
-        BindableProperty.Create(
-            nameof(ButtonSpacing),
-            typeof(double),
-            typeof(CalculatorLayout),
-            propertyChanged: OnButtonSpacingChanged);
-
-    public double ButtonSpacing
-    {
-        get => (double)GetValue(ButtonSpacingProperty);
-        set => SetValue(ButtonSpacingProperty, value);
-    }
-
-    private static void OnButtonSpacingChanged(BindableObject bindable, object oldValue, object newValue)
-    {
-        if (bindable is not CalculatorLayout layout ||
-            newValue is not double spacing)
-        {
-            return;
-        }
-
-        layout.Padding = new Thickness(spacing);
-        layout.ColumnSpacing = spacing;
-        layout.RowSpacing = spacing;
-    }
-
     public static readonly BindableProperty EnableCarouselTapsProperty =
         BindableProperty.Create(
             nameof(EnableCarouselTaps),
@@ -59,72 +31,6 @@ public class CalculatorLayout : Grid
     {
         get => (bool)GetValue(EnableCarouselTapsProperty);
         set => SetValue(EnableCarouselTapsProperty, value);
-    }
-
-    public static readonly BindableProperty ClickAnimationProperty =
-        BindableProperty.Create(
-            nameof(ClickAnimation),
-            typeof(ClickAnimation),
-            typeof(CalculatorLayout),
-            defaultValue: ClickAnimation.None,
-            propertyChanged: OnClickAnimationChanged);
-
-    public ClickAnimation ClickAnimation
-    {
-        get => (ClickAnimation)GetValue(ClickAnimationProperty);
-        set => SetValue(ClickAnimationProperty, value);
-    }
-
-    private static void OnClickAnimationChanged(BindableObject bindable,
-        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
-
-    public static readonly BindableProperty TransitionAnimationProperty =
-        BindableProperty.Create(
-            nameof(TransitionAnimation),
-            typeof(TransitionAnimation),
-            typeof(CalculatorLayout),
-            defaultValue: TransitionAnimation.None,
-            propertyChanged: OnTransitionAnimationChanged);
-
-    public TransitionAnimation TransitionAnimation
-    {
-        get => (TransitionAnimation)GetValue(TransitionAnimationProperty);
-        set => SetValue(TransitionAnimationProperty, value);
-    }
-
-    private static void OnTransitionAnimationChanged(BindableObject bindable,
-        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
-
-    public static readonly BindableProperty RoundnessProperty =
-        BindableProperty.Create(
-            nameof(Roundness),
-            typeof(double),
-            typeof(CalculatorLayout),
-            defaultValue: LayoutSettings.DefaultRoundness,
-            propertyChanged: OnRoundnessChanged);
-
-    public double Roundness
-    {
-        get => (double)GetValue(RoundnessProperty);
-        set => SetValue(RoundnessProperty, value);
-    }
-
-    private static void OnRoundnessChanged(BindableObject bindable,
-        object oldValue, object newValue) => ((CalculatorLayout)bindable).ApplyButtonSettings();
-
-    private void ApplyButtonSettings()
-    {
-        foreach (var button in this.GetVisualTreeDescendants().OfType<CalculatorButton>())
-        {
-            ApplyButtonSettings(button);
-        }
-    }
-
-    private void ApplyButtonSettings(CalculatorButton button)
-    {
-        button.ClickAnimation = ClickAnimation;
-        button.TransitionAnimation = TransitionAnimation;
-        button.Roundness = Roundness;
     }
 
     public static readonly BindableProperty ShowCellColorsProperty =
