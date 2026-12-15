@@ -5,7 +5,6 @@ namespace CalculatorApp.Pages.Shared.Display;
 public static class DisplayKeypadLayout
 {
     private const double LandscapeDisplayWidth = 0.4;
-    private const double DisplayCornerRadius = 40;
 
     public static bool TryApply(
         Grid root,
@@ -36,12 +35,9 @@ public static class DisplayKeypadLayout
         root.RowDefinitions.Clear();
         root.ColumnDefinitions.Clear();
 
-        display.CornerRadius = isLandscape
-            ? new CornerRadius(0)
-            : new CornerRadius(0, 0, DisplayCornerRadius, DisplayCornerRadius);
-
         if (isLandscape)
         {
+            display.CornerRadius = new CornerRadius(0);
             root.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(LandscapeDisplayWidth, GridUnitType.Star)));
             root.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(1 - LandscapeDisplayWidth, GridUnitType.Star)));
             root.RowDefinitions.Add(new RowDefinition(GridLength.Star));
@@ -56,6 +52,9 @@ public static class DisplayKeypadLayout
             keypad.Margin = new Thickness(5, 0, 0, 0);
             return;
         }
+
+        // Portrait keeps the corner radius from the display's style.
+        display.ClearValue(ContentButton.CornerRadiusProperty);
 
         root.RowDefinitions.Add(new RowDefinition(new GridLength(0.25, GridUnitType.Star)));
         root.RowDefinitions.Add(new RowDefinition(new GridLength(0.75, GridUnitType.Star)));
