@@ -18,7 +18,7 @@ internal sealed class BottomSheetStateCallback(BottomSheetHandler handler)
         switch (newState)
         {
             case BottomSheetBehavior.StateHidden:
-                if (handler.VirtualView.IsOpen)
+                if (!handler.IsAwaitingLayout && handler.VirtualView.IsOpen)
                 {
                     handler.VirtualView.IsOpen = false;
                 }
@@ -36,12 +36,21 @@ internal sealed class BottomSheetStateCallback(BottomSheetHandler handler)
     public override void OnSlide(View bottomSheet, float slideOffset) { }
 }
 
+internal sealed class ContentLayoutListener(BottomSheetHandler handler)
+    : Java.Lang.Object, ViewTreeObserver.IOnGlobalLayoutListener
+{
+    public void OnGlobalLayout() => handler.OnContentGlobalLayout();
+}
+
 public class BottomSheetHandler()
     : ViewHandler<BottomSheet, CoordinatorLayout>(Mapper)
 {
     private BottomSheetBehavior? _behavior;
     private GradientDrawable? _drawable;
     private BottomSheetBehavior.BottomSheetCallback? _callback;
+    private ContentLayoutListener? _layoutListener;
+
+    internal bool IsAwaitingLayout => _layoutListener is not null;
 
     private static readonly IPropertyMapper<BottomSheet, BottomSheetHandler> Mapper =
         new PropertyMapper<BottomSheet, BottomSheetHandler>(ViewMapper)
@@ -71,6 +80,7 @@ public class BottomSheetHandler()
     protected override void DisconnectHandler(CoordinatorLayout platformView)
     {
         platformView.LayoutChange -= OnContainerLayoutChange;
+        StopAwaitingLayout();
 
         if (_behavior != null && _callback != null)
         {
@@ -166,6 +176,13 @@ public class BottomSheetHandler()
 
         var desiredState = GetNextState(view);
 
+        if (desiredState is BottomSheetBehavior.StateExpanded &&
+            !IsReadyToExpand(handler._content))
+        {
+            handler.AwaitLayout();
+            return;
+        }
+
         if (handler._behavior.State != desiredState)
         {
             handler._behavior.State = desiredState;
@@ -185,6 +202,51 @@ public class BottomSheetHandler()
                 content.PaddingLeft, content.PaddingTop,
                 content.PaddingRight, inset);
         }
+    }
+
+    private static bool IsReadyToExpand(View content) =>
+        content.IsLaidOut && content.Height > 0;
+
+    private void AwaitLayout()
+    {
+        if (_layoutListener is not null || _behavior is null ||
+            _content?.ViewTreeObserver is not { } observer)
+        {
+            return;
+        }
+
+        _layoutListener = new ContentLayoutListener(this);
+        _behavior.State = BottomSheetBehavior.StateHidden;
+        observer.AddOnGlobalLayoutListener(_layoutListener);
+    }
+
+    private void StopAwaitingLayout()
+    {
+        if (_layoutListener is not { } listener)
+        {
+            return;
+        }
+
+        _layoutListener = null;
+        _content?.ViewTreeObserver?.RemoveOnGlobalLayoutListener(listener);
+    }
+
+    internal void OnContentGlobalLayout()
+    {
+        if (_layoutListener is null || _content is not { } content ||
+            !IsReadyToExpand(content))
+        {
+            return;
+        }
+
+        StopAwaitingLayout();
+        content.Post(() =>
+        {
+            if (VirtualView is { } view)
+            {
+                MapIsOpen(this, view);
+            }
+        });
     }
 
     private static int GetNextState(BottomSheet view) => view.IsOpen
