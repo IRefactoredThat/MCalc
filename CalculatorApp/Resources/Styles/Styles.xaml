@@ -74,9 +74,6 @@
         <Setter Property="HeightRequest" Value="40"/>
         <Setter Property="Margin" Value="0, 0, 4, 0"/>
     </Style>
-    <Style x:Key="ToolbarIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
-        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-    </Style>
     <Style x:Key="NumberPreviewItem" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource NumberPreviewSize}"/>
         <Setter Property="Padding" Value="10"/>
@@ -111,7 +108,13 @@
         <Setter Property="Padding" Value="8"/>
         <Setter Property="CornerRadius" Value="8"/>
     </Style>
-    <Style x:Key="ToolbarButton" TargetType="contentButton:ContentButton">
+    <Style x:Key="IconButton" TargetType="textButton:TextButton">
+        <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+        <Setter Property="FontSize" Value="{DynamicResource IconSize}"/>
+    </Style>
+    <Style x:Key="ToolbarButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
         <Setter Property="CornerRadius" Value="24"/>
         <Setter Property="Margin" Value="0, 4, 4, 0"/>
         <Setter Property="Padding" Value="8, 0, 8, 0"/>
@@ -428,10 +431,13 @@
         <Setter Property="HorizontalOptions" Value="Center"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
-    <Style x:Key="HistoryItem" TargetType="Label">
+    <Style x:Key="HistoryItem" TargetType="textButton:TextButton">
+        <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
         <Setter Property="FontSize" Value="{DynamicResource HistoryItemSize}"/>
-        <Setter Property="LineBreakMode" Value="NoWrap"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
+    </Style>
+    <Style x:Key="HistoryDeleteButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
+        <Setter Property="Padding" Value="12, 0"/>
     </Style>
     <Style x:Key="HistoryHeader" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource HistoryHeaderSize}"/>

@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
     xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
     xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
@@ -12,22 +12,16 @@
     x:DataType="page:CalculatorPageViewModel">
     <Shell.TitleView>
         <HorizontalStackLayout Style="{StaticResource Toolbar}">
-            <contentButton:ContentButton
+            <textButton:TextButton
                 Style="{StaticResource ToolbarButton}"
+                Text="{x:Static fonts:MaterialSymbols.Trashcan}"
                 Clicked="OnClearHistoryClicked"
-                IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Label
-                    Text="{x:Static fonts:MaterialSymbols.Trashcan}"
-                    Style="{StaticResource ToolbarIcon}"/>
-            </contentButton:ContentButton>
-            <contentButton:ContentButton
+                IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
+            <textButton:TextButton
                 Style="{StaticResource ToolbarButton}"
+                Text="{x:Static fonts:MaterialSymbols.History}"
                 Clicked="OnHistoryButtonClicked"
-                IsVisible="{Binding HistorySettings.HistoryEnabled}">
-                <Label
-                    Text="{x:Static fonts:MaterialSymbols.History}"
-                    Style="{StaticResource ToolbarIcon}"/>
-            </contentButton:ContentButton>
+                IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
         </HorizontalStackLayout>
     </Shell.TitleView>
     <Grid x:Name="RootGrid" RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">

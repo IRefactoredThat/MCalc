@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
     xmlns:converters="clr-namespace:CalculatorApp.Pages.Calculator.History.Converters"
     xmlns:history="clr-namespace:CalculatorApp.Pages.Calculator.History"
@@ -33,34 +33,30 @@
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="history:HistoryItem">
                 <Grid RowDefinitions="1*, 1*" ColumnDefinitions="Auto, 1*" Margin="0, 0, 10, 0">
-                    <contentButton:ContentButton
+                    <textButton:TextButton
                         Grid.Row="0"
                         Grid.RowSpan="2"
                         Grid.Column="0"
+                        Style="{StaticResource HistoryDeleteButton}"
+                        Text="{x:Static fonts:MaterialSymbols.Delete}"
                         Command="{Binding Source={x:Reference History},
                         Path=PageViewModel.HistoryViewModel.DeleteCommand,
                         x:DataType='history:HistoryView'}"
-                        CommandParameter="{Binding .}">
-                        <Label
-                            Text="{x:Static fonts:MaterialSymbols.Delete}"
-                            Style="{StaticResource SettingsIcon}"/>
-                    </contentButton:ContentButton>
+                        CommandParameter="{Binding .}"/>
                     <ScrollView
                         Grid.Row="0"
                         Grid.Column="1"
                         Orientation="Horizontal"
                         HorizontalOptions="End"
                         HorizontalScrollBarVisibility="Never">
-                        <contentButton:ContentButton
+                        <textButton:TextButton
+                            Style="{StaticResource HistoryItem}"
+                            Text="{Binding Expression, Converter=
+                            {StaticResource ExpressionConverter}}"
                             Command="{Binding Source={x:Reference History},
                             Path=PageViewModel.AppendTokensCommand,
                             x:DataType='history:HistoryView'}"
-                            CommandParameter="{Binding Expression}">
-                            <Label
-                                Text="{Binding Expression, Converter=
-                                {StaticResource ExpressionConverter}}"
-                                Style="{StaticResource HistoryItem}"/>
-                        </contentButton:ContentButton>
+                            CommandParameter="{Binding Expression}"/>
                     </ScrollView>
                     <ScrollView
                         Grid.Row="1"
@@ -68,14 +64,12 @@
                         Orientation="Horizontal"
                         HorizontalOptions="End"
                         HorizontalScrollBarVisibility="Never">
-                        <contentButton:ContentButton
+                        <textButton:TextButton
+                            Style="{StaticResource HistoryItem}"
+                            Text="{Binding Result, Converter={StaticResource ResultConverter}}"
                             Command="{Binding Source={x:Reference History},
                             x:DataType='history:HistoryView', Path=PageViewModel.AppendTokenCommand}"
-                            CommandParameter="{Binding Result}">
-                            <Label
-                                Text="{Binding Result, Converter={StaticResource ResultConverter}}"
-                                Style="{StaticResource HistoryItem}"/>
-                        </contentButton:ContentButton>
+                            CommandParameter="{Binding Result}"/>
                     </ScrollView>
                 </Grid>
             </DataTemplate>
