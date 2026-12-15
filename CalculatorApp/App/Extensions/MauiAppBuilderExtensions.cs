@@ -6,6 +6,7 @@ using CalculatorApp.Platforms.Android.Shell;
 using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.PlatformShared.Visuals.StepSlider;
+using CalculatorApp.PlatformShared.Visuals.TextButton;
 
 namespace CalculatorApp.App.Extensions;
 
@@ -20,6 +21,7 @@ public static class MauiAppBuilderExtensions
                     .AddHandler<StepSlider, StepSliderHandler>()
                     .AddHandler<BottomSheet, BottomSheetHandler>()
                     .AddHandler<ContentButton, ContentButtonHandler>()
+                    .AddHandler<TextButton, TextButtonHandler>()
                     .AddHandler<AppShell, AppShellHandler>()
                     .AddHandler<ShellSection, AppShellSectionHandler>();
             });
