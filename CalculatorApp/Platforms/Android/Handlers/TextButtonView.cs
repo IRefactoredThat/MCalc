@@ -17,6 +17,7 @@ namespace CalculatorApp.Platforms.Android.Handlers;
 public sealed class TextButtonView : View
 {
     private readonly TextPaint _textPaint = new(PaintFlags.AntiAlias);
+    private readonly Paint.FontMetricsInt _fontMetrics = new();
     private readonly GradientDrawable _fill = new();
     private readonly GradientDrawable _rippleMask = new();
     private Color _textColor = Color.Black;
@@ -98,7 +99,8 @@ public sealed class TextButtonView : View
     protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
     {
         var textWidth = (int)Math.Ceiling(_textPaint.MeasureText(Text));
-        var lineHeight = (int)Math.Ceiling(_textPaint.Descent() - _textPaint.Ascent());
+        _textPaint.GetFontMetricsInt(_fontMetrics);
+        var lineHeight = _fontMetrics.Bottom - _fontMetrics.Top;
 
         var desiredWidth = Math.Max(MinimumWidth, textWidth + PaddingLeft + PaddingRight);
         var desiredHeight = Math.Max(MinimumHeight, lineHeight + PaddingTop + PaddingBottom);
