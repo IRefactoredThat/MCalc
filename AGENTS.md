@@ -336,6 +336,7 @@ its target namespace.
 | `options`, `toggle`, `stepSlider`, `pageNavigation`, `expandable` | `...Settings.Types.*` |
 | `fonts` | `CalculatorApp.Resources.Fonts` |
 | `contentButton` | `...PlatformShared.Visuals.ContentButton` |
+| `textButton` | `...PlatformShared.Visuals.TextButton` |
 
 ### Compiled bindings
 
@@ -633,6 +634,16 @@ and evaluation. A page variant changes behavior only through `protected virtual`
   `ICalculatorButtonViewModel.Token`. Fixed buttons are stateless classes with
   expression-bodied properties. Only buttons whose state changes implement
   `INotifyPropertyChanged`.
+
+### Buttons: `TextButton` vs `ContentButton`
+
+- A button whose content would be a single `Label` is a `TextButton`: one native view that
+  draws a ripple background and centered text (`TextButtonHandler` / `TextButtonView`).
+  `CalculatorButton`, toolbar buttons and history entries use it. Style it with `Text`,
+  `TextColor`, `FontFamily`, `FontSize`, `Padding` and `CornerRadius`.
+- `ContentButton` (a `MaterialCardView` hosting MAUI content) is for composite content:
+  settings rows, option chips, displays.
+- Both implement `IPressableButton`, so `ScaleBehavior`/`ClickAnimation` work on either.
 
 ### Android dialogs and native popups
 
