@@ -202,6 +202,97 @@ Shared visuals used by pages are keyed styles in `Styles.xaml` (`PrimaryIcon`,
 - Compose with `BasedOn="{StaticResource ParentKey}"` instead of copying setters
   (`SettingsIcon` is based on `Icon`, `PrimaryIcon` on `Icon`, …).
 
+### Color roles (Material 3)
+
+Every color comes from a Material 3 role in `Colors.xaml`/`MaterialScheme`. There are no
+hex literals or `Colors.*` constants in pages or styles; the only literal is
+`Transparent`.
+
+- **Pair each fill with its `On…` role**: `Primary` ↔ `OnPrimary`, `Error` ↔ `OnError`,
+  `SurfaceVariant` ↔ `OnSurfaceVariant`, `Tertiary` ↔ `OnTertiary`. The icon styles
+  follow this (`PrimaryIcon` sits on `PrimaryButton`, `ErrorIcon` on `ErrorButton`).
+- Surface tiers, from back to front:
+
+  | Role | Used for |
+  |---|---|
+  | `Surface` | page background (implicit `ContentPage` style), flyout, unchecked shell item |
+  | `SurfaceDim` | bottom sheet |
+  | `SurfaceContainerLow` / `SurfaceContainer` | calculator keypad buttons (`SurfaceBackPreset` / `SurfaceFrontPreset`), dialog list entries |
+  | `SurfaceContainerHigh` | **every settings row/card** and dialog backgrounds |
+  | `SurfaceContainerHighest` | the display above the keypad (`InputOutput`, `ConverterDisplay`), popup menus |
+  | `SurfaceVariant` | chips/options, selected rows, `NumberPreview`, snackbar |
+
+- Text: `OnBackground` (default `Label`), `OnSurface` (titles/primary text),
+  `OnSurfaceVariant` (secondary text, toolbar icons, inactive states), `Outline`
+  (output/result preview text, slider/switch thumbs, cursor).
+- Accent/state: `Primary` marks the active or selected thing (checked option, selected
+  converter row text, slider track, positive dialog button); `Error` is only for
+  destructive/error UI (`ClearButtonViewModel`, `ErrorButton`, `ErrorText`).
+- Calculator buttons map by role: equals → `Primary`, clear → `Error`, primary
+  operators → `SurfaceVariant`, numbers/backspace → `SurfaceContainer`, secondary and
+  special → `SurfaceContainerLow`. `CalculatorLayoutPreview.ResolveButtonColors` and
+  the `*Preset` styles must keep the same mapping.
+- C# and Android code read a role with
+  `appearanceSettings.GetColorByName(nameof(MaterialScheme.<Role>))`, never a string
+  literal and never a cached copy. Read it each time a dialog or view is built, so it
+  follows theme changes.
+- A new role needs: a property on `MaterialScheme`, an empty `<Color x:Key>` in
+  `Colors.xaml`, a row in `ColorRole.GetAllDefinitions()`, and the entry in
+  `SystemScheme`.
+
+### Typography sizes
+
+Font sizes are never written as literals in pages. Each text role has one size key that
+the user can scale.
+
+- A size is a `public const double <Role>Size` in `TypographySettings`, with a key of the
+  same name in `Typography.xaml` and a `DynamicResource` setter in a `Styles.xaml` style.
+- To add a scalable size, add all of these: the `<Role>Size` constant, an entry in the
+  `FontSizes` table, a `<Role>Scale` property (`get => GetSizeScale(...)`,
+  `set => SetSizeScale(...)`), the `Typography.xaml` key, a style that uses it, and a
+  `StepSliderSetting` row on the matching `*FontSizeSettingsPage`.
+- Code that sizes text itself (handlers, Android dialogs, auto-fit) reads the live value
+  with `TypographySettings.GetCurrentSize(nameof(TypographySettings.XSize),
+  TypographySettings.XSize)`. Dialogs use `DialogFontApplier`.
+- Icons are `Label`s with the `Icon` style family (font `TypographySettings.Icons`, size
+  `IconSize`). Filled variants (`IconsFilled`) mark the checked state only.
+- Text that must fit its box (calculator buttons, input) is sized from the box:
+  `CalculatorButton.GetFontSize` (60% of the short side, never below `ButtonMinFontSize`)
+  and `ITextExtensions.BestFontSize` (binary search between the scaled input min/max).
+
+### Spacing, sizes and corner radii
+
+Reuse the existing values. Only add a new one when no existing value fits.
+
+| Value | Where |
+|---|---|
+| `2` | spacing between settings rows (`SettingsBasePage.ItemSpacing`), keypad cell margin |
+| `Padding="0, 10, 0, 10"` | inner grid of every setting control (icon / name+description / trailing control) |
+| `12, 0` | settings icon padding (`SettingsIcon`) |
+| `10` | page side padding in settings, input/output field margins (`10, 0, 10, 0`) |
+| `8` | small buttons (`PrimaryButton`, `TertiaryButton`, `CustomLayoutField`): radius `8`, padding `8` / `12, 6` |
+| `15` / `5` | setting-row group corners (see below) |
+| `20` → `10` | option chip radius, unchecked → checked (`Option`) |
+| `24` | toolbar buttons, converter display bottom corners |
+| `28` dp | Android dialog corners |
+| `40` | calculator display bottom corners, bottom sheet top corners, toolbar height |
+| `56` | flyout/cell-editor row height |
+| `Opacity 0.3` | disabled buttons and options |
+
+Native views convert these dp values with `context.ToPixels(...)`; they are not
+hardcoded as pixels.
+
+### Visual states
+
+- Two-state selection uses a `VisualStateGroup` named `CheckStates` (or `CommonStates`
+  for `Option`) with `Normal`/`Checked`. Row-style selection uses `SelectionStates`
+  with `Normal`/`Selected`.
+- Define the states in the style in `Styles.xaml`. Code only switches them, for both the
+  container and its content:
+  `VisualStateManager.GoToState(child, state); VisualStateManager.GoToState(child.Content, state);`.
+- State names are the literal strings `"Normal"`, `"Checked"`, `"Selected"`. Do not
+  invent new names for the same meaning.
+
 ### Setting-row rounding convention
 
 Settings rows are visually grouped. Within a group:
@@ -363,6 +454,51 @@ public double Roundness
   from the setter of the property they depend on.
 - Persist only the current key. Do **not** add migration code or superseded-key constants
   for replaced preferences.
+- When a group of setters must do the same follow-up work, put it in one helper named for
+  what it does (`ApplyAndNotify`, `ApplyScale` + `NotifyAllSizeScales`) and call it from
+  each setter.
+- When many properties share one shape, back them with a table and one get/set pair
+  instead of repeating the full pattern: `TypographySettings.FontSizes` +
+  `GetSizeScale`/`SetSizeScale`.
+- A flag that suppresses side effects while loading (`_suspendApply` in
+  `AppearanceSettings`) is set at the start of `Reload()` and cleared at the end, followed
+  by one `Apply`/`Update` call.
+
+### `IPreferences` is the backup source
+
+`IPreferences` is registered as `SettingsPreferences`. It records every key that is read
+or written, and backup/restore uses it (`IStorage<Preference[]>`). For that reason:
+
+- Always inject `IPreferences`. Never use `Preferences.Default` or the static
+  `Preferences` class; a value stored that way would be left out of backups.
+- Store primitive types only (`int`, `bool`, `double`, `string`, …): enums as `int`,
+  colors as `Color.ToInt()`.
+
+### `Initialize` vs `Reload`
+
+- `Reload()` (from `IReload`) only reads persisted values. It may run again after a backup
+  restore, so it must be safe to call more than once.
+- `Initialize(...)` runs once at startup, from `App`, before `Reload()`. It takes what DI
+  cannot provide (`ResourceDictionary`) and subscribes to app-wide events
+  (`RequestedThemeChanged`, unhandled exceptions). Settings that write resources
+  (`AppearanceSettings`, `TypographySettings`) write into the `ResourceDictionary` passed
+  here.
+
+### File-backed storage
+
+Data that is not a simple preference (history, custom layout, appearance cache, error
+log, backup file) is a JSON file in `FileSystem.AppDataDirectory`:
+
+- The path is a `private static readonly string` built with `Path.Combine`, and the file
+  name is snake_case (`history.json`, `custom_model.json`, `appearance_scheme.json`).
+- Serialization uses a source-generated context declared next to the type:
+  `[JsonSerializable(typeof(X))] internal sealed partial class XJsonContext : JsonSerializerContext { }`.
+  Pass its `JsonTypeInfo` (`XJsonContext.Default.X`) to `JsonSerializer`; do not use
+  the reflection-based overloads (the Android build is AOT-compiled).
+- Adapters implement `IStorage<T>` (`Get`, `Save`, `SaveAsync`), are named `*Storage`
+  and registered as singletons in `AddPersistence()`.
+- If a file is corrupt, fall back to an empty/default value (catch `JsonException`/
+  `IOException`). Never crash on startup because of a bad file.
 
 ### Choosing a setting control
 
@@ -462,6 +598,7 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 | `Pages/` | Feature-first UI, one folder per page/feature |
 | `Pages/Calculator/` | `Buttons/`, `History/{Converters,Storage}/`, `Input/`, `Output/`, `Page/`, `MainGrid/{Cells,Display,Models,Parts}/` |
 | `Pages/Converter/` | Converter page, display and keypad |
+| `Pages/Programmer/` | Programmer page, its view model and grid model (reuses calculator parts) |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
 | `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Common/` |
@@ -475,6 +612,81 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
   control, while `Platforms/Android` supplies the platform behavior.
 - Android handlers live in `Platforms/Android/Handlers/` and are registered in
   `App/Extensions/MauiAppBuilderExtensions.cs` (`ConfigureHandlers`).
+- Partial types split by concern use `<Type>.<Concern>.cs`: `Number.Math.cs`,
+  `Number.Bitwise.cs`, `Number.Text.cs`, `Number.NumeralSystem.cs`.
+
+### Calculator-style pages share a base
+
+The calculator and programmer pages derive their view models from
+`CalculatorPageViewModelBase`. It owns input/output/history, the shared commands
+(`ClearInputCommand`, `DeleteTokenCommand`, `EvaluateCommand`, `AppendTokenCommand`, …)
+and evaluation. A page variant changes behavior only through `protected virtual`/
+`abstract` hooks (`GridViewModel`, `CurrentAngleMode`, `CurrentNumeralSystem`,
+`FormatResult`); it does not copy the evaluation flow.
+
+- Page layout switching between portrait and landscape goes through
+  `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
+- Each page has its own token set (`Tokens`, `ProgrammerTokens`) registered as a
+  singleton and passed into the base.
+- Button view models implement `IBaseButtonViewModel` (`Text`, `Category`, default
+  `IsEnabled => true`, default no-op `NumeralSystemChange`). Token-backed buttons add
+  `ICalculatorButtonViewModel.Token`. Fixed buttons are stateless classes with
+  expression-bodied properties. Only buttons whose state changes implement
+  `INotifyPropertyChanged`.
+
+### Android dialogs and native popups
+
+Every dialog sits behind a `PlatformShared/Services/I*Dialog` interface with a
+`Show…` method that takes callbacks (`Action onConfirm`, `Action<Color> onColorSelected`).
+View models and pages call only the interface. The Android implementation in
+`Platforms/Android/Popups/<Feature>/` uses the same recipe each time:
+
+1. `var activity = Platform.CurrentActivity;` and return early if it is `null`.
+2. Resolve colors with `appearanceSettings.GetColorByName(nameof(MaterialScheme.…))`:
+   background `SurfaceContainerHigh`, text `OnSurface`/`OnSurfaceVariant`, accent
+   `Primary`.
+3. Build with `MaterialAlertDialogBuilder`. User-facing button labels are short verbs
+   (`"Clear"`, `"Cancel"`, `"Close"`).
+4. Before showing: `SetWindowAnimations(ResourceStyle.AnimationDialog)` and a
+   `MaterialShapeDrawable` background with all corners rounded `activity.ToPixels(28)`.
+5. `dialog.Show();` then `DialogFontApplier.Apply(dialog, fontManager, typographySettings)`.
+6. Color the buttons after `Show()`: positive/only button `Primary`, negative `OnSurface`,
+   both `SetAllCaps(false)`. Title and message use `OnSurface`.
+
+Dialogs inject `AppearanceSettings`, `TypographySettings` and MAUI's `IFontManager`
+through the constructor and are registered as transient in `AddAndroidServices()`.
+Snackbars go through `IUserMessageDisplayer` (`SurfaceVariant`/`OnSurfaceVariant`,
+`SnackbarSize`).
+
+### Animations follow `AnimationSettings`
+
+- Every animation is chosen by an enum on `AnimationSettings` (`ClickAnimation`,
+  `TransitionAnimation`, `OutputToInputAnimation`). Each enum has a `None` member, and
+  code skips the animation for `None` (set the final value directly).
+- Calculator and settings surfaces have separate settings (`CalculatorClickAnimation`
+  vs `SettingsClickAnimation`). Settings rows get theirs from `SettingsBasePage`.
+- Use the `…ToAsync` APIs with an explicit `length:` and `easing:`. Fades use
+  `CubicIn`/`CubicOut` (out/in pair) or `SinIn`/`SinOut`. Keep durations in the
+  existing 200–350 ms range.
+
+### Portable libraries (`Essentials`, `Calculator`)
+
+- Operations that can fail return `Result<T>` instead of throwing. Errors are
+  `record`s grouped by category in `Essentials/ErrorType/<Category>Errors.cs`, each
+  category with an `abstract record <Category>Error(string Message) : Error(Message)`.
+  The message is a short, user-facing sentence that names the operation
+  (`"Sqrt needs a non-negative number."`).
+- Consume results with the `ResultExtensions` combinators (`Map`, `SelfMap`, `Switch`,
+  `ValueOrDefault`, `IsValue`); do not read `Value`/`Error` directly from outside
+  `Essentials`.
+- Stateless tokens and errors are singletons: a `sealed` class with
+  `public static readonly X Instance = new();` (`PlusToken.Instance`, `None.Instance`).
+- Operators are described by data (`BinaryOperatorDefinition`,
+  `UnaryOperatorDefinition`, … in `OperatorCatalog`). Add an operator by adding a
+  definition, not by branching in the parser.
+- Public API in the portable projects has XML doc comments (`<summary>`, `<param>`).
+  This is the exception to "XML docs are used sparingly", which applies to
+  `CalculatorApp`.
 
 ### File naming
 
@@ -599,13 +811,41 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
   `App/Extensions/IServiceCollectionExtensions.cs`:
   `AddPersistence()`, `AddSettings()`, `AddViewModels()`, `AddPages()`,
   `#if ANDROID .AddAndroidServices()`.
-- Settings are singletons; view models are mostly transient (shared grid models such as
-  `SimpleGridViewModel`/`MixedGridViewModel` are singletons); pages are transient.
+- Lifetimes:
+
+  | Kind | Lifetime |
+  |---|---|
+  | `*Settings`, `*Storage`, token sets, `ExpressionEngine`, `IPreferences` | singleton |
+  | page/feature view models | transient (`ConverterPageViewModel` is a singleton so converter state survives navigation) |
+  | grid models (`SimpleGridViewModel`, `MixedGridViewModel`) | registered transient, but `LayoutSettings` (a singleton) holds the one instance the app uses |
+  | pages | transient |
+  | Android stateless services (`ISystemScheme`, `ITextExtensions`) | singleton |
+  | Android dialogs/menus/messages | transient |
+
+- A transient object that subscribes to a singleton's event must not keep itself alive
+  through that event. Either unsubscribe in a matching lifecycle hook, or subscribe
+  through a `WeakReference<T>` that removes the handler once the target is gone
+  (`DecimalSeparatorButtonViewModel`).
+- Every `+=` has a matching `-=` in the opposite hook: `OnBindingContextChanged`
+  (old context), `DisconnectHandler`, `OnDetachingFrom`, or when a collection item is
+  removed.
 - MAUI handlers are registered with `ConfigureHandlers()`; fonts with `RegisterFonts()`.
 - Startup order in `App`’s constructor: `InitializeComponent()` → settings `Initialize`
   → `Reload()` each `IReload` → create `AppShell`.
 - Pages that need multiple dependencies receive them all in the constructor; the page
   assigns `BindingContext` and leaves child controls' contexts alone.
+- Controls created by XAML cannot receive constructor injection. When one needs a
+  service, the owning page passes it in through an `Initialize(...)` method called right
+  after `InitializeComponent()`:
+  `InputOutput.Initialize(typographySettings, textExtensions)`,
+  `Display.Initialize(...)`.
+- The only place that resolves services by hand is the factory lambda in a
+  registration (`IPreferences` → `SettingsPreferences`, the `IReadOnlyList<IReload>`
+  list).
+- Adding a settings domain touches: the `*Settings` class (`AddSettings()` + the
+  `IReload` list), the page (`AddPages()` + `Routing.RegisterRoute` in `AppShell`), a
+  `PageNavigationSetting` on `AllSettingsPage` or the parent page, and the implicit/keyed
+  styles for any new control.
 
 ## 8. Git & Change Hygiene
 
@@ -616,7 +856,7 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
   `tests(NumeralSystemConverter): …`.
 - Keep commits single-purpose; large mechanical changes use `refactor(...)` and do not
   mix behavior changes.
-- `CONVENTIONS.md` is the shared source of truth for structure and style; keep it in sync
+- `AGENTS.md` is the shared source of truth for structure and style; keep it in sync
   with the code.
 
 ## Tooling & enforcement
