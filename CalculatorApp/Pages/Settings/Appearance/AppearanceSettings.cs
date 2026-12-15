@@ -70,9 +70,10 @@ public class AppearanceSettings(IPreferences preferences,
     private (Style Style, int Argb, bool IsDark) _seededKey;
     private bool _suspendApply;
     private bool _applyingPreset;
+    private bool _colorRolesLoaded;
 
-    public IReadOnlyList<ColorRole> DarkColorRoles => _darkColorRoles;
-    public IReadOnlyList<ColorRole> LightColorRoles => _lightColorRoles;
+    public IReadOnlyList<ColorRole> DarkColorRoles => GetRoles(true);
+    public IReadOnlyList<ColorRole> LightColorRoles => GetRoles(false);
 
     public ColorPreset DarkColorPreset
     {
@@ -241,8 +242,31 @@ public class AppearanceSettings(IPreferences preferences,
             nameof(MaterialScheme.Surface) :
             nameof(MaterialScheme.SurfaceContainerHighest));
 
-    private List<ColorRole> GetRoles(bool isDark) =>
+    private List<ColorRole> GetRoles(bool isDark)
+    {
+        EnsureColorRolesLoaded();
+        return GetRoleList(isDark);
+    }
+
+    private List<ColorRole> GetRoleList(bool isDark) =>
         isDark ? _darkColorRoles : _lightColorRoles;
+
+    public void EnsureColorRolesLoaded()
+    {
+        if (_colorRolesLoaded)
+        {
+            return;
+        }
+
+        _colorRolesLoaded = true;
+
+        var wasSuspended = _suspendApply;
+        _suspendApply = true;
+
+        ForBothThemes(LoadColorRoles);
+
+        _suspendApply = wasSuspended;
+    }
 
     private static void ForBothThemes(Action<bool> action)
     {
@@ -385,7 +409,7 @@ public class AppearanceSettings(IPreferences preferences,
 
     private void BuildColorRoles(bool isDark)
     {
-        var roles = GetRoles(isDark);
+        var roles = GetRoleList(isDark);
 
         if (roles.Count > 0)
         {
@@ -441,15 +465,20 @@ public class AppearanceSettings(IPreferences preferences,
 
     private void LoadColorRoles(bool isDark)
     {
-        var roles = GetRoles(isDark);
-        var fallbackColors = GetDerivedColors(isDark, applyAmoled: false);
+        Dictionary<string, int>? fallbackColors = null;
 
-        foreach (var role in roles)
+        foreach (var role in GetRoleList(isDark))
         {
-            var fallback = fallbackColors.GetValueOrDefault(role.Key, FallbackSeed.ToInt());
+            var key = GetManualColorKey(isDark, role.Key);
+            var fallback = FallbackSeed.ToInt();
 
-            role.Color = Color.FromInt(
-                preferences.Get(GetManualColorKey(isDark, role.Key), fallback));
+            if (!preferences.ContainsKey(key))
+            {
+                fallbackColors ??= GetDerivedColors(isDark, applyAmoled: false);
+                fallback = fallbackColors.GetValueOrDefault(role.Key, fallback);
+            }
+
+            role.Color = Color.FromInt(preferences.Get(key, fallback));
         }
     }
 
@@ -563,7 +592,11 @@ public class AppearanceSettings(IPreferences preferences,
         AmoledEnabled = preferences.Get(nameof(AmoledEnabled), false);
         SurfaceChroma = preferences.Get(nameof(SurfaceChroma), DefaultSurfaceChroma);
         ForBothThemes(BuildColorRoles);
-        ForBothThemes(LoadColorRoles);
+
+        if (_colorRolesLoaded)
+        {
+            ForBothThemes(LoadColorRoles);
+        }
 
         if (ColorMode == ColorMode.Manual)
         {

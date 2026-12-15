@@ -4,6 +4,7 @@ using CalculatorApp.Pages.Calculator.History.Converters;
 using CalculatorApp.Pages.Calculator.History.Storage;
 using CalculatorApp.Pages.Calculator.MainGrid.Models;
 using CalculatorApp.Pages.Calculator.MainGrid.Parts;
+using CalculatorApp.Pages.Settings.Appearance;
 using CalculatorApp.PlatformShared.Services;
 using CommunityToolkit.Maui.Storage;
 
@@ -15,6 +16,7 @@ public class BackupViewModel
     private readonly IUserMessageDisplayer _userMessageDisplayer;
     private readonly HistoryStorage _historyStorage;
     private readonly CustomModelStorage _modelStorage;
+    private readonly AppearanceSettings _appearanceSettings;
     private readonly BackupFileJsonContext _jsonContext;
 
     public BackupSettings BackupSettings { get; }
@@ -93,6 +95,11 @@ public class BackupViewModel
     {
         try
         {
+            if (BackupSettings.BackupPreferences)
+            {
+                _appearanceSettings.EnsureColorRolesLoaded();
+            }
+
             var backupFile = new BackupFile(
                 Preferences: BackupSettings.BackupPreferences ?
                     BackupSettings.Preferences.Get() : null,
@@ -118,6 +125,7 @@ public class BackupViewModel
     public BackupViewModel(IUserMessageDisplayer userMessageDisplayer,
         HistoryStorage historyStorage,
         CustomModelStorage modelStorage,
+        AppearanceSettings appearanceSettings,
         IReadOnlyList<IReload> reloadableSettings,
         TokenConverter tokenConverter,
         NumberTokenConverter numberTokenConverter,
@@ -126,6 +134,7 @@ public class BackupViewModel
         _userMessageDisplayer = userMessageDisplayer;
         _historyStorage = historyStorage;
         _modelStorage = modelStorage;
+        _appearanceSettings = appearanceSettings;
         _reloadableSettings = reloadableSettings;
         _jsonContext = new BackupFileJsonContext(new JsonSerializerOptions
         {
