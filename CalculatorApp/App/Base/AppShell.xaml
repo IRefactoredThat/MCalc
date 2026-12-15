@@ -5,7 +5,7 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
     xmlns:appearance="clr-namespace:CalculatorApp.Pages.Settings.Appearance"
-    xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
+    xmlns:calculator="clr-namespace:CalculatorApp.Pages.Calculator"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
     xmlns:all="clr-namespace:CalculatorApp.Pages.Settings.All"
     xmlns:programmer="clr-namespace:CalculatorApp.Pages.Programmer"
@@ -21,7 +21,7 @@
         </DataTemplate>
     </Shell.ItemTemplate>
     <FlyoutItem Title="Calculator" Icon="{x:Static fonts:MaterialSymbols.Calculator}">
-        <ShellContent ContentTemplate="{DataTemplate page:CalculatorGridPage}"/>
+        <ShellContent ContentTemplate="{DataTemplate calculator:CalculatorGridPage}"/>
     </FlyoutItem>
     <FlyoutItem Title="Converter" Icon="{x:Static fonts:MaterialSymbols.Converter}">
         <ShellContent ContentTemplate="{DataTemplate converter:ConverterPage}"/>

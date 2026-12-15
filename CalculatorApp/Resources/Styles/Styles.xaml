@@ -7,12 +7,12 @@
     xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
-    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
-    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Shared.Buttons"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
     xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
-    xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
-    xmlns:output="clr-namespace:CalculatorApp.Pages.Calculator.Output"
-    xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
+    xmlns:input="clr-namespace:CalculatorApp.Pages.Shared.Input"
+    xmlns:output="clr-namespace:CalculatorApp.Pages.Shared.Output"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
     xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
@@ -56,7 +56,7 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
     </Style>
-    <Style TargetType="display:CalculatorLayout" ApplyToDerivedTypes="True">
+    <Style TargetType="keypad:CalculatorLayout" ApplyToDerivedTypes="True">
         <Setter Property="SafeAreaEdges" Value="Container"/>
     </Style>
     <Style x:Key="Icon" TargetType="Label">
@@ -281,7 +281,7 @@
         <Setter Property="VerticalOptions" Value="End"/>
         <Setter Property="Margin" Value="10, 0, 10, 0"/>
     </Style>
-    <Style TargetType="page:InputOutput">
+    <Style TargetType="display:InputOutput">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>
         <Setter Property="StrokeThickness" Value="0"/>
@@ -497,7 +497,7 @@
     <Style x:Key="LayoutPreview" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
-    <Style x:Key="LayoutPreviewCanvas" TargetType="display:CalculatorLayoutPreview">
+    <Style x:Key="LayoutPreviewCanvas" TargetType="keypad:CalculatorLayoutPreview">
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
     </Style>
     <Style x:Key="CustomLayoutSection" TargetType="contentButton:ContentButton">

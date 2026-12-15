@@ -5,8 +5,8 @@
     xmlns:programmer="clr-namespace:CalculatorApp.Pages.Programmer"
     xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
-    xmlns:page="clr-namespace:CalculatorApp.Pages.Calculator.Page"
-    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
     x:Class="CalculatorApp.Pages.Programmer.ProgrammerPage"
     x:DataType="programmer:ProgrammerPageViewModel">
     <Shell.TitleView>
@@ -24,10 +24,10 @@
         </HorizontalStackLayout>
     </Shell.TitleView>
     <Grid x:Name="RootGrid" RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">
-        <page:InputOutput
+        <display:InputOutput
             x:Name="Display"
             Grid.Row="0"/>
-        <display:CalculatorGrid
+        <keypad:CalculatorGrid
             x:Name="Keypad"
             Grid.Row="1"
             Margin="0, 10, 0, 0"

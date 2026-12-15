@@ -318,19 +318,19 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AdditionalFiles Include="Pages\Calculator\History\HistoryView.xaml" />
-	  <AdditionalFiles Include="Pages\Calculator\Input\CalculatorInputField.xaml">
+	  <AdditionalFiles Include="Pages\Shared\History\HistoryView.xaml" />
+	  <AdditionalFiles Include="Pages\Shared\Input\CalculatorInputField.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </AdditionalFiles>
-	  <AdditionalFiles Include="Pages\Calculator\MainGrid\Display\CalculatorGrid.xaml" />
-	  <AdditionalFiles Include="Pages\Calculator\Output\CalculatorOutput.xaml" />
-	  <AdditionalFiles Include="Pages\Calculator\Output\CalculatorOutputField.xaml">
+	  <AdditionalFiles Include="Pages\Shared\Keypad\Display\CalculatorGrid.xaml" />
+	  <AdditionalFiles Include="Pages\Shared\Output\CalculatorOutput.xaml" />
+	  <AdditionalFiles Include="Pages\Shared\Output\CalculatorOutputField.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </AdditionalFiles>
-	  <AdditionalFiles Include="Pages\Calculator\Page\CalculatorGridPage.xaml">
+	  <AdditionalFiles Include="Pages\Calculator\CalculatorGridPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </AdditionalFiles>
-	  <AdditionalFiles Include="Pages\Calculator\Page\InputOutput.xaml" />
+	  <AdditionalFiles Include="Pages\Shared\Display\InputOutput.xaml" />
 	  <AdditionalFiles Include="Pages\Converter\ConverterDisplay.xaml" />
 	  <AdditionalFiles Include="Pages\Converter\ConverterKeypad.xaml" />
 	  <AdditionalFiles Include="Pages\Converter\ConverterPage.xaml" />

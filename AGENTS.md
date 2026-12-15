@@ -329,10 +329,12 @@ its target namespace.
 
 | Alias | Namespace |
 |---|---|
-| `buttons` | `...Calculator.Buttons` |
+| `buttons` | `...Shared.Buttons` |
 | `base` | `...Settings.Base` or the base type namespace in use |
-| `display` | `...MainGrid.Display` |
-| `history`, `input`, `output`, `page` | the corresponding sub-folder namespaces |
+| `display` | `...Shared.Display` |
+| `keypad` | `...Shared.Keypad.Display` |
+| `history`, `input`, `output` | the corresponding `...Shared.*` namespaces |
+| `calculator`, `programmer`, `converter` | the page folder namespaces |
 | `options`, `toggle`, `stepSlider`, `pageNavigation`, `expandable` | `...Settings.Types.*` |
 | `fonts` | `CalculatorApp.Resources.Fonts` |
 | `contentButton` | `...PlatformShared.Visuals.ContentButton` |
@@ -597,9 +599,10 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 |---|---|
 | `App/` | Composition root: `MauiProgram.cs`, `Base/` (`App`, `AppShell`, `AppShellItem`), `Extensions/` (DI, handlers, fonts) |
 | `Pages/` | Feature-first UI, one folder per page/feature |
-| `Pages/Calculator/` | `Buttons/`, `History/{Converters,Storage}/`, `Input/`, `Output/`, `Page/`, `MainGrid/{Cells,Display,Models,Parts}/` |
+| `Pages/Calculator/` | Calculator page and its view model only |
 | `Pages/Converter/` | Converter page, display and keypad |
-| `Pages/Programmer/` | Programmer page, its view model and grid model (reuses calculator parts) |
+| `Pages/Programmer/` | Programmer page, its view model and grid model |
+| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
 | `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Common/` |
@@ -607,6 +610,8 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 
 - A feature folder holds its page (`XPage.xaml` + `XPage.xaml.cs`), its view model
   (`XViewModel.cs`), and supporting types. Do not scatter one feature across the tree.
+- A part that a second page starts using moves to `Pages/Shared/<Part>/`; a page folder
+  only holds what that page alone uses.
 - `Pages/Settings/<Domain>/` holds the pair `<Domain>Settings.cs` +
   `<Domain>SettingsPage.xaml(.cs)`. Shared controls go in `Pages/Settings/Types/<Control>/`.
 - `PlatformShared` contains no Android types; it defines the interface or portable custom

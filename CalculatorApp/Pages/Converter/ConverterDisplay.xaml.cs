@@ -1,4 +1,4 @@
-using CalculatorApp.Pages.Calculator.Input;
+using CalculatorApp.Pages.Shared.Input;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using Essentials.Numerics;
 

@@ -1,6 +1,6 @@
 using AndroidX.RecyclerView.Widget;
-using CalculatorApp.Pages.Calculator.Buttons;
-using CalculatorApp.Pages.Calculator.MainGrid.Parts;
+using CalculatorApp.Pages.Shared.Buttons;
+using CalculatorApp.Pages.Shared.Keypad.Parts;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;

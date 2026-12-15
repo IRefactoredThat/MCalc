@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
+    xmlns:calculator="clr-namespace:CalculatorApp.Pages.Calculator"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
+    x:Class="CalculatorApp.Pages.Calculator.CalculatorGridPage"
+    x:DataType="calculator:CalculatorPageViewModel">
+    <Shell.TitleView>
+        <HorizontalStackLayout Style="{StaticResource Toolbar}">
+            <textButton:TextButton
+                Style="{StaticResource ToolbarButton}"
+                Text="{x:Static fonts:MaterialSymbols.Trashcan}"
+                Clicked="OnClearHistoryClicked"
+                IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
+            <textButton:TextButton
+                Style="{StaticResource ToolbarButton}"
+                Text="{x:Static fonts:MaterialSymbols.History}"
+                Clicked="OnHistoryButtonClicked"
+                IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+    <Grid x:Name="RootGrid" RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">
+        <display:InputOutput x:Name="InputOutput" Grid.Row="0"/>
+        <keypad:CalculatorGrid
+            x:Name="CalculatorGridView"
+            Grid.Row="1"
+            Margin="0, 10, 0, 0"
+            InputOutput="{x:Reference InputOutput}"/>
+    </Grid>
+</ContentPage>

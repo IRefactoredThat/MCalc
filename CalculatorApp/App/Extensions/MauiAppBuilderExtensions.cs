@@ -1,5 +1,5 @@
 using CalculatorApp.App.Base;
-using CalculatorApp.Pages.Calculator.Input;
+using CalculatorApp.Pages.Shared.Input;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Platforms.Android.Handlers;
 using CalculatorApp.Platforms.Android.Shell;

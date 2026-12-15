@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Windows.Input;
-using CalculatorApp.Pages.Calculator.History.Storage;
-using CalculatorApp.Pages.Calculator.MainGrid.Models;
-using CalculatorApp.Pages.Calculator.MainGrid.Parts;
+using CalculatorApp.Pages.Shared.History.Storage;
+using CalculatorApp.Pages.Shared.Keypad.Models;
+using CalculatorApp.Pages.Shared.Keypad.Parts;
 using CalculatorApp.Pages.Settings.Appearance;
 using CalculatorApp.PlatformShared.Services;
 using CommunityToolkit.Maui.Storage;

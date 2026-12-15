@@ -1,4 +1,4 @@
-using CalculatorApp.Pages.Calculator.Buttons;
+using CalculatorApp.Pages.Shared.Buttons;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Settings.Layout;

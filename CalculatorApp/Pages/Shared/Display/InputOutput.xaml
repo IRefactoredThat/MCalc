@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentButton:ContentButton
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
+    xmlns:input="clr-namespace:CalculatorApp.Pages.Shared.Input"
+    xmlns:output="clr-namespace:CalculatorApp.Pages.Shared.Output"
+    x:Class="CalculatorApp.Pages.Shared.Display.InputOutput"
+    x:DataType="display:CalculatorPageViewModelBase"
+    x:Name="Grid">
+    <Grid RowDefinitions="1.5*, 1*">
+        <input:CalculatorInputField
+            Grid.Row="0"
+            x:Name="InputField"
+            BindingContext="{Binding InputViewModel}"/>
+        <output:CalculatorOutputField
+            Grid.Row="1"
+            x:Name="OutputField"
+            BindingContext="{Binding OutputViewModel}"/>
+        <Label
+            Grid.Row="0"
+            x:Name="Overlay"
+            Style="{StaticResource OutputOverlay}"
+            Opacity="0"
+            AnchorX="1"
+            AnchorY="1"
+            InputTransparent="True"/>
+    </Grid>
+</contentButton:ContentButton>

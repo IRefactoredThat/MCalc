@@ -2,12 +2,12 @@
 <ContentView
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
     x:Class="CalculatorApp.Pages.Settings.CustomLayout.CustomLayoutPreviewView"
     x:DataType="customLayout:CustomLayoutViewModel">
     <Border StrokeShape="RoundRectangle 12" Padding="8">
-        <display:CalculatorLayoutPreview
+        <keypad:CalculatorLayoutPreview
             Style="{StaticResource LayoutPreviewCanvas}"
             GridViewModel="{Binding CustomGridViewModel}"
             ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"

@@ -1,10 +1,10 @@
 using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
-using CalculatorApp.Pages.Calculator.History;
-using CalculatorApp.Pages.Calculator.Input;
-using CalculatorApp.Pages.Calculator.Output;
-using CalculatorApp.Pages.Calculator.Page;
+using CalculatorApp.Pages.Shared.History;
+using CalculatorApp.Pages.Shared.Input;
+using CalculatorApp.Pages.Shared.Output;
+using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.History;

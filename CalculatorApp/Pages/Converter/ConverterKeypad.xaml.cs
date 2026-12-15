@@ -1,4 +1,4 @@
-using CalculatorApp.Pages.Calculator.Buttons;
+using CalculatorApp.Pages.Shared.Buttons;
 using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Converter;

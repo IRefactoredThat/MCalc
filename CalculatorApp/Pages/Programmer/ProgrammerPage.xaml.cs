@@ -1,5 +1,5 @@
-using CalculatorApp.Pages.Calculator.History;
-using CalculatorApp.Pages.Calculator.Page;
+using CalculatorApp.Pages.Shared.History;
+using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.PlatformShared.Services;
 

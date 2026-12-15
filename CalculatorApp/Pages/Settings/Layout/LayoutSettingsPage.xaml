@@ -6,7 +6,7 @@
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:layout="clr-namespace:CalculatorApp.Pages.Settings.Layout"
-    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
     xmlns:expandable="clr-namespace:CalculatorApp.Pages.Settings.Types.Expandable"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
@@ -23,7 +23,7 @@
                 CornerRadius="15, 15, 5, 5"
                 HeightRequest="{Binding Source={x:Reference DerivedRoot},
                 Path=LayoutHeight, x:DataType='base:SettingsBasePage'}">
-                <display:CalculatorLayoutPreview
+                <keypad:CalculatorLayoutPreview
                     Style="{StaticResource LayoutPreviewCanvas}"
                     ButtonSpacing="{Binding ButtonSpacing}"
                     Roundness="{Binding Roundness}"

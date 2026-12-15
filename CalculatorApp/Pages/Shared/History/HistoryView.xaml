@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Grid
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
+    xmlns:converters="clr-namespace:CalculatorApp.Pages.Shared.History.Converters"
+    xmlns:history="clr-namespace:CalculatorApp.Pages.Shared.History"
+    x:Class="CalculatorApp.Pages.Shared.History.HistoryView"
+    x:DataType="display:CalculatorPageViewModelBase"
+    RowDefinitions="Auto, Auto, 1*"
+    RowSpacing="15"
+    x:Name="History">
+    <Grid.Resources>
+        <converters:ResultConverter
+            x:Key="ResultConverter"
+            FormattingSettings="{Binding Source={x:Reference History},
+            Path=PageViewModel.FormattingSettings, x:DataType='history:HistoryView'}"/>
+        <converters:ExpressionConverter
+            x:Key="ExpressionConverter"
+            FormattingSettings="{Binding Source={x:Reference History},
+            Path=PageViewModel.FormattingSettings, x:DataType='history:HistoryView'}"/>
+    </Grid.Resources>
+    <BoxView Grid.Row="0" Style="{StaticResource Pill}"/>
+    <Label Grid.Row="1" Style="{StaticResource HistoryHeader}" Text="History"/>
+    <CollectionView
+        Grid.Row="2"
+        VerticalScrollBarVisibility="Never"
+        ItemsSource="{Binding HistoryViewModel.Items}"
+        ItemsLayout="VerticalList"
+        ItemsUpdatingScrollMode="{Binding HistoryViewModel.ScrollMode}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="history:HistoryItem">
+                <Grid RowDefinitions="1*, 1*" ColumnDefinitions="Auto, 1*" Margin="0, 0, 10, 0">
+                    <textButton:TextButton
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        Style="{StaticResource HistoryDeleteButton}"
+                        Text="{x:Static fonts:MaterialSymbols.Delete}"
+                        Command="{Binding Source={x:Reference History},
+                        Path=PageViewModel.HistoryViewModel.DeleteCommand,
+                        x:DataType='history:HistoryView'}"
+                        CommandParameter="{Binding .}"/>
+                    <ScrollView
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalOptions="End"
+                        HorizontalScrollBarVisibility="Never">
+                        <textButton:TextButton
+                            Style="{StaticResource HistoryItem}"
+                            Text="{Binding Expression, Converter=
+                            {StaticResource ExpressionConverter}}"
+                            Command="{Binding Source={x:Reference History},
+                            Path=PageViewModel.AppendExpressionCommand,
+                            x:DataType='history:HistoryView'}"
+                            CommandParameter="{Binding Expression}"/>
+                    </ScrollView>
+                    <ScrollView
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalOptions="End"
+                        HorizontalScrollBarVisibility="Never">
+                        <textButton:TextButton
+                            Style="{StaticResource HistoryItem}"
+                            Text="{Binding Result, Converter={StaticResource ResultConverter}}"
+                            Command="{Binding Source={x:Reference History},
+                            x:DataType='history:HistoryView', Path=PageViewModel.AppendResultCommand}"
+                            CommandParameter="{Binding Result}"/>
+                    </ScrollView>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    <VerticalStackLayout
+        x:Name="Overlay"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Grid.Row="1"
+        Grid.RowSpan="2">
+        <Label Text="{x:Static fonts:MaterialSymbols.History}" Style="{StaticResource Icon}"/>
+        <Label Text="No history" Style="{StaticResource NoHistory}"/>
+    </VerticalStackLayout>
+</Grid>

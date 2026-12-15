@@ -4,8 +4,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
-    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Calculator.Buttons"
-    xmlns:display="clr-namespace:CalculatorApp.Pages.Calculator.MainGrid.Display"
+    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Shared.Buttons"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
     x:Class="CalculatorApp.Pages.Settings.CustomLayout.CellEditorPopupPage"
     x:DataType="customLayout:CellEditorPopupPage"
     x:Name="Root"
@@ -94,7 +94,7 @@
                             Style="{StaticResource CustomLayoutRemoveButton}"/>
                 </Grid>
             </DataTemplate>
-            <display:CalculatorButtonSelector
+            <keypad:CalculatorButtonSelector
                 x:Key="ItemButtonSelector"
                 AngleModeButtonTemplate="{StaticResource AngleModeButton}"
                 BackspaceButtonTemplate="{StaticResource BackspaceButton}"

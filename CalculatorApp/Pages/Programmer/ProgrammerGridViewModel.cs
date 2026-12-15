@@ -1,7 +1,7 @@
-using CalculatorApp.Pages.Calculator.Buttons;
-using CalculatorApp.Pages.Calculator.MainGrid.Cells;
-using CalculatorApp.Pages.Calculator.MainGrid.Models;
-using CalculatorApp.Pages.Calculator.MainGrid.Parts;
+using CalculatorApp.Pages.Shared.Buttons;
+using CalculatorApp.Pages.Shared.Keypad.Cells;
+using CalculatorApp.Pages.Shared.Keypad.Models;
+using CalculatorApp.Pages.Shared.Keypad.Parts;
 using Essentials.Calculator;
 
 namespace CalculatorApp.Pages.Programmer;

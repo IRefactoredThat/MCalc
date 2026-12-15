@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
-    xmlns:input="clr-namespace:CalculatorApp.Pages.Calculator.Input"
+    xmlns:input="clr-namespace:CalculatorApp.Pages.Shared.Input"
     x:Class="CalculatorApp.Pages.Converter.ConverterDisplay"
     x:DataType="converter:ConverterPageViewModel">
     <Grid RowDefinitions="1*, 1*, 1*, 1*" RowSpacing="4">
