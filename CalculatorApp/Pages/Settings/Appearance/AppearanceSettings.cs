@@ -127,7 +127,10 @@ public class AppearanceSettings(IPreferences preferences,
         get => GetTheme();
         set
         {
-            preferences.Set(nameof(PreferredTheme), (int)value);
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(PreferredTheme), (int)value);
+            }
             SetTheme(value);
             OnPropertyChanged();
 
@@ -156,7 +159,10 @@ public class AppearanceSettings(IPreferences preferences,
         get;
         set
         {
-            preferences.Set(nameof(AmoledEnabled), value);
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(AmoledEnabled), value);
+            }
             field = value;
             ApplyAndNotify();
         }
@@ -171,7 +177,10 @@ public class AppearanceSettings(IPreferences preferences,
         set
         {
             field = value;
-            preferences.Set(nameof(DynamicColors), value);
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(DynamicColors), value);
+            }
             ApplyAndNotify();
         }
     }
@@ -182,7 +191,10 @@ public class AppearanceSettings(IPreferences preferences,
         set
         {
             field = value;
-            preferences.Set(nameof(Style), (int)value);
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(Style), (int)value);
+            }
             ApplyAndNotify();
         }
     }
@@ -198,12 +210,13 @@ public class AppearanceSettings(IPreferences preferences,
             }
 
             field = value;
-            preferences.Set(nameof(ColorMode), (int)value);
 
             if (_suspendApply)
             {
                 return;
             }
+
+            preferences.Set(nameof(ColorMode), (int)value);
 
             if (value == ColorMode.Manual)
             {
@@ -221,7 +234,10 @@ public class AppearanceSettings(IPreferences preferences,
         set
         {
             field = value;
-            preferences.Set(nameof(SeedColor), value.ToInt());
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(SeedColor), value.ToInt());
+            }
             ApplyAndNotify();
         }
     } = FallbackSeed;
@@ -232,7 +248,10 @@ public class AppearanceSettings(IPreferences preferences,
         set
         {
             field = value;
-            preferences.Set(nameof(SurfaceChroma), value);
+            if (!_suspendApply)
+            {
+                preferences.Set(nameof(SurfaceChroma), value);
+            }
             ApplyAndNotify();
         }
     } = DefaultSurfaceChroma;
