@@ -13,6 +13,7 @@ using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Calculator;
+using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Calculator.Page;
 
@@ -69,12 +70,18 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         EvaluateCommand = new Command<IInputOutput>(Evaluate);
         AppendTokenCommand = new Command<IToken>(AppendTokenToInput);
         AppendTokensCommand = new Command<IReadOnlyList<IToken>>(AppendTokensToInput);
+
+        InputViewModel.Bind(tokens);
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     protected virtual AngleMode CurrentAngleMode => AngleMode.RAD;
+    protected virtual NumeralSystem CurrentNumeralSystem => NumeralSystem.Decimal;
+
+    protected virtual string FormatResult(Number value, bool useGrouping) =>
+        FormattingSettings.Format(value, useGrouping);
 
     protected void ClearInput()
     {
@@ -92,17 +99,18 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
     {
         var numberFormat = FormattingSettings.NumberFormatInfo;
         var angleMode = CurrentAngleMode;
+        var numeralSystem = CurrentNumeralSystem;
         var version = ++_outputVersion;
 
         var result = await Task.Run(() =>
-            _engine.ParseAndEvaluate(_tokens, numberFormat, angleMode));
+            _engine.ParseAndEvaluate(_tokens, numberFormat, angleMode, numeralSystem));
 
         if (version != _outputVersion)
         {
             return;
         }
 
-        OutputViewModel.Update(result);
+        OutputViewModel.Update(result, value => FormatResult(value, useGrouping: true));
     }
 
     private void Evaluate(IInputOutput inputOutput)
@@ -116,7 +124,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         {
             _isAnimating = true;
             var resultToken = new NumberToken(
-                FormattingSettings.Format(result, useGrouping: false),
+                FormatResult(result, useGrouping: false),
                 FormattingSettings.DecimalSeparator);
 
             if (HistorySettings.HistoryEnabled)

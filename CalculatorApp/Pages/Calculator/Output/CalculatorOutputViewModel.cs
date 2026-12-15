@@ -8,17 +8,16 @@ namespace CalculatorApp.Pages.Calculator.Output;
 
 public class CalculatorOutputViewModel : INotifyPropertyChanged
 {
-    private readonly FormattingSettings _formattingSettings;
     private readonly Calculation _calculation;
 
     public CalculatorOutputViewModel(FormattingSettings formattingSettings,
         Calculation calculation)
     {
-        _formattingSettings = formattingSettings;
         _calculation = calculation;
 
         Output = calculation.Result?
-            .ValueOrDefault(_formattingSettings.Format, string.Empty) ?? string.Empty;
+            .ValueOrDefault(value => formattingSettings.Format(
+                value, useGrouping: true), string.Empty) ?? string.Empty;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -33,10 +32,10 @@ public class CalculatorOutputViewModel : INotifyPropertyChanged
         }
     }
 
-    public void Update(Result<Number> newResult)
+    public void Update(Result<Number> newResult, Func<Number, string> format)
     {
         _calculation.Result = newResult;
-        Output = newResult.ValueOrDefault(_formattingSettings.Format, string.Empty);
+        Output = newResult.ValueOrDefault(format, string.Empty);
     }
 
     public void ConsumeResult(Action<Number> setResult, Action<Error> onError)

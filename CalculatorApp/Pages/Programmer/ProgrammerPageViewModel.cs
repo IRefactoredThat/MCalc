@@ -32,6 +32,7 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
             OnPropertyChanged();
             OnPropertyChanged(nameof(ActiveBaseText));
             ApplyNumeralSystem(value);
+            ClearInput();
         }
     } = NumeralSystem.Decimal;
 
@@ -64,6 +65,23 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
         GridViewModel = gridViewModel;
         CycleBaseCommand = new Command(CycleBase);
         ApplyNumeralSystem(ActiveBase);
+    }
+
+    protected override NumeralSystem CurrentNumeralSystem => ActiveBase;
+
+    protected override string FormatResult(Number value, bool useGrouping)
+    {
+        if (ActiveBase == NumeralSystem.Decimal)
+        {
+            return FormattingSettings.Format(value, useGrouping);
+        }
+
+        return value.ToString(
+            ActiveBase,
+            useTwosComplement: true,
+            useRepeatingParentheses: true,
+            decimalSeparator: (char)FormattingSettings.DecimalSeparator,
+            thousandSeparator: useGrouping ? (char)FormattingSettings.ThousandSeparator : '\0');
     }
 
     private void CycleBase()

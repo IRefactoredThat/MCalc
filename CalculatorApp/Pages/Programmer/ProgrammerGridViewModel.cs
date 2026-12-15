@@ -8,11 +8,11 @@ namespace CalculatorApp.Pages.Programmer;
 
 public class ProgrammerGridViewModel(DecimalSeparatorButtonViewModel decimalSeparator) : IGridViewModel
 {
-    public int UnitHeight => 7;
+    public int UnitHeight => 9;
     public int UnitWidth => 4;
     public IReadOnlyDictionary<CellRange, GridViewModelPart> Parts { get; } = new Dictionary<CellRange, GridViewModelPart>
     {
-        [new CellRange(0, 0, 7, 4)] =
+        [new CellRange(0, 0, 9, 4)] =
         [
             with(SubgridLayoutMode.Grid),
 
@@ -26,10 +26,20 @@ public class ProgrammerGridViewModel(DecimalSeparatorButtonViewModel decimalSepa
             new NumberButtonViewModel(NumberToken.Fifteen),
             new CycleBaseViewModel(),
 
+            new PrimaryButtonViewModel(NotToken.Instance),
+            new PrimaryButtonViewModel(AndToken.Instance),
+            new PrimaryButtonViewModel(OrToken.Instance),
+            new PrimaryButtonViewModel(XorToken.Instance),
+
+            new PrimaryButtonViewModel(NandToken.Instance),
+            new PrimaryButtonViewModel(NorToken.Instance),
+            new PrimaryButtonViewModel(XnorToken.Instance),
+            new PrimaryButtonViewModel(PercentToken.Instance),
+
+            new PrimaryButtonViewModel(LshToken.Instance),
+            new PrimaryButtonViewModel(RshToken.Instance),
             new PrimaryButtonViewModel(OpenBracketToken.Instance),
             new PrimaryButtonViewModel(ClosedBracketToken.Instance),
-            new PrimaryButtonViewModel(PercentToken.Instance),
-            new PrimaryButtonViewModel(PlusToken.Instance),
 
             new NumberButtonViewModel(NumberToken.Seven),
             new NumberButtonViewModel(NumberToken.Eight),

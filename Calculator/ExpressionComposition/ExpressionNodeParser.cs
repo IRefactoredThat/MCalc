@@ -17,29 +17,31 @@ internal sealed class ExpressionNodeParser
     private readonly NumberFormatInfo _info;
     private readonly ExpressionNodeMapper _mapper;
     private readonly List<TopLevelStep> _steps;
+    private readonly NumeralSystem _numeralSystem;
     private int _index;
     private Error? _error;
 
     private ExpressionNodeParser(
         IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
-        List<TopLevelStep> steps)
+        List<TopLevelStep> steps, NumeralSystem numeralSystem)
     {
         _tokens = tokens;
         _info = info;
         _mapper = mapper;
         _steps = steps;
+        _numeralSystem = numeralSystem;
     }
 
     public static Result<ExpressionNode> Parse(
         IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
-        List<TopLevelStep> steps)
+        List<TopLevelStep> steps, NumeralSystem numeralSystem = NumeralSystem.Decimal)
     {
         if (tokens.Count == 0 || tokens is [NumberToken])
         {
             return new EmptyExpression();
         }
 
-        var parser = new ExpressionNodeParser(tokens, info, mapper, steps);
+        var parser = new ExpressionNodeParser(tokens, info, mapper, steps, numeralSystem);
         var node = parser.ParseExpression(0, recordSteps: true);
 
         return parser.Complete(node);
@@ -47,9 +49,9 @@ internal sealed class ExpressionNodeParser
 
     public static Result<ExpressionNode> ResumeAfterStep(
         IReadOnlyList<IToken> tokens, NumberFormatInfo info, ExpressionNodeMapper mapper,
-        TopLevelStep step, List<TopLevelStep> steps)
+        TopLevelStep step, List<TopLevelStep> steps, NumeralSystem numeralSystem = NumeralSystem.Decimal)
     {
-        var parser = new ExpressionNodeParser(tokens, info, mapper, steps)
+        var parser = new ExpressionNodeParser(tokens, info, mapper, steps, numeralSystem)
         {
             _index = step.RightStart
         };
@@ -353,10 +355,17 @@ internal sealed class ExpressionNodeParser
 
     private NumberNode? ParseNumber(NumberToken token)
     {
-        if (Number.TryParse(token.Value,
-                NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent |
-                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign,
-                _info, out var value))
+        if (_numeralSystem == NumeralSystem.Decimal)
+        {
+            if (Number.TryParse(token.Value,
+                    NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent |
+                    NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign,
+                    _info, out var value))
+            {
+                return _mapper.Number(value);
+            }
+        }
+        else if (Number.TryParse(token.Value, _numeralSystem, out var value))
         {
             return _mapper.Number(value);
         }

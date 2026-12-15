@@ -45,11 +45,12 @@ public sealed class ExpressionEngine
     /// <summary>
     /// Parses <paramref name="tokens"/> into an expression node tree.
     /// </summary>
-    public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info)
+    public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info,
+        NumeralSystem numeralSystem = NumeralSystem.Decimal)
     {
         lock (_lock)
         {
-            return _parser.Parse(tokens, info);
+            return _parser.Parse(tokens, info, numeralSystem);
         }
     }
 
@@ -57,12 +58,13 @@ public sealed class ExpressionEngine
     /// Parses and evaluates <paramref name="tokens"/>.
     /// </summary>
     public Result<Number> ParseAndEvaluate(
-        IReadOnlyList<IToken> tokens, NumberFormatInfo info, AngleMode mode)
+        IReadOnlyList<IToken> tokens, NumberFormatInfo info, AngleMode mode,
+        NumeralSystem numeralSystem = NumeralSystem.Decimal)
     {
         lock (_lock)
         {
             var context = new EvaluationContext(mode, Number.Precision);
-            return _parser.Parse(tokens, info).Map(node => node.Evaluate(context));
+            return _parser.Parse(tokens, info, numeralSystem).Map(node => node.Evaluate(context));
         }
     }
 }

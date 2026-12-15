@@ -1,6 +1,7 @@
 using System.Globalization;
 using Calculator.ExpressionModel;
 using Essentials.Calculator;
+using Essentials.Numerics;
 using Essentials.ResultType;
 
 namespace Calculator.ExpressionComposition;
@@ -14,6 +15,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     private readonly List<IToken> _tokens = [];
     private string _decimalSeparator = string.Empty;
     private string _groupSeparator = string.Empty;
+    private NumeralSystem _numeralSystem = NumeralSystem.Decimal;
     private Result<ExpressionNode>? _root;
     private readonly List<TopLevelStep> _steps = [];
 
@@ -25,16 +27,19 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         _tokens.Clear();
         _decimalSeparator = string.Empty;
         _groupSeparator = string.Empty;
+        _numeralSystem = NumeralSystem.Decimal;
         _root = null;
         _steps.Clear();
     }
 
-    public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info)
+    public Result<ExpressionNode> Parse(IReadOnlyList<IToken> tokens, NumberFormatInfo info,
+        NumeralSystem numeralSystem = NumeralSystem.Decimal)
     {
         var decimalSeparator = info.NumberDecimalSeparator;
         var groupSeparator = info.NumberGroupSeparator;
         var hasSameFormat = decimalSeparator == _decimalSeparator &&
-            groupSeparator == _groupSeparator;
+            groupSeparator == _groupSeparator &&
+            numeralSystem == _numeralSystem;
 
         if (hasSameFormat && HasSameTokens(tokens))
         {
@@ -44,23 +49,23 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         var firstDifference = FirstDifference(tokens);
 
         if (hasSameFormat && _steps.Count > 0 && tokens.Count > 1 &&
-            TryResume(tokens, info, firstDifference, out var resumed))
+            TryResume(tokens, info, numeralSystem, firstDifference, out var resumed))
         {
-            Store(tokens, firstDifference, decimalSeparator, groupSeparator, resumed);
+            Store(tokens, firstDifference, decimalSeparator, groupSeparator, numeralSystem, resumed);
             return resumed;
         }
 
         // Reuse the same list for full parses.
         _steps.Clear();
-        var parsed = ExpressionNodeParser.Parse(tokens, info, mapper, _steps);
-        Store(tokens, firstDifference, decimalSeparator, groupSeparator, parsed);
+        var parsed = ExpressionNodeParser.Parse(tokens, info, mapper, _steps, numeralSystem);
+        Store(tokens, firstDifference, decimalSeparator, groupSeparator, numeralSystem, parsed);
 
         return parsed;
     }
 
     private bool TryResume(
-        IReadOnlyList<IToken> tokens, NumberFormatInfo info, int firstDifference,
-        out Result<ExpressionNode> result)
+        IReadOnlyList<IToken> tokens, NumberFormatInfo info, NumeralSystem numeralSystem,
+        int firstDifference, out Result<ExpressionNode> result)
     {
         var stepIndex = _steps.Count - 1;
         while (stepIndex >= 0 && !IsReusable(_steps[stepIndex], firstDifference))
@@ -78,7 +83,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         _steps.RemoveRange(stepIndex, _steps.Count - stepIndex);
 
         var resumed = ExpressionNodeParser.ResumeAfterStep(
-            tokens, info, mapper, step, _steps);
+            tokens, info, mapper, step, _steps, numeralSystem);
 
         if (resumed.IsValue() && step.IsImplicit)
         {
@@ -132,12 +137,13 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
 
     private void Store(
         IReadOnlyList<IToken> tokens, int firstDifference, string decimalSeparator,
-        string groupSeparator, Result<ExpressionNode> result)
+        string groupSeparator, NumeralSystem numeralSystem, Result<ExpressionNode> result)
     {
         UpdateTokens(tokens, firstDifference);
 
         _decimalSeparator = decimalSeparator;
         _groupSeparator = groupSeparator;
+        _numeralSystem = numeralSystem;
         _root = result;
     }
 

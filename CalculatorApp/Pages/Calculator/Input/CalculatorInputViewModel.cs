@@ -7,17 +7,21 @@ namespace CalculatorApp.Pages.Calculator.Input;
 
 public class CalculatorInputViewModel : INotifyPropertyChanged
 {
-    private readonly Tokens _tokens;
+    private Tokens _tokens = null!;
     private readonly FormattingSettings _formattingSettings;
 
-    public CalculatorInputViewModel(Tokens tokens, FormattingSettings formattingSettings)
+    public CalculatorInputViewModel(FormattingSettings formattingSettings)
+    {
+        _formattingSettings = formattingSettings;
+        Text = string.Empty;
+    }
+
+    public void Bind(Tokens tokens)
     {
         _tokens = tokens;
-        _formattingSettings = formattingSettings;
-
-        Position = tokens.DisplayPosition;
-        Text = tokens.GetTextInfo(Position, formattingSettings.ThousandSeparator,
-                formattingSettings.DecimalSeparator).Text;
+        Position = _tokens.DisplayPosition;
+        Text = _tokens.GetTextInfo(Position,
+            _formattingSettings.ThousandSeparator, _formattingSettings.DecimalSeparator).Text;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
