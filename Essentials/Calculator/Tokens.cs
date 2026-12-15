@@ -329,3 +329,66 @@ public sealed class LnToken : OperatorToken
     public override string Value => "ln";
     public static readonly LnToken Instance = new();
 }
+
+public sealed class AndToken : OperatorToken
+{
+    private AndToken() { }
+    public override string Value => "and";
+    public static readonly AndToken Instance = new();
+}
+
+public sealed class OrToken : OperatorToken
+{
+    private OrToken() { }
+    public override string Value => "or";
+    public static readonly OrToken Instance = new();
+}
+
+public sealed class XorToken : OperatorToken
+{
+    private XorToken() { }
+    public override string Value => "xor";
+    public static readonly XorToken Instance = new();
+}
+
+public sealed class NotToken : OperatorToken
+{
+    private NotToken() { }
+    public override string Value => "not";
+    public static readonly NotToken Instance = new();
+}
+
+public sealed class NandToken : OperatorToken
+{
+    private NandToken() { }
+    public override string Value => "nand";
+    public static readonly NandToken Instance = new();
+}
+
+public sealed class NorToken : OperatorToken
+{
+    private NorToken() { }
+    public override string Value => "nor";
+    public static readonly NorToken Instance = new();
+}
+
+public sealed class XnorToken : OperatorToken
+{
+    private XnorToken() { }
+    public override string Value => "xnor";
+    public static readonly XnorToken Instance = new();
+}
+
+public sealed class LshToken : OperatorToken
+{
+    private LshToken() { }
+    public override string Value => "lsh";
+    public static readonly LshToken Instance = new();
+}
+
+public sealed class RshToken : OperatorToken
+{
+    private RshToken() { }
+    public override string Value => "rsh";
+    public static readonly RshToken Instance = new();
+}

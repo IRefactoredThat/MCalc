@@ -11,6 +11,30 @@ internal static class OperatorCatalog
 {
     private static readonly BinaryOperatorDefinition[] BinaryDefinitions =
     [
+        new(OrToken.Instance, 5, false,
+            static (left, right) => left.BitwiseOr(right, OrToken.Instance)),
+
+        new(NorToken.Instance, 5, false,
+            static (left, right) => left.BitwiseNor(right, NorToken.Instance)),
+
+        new(XorToken.Instance, 6, false,
+            static (left, right) => left.BitwiseXor(right, XorToken.Instance)),
+
+        new(XnorToken.Instance, 6, false,
+            static (left, right) => left.BitwiseXnor(right, XnorToken.Instance)),
+
+        new(AndToken.Instance, 7, false,
+            static (left, right) => left.BitwiseAnd(right, AndToken.Instance)),
+
+        new(NandToken.Instance, 7, false,
+            static (left, right) => left.BitwiseNand(right, NandToken.Instance)),
+
+        new(LshToken.Instance, 8, false,
+            static (left, right) => left.ShiftLeft(right, LshToken.Instance)),
+
+        new(RshToken.Instance, 8, false,
+            static (left, right) => left.ShiftRight(right, RshToken.Instance)),
+
         new(PlusToken.Instance, 10, false,
             static (left, right) => OperatorApplication.Apply(PlusToken.Instance, left.AddTo, right)),
 
@@ -41,6 +65,9 @@ internal static class OperatorCatalog
 
         new(MinusToken.Instance, 25,
             static (value, _) => OperatorApplication.Apply(MinusToken.Instance, value.Negate)),
+
+        new(NotToken.Instance, 40,
+            static (value, _) => value.BitwiseNot(NotToken.Instance)),
 
         new(SqrtToken.Instance, 40,
             static (value, _) => OperatorApplication.Apply(SqrtToken.Instance, value.Sqrt)),
