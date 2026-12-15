@@ -13,7 +13,7 @@ public class HistoryViewModel : INotifyPropertyChanged
     public ICommand InsertCommand { get; }
     public ICommand DeleteCommand { get; }
     public ICommand DeleteAllCommand { get; }
-    public ObservableCollection<HistoryItem> Items { get; }
+    public ObservableCollection<HistoryItem> Items => field ??= LoadItems();
 
     private readonly HistoryStorage _storage;
     private readonly HistorySettings _historySettings;
@@ -33,12 +33,16 @@ public class HistoryViewModel : INotifyPropertyChanged
         _storage = storage;
         _historySettings = historySettings;
 
-        Items = storage.Get();
-        Items.CollectionChanged += OnItemsCollectionChanged;
-
         DeleteCommand = new Command<HistoryItem>(DeleteItem);
         DeleteAllCommand = new Command(DeleteAllItems);
         InsertCommand = new Command<HistoryItem>(AddItem);
+    }
+
+    private ObservableCollection<HistoryItem> LoadItems()
+    {
+        var items = _storage.Get();
+        items.CollectionChanged += OnItemsCollectionChanged;
+        return items;
     }
 
     private readonly SemaphoreSlim _saveGate = new(1, 1);
