@@ -510,7 +510,7 @@
         <Setter Property="Padding" Value="0"/>
         <Setter Property="Text" Value="{x:Static fonts:MaterialSymbols.Visibility}"/>
         <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
-        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontSize" Value="{DynamicResource IconSize}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
     </Style>
     <Style x:Key="CustomLayoutRemoveButton" TargetType="Button">

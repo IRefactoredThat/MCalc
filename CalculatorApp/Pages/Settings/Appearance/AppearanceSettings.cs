@@ -20,15 +20,12 @@ public class AppearanceSettings(IPreferences preferences,
     INotifyPropertyChanged, IReload
 {
     private const double ContrastLevel = 0.0;
-    private const string LegacyManualColorPrefix = "ManualColor_";
-    private const string LegacyManualColorsInitializedKey = "ManualColorsInitialized";
     private const string DarkManualColorPrefix = "ManualColor_Dark_";
     private const string DarkManualColorsInitializedKey = "ManualColorsDarkInitialized";
     private const string LightManualColorPrefix = "ManualColor_Light_";
     private const string LightManualColorsInitializedKey = "ManualColorsLightInitialized";
     private const string DarkColorPresetKey = "ColorPreset_Dark";
     private const string LightColorPresetKey = "ColorPreset_Light";
-    private const string ManualColorsAmoledRepairKey = "ManualColorsAmoledRepair";
     public const double MinSurfaceChroma = 0.0;
     public const double MaxSurfaceChroma = 100.0;
     public const double DefaultSurfaceChroma = 50.0;
@@ -447,72 +444,12 @@ public class AppearanceSettings(IPreferences preferences,
         var roles = GetRoles(isDark);
         var fallbackColors = GetDerivedColors(isDark, applyAmoled: false);
 
-        if (isDark)
-        {
-            MigrateLegacyManualColors(roles, fallbackColors);
-        }
-
         foreach (var role in roles)
         {
             var fallback = fallbackColors.GetValueOrDefault(role.Key, FallbackSeed.ToInt());
 
             role.Color = Color.FromInt(
                 preferences.Get(GetManualColorKey(isDark, role.Key), fallback));
-        }
-    }
-
-    private void MigrateLegacyManualColors(List<ColorRole> roles,
-        Dictionary<string, int> fallbackColors)
-    {
-        if (preferences.Get(DarkManualColorsInitializedKey, false) ||
-            !preferences.Get(LegacyManualColorsInitializedKey, false))
-        {
-            return;
-        }
-
-        foreach (var role in roles)
-        {
-            var legacyKey = $"{LegacyManualColorPrefix}{role.Key}";
-
-            if (!preferences.ContainsKey(legacyKey))
-            {
-                continue;
-            }
-
-            var fallback = fallbackColors.GetValueOrDefault(role.Key, FallbackSeed.ToInt());
-
-            preferences.Set(GetManualColorKey(true, role.Key),
-                preferences.Get(legacyKey, fallback));
-        }
-
-        preferences.Set(DarkManualColorsInitializedKey, true);
-    }
-
-    private void RepairAmoledSeededManualColors()
-    {
-        if (preferences.Get(ManualColorsAmoledRepairKey, false))
-        {
-            return;
-        }
-
-        preferences.Set(ManualColorsAmoledRepairKey, true);
-
-        var baseColors = GetDerivedColors(true, applyAmoled: false);
-        var amoledColors = GetDerivedColors(true, applyAmoled: true);
-
-        foreach (var role in _darkColorRoles)
-        {
-            if (!AmoledColors.ContainsKey(role.Key) ||
-                !baseColors.TryGetValue(role.Key, out var baseValue) ||
-                !amoledColors.TryGetValue(role.Key, out var amoledValue) ||
-                baseValue == amoledValue ||
-                role.Color.ToInt() != amoledValue)
-            {
-                continue;
-            }
-
-            role.Color = Color.FromInt(baseValue);
-            preferences.Set(GetManualColorKey(true, role.Key), baseValue);
         }
     }
 
@@ -627,7 +564,6 @@ public class AppearanceSettings(IPreferences preferences,
         SurfaceChroma = preferences.Get(nameof(SurfaceChroma), DefaultSurfaceChroma);
         ForBothThemes(BuildColorRoles);
         ForBothThemes(LoadColorRoles);
-        RepairAmoledSeededManualColors();
 
         if (ColorMode == ColorMode.Manual)
         {
