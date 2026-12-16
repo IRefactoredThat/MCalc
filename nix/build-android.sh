@@ -73,5 +73,4 @@ exec dotnet run \
   --project CalculatorApp/CalculatorApp.csproj \
   -c "$CONFIG" \
   --device "$DEVICE" \
-  -p:UseSharedCompilation=false \
-  -p:PublishReadyToRun=false
+  -p:UseSharedCompilation=false
