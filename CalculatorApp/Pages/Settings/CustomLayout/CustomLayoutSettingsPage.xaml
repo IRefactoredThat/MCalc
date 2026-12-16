@@ -8,7 +8,6 @@
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
     xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
     x:Class="CalculatorApp.Pages.Settings.CustomLayout.CustomLayoutSettingsPage"
-    x:Name="DerivedRoot"
     x:DataType="customLayout:CustomLayoutViewModel"
     Header="Custom layout">
     <ContentPage.ToolbarItems>
@@ -68,7 +67,7 @@
                                 <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Edit"
                                         Clicked="OnEditCellClicked" CommandParameter="{Binding .}"/>
                                 <Button Grid.Column="2" Style="{StaticResource CustomLayoutButton}" Text="Remove"
-                                        Command="{Binding Source={x:Reference DerivedRoot}, Path=BindingContext.RemoveCellCommand, x:DataType='customLayout:CustomLayoutSettingsPage'}"
+                                        Command="{Binding RemoveCellCommand, Source={RelativeSource AncestorType={x:Type customLayout:CustomLayoutViewModel}}, x:DataType='customLayout:CustomLayoutViewModel'}"
                                         CommandParameter="{Binding .}"/>
                             </Grid>
                         </Border>
