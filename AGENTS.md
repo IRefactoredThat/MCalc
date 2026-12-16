@@ -311,7 +311,7 @@ the user can scale.
   `dotnet run Tools/UpdateIconFonts.cs` from the repository root, and commit the fonts.
   An icon without a constant is not in the fonts. The filled font holds only the constants
   marked `[FilledIcon]`: mark every icon a filled style can show (today the navigation
-  drawer icons, through `ShellItemIcon`).
+  drawer icons, through `ShellItemIcon`). `IconFontTests` fail when a constant is missing from its font.
 - Text that must fit its box (calculator buttons, input) is sized from the box:
   `CalculatorButton.GetFontSize` (60% of the short side, never below `ButtonMinFontSize`)
   and `ITextExtensions.BestFontSize` (binary search between the scaled input min/max).
