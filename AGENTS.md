@@ -399,6 +399,12 @@ its target namespace.
   compiled.
 - When a binding reaches through `x:Reference` to a different type, specify the target
   type inline: `Path=ClickAnimation, x:DataType='options:OptionsSetting'`.
+- Never bind through `BindingContext.` in a path: `BindingContext` is `object`, so the
+  binding silently falls back to a string path, which is slower and not trim-safe. To reach
+  an outer view model from a template, bind to its type:
+  `{Binding RemoveCellCommand, Source={RelativeSource AncestorType={x:Type customLayout:CustomLayoutViewModel}}, x:DataType='customLayout:CustomLayoutViewModel'}`.
+- Release builds trim with `TrimMode=partial`. `TrimMode=full` is a useful check:
+  it fails on any binding or reflection that trimming would break.
 - `BindingContext` is assigned once in the page constructor to the injected settings/view
   model; avoid per-control `BindingContext` assignments.
 
