@@ -295,7 +295,7 @@ public sealed class CalculatorLayoutPreview : GraphicsView
             {
                 EqualButtonViewModel => (colors.Primary, colors.OnPrimary),
                 ClearButtonViewModel => (colors.Error, colors.OnError),
-                PrimaryButtonViewModel => (colors.SurfaceVariant, colors.OnSurfaceVariant),
+                PrimaryButtonViewModel => (colors.SecondaryContainer, colors.OnSecondaryContainer),
                 BackspaceButtonViewModel => (colors.SurfaceContainer, colors.OnSurface),
                 NumberButtonViewModel => (colors.SurfaceContainer, colors.OnSurface),
                 DecimalSeparatorButtonViewModel => (colors.SurfaceContainer, colors.OnSurface),
@@ -303,12 +303,12 @@ public sealed class CalculatorLayoutPreview : GraphicsView
                 InverseButtonViewModel => (colors.SurfaceContainerLow, colors.OnSurface),
                 SecondaryButtonViewModel => (colors.SurfaceContainerLow, colors.OnSurface),
                 AlternateButtonViewModel alternate => alternate.Category == LayoutItemCategory.Primary
-                    ? (colors.SurfaceVariant, colors.OnSurfaceVariant)
+                    ? (colors.SecondaryContainer, colors.OnSecondaryContainer)
                     : (colors.SurfaceContainerLow, colors.OnSurface),
                 _ => model.Category switch
                 {
                     LayoutItemCategory.Numbers => (colors.SurfaceContainer, colors.OnSurface),
-                    LayoutItemCategory.Primary => (colors.SurfaceVariant, colors.OnSurfaceVariant),
+                    LayoutItemCategory.Primary => (colors.SecondaryContainer, colors.OnSecondaryContainer),
                     _ => (colors.SurfaceContainerLow, colors.OnSurface),
                 }
             };
@@ -384,8 +384,8 @@ public sealed class CalculatorLayoutPreview : GraphicsView
     private readonly record struct PreviewColors(
         Color Primary,
         Color OnPrimary,
-        Color SurfaceVariant,
-        Color OnSurfaceVariant,
+        Color SecondaryContainer,
+        Color OnSecondaryContainer,
         Color SurfaceContainerLow,
         Color SurfaceContainer,
         Color OnSurface,
@@ -395,8 +395,8 @@ public sealed class CalculatorLayoutPreview : GraphicsView
         public static PreviewColors Resolve() => new(
             Get(nameof(MaterialScheme.Primary), Colors.CornflowerBlue),
             Get(nameof(MaterialScheme.OnPrimary), Colors.White),
-            Get(nameof(MaterialScheme.SurfaceVariant), Colors.LightGray),
-            Get(nameof(MaterialScheme.OnSurfaceVariant), Colors.Black),
+            Get(nameof(MaterialScheme.SecondaryContainer), Colors.LightGray),
+            Get(nameof(MaterialScheme.OnSecondaryContainer), Colors.Black),
             Get(nameof(MaterialScheme.SurfaceContainerLow), Colors.Gainsboro),
             Get(nameof(MaterialScheme.SurfaceContainer), Colors.LightGray),
             Get(nameof(MaterialScheme.OnSurface), Colors.Black),
