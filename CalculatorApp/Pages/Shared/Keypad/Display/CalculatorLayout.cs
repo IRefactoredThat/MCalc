@@ -441,9 +441,9 @@ public class CalculatorLayout : KeypadLayout
     {
         var grid = new Grid();
         grid.SetBinding(ColumnSpacingProperty,
-            new Binding(nameof(ButtonSpacing), source: this));
+            static (KeypadLayout layout) => layout.ButtonSpacing, source: this);
         grid.SetBinding(RowSpacingProperty,
-            new Binding(nameof(ButtonSpacing), source: this));
+            static (KeypadLayout layout) => layout.ButtonSpacing, source: this);
 
         for (var row = 0; row < rows; row++)
         {

@@ -91,13 +91,13 @@ public partial class SettingsBasePage
             {
                 case ExpandableOptionsSetting expandableOptions:
                     expandableOptions.SetBinding(ExpandableOptionsSetting.TransitionAnimationProperty,
-                        new Binding(nameof(AnimationSettings.SettingsTransitionAnimation),
-                            source: AnimationSettings));
+                        static (AnimationSettings settings) => settings.SettingsTransitionAnimation,
+                        source: AnimationSettings);
                     break;
                 case ExpandableToggleSetting expandableToggle:
                     expandableToggle.SetBinding(ExpandableToggleSetting.TransitionAnimationProperty,
-                        new Binding(nameof(AnimationSettings.SettingsTransitionAnimation),
-                            source: AnimationSettings));
+                        static (AnimationSettings settings) => settings.SettingsTransitionAnimation,
+                        source: AnimationSettings);
                     break;
             }
 
@@ -105,13 +105,13 @@ public partial class SettingsBasePage
             {
                 case OptionsSetting options:
                     options.SetBinding(ContentButton.ClickAnimationProperty,
-                        new Binding(nameof(AnimationSettings.SettingsClickAnimation),
-                            source: AnimationSettings));
+                        static (AnimationSettings settings) => settings.SettingsClickAnimation,
+                        source: AnimationSettings);
                     break;
                 case ContentButton contentButton:
                     contentButton.SetBinding(ContentButton.ClickAnimationProperty,
-                        new Binding(nameof(AnimationSettings.SettingsClickAnimation),
-                            source: AnimationSettings));
+                        static (AnimationSettings settings) => settings.SettingsClickAnimation,
+                        source: AnimationSettings);
                     break;
                 case VerticalStackLayout childLayout:
                     childLayout.Spacing = ItemSpacing;

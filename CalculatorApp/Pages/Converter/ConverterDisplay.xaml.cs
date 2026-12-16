@@ -98,21 +98,25 @@ public partial class ConverterDisplay
     private void UpdateSelection(NumeralSystem numberBase)
     {
         SetSelectedState(HexadecimalRow, HexadecimalValueInput,
-            nameof(ConverterPageViewModel.Hexadecimal),
+            Binding.Create(static (ConverterPageViewModel viewModel) => viewModel.Hexadecimal,
+                BindingMode.OneWay),
             numberBase is NumeralSystem.Hexadecimal);
         SetSelectedState(DecimalRow, DecimalValueInput,
-            nameof(ConverterPageViewModel.Decimal),
+            Binding.Create(static (ConverterPageViewModel viewModel) => viewModel.Decimal,
+                BindingMode.OneWay),
             numberBase is NumeralSystem.Decimal);
         SetSelectedState(OctalRow, OctalValueInput,
-            nameof(ConverterPageViewModel.Octal),
+            Binding.Create(static (ConverterPageViewModel viewModel) => viewModel.Octal,
+                BindingMode.OneWay),
             numberBase is NumeralSystem.Octal);
         SetSelectedState(BinaryRow, BinaryValueInput,
-            nameof(ConverterPageViewModel.Binary),
+            Binding.Create(static (ConverterPageViewModel viewModel) => viewModel.Binary,
+                BindingMode.OneWay),
             numberBase is NumeralSystem.Binary);
     }
 
     private void SetSelectedState(ContentButton row, CalculatorInput valueInput,
-        string displayProperty, bool isSelected)
+        BindingBase displayBinding, bool isSelected)
     {
         row.IsChecked = isSelected;
 
@@ -123,17 +127,16 @@ public partial class ConverterDisplay
         if (isSelected)
         {
             valueInput.SetBinding(Entry.TextProperty,
-                new Binding(nameof(ConverterPageViewModel.InputText),
-                    BindingMode.TwoWay));
+                static (ConverterPageViewModel viewModel) => viewModel.InputText,
+                BindingMode.TwoWay);
             valueInput.SetBinding(Entry.CursorPositionProperty,
-                new Binding(nameof(ConverterPageViewModel.CursorPosition),
-                    BindingMode.TwoWay));
+                static (ConverterPageViewModel viewModel) => viewModel.CursorPosition,
+                BindingMode.TwoWay);
             valueInput.NormalizePosition = _viewModel?.NormalizePosition;
         }
         else
         {
-            valueInput.SetBinding(Entry.TextProperty,
-                new Binding(displayProperty, BindingMode.OneWay));
+            valueInput.SetBinding(Entry.TextProperty, displayBinding);
             valueInput.RemoveBinding(Entry.CursorPositionProperty);
             valueInput.NormalizePosition = null;
         }

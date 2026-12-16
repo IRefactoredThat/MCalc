@@ -39,7 +39,7 @@ public partial class ColorRoleSettingsPage
         InitializeComponent();
         BindingContext = appearanceSettings;
         this.SetBinding(PresetProperty, isDarkPalette
-            ? nameof(AppearanceSettings.DarkColorPreset)
-            : nameof(AppearanceSettings.LightColorPreset));
+            ? Binding.Create(static (AppearanceSettings settings) => settings.DarkColorPreset)
+            : Binding.Create(static (AppearanceSettings settings) => settings.LightColorPreset));
     }
 }
