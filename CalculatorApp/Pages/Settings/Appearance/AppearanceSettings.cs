@@ -16,7 +16,7 @@ public enum Style { Vibrant, TonalSpot, Expressive,
 public enum ColorMode { Derived, Manual }
 
 public class AppearanceSettings(IPreferences preferences,
-    ISystemScheme systemScheme, AppearanceSchemeStorage schemeStorage) :
+    ISystemScheme systemScheme) :
     INotifyPropertyChanged, IReload
 {
     private const double ContrastLevel = 0.0;
@@ -306,28 +306,10 @@ public class AppearanceSettings(IPreferences preferences,
             return;
         }
 
-        var isDark = IsDark;
-        var currentKey = $"{Style}{SeedColor.ToInt()}|{isDark}|{DynamicColors}|{AmoledEnabled}";
-
-        if (schemeStorage.Cache is
-                { Key: var key, RoleColors: { Count: > 0 } roleColors }
-            && key == currentKey)
-        {
-            foreach (var (name, value) in roleColors)
-            {
-                SetResource(name, Color.FromInt(value));
-            }
-
-            return;
-        }
-
-        foreach (var (name, value) in GetDerivedColors(isDark))
+        foreach (var (name, value) in GetDerivedColors(IsDark))
         {
             SetResource(name, Color.FromInt(value));
-            schemeStorage.SetColorRole(name, value);
         }
-
-        _ = Task.Run(schemeStorage.Save);
     }
 
     private void SetResource(string name, Color color)

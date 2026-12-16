@@ -85,7 +85,6 @@ public static class ServiceCollectionExtensions
                 .AddKeyedSingleton<Calculation>(CalculatorKey)
                 .AddKeyedSingleton<Calculation>(ProgrammerKey)
                 .AddSingleton<CustomModelStorage>()
-                .AddSingleton<AppearanceSchemeStorage>()
                 .AddSingleton<IPreferences>(sp =>
                     sp.GetRequiredService<SettingsPreferences>())
                 .AddSingleton<SettingsPreferences>();
