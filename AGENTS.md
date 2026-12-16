@@ -298,6 +298,11 @@ the user can scale.
   TypographySettings.XSize)`. Dialogs use `DialogFontApplier`.
 - Icons are `Label`s with the `Icon` style family (font `TypographySettings.Icons`, size
   `IconSize`). Filled variants (`IconsFilled`) mark the checked state only.
+- The icon fonts (`MaterialSymbols.ttf`, `MaterialSymbolsFilled.ttf`) are Material Symbols
+  Rounded with only the icons in `MaterialSymbols.cs`. To add an icon, add its constant
+  with the code point from Google's current list (`\uXXXX`), run
+  `dotnet run Tools/UpdateIconFonts.cs` from the repository root, and commit the fonts.
+  An icon without a constant is not in the fonts.
 - Text that must fit its box (calculator buttons, input) is sized from the box:
   `CalculatorButton.GetFontSize` (60% of the short side, never below `ButtonMinFontSize`)
   and `ITextExtensions.BestFontSize` (binary search between the scaled input min/max).
