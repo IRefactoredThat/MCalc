@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using System.Windows.Input;
 using Android.Runtime;
 using CalculatorApp.PlatformShared.Services;
+using CommunityToolkit.Maui.Core.Extensions;
 
 namespace CalculatorApp.Pages.Settings.App;
 
@@ -25,7 +26,7 @@ internal sealed partial class AppSettingsJsonContext : JsonSerializerContext { }
 
 public class AppSettings
 {
-    private const string ExceptionMessage = "Exception occured. Check logs in settings";
+    private const string ExceptionMessage = "Exception occurred. Check logs in settings";
     private const int MaxExceptionCount = 50;
     public static readonly Uri RepositoryUrl =
         new("https://github.com/IRefactoredThat/MCalc");
@@ -36,47 +37,68 @@ public class AppSettings
 
     private bool _handlingException;
     public IUserMessageDisplayer UserMessageDisplayer { get; }
-    public ObservableCollection<CapturedException> Exceptions { get; }
+    public ObservableCollection<CapturedException> Exceptions => field ??= CreateExceptionLog();
     public ICommand CopyErrorsCommand { get; }
 
     public AppSettings(IUserMessageDisplayer userMessageDisplayer)
     {
         UserMessageDisplayer = userMessageDisplayer;
         CopyErrorsCommand = new Command(CopyErrors);
-        Exceptions = [];
+    }
 
+    private ObservableCollection<CapturedException> CreateExceptionLog()
+    {
+        ObservableCollection<CapturedException> exceptions = LoadExceptions();
+        exceptions.CollectionChanged += OnLogsChanged;
+        return exceptions;
+    }
+
+    private static ObservableCollection<CapturedException> LoadExceptions()
+    {
         if (!File.Exists(Errors))
         {
-            File.WriteAllText(Errors, string.Empty);
-            return;
+            return [];
         }
-        foreach (var line in File.ReadLines(Errors).TakeLast(MaxExceptionCount))
-        {
-            try
-            {
-                var typeInfo = AppSettingsJsonContext.Default.CapturedException;
-                if (JsonSerializer.Deserialize(line, typeInfo) is { } captured)
-                {
-                    Exceptions.Add(captured);
-                }
-            }
-            catch (JsonException)
-            {
 
-            }
+        try
+        {
+            return File.ReadLines(Errors)
+                .TakeLast(MaxExceptionCount)
+                .Select(TryParseException)
+                .OfType<CapturedException>()
+                .ToObservableCollection();
         }
-        Persist();
+        catch (IOException)
+        {
+            return [];
+        }
     }
+
+    private static CapturedException? TryParseException(string line)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize(line,
+                AppSettingsJsonContext.Default.CapturedException);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private string GetLogText() =>
+        string.Join(Environment.NewLine, Exceptions.Select(x =>
+            JsonSerializer.Serialize(x, AppSettingsJsonContext.Default.CapturedException)));
 
     private async void CopyErrors()
     {
-        await Clipboard.SetTextAsync(await File.ReadAllTextAsync(Errors));
+        await Clipboard.SetTextAsync(GetLogText());
     }
 
     public void Initialize()
     {
         AndroidEnvironment.UnhandledExceptionRaiser += OnAndroidExceptionOccurred;
-        Exceptions.CollectionChanged += OnLogsChanged;
     }
 
     private void OnLogsChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -93,9 +115,7 @@ public class AppSettings
     {
         try
         {
-            File.WriteAllText(Errors, string.Join(Environment.NewLine,
-                Exceptions.Select(x => JsonSerializer.Serialize(x,
-                    AppSettingsJsonContext.Default.CapturedException))));
+            File.WriteAllText(Errors, GetLogText());
         }
         catch (IOException)
         {
