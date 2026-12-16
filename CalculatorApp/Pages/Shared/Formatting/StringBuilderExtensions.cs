@@ -10,11 +10,17 @@ public static class StringBuilderExtensions
     {
         /// <summary>
         /// Appends an integer part, keeping a leading minus sign and putting
-        /// <paramref name="thousandSeparator"/> between groups of three digits.
+        /// <paramref name="thousandSeparator"/> between groups of three digits; a <c>null</c>
+        /// separator appends the digits ungrouped.
         /// </summary>
         public StringBuilder AppendGroupedInteger(ReadOnlySpan<char> integerPart,
-            char thousandSeparator)
+            char? thousandSeparator)
         {
+            if (thousandSeparator is not { } separator)
+            {
+                return builder.Append(integerPart);
+            }
+
             if (integerPart is ['-', .. var digits])
             {
                 builder.Append('-');
@@ -33,7 +39,7 @@ public static class StringBuilderExtensions
             for (var groupIndex = firstGroupLength; groupIndex < integerPart.Length;
                  groupIndex += DigitGroupLength)
             {
-                builder.Append(thousandSeparator)
+                builder.Append(separator)
                     .Append(integerPart.Slice(groupIndex, DigitGroupLength));
             }
 

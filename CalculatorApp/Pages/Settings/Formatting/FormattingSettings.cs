@@ -110,11 +110,12 @@ public class FormattingSettings(IPreferences preferences) :
     public NumberFormatInfo NumberFormatInfo => new()
     {
         NumberDecimalSeparator = ((char)DecimalSeparator).ToString(),
-        NumberGroupSeparator = ((char)ThousandSeparator).ToString(),
+        NumberGroupSeparator = ThousandSeparator.Character?.ToString() ?? string.Empty,
     };
 
     public static Enum[] RequiredNotationForDigits => [ENotation.Auto];
-    public static Enum[] RequiredThousandForDecimalSeparator => [ThousandSeparator.Space];
+    public static Enum[] RequiredThousandForDecimalSeparator =>
+        [ThousandSeparator.None, ThousandSeparator.Space];
 
     public int ENotationExponentThreshold => ENotation switch
     {
@@ -137,7 +138,7 @@ public class FormattingSettings(IPreferences preferences) :
         numberBase == NumeralSystem.Decimal
             ? Format(value, useGrouping)
             : value.ToString(numberBase, (char)DecimalSeparator,
-                useGrouping ? (char)ThousandSeparator : null);
+                useGrouping ? ThousandSeparator.Character : null);
 
     public string Format(Number value, bool useGrouping)
     {

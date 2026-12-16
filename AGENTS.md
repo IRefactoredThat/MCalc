@@ -639,7 +639,9 @@ not copy the evaluation flow.
   - **Converter display** is the only caller of `NumeralSystemConverter.FormatRational`,
     the only API with two's complement and repeating parentheses, taken from
     `ConverterSettings`.
-  - "No grouping" is a `null` thousand separator, not `'\0'`.
+  - "No grouping" is a `null` thousand separator, not `'\0'`. `ThousandSeparator.None` is the
+    user setting for it; read the character with `ThousandSeparator.Character` (`char?`),
+    never with a `(char)` cast.
 - Every display + keypad page (calculator, programmer, converter) switches between
   portrait and landscape with `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
   In portrait the display keeps the corner radius from its style.

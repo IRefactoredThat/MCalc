@@ -632,4 +632,23 @@ public class NumberTests
             Assert.That(dec, Is.EqualTo(Decimal(1234.5m)));
         }
     }
+
+    [Test]
+    public void EmptyGroupSeparatorFormatsAndParsesDigitsUngrouped()
+    {
+        var info = new NumberFormatInfo
+        {
+            NumberDecimalSeparator = ".",
+            NumberGroupSeparator = string.Empty,
+        };
+        var number = Decimal(1234567.5m);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(number.ToString("#,0.#", info), Is.EqualTo("1234567.5"));
+            Assert.That(Number.TryParse("1234567.5", NumeralSystem.Decimal, info, out var parsed),
+                Is.True);
+            Assert.That(parsed, Is.EqualTo(number));
+        }
+    }
 }

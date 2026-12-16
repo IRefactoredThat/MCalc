@@ -21,6 +21,10 @@ public enum AngleMode
 public enum ThousandSeparator
 {
     /// <summary>
+    /// No separator; integer digits are not grouped.
+    /// </summary>
+    None = 0,
+    /// <summary>
     /// Comma between digits.
     /// </summary>
     Comma = ',',

@@ -6,6 +6,7 @@ using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Converter;
 using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.Layout;
+using Essentials.Calculator;
 using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Converter;
@@ -84,7 +85,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
     public ICommand AppendDecimalSeparatorCommand { get; }
 
     private char DecimalSeparator => (char)FormattingSettings.DecimalSeparator;
-    private char ThousandSeparator => (char)FormattingSettings.ThousandSeparator;
+    private char? ThousandSeparator => FormattingSettings.ThousandSeparator.Character;
 
     public ConverterPageViewModel(AnimationSettings animationSettings,
         LayoutSettings layoutSettings, ConverterSettings converterSettings,

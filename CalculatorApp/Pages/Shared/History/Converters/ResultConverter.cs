@@ -45,7 +45,7 @@ public class ResultConverter : BindableObject, IValueConverter
         }
 
         builder.AppendGroupedInteger(number[..integerLength],
-            (char)formattingSettings.ThousandSeparator);
+            formattingSettings.ThousandSeparator.Character);
 
         if (integerLength < number.Length)
         {

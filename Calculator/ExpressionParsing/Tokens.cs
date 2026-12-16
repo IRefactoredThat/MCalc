@@ -72,7 +72,8 @@ public class Tokens : IReadOnlyList<IToken>
         return GetLogicalPosition();
     }
 
-    public void UpdateTokenPosition(int cursorPosition, bool afterThousandSeparator)
+    public void UpdateTokenPosition(int cursorPosition, ThousandSeparator thousandSeparator,
+        bool afterThousandSeparator)
     {
         if (_tokens.Count == 0)
         {
@@ -85,7 +86,8 @@ public class Tokens : IReadOnlyList<IToken>
         {
             var token = _tokens[tokenIndex];
             var wholePartLength = token is NumberToken number ? number.IntegerLength : 0;
-            var totalSeparators = (wholePartLength - 1) / 3;
+            var isGrouped = thousandSeparator.Character is not null;
+            var totalSeparators = isGrouped ? (wholePartLength - 1) / 3 : 0;
             var displayLength = token.Value.Length + totalSeparators;
 
             if (cursorPosition < displayIndex + displayLength)
@@ -95,7 +97,8 @@ public class Tokens : IReadOnlyList<IToken>
                 {
                     OperatorToken op => displayOffset <= op.Value.Length / 2
                         ? 0 : op.Value.Length,
-                    NumberToken => MapNumberDisplayToTokenOffset(displayOffset, wholePartLength),
+                    NumberToken when isGrouped =>
+                        MapNumberDisplayToTokenOffset(displayOffset, wholePartLength),
                     _ => displayOffset
                 };
 
@@ -435,6 +438,7 @@ public class Tokens : IReadOnlyList<IToken>
     public (string Text, int Position) GetTextInfo(int logicalPosition,
         ThousandSeparator thousandSeparator, DecimalSeparator decimalSeparator)
     {
+        var groupSeparator = thousandSeparator.Character;
         var (logicalIndex, displayIndex) = (0, 0);
         int? selection = null;
 
@@ -473,9 +477,9 @@ public class Tokens : IReadOnlyList<IToken>
                          ((offset + 1 > firstGroup) &&
                           ((offset + 1 - firstGroup) % 3 == 0)));
 
-                    if (isGroupEnd)
+                    if (isGroupEnd && groupSeparator is { } separator)
                     {
-                        EmitInserted((char)thousandSeparator);
+                        EmitInserted(separator);
                     }
                 }
 

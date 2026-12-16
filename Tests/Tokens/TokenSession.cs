@@ -22,7 +22,7 @@ internal sealed class TokenSession
     public NumberFormatInfo Info => new()
     {
         NumberDecimalSeparator = ((char)DecimalSeparator).ToString(),
-        NumberGroupSeparator = ((char)ThousandSeparator).ToString()
+        NumberGroupSeparator = ThousandSeparator.Character?.ToString() ?? string.Empty
     };
 
     public IEnumerable<string> TokenValues => _tokens.Select(token => token.Value);
@@ -93,19 +93,20 @@ internal sealed class TokenSession
     {
         var text = RenderedText();
 
-        _tokens.UpdateTokenPosition(displayPosition,
+        _tokens.UpdateTokenPosition(displayPosition, ThousandSeparator,
             IsAfterThousandSeparator(text, displayPosition));
     }
 
     private bool IsAfterThousandSeparator(string text, int position) =>
-        position > 0 && position <= text.Length && text[position - 1] == (char)ThousandSeparator;
+        position > 0 && position <= text.Length && text[position - 1] == ThousandSeparator.Character;
 
     private (string Text, int Position) Render(int logicalPosition)
     {
         var (text, position) = _tokens.GetTextInfo(logicalPosition, ThousandSeparator,
             DecimalSeparator);
 
-        _tokens.UpdateTokenPosition(position, IsAfterThousandSeparator(text, position));
+        _tokens.UpdateTokenPosition(position, ThousandSeparator,
+            IsAfterThousandSeparator(text, position));
 
         return (text, position);
     }

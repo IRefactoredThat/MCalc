@@ -32,7 +32,7 @@ public class TokenizationTests
     private void MoveCursorTo(int displayPosition) => _session.MoveCursorTo(displayPosition);
 
     private bool IsAfterThousandSeparator(string text, int position) =>
-        position > 0 && text[position - 1] == (char)_session.ThousandSeparator;
+        position > 0 && text[position - 1] == _session.ThousandSeparator.Character;
 
     [Test]
     public void TokensAreExposedInInsertionOrder()
@@ -951,6 +951,23 @@ public class TokenizationTests
         {
             Assert.That(text, Is.Empty);
             Assert.That(position, Is.Zero);
+        }
+    }
+
+    [Test]
+    public void WithoutThousandSeparatorDigitsAreUngroupedAndTheCursorMapsDirectly()
+    {
+        _session.ThousandSeparator = ThousandSeparator.None;
+        TypeNumber("1234567");
+        MoveCursorTo(3);
+
+        var (text, position) = Add(NumberToken.Nine);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo("12394567"));
+            Assert.That(position, Is.EqualTo(4));
+            Assert.That(_session.TokenValues, Is.EqualTo(new[] { "12394567" }));
         }
     }
 }

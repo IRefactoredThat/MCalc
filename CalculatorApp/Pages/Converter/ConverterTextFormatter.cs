@@ -8,7 +8,7 @@ internal static class ConverterTextFormatter
     public const char CanonicalDecimalSeparator = '.';
 
     public static string Format(string value,
-        char decimalSeparator, char thousandSeparator)
+        char decimalSeparator, char? thousandSeparator)
     {
         var integerLength = value.IndexOf(CanonicalDecimalSeparator);
         if (integerLength < 0)
@@ -29,10 +29,10 @@ internal static class ConverterTextFormatter
     }
 
     public static string ToCanonical(string value,
-        char decimalSeparator, char thousandSeparator)
+        char decimalSeparator, char? thousandSeparator)
     {
         var hasThousandSeparator =
-            thousandSeparator != decimalSeparator;
+            thousandSeparator is not null && thousandSeparator != decimalSeparator;
         var builder = new StringBuilder(value.Length);
 
         foreach (var character in value)
@@ -51,7 +51,7 @@ internal static class ConverterTextFormatter
     }
 
     public static int ToCanonicalPosition(string value, int position,
-        char thousandSeparator)
+        char? thousandSeparator)
     {
         var clampedPosition = Math.Clamp(position, 0, value.Length);
         var canonicalPosition = 0;
@@ -68,7 +68,7 @@ internal static class ConverterTextFormatter
     }
 
     public static int ToDisplayPosition(string value, int position,
-        char thousandSeparator)
+        char? thousandSeparator)
     {
         var clampedPosition = Math.Clamp(position, 0, value.Length);
         var canonicalPosition = 0;

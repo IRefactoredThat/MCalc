@@ -87,9 +87,10 @@ public class CalculatorInputViewModel : INotifyPropertyChanged
 
     private int NormalizeCursorPosition(int cursorPosition)
     {
+        var thousandSeparator = _formattingSettings.ThousandSeparator;
         var afterThousandSeparator = cursorPosition > 0 &&
-                                     Text[cursorPosition - 1] == (char)_formattingSettings.ThousandSeparator;
-        _tokens.UpdateTokenPosition(cursorPosition, afterThousandSeparator);
+                                     Text[cursorPosition - 1] == thousandSeparator.Character;
+        _tokens.UpdateTokenPosition(cursorPosition, thousandSeparator, afterThousandSeparator);
         return _tokens.DisplayPosition;
     }
 }
