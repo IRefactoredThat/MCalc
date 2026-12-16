@@ -29,7 +29,7 @@
                         <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="1*, Auto" RowSpacing="2">
                             <Label Text="Rows" Style="{StaticResource SettingName}"/>
                             <Label Grid.Row="1" Text="{Binding UnitHeight}" Style="{StaticResource SettingDescription}"/>
-                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                         </Grid>
                     </contentButton:ContentButton>
                     <contentButton:ContentButton x:Name="WidthField" Grid.Column="1" Style="{StaticResource CustomLayoutSection}"
@@ -37,7 +37,7 @@
                         <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="1*, Auto" RowSpacing="2">
                             <Label Text="Columns" Style="{StaticResource SettingName}"/>
                             <Label Grid.Row="1" Text="{Binding UnitWidth}" Style="{StaticResource SettingDescription}"/>
-                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" Style="{StaticResource CustomLayoutRangeIndicator}"/>
                         </Grid>
                     </contentButton:ContentButton>
                 </Grid>
