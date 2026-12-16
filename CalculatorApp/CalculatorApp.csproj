@@ -47,6 +47,10 @@
 	  	<PublishTrimmed>true</PublishTrimmed>
 	  	<TrimMode>partial</TrimMode>
 	  	<AndroidLinkTool>r8</AndroidLinkTool>
+	  	<!-- Precompile every method instead of only those in MAUI's startup profiles -->
+	  	<!-- No `instruction-set:-lse` here: it fixes ARMv8.0 phones but makes LSE phones reject
+	  	     all ReadyToRun code instead (dotnet/android#13848; see AGENTS.md, Release notes) -->
+	  	<MauiEnableFullReadyToRun>true</MauiEnableFullReadyToRun>
 	  	<PlatformTarget>AnyCPU</PlatformTarget>
 	</PropertyGroup>
 
