@@ -20,7 +20,8 @@
     xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
     xmlns:colorWheelSetting="clr-namespace:CalculatorApp.Pages.Settings.Colors.ColorWheelSetting"
     xmlns:formatting="clr-namespace:CalculatorApp.Pages.Settings.Formatting"
-    xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup">
+    xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
+    xmlns:action="clr-namespace:CalculatorApp.Pages.Settings.Types.Action">
     <Style TargetType="textButton:TextButton" ApplyToDerivedTypes="True">
         <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
@@ -258,7 +259,7 @@
         <Setter Property="FontSize" Value="{DynamicResource CellEditorIndicatorSize}"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
-    <Style TargetType="backup:BackupSetting">
+    <Style TargetType="action:ActionSetting">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
     <Style TargetType="backup:BackupOptions">

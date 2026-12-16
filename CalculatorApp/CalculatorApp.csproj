@@ -342,7 +342,7 @@
 	  <AdditionalFiles Include="Pages\Settings\App\ChangeLogSetting.xaml" />
 	  <AdditionalFiles Include="Pages\Settings\App\ExceptionLog.xaml" />
 	  <AdditionalFiles Include="Pages\Settings\Backup\BackupOptions.xaml" />
-	  <AdditionalFiles Include="Pages\Settings\Backup\BackupSetting.xaml" />
+	  <AdditionalFiles Include="Pages\Settings\Types\Action\ActionSetting.xaml" />
 	  <AdditionalFiles Include="Pages\Settings\Backup\BackupSettingsPage.xaml" />
 	  <AdditionalFiles Include="Pages\Settings\Base\SettingsBasePage.xaml" />
 	  <AdditionalFiles Include="Pages\Settings\Colors\ColorRoleSettingsPage.xaml" />

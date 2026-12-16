@@ -5,6 +5,7 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
+    xmlns:action="clr-namespace:CalculatorApp.Pages.Settings.Types.Action"
     x:Class="CalculatorApp.Pages.Settings.Backup.BackupSettingsPage"
     x:DataType="backup:BackupViewModel" Header="Backup">
     <base:SettingsBasePage.SettingsContent>
@@ -14,13 +15,13 @@
                 Name="Backup contents"
                 Description="Data included in a backup"
                 Icon="{x:Static fonts:MaterialSymbols.SaveOptions}"/>
-            <backup:BackupSetting
+            <action:ActionSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Import"
                 Description="Restore app data from a backup file"
                 Icon="{x:Static fonts:MaterialSymbols.Import}"
                 Command="{Binding ImportCommand}"/>
-            <backup:BackupSetting
+            <action:ActionSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Export"
                 Description="Save app data to a backup file"

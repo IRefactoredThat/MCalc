@@ -1,14 +1,14 @@
-namespace CalculatorApp.Pages.Settings.Backup;
+namespace CalculatorApp.Pages.Settings.Types.Action;
 
-public partial class BackupSetting
+public partial class ActionSetting
 {
-    public BackupSetting() => InitializeComponent();
+    public ActionSetting() => InitializeComponent();
 
     public static readonly BindableProperty IconProperty =
         BindableProperty.Create(
             nameof(Icon),
             typeof(string),
-            typeof(BackupSetting),
+            typeof(ActionSetting),
             defaultBindingMode: BindingMode.TwoWay);
 
     public string Icon
@@ -21,7 +21,7 @@ public partial class BackupSetting
         BindableProperty.Create(
             nameof(Name),
             typeof(string),
-            typeof(BackupSetting),
+            typeof(ActionSetting),
             defaultBindingMode: BindingMode.TwoWay);
 
     public string Name
@@ -34,7 +34,7 @@ public partial class BackupSetting
         BindableProperty.Create(
             nameof(Description),
             typeof(string),
-            typeof(BackupSetting),
+            typeof(ActionSetting),
             defaultBindingMode: BindingMode.TwoWay);
 
     public string Description
