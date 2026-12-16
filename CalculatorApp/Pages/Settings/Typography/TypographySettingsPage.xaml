@@ -6,31 +6,31 @@
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
     xmlns:expandable="clr-namespace:CalculatorApp.Pages.Settings.Types.Expandable"
-    xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
+    xmlns:action="clr-namespace:CalculatorApp.Pages.Settings.Types.Action"
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
     xmlns:fontSize="clr-namespace:CalculatorApp.Pages.Settings.FontSize"
     x:Class="CalculatorApp.Pages.Settings.Typography.TypographySettingsPage"
-    x:DataType="typography:TypographySettings"
+    x:DataType="typography:TypographyViewModel"
     Header="Typography">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <Label Style="{StaticResource SettingSubheader}" Text="Font"/>
-            <expandable:ExpandableToggleSetting
+            <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="System font"
-                Description="Uses the device font across the app"
-                Icon="{x:Static fonts:MaterialSymbols.SystemFont}"
-                ToggledBehavior="ShowContentWhenToggledOff"
-                ExpandableView="{x:Reference CustomFontSetting}"
-                IsToggled="{Binding UseSystemFont}"/>
-            <options:OptionsSetting
-                x:Name="CustomFontSetting"
-                CornerRadius="5, 5, 15, 15"
                 Name="App font"
                 Description="Font used across the app"
                 Icon="{x:Static fonts:MaterialSymbols.CustomFont}"
-                SelectedOption="{Binding CustomAppFont}"/>
+                ExpandableValues="{x:Static typography:TypographySettings.RequiredFontSourceForImport}"
+                ExpandableView="{x:Reference ImportFontSetting}"
+                SelectedOption="{Binding TypographySettings.FontSource}"/>
+            <action:ActionSetting
+                x:Name="ImportFontSetting"
+                CornerRadius="5, 5, 15, 15"
+                Name="Import font"
+                Description="Custom font file to use"
+                Icon="{x:Static fonts:MaterialSymbols.Import}"
+                Command="{Binding ImportFontCommand}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Text size"/>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
@@ -40,7 +40,7 @@
                 ExpandableView="{x:Reference GlobalScaleSetting}"
                 NonExpandableView="{x:Reference FontCategoriesSetting}"
                 ToggledBehavior="ShowContentWhenToggledOn"
-                IsToggled="{Binding GlobalScaling}"/>
+                IsToggled="{Binding TypographySettings.GlobalScaling}"/>
             <stepSlider:StepSliderSetting x:Name="GlobalScaleSetting"
                 CornerRadius="5, 5, 15, 15"
                 Name="Text scale"
@@ -49,7 +49,7 @@
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
                 ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
-                Value="{Binding GlobalScale}"
+                Value="{Binding TypographySettings.GlobalScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Per category"/>

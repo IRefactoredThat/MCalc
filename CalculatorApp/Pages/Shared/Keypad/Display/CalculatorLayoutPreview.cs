@@ -267,19 +267,12 @@ public sealed class CalculatorLayoutPreview : GraphicsView
                 HorizontalAlignment.Center, VerticalAlignment.Center);
         }
 
-        private static IFont ResolveFont(string? fontFamily)
-        {
-            if (string.IsNullOrWhiteSpace(fontFamily) ||
-                string.Equals(fontFamily, "System", StringComparison.OrdinalIgnoreCase))
-            {
-                return GraphicsFont.Default;
-            }
-
-            return Enum.TryParse<CustomFonts>(fontFamily,
-                ignoreCase: true, out var customFont) ?
-                new GraphicsFont($"{customFont}.ttf") :
-                new GraphicsFont(fontFamily);
-        }
+        // Microsoft.Maui.Graphics loads fonts from app assets only, so the system font
+        // is used for preview in place of custom font.
+        private static IFont ResolveFont(string? fontFamily) =>
+            fontFamily == TypographySettings.DefaultFont ?
+                new GraphicsFont($"{TypographySettings.DefaultFont}.ttf") :
+                GraphicsFont.Default;
 
         private static float GetCornerRadius(RectF rect, double roundness)
         {

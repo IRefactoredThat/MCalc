@@ -32,6 +32,7 @@ using CalculatorApp.Platforms.Android.Popups.CustomLayout;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.Platforms.Android.Popups.Messages;
+using CalculatorApp.Platforms.Android.Typography;
 using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.App.Extensions;
@@ -63,6 +64,7 @@ public static class ServiceCollectionExtensions
         public IServiceCollection AddAndroidServices()
         {
             return services.AddSingleton<ISystemScheme, SystemScheme>()
+                .AddSingleton<IFontFileLoader, FontFileLoader>()
                 .AddSingleton<ITextExtensions, TextExtensions>()
                 .AddTransient<IUserMessageDisplayer, AndroidUserMessageDisplayer>()
                 .AddTransient<IChangeLogDialog, ChangeLogDialog>()
@@ -126,7 +128,8 @@ public static class ServiceCollectionExtensions
                 .AddTransient<SimpleGridViewModel>()
                 .AddTransient<CustomLayoutViewModel>()
                 .AddTransient<ProgrammerGridViewModel>()
-                .AddTransient<BackupViewModel>();
+                .AddTransient<BackupViewModel>()
+                .AddTransient<TypographyViewModel>();
 
         public IServiceCollection AddPages() =>
             services.AddTransient<CalculatorGridPage>()

@@ -29,11 +29,8 @@ public static class MauiAppBuilderExtensions
         public MauiAppBuilder RegisterFonts() =>
             builder.ConfigureFonts(fontCollection =>
             {
-                foreach (var alias in Enum.GetNames<CustomFonts>())
-                {
-                    fontCollection.AddFont($"{alias}.ttf", alias);
-                }
-
+                fontCollection.AddFont($"{TypographySettings.DefaultFont}.ttf",
+                    TypographySettings.DefaultFont);
                 fontCollection.AddFont($"{TypographySettings.Icons}.ttf",
                     TypographySettings.Icons);
                 fontCollection.AddFont($"{TypographySettings.IconsFilled}.ttf",

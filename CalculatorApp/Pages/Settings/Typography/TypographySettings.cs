@@ -1,17 +1,13 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CalculatorApp.Pages.Settings.Backup;
+using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.Pages.Settings.Typography;
 
-public enum CustomFonts
-{
-    Inconsolata,
-    FantasqueSansMono,
-    SometypeMono,
-}
+public enum FontSource { Default, System, Custom }
 
-public class TypographySettings(IPreferences preferences) :
+public class TypographySettings(IPreferences preferences, IFontFileLoader fontFileLoader) :
     INotifyPropertyChanged, IReload
 {
     private ResourceDictionary _resources = null!;
@@ -23,6 +19,8 @@ public class TypographySettings(IPreferences preferences) :
     }
 
     private const string SystemFont = "System";
+    public const string DefaultFont = "Inconsolata";
+    private static readonly string FontDirectory = Path.Combine(FileSystem.AppDataDirectory, "fonts");
     public const string Icons = "MaterialSymbols";
     public const string IconsFilled = "MaterialSymbolsFilled";
 
@@ -92,32 +90,46 @@ public class TypographySettings(IPreferences preferences) :
 
     private readonly Dictionary<string, double> _factors = new();
 
-    public string AppFont =>
-        UseSystemFont ? SystemFont : CustomAppFont.ToString();
+    private string? _importedFontFamily;
 
-    public bool UseSystemFont
+    public static readonly Enum[] RequiredFontSourceForImport = [FontSource.Custom];
+
+    // Custom falls back to the default font until a font is imported.
+    public string AppFont => FontSource switch
+    {
+        FontSource.System => SystemFont,
+        FontSource.Custom when _importedFontFamily is { } importedFontFamily => importedFontFamily,
+        _ => DefaultFont,
+    };
+
+    public FontSource FontSource
     {
         get;
         set
         {
             field = value;
-            _resources[nameof(AppFont)] = AppFont;
-            preferences.Set(nameof(UseSystemFont), value);
+            preferences.Set(nameof(FontSource), (int)value);
+            ApplyAppFont();
             OnPropertyChanged();
         }
     }
 
-    public CustomFonts CustomAppFont
+    public string ImportedFont
     {
         get;
         set
         {
             field = value;
-            _resources[nameof(AppFont)] = AppFont;
-            preferences.Set(nameof(CustomAppFont), (int)value);
+            _importedFontFamily = value.Length > 0 ? fontFileLoader.LoadFontFamily(GetFontPath(value)) : null;
+            preferences.Set(nameof(ImportedFont), value);
+            ApplyAppFont();
             OnPropertyChanged();
         }
-    }
+    } = string.Empty;
+
+    public static string GetFontPath(string font) => Path.Combine(FontDirectory, font);
+
+    private void ApplyAppFont() => _resources[nameof(AppFont)] = AppFont;
 
     public bool DynamicTextScaling
     {
@@ -332,8 +344,11 @@ public class TypographySettings(IPreferences preferences) :
             _factors[factorKey] = preferences.Get(factorKey, DefaultScale);
         }
 
-        UseSystemFont = preferences.Get(nameof(UseSystemFont), false);
-        CustomAppFont = (CustomFonts)preferences.Get(nameof(CustomAppFont), 0);
+        FontSource = (FontSource)preferences.Get(nameof(FontSource), (int)FontSource.Default);
+        var importedFont = preferences.Get(nameof(ImportedFont), string.Empty);
+        ImportedFont = importedFont.Length > 0 && File.Exists(GetFontPath(importedFont)) ?
+            importedFont :
+            string.Empty;
         GlobalScale = preferences.Get(nameof(GlobalScale), DefaultScale);
         GlobalScaling = preferences.Get(nameof(GlobalScaling), true);
         DynamicTextScaling = preferences.Get(nameof(DynamicTextScaling), true);

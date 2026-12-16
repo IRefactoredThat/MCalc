@@ -4,10 +4,10 @@ namespace CalculatorApp.Pages.Settings.Typography;
 
 public partial class TypographySettingsPage
 {
-    public TypographySettingsPage(TypographySettings typographySettings,
+    public TypographySettingsPage(TypographyViewModel typographyViewModel,
         AnimationSettings animationSettings) : base(animationSettings)
     {
         InitializeComponent();
-        BindingContext = typographySettings;
+        BindingContext = typographyViewModel;
     }
 }
