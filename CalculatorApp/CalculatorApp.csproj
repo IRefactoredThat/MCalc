@@ -23,8 +23,8 @@
 		<ApplicationId>com.mcalc.app</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-		<ApplicationVersion>7</ApplicationVersion>
+		<ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+		<ApplicationVersion>8</ApplicationVersion>
 
 		<!-- Using the MSBuild property for Obtainium to work easily -->
 		<IsPreRelease>false</IsPreRelease>
