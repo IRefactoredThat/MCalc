@@ -181,7 +181,6 @@ public partial class CellEditorPopupPage
             {
                 Content = label,
                 Padding = new Thickness(4, 0),
-                HorizontalOptions = LayoutOptions.Fill,
                 IsChecked = option == selected,
                 Style = Application.Current?.Resources["Option"] as MauiStyle
             };

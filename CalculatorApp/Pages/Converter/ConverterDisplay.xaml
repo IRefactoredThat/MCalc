@@ -24,9 +24,7 @@
                     VerticalScrollBarVisibility="Never">
                     <input:CalculatorInput
                         x:Name="HexadecimalValueInput"
-                        Style="{StaticResource ConverterValueInput}"
-                        HorizontalOptions="Fill"
-                        HorizontalTextAlignment="End"/>
+                        Style="{StaticResource ConverterValueInput}"/>
                 </ScrollView>
             </Grid>
         </contentButton:ContentButton>
@@ -46,9 +44,7 @@
                     VerticalScrollBarVisibility="Never">
                     <input:CalculatorInput
                         x:Name="DecimalValueInput"
-                        Style="{StaticResource ConverterValueInput}"
-                        HorizontalOptions="Fill"
-                        HorizontalTextAlignment="End"/>
+                        Style="{StaticResource ConverterValueInput}"/>
                 </ScrollView>
             </Grid>
         </contentButton:ContentButton>
@@ -68,9 +64,7 @@
                     VerticalScrollBarVisibility="Never">
                     <input:CalculatorInput
                         x:Name="OctalValueInput"
-                        Style="{StaticResource ConverterValueInput}"
-                        HorizontalOptions="Fill"
-                        HorizontalTextAlignment="End"/>
+                        Style="{StaticResource ConverterValueInput}"/>
                 </ScrollView>
             </Grid>
         </contentButton:ContentButton>
@@ -90,9 +84,7 @@
                     VerticalScrollBarVisibility="Never">
                     <input:CalculatorInput
                         x:Name="BinaryValueInput"
-                        Style="{StaticResource ConverterValueInput}"
-                        HorizontalOptions="Fill"
-                        HorizontalTextAlignment="End"/>
+                        Style="{StaticResource ConverterValueInput}"/>
                 </ScrollView>
             </Grid>
         </contentButton:ContentButton>

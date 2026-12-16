@@ -26,24 +26,18 @@
                 <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="8">
                     <contentButton:ContentButton x:Name="HeightField" Style="{StaticResource CustomLayoutSection}"
                                                  CornerRadius="15" Clicked="OnHeightClicked" Padding="12">
-                        <Grid ColumnDefinitions="1*, Auto">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="Rows" Style="{StaticResource SettingName}"/>
-                                <Label Text="{Binding UnitHeight}"
-                                       Style="{StaticResource SettingDescription}"/>
-                            </VerticalStackLayout>
-                            <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                        <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="1*, Auto" RowSpacing="2">
+                            <Label Text="Rows" Style="{StaticResource SettingName}"/>
+                            <Label Grid.Row="1" Text="{Binding UnitHeight}" Style="{StaticResource SettingDescription}"/>
+                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
                         </Grid>
                     </contentButton:ContentButton>
                     <contentButton:ContentButton x:Name="WidthField" Grid.Column="1" Style="{StaticResource CustomLayoutSection}"
                                                  Clicked="OnWidthClicked" CornerRadius="15" Padding="12">
-                        <Grid ColumnDefinitions="1*, Auto">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="Columns" Style="{StaticResource SettingName}"/>
-                                <Label Text="{Binding UnitWidth}"
-                                       Style="{StaticResource SettingDescription}"/>
-                            </VerticalStackLayout>
-                            <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
+                        <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="1*, Auto" RowSpacing="2">
+                            <Label Text="Columns" Style="{StaticResource SettingName}"/>
+                            <Label Grid.Row="1" Text="{Binding UnitWidth}" Style="{StaticResource SettingDescription}"/>
+                            <Label Grid.RowSpan="2" Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
                         </Grid>
                     </contentButton:ContentButton>
                 </Grid>

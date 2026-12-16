@@ -25,36 +25,34 @@
             Grid.Column="1"
             Style="{StaticResource SettingDescription}"
             Text="{Binding Source={x:Reference Root}, Path=Description}" />
-        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3">
-            <Grid RowDefinitions="1*, 1*, 1*" ColumnDefinitions="Auto, Auto">
-                <CheckBox Grid.Row="0" Grid.Column="0"
-                          Margin="0, 4, 0, 4"
-                          IsChecked="{Binding BackupSettings.BackupPreferences}"/>
-                <Label Grid.Row="0" Grid.Column="1"
-                       Style="{StaticResource OptionBackup}" Text="Preferences">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ToggleBackupPreferencesCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
-                <CheckBox Grid.Row="1" Grid.Column="0"
-                          Margin="0, 4, 0, 4"
-                          IsChecked="{Binding BackupSettings.BackupHistory}"/>
-                <Label Grid.Row="1" Grid.Column="1"
-                       Style="{StaticResource OptionBackup}" Text="History">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ToggleBackupHistoryCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
-                <CheckBox Grid.Row="2" Grid.Column="0"
-                          Margin="0, 4, 0, 4"
-                          IsChecked="{Binding BackupSettings.BackupCustomModel}"/>
-                <Label Grid.Row="2" Grid.Column="1"
-                       Style="{StaticResource OptionBackup}" Text="Custom model">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ToggleBackupCustomModelCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
-            </Grid>
-        </VerticalStackLayout>
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" RowDefinitions="1*, 1*, 1*" ColumnDefinitions="Auto, Auto">
+            <CheckBox Grid.Row="0" Grid.Column="0"
+                      Margin="0, 4, 0, 4"
+                      IsChecked="{Binding BackupSettings.BackupPreferences}"/>
+            <Label Grid.Row="0" Grid.Column="1"
+                   Style="{StaticResource OptionBackup}" Text="Preferences">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleBackupPreferencesCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <CheckBox Grid.Row="1" Grid.Column="0"
+                      Margin="0, 4, 0, 4"
+                      IsChecked="{Binding BackupSettings.BackupHistory}"/>
+            <Label Grid.Row="1" Grid.Column="1"
+                   Style="{StaticResource OptionBackup}" Text="History">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleBackupHistoryCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <CheckBox Grid.Row="2" Grid.Column="0"
+                      Margin="0, 4, 0, 4"
+                      IsChecked="{Binding BackupSettings.BackupCustomModel}"/>
+            <Label Grid.Row="2" Grid.Column="1"
+                   Style="{StaticResource OptionBackup}" Text="Custom model">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleBackupCustomModelCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
     </Grid>
 </contentButton:ContentButton>
