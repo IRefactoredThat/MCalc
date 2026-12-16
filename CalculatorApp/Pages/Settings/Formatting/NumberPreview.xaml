@@ -7,6 +7,15 @@
     x:Class="CalculatorApp.Pages.Settings.Formatting.NumberPreview"
     x:Name="Root"
     x:DataType="numberPreview:NumberPreview">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="NumberPreviewItem" TargetType="Label">
+            <Setter Property="FontSize" Value="{DynamicResource NumberPreviewSize}"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="LineBreakMode" Value="TailTruncation"/>
+        </Style>
+    </contentButton:ContentButton.Resources>
     <Grid RowDefinitions="Auto, 1*">
         <IndicatorView
             x:Name="IndicatorView"

@@ -175,7 +175,7 @@ public partial class CellEditorPopupPage
             {
                 Text = option.ToString(),
                 Padding = new Thickness(8, 6),
-                Style = Application.Current?.Resources["CustomLayoutFallbackOptionLabel"] as MauiStyle
+                Style = Resources["CustomLayoutFallbackOptionLabel"] as MauiStyle
             };
             var btn = new ContentButton
             {

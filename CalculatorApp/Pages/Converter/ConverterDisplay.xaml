@@ -7,6 +7,44 @@
     xmlns:input="clr-namespace:CalculatorApp.Pages.Shared.Input"
     x:Class="CalculatorApp.Pages.Converter.ConverterDisplay"
     x:DataType="converter:ConverterPageViewModel">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="ConverterDisplayRow" TargetType="contentButton:ContentButton">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12, 2"/>
+            <Style.Triggers>
+                <Trigger TargetType="contentButton:ContentButton" Property="IsChecked" Value="True">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryContainer}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ConverterBaseLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Label"
+                    Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
+                    Value="True">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ConverterValueInput" TargetType="input:CalculatorInput">
+            <Setter Property="CursorColor" Value="{DynamicResource Primary}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+            <Setter Property="FontSize" Value="{DynamicResource SettingGroupSubheaderSize}"/>
+            <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+            <Setter Property="IsSpellCheckEnabled" Value="False"/>
+            <Setter Property="IsTextPredictionEnabled" Value="False"/>
+            <Setter Property="HorizontalTextAlignment" Value="End"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+    </contentButton:ContentButton.Resources>
     <Grid RowDefinitions="1*, 1*, 1*, 1*" RowSpacing="4">
         <contentButton:ContentButton
             x:Name="HexadecimalRow"

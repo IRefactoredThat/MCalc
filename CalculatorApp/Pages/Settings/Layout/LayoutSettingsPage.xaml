@@ -16,6 +16,13 @@
     x:Name="DerivedRoot"
     x:DataType="layout:LayoutSettings"
     Header="Layout">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="LayoutPreview" TargetType="contentButton:ContentButton">
+                <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <contentButton:ContentButton

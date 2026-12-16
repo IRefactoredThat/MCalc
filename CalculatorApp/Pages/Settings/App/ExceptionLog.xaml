@@ -8,7 +8,6 @@
     x:Class="CalculatorApp.Pages.Settings.App.ExceptionLog"
     x:Name="Root"
     x:DataType="app:AppSettings"
-    Style="{StaticResource ExceptionLogHeader}"
     Clicked="OnClicked">
     <Grid ColumnDefinitions="Auto, 1*, Auto"
           RowDefinitions="Auto, Auto"

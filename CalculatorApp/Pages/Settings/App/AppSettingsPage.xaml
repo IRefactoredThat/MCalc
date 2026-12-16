@@ -3,16 +3,29 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:app="clr-namespace:CalculatorApp.Pages.Settings.App"
     xmlns:openExternalApp="clr-namespace:CalculatorApp.Pages.Settings.Types.OpenExternalApp"
     x:Class="CalculatorApp.Pages.Settings.App.AppSettingsPage"
     x:DataType="app:AppSettings"
     Header="About">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="ExceptionLogHeader" TargetType="contentButton:ContentButton">
+                <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+                <Setter Property="CornerRadius" Value="15, 15, 5, 5"/>
+            </Style>
+            <Style x:Key="ChangeLogHeader" TargetType="contentButton:ContentButton">
+                <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+                <Setter Property="CornerRadius" Value="5"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <app:ExceptionLog x:Name="ExceptionLogView"/>
-            <app:ChangeLogSetting x:Name="ChangeLogView"/>
+            <app:ExceptionLog x:Name="ExceptionLogView" Style="{StaticResource ExceptionLogHeader}"/>
+            <app:ChangeLogSetting x:Name="ChangeLogView" Style="{StaticResource ChangeLogHeader}"/>
             <openExternalApp:OpenExternalAppSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Source code"

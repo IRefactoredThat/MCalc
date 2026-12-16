@@ -2,7 +2,6 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
@@ -72,40 +71,6 @@
         <Setter Property="HeightRequest" Value="40"/>
         <Setter Property="Margin" Value="0, 0, 4, 0"/>
     </Style>
-    <Style x:Key="NumberPreviewItem" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource NumberPreviewSize}"/>
-        <Setter Property="Padding" Value="10"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="LineBreakMode" Value="TailTruncation"/>
-    </Style>
-    <Style x:Key="PrimaryIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
-        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
-    </Style>
-    <Style x:Key="TertiaryIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
-        <Setter Property="TextColor" Value="{DynamicResource OnTertiary}"/>
-    </Style>
-    <Style x:Key="ErrorIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
-        <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
-    </Style>
-    <Style x:Key="ErrorText" TargetType="Label">
-        <Setter Property="TextColor" Value="{DynamicResource Error}"/>
-    </Style>
-    <Style x:Key="ErrorButton" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
-        <Setter Property="Padding" Value="12, 6"/>
-        <Setter Property="CornerRadius" Value="8"/>
-    </Style>
-    <Style x:Key="PrimaryButton" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
-        <Setter Property="Padding" Value="8"/>
-        <Setter Property="CornerRadius" Value="8"/>
-    </Style>
-    <Style x:Key="TertiaryButton" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Tertiary}"/>
-        <Setter Property="Padding" Value="8"/>
-        <Setter Property="CornerRadius" Value="8"/>
-    </Style>
     <Style x:Key="IconButton" TargetType="textButton:TextButton">
         <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
@@ -121,18 +86,6 @@
         <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
         <Setter Property="BackgroundColor" Value="Transparent"/>
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
-    </Style>
-    <Style TargetType="SearchBar">
-        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="PlaceholderColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>
-        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
-    </Style>
-    <Style TargetType="SearchHandler">
-        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="PlaceholderColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>
         <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
     </Style>
     <Style TargetType="Slider" ApplyToDerivedTypes="True">
@@ -232,14 +185,6 @@
     <Style TargetType="output:CalculatorOutputField">
         <Setter Property="Margin" Value="10, 0, 10, 0"/>
     </Style>
-    <Style x:Key="OutputOverlay" TargetType="Label">
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
-        <Setter Property="LineBreakMode" Value="NoWrap"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
-        <Setter Property="VerticalOptions" Value="End"/>
-        <Setter Property="Margin" Value="10, 0, 10, 0"/>
-    </Style>
     <Style TargetType="display:InputOutput">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>
@@ -250,99 +195,6 @@
         <Setter Property="CornerRadius" Value="0, 0, 24, 24"/>
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="Padding" Value="10, 8"/>
-    </Style>
-    <FontImageSource x:Key="ProgrammingBaseIcon"
-        Glyph="{x:Static fonts:MaterialSymbols.Numbers}"
-        FontFamily="{x:Static typography:TypographySettings.Icons}"
-        Size="{DynamicResource IconSize}"
-        Color="{DynamicResource OnSurfaceVariant}"/>
-    <Style x:Key="ProgrammingInput" TargetType="input:CalculatorInput">
-        <Setter Property="CursorColor" Value="{DynamicResource Primary}"/>
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource InputSize}"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
-        <Setter Property="IsSpellCheckEnabled" Value="False"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
-        <Setter Property="VerticalOptions" Value="End"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-        <Setter Property="Margin" Value="0"/>
-    </Style>
-    <Style x:Key="ProgrammingOverlay" TargetType="Label">
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
-        <Setter Property="LineBreakMode" Value="NoWrap"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
-        <Setter Property="VerticalOptions" Value="End"/>
-        <Setter Property="Margin" Value="10, 0"/>
-    </Style>
-    <Style x:Key="ProgrammingResult" TargetType="Label">
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
-        <Setter Property="VerticalOptions" Value="End"/>
-        <Setter Property="LineBreakMode" Value="NoWrap"/>
-    </Style>
-    <Style x:Key="ConverterDisplayRow" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-        <Setter Property="CornerRadius" Value="12"/>
-        <Setter Property="Padding" Value="12, 2"/>
-        <Style.Triggers>
-            <Trigger TargetType="contentButton:ContentButton" Property="IsChecked" Value="True">
-                <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryContainer}"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-    <Style x:Key="ConverterBaseLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
-        <Setter Property="FontAttributes" Value="Bold"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Setter Property="VerticalTextAlignment" Value="Center"/>
-        <Style.Triggers>
-            <DataTrigger
-                TargetType="Label"
-                Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
-                Value="True">
-                <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
-            </DataTrigger>
-        </Style.Triggers>
-    </Style>
-    <Style x:Key="ConverterValueInput" TargetType="input:CalculatorInput">
-        <Setter Property="CursorColor" Value="{DynamicResource Primary}"/>
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource SettingGroupSubheaderSize}"/>
-        <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
-        <Setter Property="IsSpellCheckEnabled" Value="False"/>
-        <Setter Property="IsTextPredictionEnabled" Value="False"/>
-        <Setter Property="HorizontalTextAlignment" Value="End"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-        <Setter Property="Margin" Value="0"/>
-    </Style>
-    <Style x:Key="Pill" TargetType="BoxView">
-        <Setter Property="Margin" Value="0, 20, 0, 10"/>
-        <Setter Property="WidthRequest" Value="40"/>
-        <Setter Property="HeightRequest" Value="4"/>
-        <Setter Property="BackgroundColor" Value="{DynamicResource Outline}"/>
-        <Setter Property="CornerRadius" Value="2"/>
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-    </Style>
-    <Style x:Key="HistoryItem" TargetType="textButton:TextButton">
-        <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
-        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
-        <Setter Property="FontSize" Value="{DynamicResource HistoryItemSize}"/>
-    </Style>
-    <Style x:Key="HistoryDeleteButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
-        <Setter Property="Padding" Value="12, 0"/>
-    </Style>
-    <Style x:Key="HistoryHeader" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource HistoryHeaderSize}"/>
-        <Setter Property="HorizontalTextAlignment" Value="Center"/>
-    </Style>
-    <Style x:Key="NoHistory" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource HistoryEmptySize}"/>
-        <Setter Property="HorizontalTextAlignment" Value="Center"/>
     </Style>
     <Style TargetType="bottomSheet:BottomSheet">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerLow}"/>
@@ -391,83 +243,26 @@
     <Style TargetType="formatting:NumberPreview" ApplyToDerivedTypes="True">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}"/>
     </Style>
-    <Style x:Key="LayoutPreview" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-    </Style>
     <Style x:Key="LayoutPreviewCanvas" TargetType="keypad:CalculatorLayoutPreview">
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
     </Style>
     <Style x:Key="CustomLayoutSection" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
-    <Style x:Key="CustomLayoutPanel" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-    </Style>
-    <Style x:Key="CustomLayoutField" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-        <Setter Property="Stroke" Value="{DynamicResource Outline}"/>
-        <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Padding" Value="8, 6"/>
-    </Style>
     <Style x:Key="CustomLayoutButton" TargetType="Button">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
     </Style>
-    <Style x:Key="CustomLayoutIconButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryContainer}"/>
-        <Setter Property="WidthRequest" Value="52"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="Text" Value="{x:Static fonts:MaterialSymbols.Visibility}"/>
-        <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
-        <Setter Property="FontSize" Value="{DynamicResource IconSize}"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSecondaryContainer}"/>
-    </Style>
-    <Style x:Key="CustomLayoutRemoveButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="WidthRequest" Value="22"/>
-        <Setter Property="HeightRequest" Value="22"/>
-        <Setter Property="FontSize" Value="{DynamicResource CellEditorRemoveSize}"/>
-        <Setter Property="CornerRadius" Value="11"/>
-        <Setter Property="HorizontalOptions" Value="End"/>
-        <Setter Property="VerticalOptions" Value="Start"/>
-    </Style>
-    <Style x:Key="CustomLayoutRangeLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource CellEditorLabelSize}"/>
-    </Style>
     <Style x:Key="CustomLayoutRangeIndicator" TargetType="Label" BasedOn="{StaticResource Icon}">
         <Setter Property="FontSize" Value="{DynamicResource CellEditorIndicatorSize}"/>
         <Setter Property="VerticalOptions" Value="Center"/>
-    </Style>
-    <Style x:Key="CustomLayoutFallbackOptionLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
-        <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Style.Triggers>
-            <DataTrigger
-                TargetType="Label"
-                Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
-                Value="True">
-                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
-            </DataTrigger>
-        </Style.Triggers>
     </Style>
     <Style TargetType="backup:BackupSetting">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
     <Style TargetType="backup:BackupOptions">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-    </Style>
-    <Style x:Key="ExceptionLogHeader" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-        <Setter Property="CornerRadius" Value="15, 15, 5, 5"/>
-    </Style>
-    <Style x:Key="ChangeLogHeader" TargetType="contentButton:ContentButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
-        <Setter Property="CornerRadius" Value="5"/>
     </Style>
     <Style x:Key="Option" TargetType="contentButton:ContentButton">
         <Setter Property="Margin" Value="0, 5, 5, 0"/>
@@ -497,39 +292,5 @@
                 <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
             </DataTrigger>
         </Style.Triggers>
-    </Style>
-    <Style x:Key="OptionBackup" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
-        <Setter Property="HorizontalTextAlignment" Value="Start"/>
-        <Setter Property="VerticalTextAlignment" Value="Center"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
-    </Style>
-    <Style x:Key="LayoutOption" TargetType="Label">
-        <Setter Property="Margin" Value="0, 5, 5, 0"/>
-        <Setter Property="Padding" Value="10"/>
-        <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <Setter.Value>
-                <VisualStateGroupList>
-                    <VisualStateGroup Name="CheckStates">
-                        <VisualState Name="Normal">
-                            <VisualState.Setters>
-                                <Setter Property="Opacity" Value="1"/>
-                            </VisualState.Setters>
-                        </VisualState>
-                        <VisualState Name="Selected">
-                            <VisualState.Setters>
-                                <Setter Property="BackgroundColor" Value="Transparent"/>
-                            </VisualState.Setters>
-                        </VisualState>
-                        <VisualState Name="Disabled">
-                            <VisualState.Setters>
-                                <Setter Property="Opacity" Value="0.3"/>
-                            </VisualState.Setters>
-                        </VisualState>
-                    </VisualStateGroup>
-                </VisualStateGroupList>
-            </Setter.Value>
-        </Setter>
     </Style>
 </ResourceDictionary>

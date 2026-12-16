@@ -6,6 +6,14 @@
                              xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
                              x:Class="CalculatorApp.Pages.Settings.Backup.BackupOptions"
                              x:Name="Root" x:DataType="backup:BackupViewModel">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="OptionBackup" TargetType="Label">
+            <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+            <Setter Property="HorizontalTextAlignment" Value="Start"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+        </Style>
+    </contentButton:ContentButton.Resources>
     <Grid RowDefinitions="Auto, Auto, Auto"
           ColumnDefinitions="Auto, 1*, Auto"
           Padding="0, 10, 0, 10">

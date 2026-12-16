@@ -7,12 +7,87 @@
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
     xmlns:buttons="clr-namespace:CalculatorApp.Pages.Shared.Buttons"
     xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
+    xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
     x:Class="CalculatorApp.Pages.Settings.CustomLayout.CellEditorPopupPage"
     x:DataType="customLayout:CellEditorPopupPage"
     x:Name="Root"
     Title="Edit cell">
     <ContentPage.Resources>
         <ResourceDictionary>
+            <Style x:Key="CustomLayoutPanel" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
+            </Style>
+            <Style x:Key="CustomLayoutField" TargetType="contentButton:ContentButton">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="Stroke" Value="{DynamicResource Outline}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="8, 6"/>
+            </Style>
+            <Style x:Key="CustomLayoutIconButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryContainer}"/>
+                <Setter Property="WidthRequest" Value="52"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Text" Value="{x:Static fonts:MaterialSymbols.Visibility}"/>
+                <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
+                <Setter Property="FontSize" Value="{DynamicResource IconSize}"/>
+                <Setter Property="TextColor" Value="{DynamicResource OnSecondaryContainer}"/>
+            </Style>
+            <Style x:Key="CustomLayoutRemoveButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{DynamicResource Error}"/>
+                <Setter Property="TextColor" Value="{DynamicResource OnError}"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="WidthRequest" Value="22"/>
+                <Setter Property="HeightRequest" Value="22"/>
+                <Setter Property="FontSize" Value="{DynamicResource CellEditorRemoveSize}"/>
+                <Setter Property="CornerRadius" Value="11"/>
+                <Setter Property="HorizontalOptions" Value="End"/>
+                <Setter Property="VerticalOptions" Value="Start"/>
+            </Style>
+            <Style x:Key="CustomLayoutRangeLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="{DynamicResource CellEditorLabelSize}"/>
+            </Style>
+            <Style x:Key="CustomLayoutFallbackOptionLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+                <Style.Triggers>
+                    <DataTrigger
+                        TargetType="Label"
+                        Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
+                        Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="LayoutOption" TargetType="Label">
+                <Setter Property="Margin" Value="0, 5, 5, 0"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <Setter.Value>
+                        <VisualStateGroupList>
+                            <VisualStateGroup Name="CheckStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="Opacity" Value="1"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="Transparent"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Property="Opacity" Value="0.3"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <DataTemplate x:Key="AngleModeButton" x:DataType="buttons:AngleModeButtonViewModel">
                 <Grid HeightRequest="56" Margin="2">
                     <buttons:CalculatorButton Style="{StaticResource SurfaceBackPreset}" Text="{Binding Text}"

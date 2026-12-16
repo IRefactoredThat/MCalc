@@ -9,6 +9,16 @@
     x:Class="CalculatorApp.Pages.Shared.Display.InputOutput"
     x:DataType="display:CalculatorPageViewModelBase"
     x:Name="Grid">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="OutputOverlay" TargetType="Label">
+            <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+            <Setter Property="FontSize" Value="{DynamicResource OutputSize}"/>
+            <Setter Property="LineBreakMode" Value="NoWrap"/>
+            <Setter Property="HorizontalTextAlignment" Value="End"/>
+            <Setter Property="VerticalOptions" Value="End"/>
+            <Setter Property="Margin" Value="10, 0, 10, 0"/>
+        </Style>
+    </contentButton:ContentButton.Resources>
     <Grid RowDefinitions="1.5*, 1*">
         <input:CalculatorInputField
             Grid.Row="0"

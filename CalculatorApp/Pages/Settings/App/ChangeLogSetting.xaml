@@ -6,7 +6,6 @@
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     x:Class="CalculatorApp.Pages.Settings.App.ChangeLogSetting"
     x:Name="Root"
-    Style="{StaticResource ChangeLogHeader}"
     Clicked="OnClicked">
     <Grid ColumnDefinitions="Auto, 1*, Auto"
           RowDefinitions="Auto, Auto"
