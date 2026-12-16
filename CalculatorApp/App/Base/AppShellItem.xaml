@@ -19,6 +19,7 @@
             Grid.Column="1"
             Style="{StaticResource ShellItemLabel}"
             Text="{Binding Title}"
-            Margin="0"/>
+            Margin="0"
+            x:Name="TitleLabel"/>
     </Grid>
 </contentButton:ContentButton>

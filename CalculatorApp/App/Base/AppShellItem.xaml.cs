@@ -33,6 +33,7 @@ public partial class AppShellItem
     {
         VisualStateManager.GoToState(this, isChecked ? "Checked" : "Normal");
         VisualStateManager.GoToState(Icon, isChecked ? "Checked" : "Normal");
+        VisualStateManager.GoToState(TitleLabel, isChecked ? "Checked" : "Normal");
     }
 
     private void OnItemClicked(object? sender, EventArgs e)
