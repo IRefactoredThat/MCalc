@@ -2,15 +2,15 @@ namespace CalculatorApp.Resources.Fonts;
 
 public static class MaterialSymbols
 {
-    public const string History = "\ue889";
+    public const string History = "\ue8b3";
     public const string HistoryHeader = "\uf3e6";
     public const string HistoryOff = "\uf4da";
     public const string AC = "\uf230";
     public const string HistoryEntries = "\uf381";
-    public const string Trashcan = "\ue872";
+    public const string Trashcan = "\ue92e";
     public const string Delete = "\ue5cd";
     public const string Copy = "\ue14d";
-    public const string Web = "\ue894";
+    public const string Web = "\uea07";
     public const string Import = "\uf09b";
     public const string Export = "\ue255";
     public const string Backup = "\ue864";
