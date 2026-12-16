@@ -28,9 +28,9 @@ public static class UserMessageDisplayer
     {
         _platformSnackbar?.Dismiss();
 
-        var backgroundColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.SurfaceVariant));
-        var textColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.OnSurfaceVariant));
-        var actionTextColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.OnSurface));
+        var backgroundColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.InverseSurface));
+        var textColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.InverseOnSurface));
+        var actionTextColor = appearanceSettings.GetColorByName(nameof(MaterialScheme.InversePrimary));
 
         var parentView = Application.Current?.Windows[0]
             .Page?.Handler?.PlatformView as View ??
