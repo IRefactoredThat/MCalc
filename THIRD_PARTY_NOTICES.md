@@ -12,11 +12,9 @@ modified.
 | Component | Version | License | Maintainer / Copyright |
 | --------- | ------- | ------- | ---------------------- |
 | Material Symbols & Material Symbols Filled (fonts) | – | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Google LLC |
-| Sometype Mono (font) | – | [SIL Open Font License 1.1](https://openfontlicense.org) | The Sometype Mono Project Authors (Dharma Type) |
-| Fantasque Sans Mono (font) | – | [SIL Open Font License 1.1](https://openfontlicense.org) | Jany Belluz |
 | Inconsolata (font) | – | [SIL Open Font License 1.1](https://openfontlicense.org) | The Inconsolata Project Authors |
-| CommunityToolkit.Maui | 15.0.1 | [MIT](https://github.com/CommunityToolkit/Maui/blob/main/LICENSE) | .NET Foundation and Contributors |
-| Microsoft.Maui.Controls / Microsoft.Maui.Core | 10.0.110 | [MIT](https://github.com/dotnet/maui/blob/main/LICENSE) | .NET Foundation and Contributors |
+| CommunityToolkit.Maui | 17.0.0 | [MIT](https://github.com/CommunityToolkit/Maui/blob/main/LICENSE) | .NET Foundation and Contributors |
+| Microsoft.Maui.Controls / Microsoft.Maui.Core | 11.0.20 | [MIT](https://github.com/dotnet/maui/blob/main/LICENSE) | .NET Foundation and Contributors |
 | Xamarin.AndroidX.\* (AndroidX bindings) | – | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | The Android Open Source Project |
 | Xamarin.Google.Android.Material | 1.14.0.6 | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Google LLC |
 
@@ -27,12 +25,6 @@ The bundled font files are covered as follows:
 - **Material Symbols / Material Symbols Filled** – Apache License 2.0,
   Copyright Google LLC. Source: Google Fonts
   ([fonts.google.com/icons](https://fonts.google.com/icons)).
-- **Sometype Mono** – SIL Open Font License 1.1, Copyright The Sometype Mono
-  Project Authors. Source:
-  [github.com/dharmatype/Sometype-Mono](https://github.com/dharmatype/Sometype-Mono).
-- **Fantasque Sans Mono** – SIL Open Font License 1.1, Copyright (c)
-  2013–2020 Jany Belluz. Source:
-  [github.com/belluzj/fantasque-sans](https://github.com/belluzj/fantasque-sans).
 - **Inconsolata** – SIL Open Font License 1.1, Copyright 2006–2022 The
   Inconsolata Project Authors. Source:
   [github.com/googlefonts/Inconsolata](https://github.com/googlefonts/Inconsolata).
