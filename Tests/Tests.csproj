@@ -20,6 +20,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,6 +30,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Calculator\Calculator.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\CalculatorApp\Resources\Fonts\MaterialSymbols.cs" Link="Fonts\MaterialSymbols.cs" />
+    <Compile Include="..\CalculatorApp\Resources\Fonts\FilledIconAttribute.cs" Link="Fonts\FilledIconAttribute.cs" />
+    <None Include="..\CalculatorApp\Resources\Fonts\MaterialSymbols*.ttf" Link="IconFonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
