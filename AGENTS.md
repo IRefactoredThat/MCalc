@@ -561,6 +561,10 @@ log, backup file) is a JSON file in `FileSystem.AppDataDirectory`:
   and registered as singletons in `AddPersistence()`.
 - If a file is corrupt, fall back to an empty/default value (catch `JsonException`/
   `IOException`). Never crash on startup because of a bad file.
+- Read a file only when something first needs it, never in a constructor that runs at
+  startup: `public ObservableCollection<T> Items => field ??= LoadItems();`
+  (`HistoryViewModel.Items`, `AppSettings.Exceptions`) or `Lazy<T>`
+  (`LayoutSettings` custom model). Write only when the data changes.
 
 ### Choosing a setting control
 
