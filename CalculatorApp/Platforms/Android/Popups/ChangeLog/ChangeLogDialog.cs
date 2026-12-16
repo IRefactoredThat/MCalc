@@ -55,7 +55,7 @@ public sealed class ChangeLogDialog(
                     typographySettings,
                     appearanceSettings,
                     fontManager),
-                (o, args) => _ = ShowReleaseAsync(activity, releases[args.Which]));
+                async (_, args) => await ShowReleaseAsync(activity, releases[args.Which]));
             builder.SetNegativeButton("Close", (_, _) => { });
         });
     }

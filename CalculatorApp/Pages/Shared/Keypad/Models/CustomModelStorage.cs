@@ -43,12 +43,9 @@ public class CustomModelStorage : IStorage<CustomGridViewModel>
         }
     }
 
-    public async Task SaveAsync(CustomGridViewModel model)
-    {
-        var customModel = JsonSerializer.Serialize<CustomGridViewModel>(model,
-            _context.CustomGridViewModel);
-        await File.WriteAllTextAsync(CustomModelPath, customModel);
-    }
+    public Task SaveAsync(CustomGridViewModel model) =>
+        File.WriteAllTextAsync(CustomModelPath, JsonSerializer.Serialize(model,
+            _context.CustomGridViewModel));
 
     public void Save(CustomGridViewModel model)
     {

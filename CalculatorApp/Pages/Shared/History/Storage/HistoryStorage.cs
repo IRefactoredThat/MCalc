@@ -36,12 +36,9 @@ public class HistoryStorage(string fileName) : IStorage<ObservableCollection<His
         }
     }
 
-    public async Task SaveAsync(ObservableCollection<HistoryItem> items)
-    {
-        var json = JsonSerializer.Serialize(items,
-            Context.ObservableCollectionHistoryItem);
-        await File.WriteAllTextAsync(_historyPath, json);
-    }
+    public Task SaveAsync(ObservableCollection<HistoryItem> items) =>
+        File.WriteAllTextAsync(_historyPath, JsonSerializer.Serialize(items,
+            Context.ObservableCollectionHistoryItem));
 
     public void Save(ObservableCollection<HistoryItem> items)
     {
