@@ -296,6 +296,13 @@ the user can scale.
 - Code that sizes text itself (handlers, Android dialogs, auto-fit) reads the live value
   with `TypographySettings.GetCurrentSize(nameof(TypographySettings.XSize),
   TypographySettings.XSize)`. Dialogs use `DialogFontApplier`.
+- The app font is `TypographySettings.AppFont`, chosen by `FontSource`: the bundled
+  `DefaultFont` (Inconsolata), `"System"`, or the path of a font the user imported into
+  `FileSystem.AppDataDirectory/fonts/` (`IFontFileLoader` turns the file into a font
+  family). Native code gets a typeface for it from MAUI's `IFontManager`
+  (`fontManager.GetTypeface(Font.OfSize(appFont, size))`), never `Typeface.Create`, which
+  only knows system fonts. `Microsoft.Maui.Graphics` only loads asset fonts, so canvas
+  drawing (`CalculatorLayoutPreview`) uses the system font for an imported one.
 - Icons are `Label`s with the `Icon` style family (font `TypographySettings.Icons`, size
   `IconSize`). Filled variants (`IconsFilled`) mark the checked state only.
 - The icon fonts (`MaterialSymbols.ttf`, `MaterialSymbolsFilled.ttf`) are Material Symbols
@@ -395,7 +402,7 @@ its target namespace.
 | `keypad` | `...Shared.Keypad.Display` |
 | `history`, `input`, `output` | the corresponding `...Shared.*` namespaces |
 | `calculator`, `programmer`, `converter` | the page folder namespaces |
-| `options`, `toggle`, `stepSlider`, `pageNavigation`, `expandable` | `...Settings.Types.*` |
+| `options`, `toggle`, `stepSlider`, `pageNavigation`, `expandable`, `action` | `...Settings.Types.*` |
 | `fonts` | `CalculatorApp.Resources.Fonts` |
 | `contentButton` | `...PlatformShared.Visuals.ContentButton` |
 | `textButton` | `...PlatformShared.Visuals.TextButton` |
@@ -588,6 +595,7 @@ settings.
 | One option from a fixed set (enum) | `OptionsSetting` | `SelectedOption` |
 | Boolean on/off | `ToggleSetting` | `IsToggled` |
 | Navigate to another settings page | `PageNavigationSetting` | `Route="{x:Type ...}"` |
+| Run an action (import, export) | `ActionSetting` | `Command` |
 | Open an external app/URL | `OpenExternalAppSetting` | `Uri` |
 | Pick a color | `ColorWheelSetting` | `Color` |
 | Show/hide rows based on an enum option | `ExpandableOptionsSetting` | `SelectedOption`, `ExpandableValues`, `ExpandableView`, `NonExpandableView` |
@@ -697,7 +705,7 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 | `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping) |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
-| `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Common/` |
+| `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Typography/`, `Common/` |
 | `Resources/` | `Styles/`, `Fonts/`, `AppIcon/`, `Splash/` |
 
 - A feature folder holds its page (`XPage.xaml` + `XPage.xaml.cs`), its view model
