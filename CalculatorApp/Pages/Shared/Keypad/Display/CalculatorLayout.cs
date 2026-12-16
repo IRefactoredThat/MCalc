@@ -144,7 +144,10 @@ public class CalculatorLayout : KeypadLayout
         }
 
         if (oldValue is IGridViewModel oldModel)
+        {
             oldModel.PartChanged -= layout.OnPartChanged;
+        }
+
         newModel.PartChanged += layout.OnPartChanged;
 
         // Force a rebuild for the new model, but only once we have a size
@@ -154,7 +157,7 @@ public class CalculatorLayout : KeypadLayout
 
     protected override void OnHandlerChanged()
     {
-        if (Handler is null && GridViewModel is CustomGridViewModel model)
+        if (Handler is null && GridViewModel is { } model)
         {
             model.PartChanged -= OnPartChanged;
         }
