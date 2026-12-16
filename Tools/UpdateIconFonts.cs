@@ -1,5 +1,6 @@
 // Downloads the Material Symbols icon fonts from Google Fonts with only the icons whose
-// code points are escaped in MaterialSymbols.cs. Run it from the repository root after
+// code points are escaped in MaterialSymbols.cs; the filled font gets only the constants
+// marked [FilledIcon]. Run it from the repository root after
 // adding or changing an icon constant, then commit the two fonts:
 //
 //     dotnet run Tools/UpdateIconFonts.cs
@@ -14,16 +15,19 @@ const string FontCssUrl =
     "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,{0},0" +
     "&icon_names={1}";
 
-(string FileName, int Fill)[] fonts =
-[
-    ("MaterialSymbols.ttf", 0),
-    ("MaterialSymbolsFilled.ttf", 1),
-];
-
+// Every icon constant, and whether it is marked [FilledIcon].
 var constants = File.ReadAllText(Path.Combine(FontDirectory, "MaterialSymbols.cs"));
-var codePoints = Regex.Matches(constants, @"\\u(?<hex>[0-9a-fA-F]{4})")
-    .Select(match => match.Groups["hex"].Value.ToLowerInvariant())
-    .ToHashSet();
+var icons = Regex
+    .Matches(constants, @"(?<filled>\[FilledIcon\]\s*)?public const string \w+ = ""\\u(?<hex>[0-9a-fA-F]{4})""")
+    .Select(match => (CodePoint: match.Groups["hex"].Value.ToLowerInvariant(), IsFilled: match.Groups["filled"].Success))
+    .ToList();
+var codePoints = icons.Select(icon => icon.CodePoint).ToHashSet();
+
+(string FileName, int Fill, HashSet<string> CodePoints)[] fonts =
+[
+    ("MaterialSymbols.ttf", 0, codePoints),
+    ("MaterialSymbolsFilled.ttf", 1, icons.Where(icon => icon.IsFilled).Select(icon => icon.CodePoint).ToHashSet()),
+];
 
 using var http = new HttpClient();
 // The CSS API picks the font format from the user agent; this one gets TrueType.
@@ -46,20 +50,20 @@ if (missingCodePoints.Count > 0)
     return 1;
 }
 
-// The API needs the names in alphabetical order.
-var iconNameList = string.Join(',', iconNames.Values
-    .SelectMany(names => names)
-    .Distinct()
-    .Order(StringComparer.Ordinal));
-
-foreach (var (fileName, fill) in fonts)
+foreach (var (fileName, fill, fontCodePoints) in fonts)
 {
+    // The API needs the names in alphabetical order.
+    var iconNameList = string.Join(',', fontCodePoints
+        .SelectMany(codePoint => iconNames[codePoint])
+        .Distinct()
+        .Order(StringComparer.Ordinal));
+
     var css = await http.GetStringAsync(string.Format(FontCssUrl, fill, iconNameList));
     var fontUrl = Regex.Match(css, @"url\((?<url>[^)]+)\)").Groups["url"].Value;
     var font = await http.GetByteArrayAsync(fontUrl);
 
     await File.WriteAllBytesAsync(Path.Combine(FontDirectory, fileName), font);
-    Console.WriteLine($"{fileName}: {codePoints.Count} icons, {font.Length / 1024} KB");
+    Console.WriteLine($"{fileName}: {fontCodePoints.Count} icons, {font.Length / 1024} KB");
 }
 
 return 0;

@@ -28,10 +28,13 @@ public static class MaterialSymbols
     public const string DuplicateEntry = "\uf3d4";
     public const string Animation = "\ue71c";
     public const string Numbers = "\ueb8d";
+    [FilledIcon]
     public const string Converter = "\ue8d4";
     public const string TwosComplement = "\ue401";
     public const string Repeat = "\ue040";
+    [FilledIcon]
     public const string Settings = "\ue8b8";
+    [FilledIcon]
     public const string Calculator = "\uea5f";
     public const string DynamicFontSize = "\ue245";
     public const string FontSize = "\ue732";
@@ -69,6 +72,7 @@ public static class MaterialSymbols
     public const string App = "\ue7ba";
     public const string Bug = "\ue868";
     public const string Code = "\ue86f";
+    [FilledIcon]
     public const string Programmer = "\uf84d";
     public const string Author = "\uf368";
 }
