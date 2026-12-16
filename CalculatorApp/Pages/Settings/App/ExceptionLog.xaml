@@ -23,12 +23,12 @@
             Grid.Row="0"
             Grid.Column="1"
             Style="{StaticResource SettingName}"
-            Text="Exception log"/>
+            Text="Error log"/>
         <Label
             Grid.Row="1"
             Grid.Column="1"
             Style="{StaticResource SettingDescription}"
-            Text="Click to view logs"/>
+            Text="Errors recorded by the app"/>
         <Label
             Margin="0, 0, 10, 0"
             Grid.Row="0"

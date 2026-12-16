@@ -16,8 +16,8 @@
         <VerticalStackLayout>
             <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Theme mode"
-                Description="Choose how the app looks"
+                Name="Theme"
+                Description="Light, dark or follow the system"
                 Icon="{x:Static fonts:MaterialSymbols.Paint}"
                 ExpandableValues="{Binding AmoledValues}"
                 ExpandableView="{x:Reference AmoledSetting}"
@@ -25,14 +25,14 @@
             <toggle:ToggleSetting
                 x:Name="AmoledSetting"
                 CornerRadius="5, 5, 5, 5"
-                Name="Darker theme"
-                Description="Apply darker tone to colors"
+                Name="Extra dark"
+                Description="Uses near-black surfaces in the dark theme"
                 Icon="{x:Static fonts:MaterialSymbols.Amoled}"
                 IsToggled="{Binding AmoledEnabled}"/>
             <expandable:ExpandableOptionsSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Color source"
-                Description="Derive colors or choose each one manually"
+                Description="Generate colors from a seed or pick each one"
                 Icon="{x:Static fonts:MaterialSymbols.CustomColors}"
                 ExpandableValues="{x:Static appearance:AppearanceSettings.ManualColorModes}"
                 ExpandableView="{x:Reference ManualColors}"
@@ -42,20 +42,20 @@
                 x:Name="DerivedColors"
                 CornerRadius="5, 5, 5, 5"
                 Name="Seed color"
-                Description="Choose single-color source"
+                Description="Color the scheme is generated from"
                 Icon="{x:Static fonts:MaterialSymbols.SeedSource}"
                 Route="{x:Type colors:ColorSettingsPage}"/>
             <VerticalStackLayout x:Name="ManualColors">
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Dark palette"
-                    Description="Choose each dark color separately"
+                    Name="Dark colors"
+                    Description="Every color role of the dark theme"
                     Icon="{x:Static fonts:MaterialSymbols.DarkMode}"
                     Route="{x:Type colors:ColorRoleSettingsPage}"/>
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 15, 15"
-                    Name="Light palette"
-                    Description="Choose each light color separately"
+                    Name="Light colors"
+                    Description="Every color role of the light theme"
                     Icon="{x:Static fonts:MaterialSymbols.LightMode}"
                     Route="{x:Type colors:LightColorRoleSettingsPage}"/>
             </VerticalStackLayout>

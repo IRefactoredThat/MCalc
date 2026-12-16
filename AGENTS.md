@@ -569,6 +569,25 @@ All of these live in `Pages/Settings/Types/` (or the owning domain folder) and s
       Value="{Binding MaxEntryCount, Converter={StaticResource IntToDoubleConverter}}"/>
   ```
 
+### Setting names and descriptions
+
+- Sentence case, no trailing period, one short line.
+- **Name**: a noun phrase for the thing being set (`Spacing`, `AC button`,
+  `System font`). No verbs (`Use…`, `Set…`, `Include…`), no `enabled`, and no words
+  the page or subheader already says (rows on a font-size page are `Header`, not
+  `Header scale`).
+- **Description** by control:
+  - toggle: what turning it on does, verb in present tense
+    (`Shows repeating fraction digits in parentheses`);
+  - options and sliders: what the value controls, as a noun phrase
+    (`Space between keypad buttons`) or `What to do when …`;
+  - page link: what the page contains, as a list (`Precision, separators and E notation`);
+  - action or external link: imperative verb (`Restore app data from a backup file`,
+    `Open the project repository`).
+- A page's `Header` is the name of the row that opens it.
+- One word per concept: `keypad` (not grid), `result` (not output), `navigation drawer`
+  (not flyout), `app bar` (not shell), `error log` (not exception log).
+
 ### Settings page pattern
 
 ```csharp

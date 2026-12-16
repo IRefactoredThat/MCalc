@@ -16,7 +16,7 @@
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Preset"
-                Description="Apply a ready-made theme palette"
+                Description="Ready-made color scheme"
                 Icon="{x:Static fonts:MaterialSymbols.ColorStyle}"
                 SelectedOption="{Binding Source={x:Reference ColorRoot}, Path=Preset}"/>
             <VerticalStackLayout

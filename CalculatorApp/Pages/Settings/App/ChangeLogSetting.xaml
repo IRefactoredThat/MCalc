@@ -26,7 +26,7 @@
             Grid.Row="1"
             Grid.Column="1"
             Style="{StaticResource SettingDescription}"
-            Text="Read notes from every release"/>
+            Text="Notes for every release"/>
         <Label
             Margin="0, 0, 10, 0"
             Grid.Row="0"

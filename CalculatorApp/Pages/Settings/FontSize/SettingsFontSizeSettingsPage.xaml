@@ -8,13 +8,13 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.SettingsFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Settings scale">
+    Header="Settings">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Group header scale"
-                Description="Scale for group headers"
+                Name="Page title"
+                Description="Large title at the top of each page"
                 Icon="{x:Static fonts:MaterialSymbols.SettingGroupHeader}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -24,8 +24,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Group subheader scale"
-                Description="Scale for group subheaders"
+                Name="Subheaders"
+                Description="Group titles between settings"
                 Icon="{x:Static fonts:MaterialSymbols.SettingGroupSubheader}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -35,8 +35,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Name scale"
-                Description="Scale for setting names"
+                Name="Names"
+                Description="Setting names"
                 Icon="{x:Static fonts:MaterialSymbols.SettingName}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -46,8 +46,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Description scale"
-                Description="Scale for setting descriptions"
+                Name="Descriptions"
+                Description="Text below setting names"
                 Icon="{x:Static fonts:MaterialSymbols.SettingDescription}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -57,8 +57,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Option scale"
-                Description="Scale for option chips"
+                Name="Options"
+                Description="Option chips"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

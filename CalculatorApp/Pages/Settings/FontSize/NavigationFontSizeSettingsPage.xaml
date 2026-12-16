@@ -8,14 +8,14 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.NavigationFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Navigation scale">
+    Header="Navigation">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <Label Style="{StaticResource SettingSubheader}" Text="Flyout"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Navigation drawer"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Header scale"
-                Description="Scale for the navigation header"
+                Name="Header"
+                Description="App name at the top of the drawer"
                 Icon="{x:Static fonts:MaterialSymbols.Flyout}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -25,8 +25,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Item scale"
-                Description="Scale for navigation items"
+                Name="Items"
+                Description="Page entries in the drawer"
                 Icon="{x:Static fonts:MaterialSymbols.Flyout}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -34,11 +34,11 @@
                 Value="{Binding FlyoutItemScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Shell and text"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="App bar and text"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Shell title scale"
-                Description="Scale for the shell title"
+                Name="App bar title"
+                Description="Page title in the app bar"
                 Icon="{x:Static fonts:MaterialSymbols.Typography}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -48,8 +48,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Base text scale"
-                Description="Scale for default text labels"
+                Name="Body text"
+                Description="Default text across the app"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -60,8 +60,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Icons"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Icon scale"
-                Description="Scale for icon glyphs"
+                Name="Icons"
+                Description="Icons across the app"
                 Icon="{x:Static fonts:MaterialSymbols.DynamicFontSize}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

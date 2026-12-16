@@ -15,11 +15,11 @@
     Header="Typography">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <Label Style="{StaticResource SettingSubheader}" Text="Font family"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Font"/>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Use system font"
-                Description="Set system font as app font"
+                Name="System font"
+                Description="Uses the device font across the app"
                 Icon="{x:Static fonts:MaterialSymbols.SystemFont}"
                 ToggledBehavior="ShowContentWhenToggledOff"
                 ExpandableView="{x:Reference CustomFontSetting}"
@@ -27,15 +27,15 @@
             <options:OptionsSetting
                 x:Name="CustomFontSetting"
                 CornerRadius="5, 5, 15, 15"
-                Name="Set predefined font"
-                Description="Set predefined font as app font"
+                Name="App font"
+                Description="Font used across the app"
                 Icon="{x:Static fonts:MaterialSymbols.CustomFont}"
                 SelectedOption="{Binding CustomAppFont}"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Font scale"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Text size"/>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Follow global scale"
-                Description="Link all sizes to one scale, or scale each on its own"
+                Name="Single scale"
+                Description="Scales all text with one value"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 ExpandableView="{x:Reference GlobalScaleSetting}"
                 NonExpandableView="{x:Reference FontCategoriesSetting}"
@@ -43,8 +43,8 @@
                 IsToggled="{Binding GlobalScaling}"/>
             <stepSlider:StepSliderSetting x:Name="GlobalScaleSetting"
                 CornerRadius="5, 5, 15, 15"
-                Name="Global scale"
-                Description="Scale all font sizes together"
+                Name="Text scale"
+                Description="Size of all text"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -52,12 +52,12 @@
                 Value="{Binding GlobalScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Per-category scale"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Per category"/>
             <pageNavigation:PageNavigationSetting
                 x:Name="FontCategoriesSetting"
                 CornerRadius="15, 15, 15, 15"
-                Name="Font categories"
-                Description="Scale individual font sizes"
+                Name="Text categories"
+                Description="Size of each kind of text"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 Route="{x:Type fontSize:FontSizeSettingsPage}"/>
         </VerticalStackLayout>

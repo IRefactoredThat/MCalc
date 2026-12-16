@@ -8,14 +8,14 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.DialogAndCellEditorFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Dialog and cell editor scale">
+    Header="Dialogs and cell editor">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <Label Style="{StaticResource SettingSubheader}" Text="Dialogs"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Dialog title scale"
-                Description="Scale for dialog title"
+                Name="Title"
+                Description="Title of dialogs"
                 Icon="{x:Static fonts:MaterialSymbols.Dialogs}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -25,8 +25,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Dialog text scale"
-                Description="Scale for dialog text"
+                Name="Text"
+                Description="Body text of dialogs"
                 Icon="{x:Static fonts:MaterialSymbols.Dialogs}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -37,8 +37,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Cell editor"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Range label scale"
-                Description="Scale for cell range labels"
+                Name="Range labels"
+                Description="Row, column and span labels"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -48,8 +48,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Range indicator scale"
-                Description="Scale for range dropdown indicators"
+                Name="Range arrows"
+                Description="Dropdown arrows next to ranges"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -59,8 +59,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Remove button scale"
-                Description="Scale for remove cell item buttons"
+                Name="Remove buttons"
+                Description="Buttons that remove items from a cell"
                 Icon="{x:Static fonts:MaterialSymbols.Dialogs}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

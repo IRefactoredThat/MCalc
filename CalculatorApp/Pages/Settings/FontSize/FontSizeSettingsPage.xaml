@@ -9,37 +9,37 @@
     xmlns:fontSize="clr-namespace:CalculatorApp.Pages.Settings.FontSize"
     x:Class="CalculatorApp.Pages.Settings.FontSize.FontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Font scale">
+    Header="Text categories">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Navigation"
-                Description="Flyout, shell title, text, and icons"
+                Description="Navigation drawer, app bar, body text and icons"
                 Icon="{x:Static fonts:MaterialSymbols.Typography}"
                 Route="{x:Type fontSize:NavigationFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Calculator"
-                Description="Input, output, previews and keypad text"
+                Description="Input, result, previews and keypad"
                 Icon="{x:Static fonts:MaterialSymbols.Calculator}"
                 Route="{x:Type fontSize:CalculatorFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="History and messages"
-                Description="History entries, headers and messages"
+                Description="History panel and snackbars"
                 Icon="{x:Static fonts:MaterialSymbols.History}"
                 Route="{x:Type fontSize:HistoryFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Settings"
-                Description="Group, name, description and option text"
+                Description="Titles, names, descriptions and options"
                 Icon="{x:Static fonts:MaterialSymbols.Settings}"
                 Route="{x:Type fontSize:SettingsFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Dialogs and cell editor"
-                Description="Dialog, range and remove button text"
+                Description="Dialogs and the custom layout cell editor"
                 Icon="{x:Static fonts:MaterialSymbols.Dialogs}"
                 Route="{x:Type fontSize:DialogAndCellEditorFontSizeSettingsPage}"/>
         </VerticalStackLayout>

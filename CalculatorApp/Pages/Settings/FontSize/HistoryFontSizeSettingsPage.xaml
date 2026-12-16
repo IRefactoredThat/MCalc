@@ -8,14 +8,14 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.HistoryFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="History scale">
+    Header="History and messages">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <Label Style="{StaticResource SettingSubheader}" Text="History"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Header scale"
-                Description="Scale for the history header"
+                Name="Header"
+                Description="Title of the history panel"
                 Icon="{x:Static fonts:MaterialSymbols.HistoryHeader}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -25,8 +25,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Item scale"
-                Description="Scale for history entries"
+                Name="Entries"
+                Description="Past calculations in the history"
                 Icon="{x:Static fonts:MaterialSymbols.History}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -36,8 +36,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Empty history scale"
-                Description="Scale for the empty history message"
+                Name="Empty message"
+                Description="Shown when the history is empty"
                 Icon="{x:Static fonts:MaterialSymbols.HistoryOff}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -47,8 +47,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Clear question scale"
-                Description="Scale for the clear confirmation"
+                Name="Clear confirmation"
+                Description="Question before clearing the history"
                 Icon="{x:Static fonts:MaterialSymbols.Delete}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -59,8 +59,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Messages"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Snackbar scale"
-                Description="Scale for notification text"
+                Name="Snackbar"
+                Description="Short messages at the bottom of the screen"
                 Icon="{x:Static fonts:MaterialSymbols.Notifications}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

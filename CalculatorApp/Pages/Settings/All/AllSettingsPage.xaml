@@ -21,57 +21,57 @@
             <Label Style="{StaticResource SettingSubheader}" Text="General"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Theme"
-                Description="Global app appearance"
+                Name="Appearance"
+                Description="Theme, dark mode and colors"
                 Icon="{x:Static fonts:MaterialSymbols.Theme}"
                 Route="{x:Type appearance:AppearanceSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Typography"
-                Description="Font-related settings"
+                Description="Font and text size"
                 Icon="{x:Static fonts:MaterialSymbols.Typography}"
                 Route="{x:Type typography:TypographySettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Layout"
-                Description="Element shapes and positions"
+                Description="Keypad layout, spacing and roundness"
                 Icon="{x:Static fonts:MaterialSymbols.Layout}"
                 Route="{x:Type layout:LayoutSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Animations"
-                Description="Interaction and motion"
+                Description="Click and transition effects"
                 Icon="{x:Static fonts:MaterialSymbols.Animation}"
                 Route="{x:Type animations:AnimationSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Backup"
-                Description="Import and export app data"
+                Description="Save and restore app data"
                 Icon="{x:Static fonts:MaterialSymbols.Backup}"
                 Route="{x:Type backup:BackupSettingsPage}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Numbers"
-                Description="Result formatting and number appearance"
+                Name="Formatting"
+                Description="Precision, separators and E notation"
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 Route="{x:Type formatting:FormattingSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="History"
-                Description="Save calculation results"
+                Description="Saved calculations and limits"
                 Icon="{x:Static fonts:MaterialSymbols.History}"
                 Route="{x:Type history:HistorySettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Converter"
-                Description="Numeral system conversion options"
+                Description="Negative numbers and repeating digits"
                 Icon="{x:Static fonts:MaterialSymbols.Converter}"
                 Route="{x:Type converter:ConverterSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Development"
-                Description="App info and bug reports"
+                Name="About"
+                Description="Change log, error log and source code"
                 Icon="{x:Static fonts:MaterialSymbols.App}"
                 Route="{x:Type app:AppSettingsPage}"/>
         </VerticalStackLayout>

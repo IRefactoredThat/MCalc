@@ -31,8 +31,8 @@
             </contentButton:ContentButton>
             <expandable:ExpandableOptionsSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Grid layout"
-                Description="Choose layout for buttons inside grid"
+                Name="Keypad layout"
+                Description="Arrangement of keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Grid}"
                 ExpandableValues="{x:Static layout:LayoutSettings.RequiredLayoutForCustomModel}"
                 ExpandableView="{x:Reference CustomLayout}"
@@ -42,21 +42,21 @@
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 5, 5"
                     Name="Custom layout"
-                    Description="Create a custom grid layout"
+                    Description="Your own keypad arrangement"
                     Icon="{x:Static fonts:MaterialSymbols.CustomGrid}"
                     Route="{x:Type customLayout:CustomLayoutSettingsPage}"/>
             </VerticalStackLayout>
             <toggle:ToggleSetting
                 x:Name="ACButton"
                 CornerRadius="5, 5, 5, 5"
-                Name="Include AC button"
-                Description="Prepend clear all button to layout"
+                Name="AC button"
+                Description="Adds a clear-all button to the keypad"
                 Icon="{x:Static fonts:MaterialSymbols.AC}"
                 IsToggled="{Binding IncludeACButton}"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Spacing"
-                Description="Adjust space between neighboring buttons"
+                Description="Space between keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Spacing}"
                 Maximum="{x:Static layout:LayoutSettings.MaxButtonSpacing}"
                 Minimum="{x:Static layout:LayoutSettings.MinButtonSpacing}"
@@ -66,7 +66,7 @@
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Roundness"
-                Description="Adjust how round buttons are"
+                Description="Corner rounding of keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Shape}"
                 IsPercent="True"
                 Maximum="{x:Static layout:LayoutSettings.MaxRoundness}"

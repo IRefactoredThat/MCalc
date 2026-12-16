@@ -8,7 +8,7 @@
     xmlns:openExternalApp="clr-namespace:CalculatorApp.Pages.Settings.Types.OpenExternalApp"
     x:Class="CalculatorApp.Pages.Settings.App.AppSettingsPage"
     x:DataType="app:AppSettings"
-    Header="App">
+    Header="About">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <app:ExceptionLog x:Name="ExceptionLogView"/>
@@ -16,13 +16,13 @@
             <openExternalApp:OpenExternalAppSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Source code"
-                Description="Backing code for the app"
+                Description="Open the project repository"
                 Icon="{x:Static fonts:MaterialSymbols.Code}"
                 Uri="{x:Static app:AppSettings.RepositoryUrl}"/>
             <openExternalApp:OpenExternalAppSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="About author"
-                Description="Info about author"
+                Name="Author"
+                Description="Open the author's page"
                 Icon="{x:Static fonts:MaterialSymbols.Author}"
                 Uri="{x:Static app:AppSettings.AuthorUrl}"/>
         </VerticalStackLayout>

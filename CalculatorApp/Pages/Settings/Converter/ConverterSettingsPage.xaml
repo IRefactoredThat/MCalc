@@ -13,14 +13,14 @@
         <VerticalStackLayout>
             <toggle:ToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Use two's complement"
-                Description="Represent negative values in non-decimal bases using two's complement"
+                Name="Two's complement"
+                Description="Shows negative numbers in two's complement in other bases"
                 Icon="{x:Static fonts:MaterialSymbols.TwosComplement}"
                 IsToggled="{Binding UseTwoComplement}"/>
             <toggle:ToggleSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Repeating digits"
-                Description="Show repeating fractional digits in parentheses"
+                Description="Shows repeating fraction digits in parentheses"
                 Icon="{x:Static fonts:MaterialSymbols.Repeat}"
                 IsToggled="{Binding UseRepeatingParentheses}"/>
         </VerticalStackLayout>

@@ -11,13 +11,13 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.Colors.ColorSettingsPage"
     x:DataType="appearance:AppearanceSettings"
-    Header="Derived colors">
+    Header="Seed color">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Dynamic colors"
-                Description="Determine colors scheme from wallpaper"
+                Description="Uses the colors of the wallpaper"
                 Icon="{x:Static fonts:MaterialSymbols.DynamicColors}"
                 ToggledBehavior="ShowContentWhenToggledOff"
                 ExpandableView="{x:Reference CustomSeedOptions}"
@@ -25,22 +25,22 @@
             <VerticalStackLayout x:Name="CustomSeedOptions">
                 <options:OptionsSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Color style"
-                    Description="Change style of the scheme"
+                    Name="Scheme style"
+                    Description="How colors are derived from the seed"
                     Icon="{x:Static fonts:MaterialSymbols.ColorStyle}"
                     SelectedOption="{Binding Style}"/>
                 <colorWheelSetting:ColorWheelSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Custom color"
-                    Description="Select desired seed color"
+                    Name="Custom seed"
+                    Description="Color to generate the scheme from"
                     Icon="{x:Static fonts:MaterialSymbols.ManualColor}"
                     Color="{Binding SeedColor}"
                     x:Name="HexColorSetting"/>
             </VerticalStackLayout>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Chroma"
-                Description="Adjust color intensity"
+                Name="Surface chroma"
+                Description="Color intensity of backgrounds"
                 Icon="{x:Static fonts:MaterialSymbols.Chroma}"
                 Maximum="{x:Static appearance:AppearanceSettings.MaxSurfaceChroma}"
                 Minimum="{x:Static appearance:AppearanceSettings.MinSurfaceChroma}"

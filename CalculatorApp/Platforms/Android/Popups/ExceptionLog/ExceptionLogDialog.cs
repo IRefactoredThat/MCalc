@@ -79,7 +79,7 @@ public class ExceptionLogDialog(
         }
 
         var builder = new MaterialAlertDialogBuilder(activity);
-        builder.SetTitle("Exception log");
+        builder.SetTitle("Error log");
         builder.SetView(container);
         builder.SetNegativeButton("Close", (_, _) => { });
         if (exceptions.Count != 0)

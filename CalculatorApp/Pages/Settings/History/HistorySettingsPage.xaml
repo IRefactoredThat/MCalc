@@ -20,8 +20,8 @@
         <VerticalStackLayout>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="History enabled"
-                Description="Remember calculation results"
+                Name="Calculation history"
+                Description="Saves results to the history panel"
                 Icon="{x:Static fonts:MaterialSymbols.HistoryOff}"
                 ToggledBehavior="ShowContentWhenToggledOn"
                 ExpandableView="{x:Reference HistoryOptions}"
@@ -29,8 +29,8 @@
             <VerticalStackLayout x:Name="HistoryOptions">
                 <stepSlider:StepSliderSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Entry count"
-                    Description="Max number of entries in history"
+                    Name="Maximum entries"
+                    Description="Entries kept in the history"
                     Icon="{x:Static fonts:MaterialSymbols.HistoryEntries}"
                     Maximum="{stepSlider:Double {x:Static history:HistorySettings.MaxMaxEntryCount}}"
                     Minimum="{stepSlider:Double {x:Static history:HistorySettings.MinMaxEntryCount}}"
@@ -39,14 +39,14 @@
                     Step="{stepSlider:Double {x:Static history:HistorySettings.EntryCountStep}}"/>
                 <options:OptionsSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Delete behavior"
-                    Description="What happens to old entries when total number exceeds maximum"
+                    Name="Overflow"
+                    Description="What to do when the history is full"
                     Icon="{x:Static fonts:MaterialSymbols.OldEntry}"
                     SelectedOption="{Binding OverflowBehavior}"/>
                 <options:OptionsSetting
                     CornerRadius="5, 5, 15, 15"
-                    Name="Duplicate behavior"
-                    Description="What happens to duplicate entries"
+                    Name="Duplicates"
+                    Description="What to do with repeated calculations"
                     Icon="{x:Static fonts:MaterialSymbols.DuplicateEntry}"
                     SelectedOption="{Binding DuplicationBehavior}"/>
             </VerticalStackLayout>

@@ -9,22 +9,22 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.CalculatorFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Calculator scale">
+    Header="Calculator">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <Label Style="{StaticResource SettingSubheader}" Text="Input"/>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Dynamic text scaling"
-                Description="Auto resize font for long inputs"
+                Name="Auto-fit"
+                Description="Shrinks long input to fit the display"
                 Icon="{x:Static fonts:MaterialSymbols.DynamicFontSize}"
                 ExpandableView="{x:Reference AutoScaling}"
                 ToggledBehavior="ShowContentWhenToggledOff"
                 IsToggled="{Binding DynamicTextScaling}"/>
             <stepSlider:StepSliderSetting x:Name="AutoScaling"
                 CornerRadius="5, 5, 15, 15"
-                Name="Input scale"
-                Description="Scale for the calculator input"
+                Name="Input"
+                Description="Expression in the display"
                 Icon="{x:Static fonts:MaterialSymbols.Input}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -32,11 +32,11 @@
                 Value="{Binding InputScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Output"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Result"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Output scale"
-                Description="Scale for the calculator output"
+                Name="Result"
+                Description="Result preview below the input"
                 Icon="{x:Static fonts:MaterialSymbols.Output}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -47,8 +47,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Previews"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Number preview scale"
-                Description="Scale for formatted number preview"
+                Name="Number preview"
+                Description="Example number on the formatting page"
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -58,8 +58,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Option chip scale"
-                Description="Scale for layout option chips"
+                Name="Layout items"
+                Description="Items in the custom layout cell editor"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -70,8 +70,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Keypad"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Keypad minimum size"
-                Description="Scale for the smallest keypad text"
+                Name="Minimum keypad text"
+                Description="Smallest size keypad text shrinks to"
                 Icon="{x:Static fonts:MaterialSymbols.Calculator}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

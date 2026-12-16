@@ -28,7 +28,7 @@
                 WholePartLength="{x:Static formatting:FormattingSettings.WholePartLength}"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15" Name="Precision"
-                Description="How many digits after decimal are calculated"
+                Description="Digits calculated after the decimal separator"
                 Icon="{x:Static fonts:MaterialSymbols.Precision}"
                 Maximum="{stepSlider:Double {x:Static numerics:Number.MaxPrecision}}"
                 Minimum="{stepSlider:Double {x:Static numerics:Number.MinPrecision}}"
@@ -39,7 +39,7 @@
             <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Thousand separator"
-                Description="Separates integer digits"
+                Description="Groups integer digits"
                 Icon="{x:Static fonts:MaterialSymbols.ThousandSeparator}"
                 ExpandableValues="{x:Static formatting:FormattingSettings.RequiredThousandForDecimalSeparator}"
                 ExpandableView="{x:Reference DecimalSeparatorSetting}"
@@ -55,7 +55,7 @@
             <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Mode"
-                Description="Mode for scientific notation"
+                Description="When to use scientific notation"
                 Icon="{x:Static fonts:MaterialSymbols.ENotation}"
                 ExpandableValues="{x:Static formatting:FormattingSettings.RequiredNotationForDigits}"
                 ExpandableView="{x:Reference EDigitsSetting}"
@@ -63,8 +63,8 @@
             <stepSlider:StepSliderSetting
                 x:Name="EDigitsSetting"
                 CornerRadius="5, 5, 15, 15"
-                Name="Digits for E notation"
-                Description="Apply E notation after this many digits"
+                Name="Digit limit"
+                Description="Digits shown before switching to E notation"
                 Icon="{x:Static fonts:MaterialSymbols.EDigits}"
                 Maximum="{stepSlider:Double {x:Static formatting:FormattingSettings.MaxAutoENotationDigits}}"
                 Minimum="{stepSlider:Double {x:Static formatting:FormattingSettings.MinAutoENotationDigits}}"

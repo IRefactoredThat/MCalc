@@ -11,19 +11,19 @@
         <VerticalStackLayout>
             <backup:BackupOptions
                 CornerRadius="15, 15, 5, 5"
-                Name="Backup items"
-                Description="These items will be included in the backup"
+                Name="Backup contents"
+                Description="Data included in a backup"
                 Icon="{x:Static fonts:MaterialSymbols.SaveOptions}"/>
             <backup:BackupSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Import backup"
-                Description="Get app data back into it"
+                Name="Import"
+                Description="Restore app data from a backup file"
                 Icon="{x:Static fonts:MaterialSymbols.Import}"
                 Command="{Binding ImportCommand}"/>
             <backup:BackupSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Export backup"
-                Description="Save a copy of app's data"
+                Name="Export"
+                Description="Save app data to a backup file"
                 Icon="{x:Static fonts:MaterialSymbols.Export}"
                 Command="{Binding ExportCommand}"/>
         </VerticalStackLayout>

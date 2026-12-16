@@ -14,33 +14,33 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Click animation"
-                Description="Click animation for buttons in the grid"
+                Name="Click"
+                Description="Effect when pressing a keypad button"
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding CalculatorClickAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Transition animation"
-                Description="Transition animation for buttons in the grid whose text changes"
+                Name="Transition"
+                Description="Effect when a keypad button's text changes"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding CalculatorTransitionAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Result animation"
-                Description="Text animation from output to input field when clicking ="
+                Name="Result"
+                Description="Effect when the result moves into the input"
                 Icon="{x:Static fonts:MaterialSymbols.ResultAnimation}"
                 SelectedOption="{Binding OutputToInputAnimation}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Settings"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Click animation"
-                Description="Click animation for all surfaces"
+                Name="Click"
+                Description="Effect when pressing a setting"
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding SettingsClickAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Transition animation"
-                Description="Transition animation for settings that just became available"
+                Name="Transition"
+                Description="Effect when a setting becomes available"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding SettingsTransitionAnimation}"/>
         </VerticalStackLayout>
