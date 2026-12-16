@@ -20,6 +20,15 @@
   <a href="https://github.com/IRefactoredThat/MCalc/releases"><img src="assets/badge_github.svg" width="240" alt="Get it on GitHub"></a>
 </p>
 
+### Verifying the APK
+
+Every release is signed with the same key. To check that an APK is genuine, compare its signing certificate with this SHA-256 fingerprint (for example with [AppVerifier](https://github.com/soupslurpr/AppVerifier), or `apksigner verify --print-certs`):
+
+```
+com.mcalc.app
+84:B2:A3:3B:1B:E2:B7:1A:AC:EC:C0:1E:5F:92:CA:72:04:64:12:41:C3:D8:D0:46:3A:43:B9:56:A9:35:64:60
+```
+
 ## Features
 
 ### Expression Evaluation
@@ -59,7 +68,7 @@
 - **Custom color presets** - a bunch of predefined palettes with base-16 schemes you know
 - **Light, dark, or auto** - follow the system theme or lock to one
 - **Darker mode** - darken the tone of colors to reduce eye strain and save battery
-- **Fine-tuned typography** - three monospace fonts or your system font, with independent scaling for input, output, history, and every settings screen (open to changing fonts)
+- **Fine-tuned typography** - Inconsolata, your system font, or a font file you import, with independent scaling for input, output, history, and every settings screen
 
 ### Usability
 
@@ -76,3 +85,11 @@
 |:---:|:---:|:---:|
 | <img src="screenshots/display.png" width="230" alt="Main calculator display"> | <img src="screenshots/history.png" width="230" alt="Expression history"> | <img src="screenshots/formatting.png" width="230" alt="Number formatting settings"> |
 | <img src="screenshots/settings.png" width="230" alt="Settings"> | <img src="screenshots/appearance.png" width="230" alt="Appearance settings"> | <img src="screenshots/layout.png" width="230" alt="Custom layout editor"> |
+
+## AI usage
+
+Parts of MCalc's code, tooling, and documentation were written with the help of AI coding assistants, including Claude (Anthropic) through Claude Code. [`AGENTS.md`](AGENTS.md) describes the conventions these assistants follow. Every change is reviewed, tested, and committed by the maintainer.
+
+## License
+
+MCalc is licensed under the [MIT License](LICENSE). Bundled fonts and libraries keep their own licenses; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
