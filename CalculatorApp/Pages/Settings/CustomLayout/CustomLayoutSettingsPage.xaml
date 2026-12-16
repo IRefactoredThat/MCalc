@@ -29,7 +29,7 @@
                         <Grid ColumnDefinitions="1*, Auto">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Rows" Style="{StaticResource SettingName}"/>
-                                <Label Text="{Binding UnitHeight, StringFormat='{}{0}'}"
+                                <Label Text="{Binding UnitHeight}"
                                        Style="{StaticResource SettingDescription}"/>
                             </VerticalStackLayout>
                             <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
@@ -40,7 +40,7 @@
                         <Grid ColumnDefinitions="1*, Auto">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="Columns" Style="{StaticResource SettingName}"/>
-                                <Label Text="{Binding UnitWidth, StringFormat='{}{0}'}"
+                                <Label Text="{Binding UnitWidth}"
                                        Style="{StaticResource SettingDescription}"/>
                             </VerticalStackLayout>
                             <Label Grid.Column="1" Text="▾" VerticalOptions="Center" FontSize="18"/>
