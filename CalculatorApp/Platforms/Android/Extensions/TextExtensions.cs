@@ -2,10 +2,12 @@ using Android.Graphics;
 using Android.Text;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.PlatformShared.Services;
+using Font = Microsoft.Maui.Font;
 
 namespace CalculatorApp.Platforms.Android.Extensions;
 
-public class TextExtensions(TypographySettings typographySettings) : ITextExtensions
+public class TextExtensions(TypographySettings typographySettings, IFontManager fontManager)
+    : ITextExtensions
 {
     private readonly Dictionary<string, TextPaint> _paintCache = new();
 
@@ -17,7 +19,7 @@ public class TextExtensions(TypographySettings typographySettings) : ITextExtens
             {
                 TextSize = textSize,
             };
-            paint.SetTypeface(Typeface.Create(fontFamily, TypefaceStyle.Normal));
+            paint.SetTypeface(fontManager.GetTypeface(Font.OfSize(fontFamily, textSize)));
             _paintCache[fontFamily] = paint;
         }
 
