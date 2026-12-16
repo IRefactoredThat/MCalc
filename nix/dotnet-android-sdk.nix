@@ -7,6 +7,11 @@
   fetchurl,
   fetchNupkg,
   makeWrapper,
+  runtimeShell,
+  patchelf,
+  openssl,
+  ccLib,
+  dynamicLinker,
   dotnet-sdk,
   lock,
 }: let
@@ -89,6 +94,37 @@ in
       EOF
       afterTargets="$out/packs/Microsoft.Android.Sdk.Linux/${lock.workloadVersion}/targets/Microsoft.Android.Sdk.After.targets"
       sed -i 's|^</Project>\r\?$|  <Import Project="..\\tools\\NixStorePermissions.targets" />\r\n</Project>|' "$afterTargets"
+
+      # crossgen2 (ReadyToRun) is restored from NuGet as a generic Linux binary
+      # that NixOS cannot start. Before it runs, point it and its JIT libraries
+      # at the Nix loader, C++ runtime and OpenSSL.
+      cat > "$sdkTools/nix-patch-crossgen2" <<'EOF'
+      #!${runtimeShell}
+      set -eu
+      loader="${dynamicLinker}"
+      toolRpath="${lib.makeLibraryPath [openssl ccLib]}"
+      jitRpath="${lib.makeLibraryPath [ccLib]}"
+      tool="$1"
+      [ -f "$tool" ] || exit 0
+      if [ "$(${patchelf}/bin/patchelf --print-interpreter "$tool")" != "$loader" ]; then
+        ${patchelf}/bin/patchelf --set-interpreter "$loader" --set-rpath "$toolRpath" "$tool"
+      fi
+      for jit in "$(dirname "$tool")"/*.so; do
+        if [ "$(${patchelf}/bin/patchelf --print-rpath "$jit")" != "$jitRpath" ]; then
+          ${patchelf}/bin/patchelf --set-rpath "$jitRpath" "$jit"
+        fi
+      done
+      EOF
+      chmod +x "$sdkTools/nix-patch-crossgen2"
+
+      cat > "$sdkTools/NixReadyToRun.targets" <<EOF
+      <Project>
+        <Target Name="_NixPatchCrossgen2" AfterTargets="ResolveReadyToRunCompilers" Condition="'@(Crossgen2Tool)' != '''">
+          <Exec Command="&quot;$sdkTools/nix-patch-crossgen2&quot; &quot;%(Crossgen2Tool.Identity)&quot;" />
+        </Target>
+      </Project>
+      EOF
+      sed -i 's|^</Project>\r\?$|  <Import Project="..\\tools\\NixReadyToRun.targets" />\r\n</Project>|' "$afterTargets"
 
       mkdir -p "$out/template-packs"
       ${lib.concatMapStringsSep "\n" (p: ''

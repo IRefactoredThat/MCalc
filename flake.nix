@@ -38,8 +38,10 @@
 
       # .NET SDK with the Android workload baked into its store root.
       dotnetSdk = import ./nix/dotnet-android-sdk.nix {
-        inherit (pkgs) lib stdenvNoCC fetchurl makeWrapper;
+        inherit (pkgs) lib stdenvNoCC fetchurl makeWrapper runtimeShell patchelf openssl;
         inherit (pkgs.dotnetCorePackages) fetchNupkg;
+        ccLib = pkgs.stdenv.cc.cc.lib;
+        inherit (pkgs.stdenv.cc.bintools) dynamicLinker;
 
         dotnet-sdk =
           pkgs.dotnetCorePackages."sdk_${sdkPin.major}_0";
