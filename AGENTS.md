@@ -645,6 +645,9 @@ not copy the evaluation flow.
 - Every display + keypad page (calculator, programmer, converter) switches between
   portrait and landscape with `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
   In portrait the display keeps the corner radius from its style.
+- These pages implement `IDisplayKeypadPage` (`DisplayView`). `AppShellHandler` uses it to
+  split the app bar and status bar: the part above the display takes the display's
+  color and the rest takes the page background.
 - Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`). It applies
   `ButtonSpacing`, `Roundness`, `ClickAnimation` and `TransitionAnimation` to every
   `CalculatorButton` it holds, so bind those once on the keypad, never per button.

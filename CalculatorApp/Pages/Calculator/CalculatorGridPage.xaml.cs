@@ -5,7 +5,7 @@ using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.Pages.Calculator;
 
-public partial class CalculatorGridPage
+public partial class CalculatorGridPage : IDisplayKeypadPage
 {
     private const string FirstLaunchKey = "FirstLaunch";
 
@@ -49,6 +49,8 @@ public partial class CalculatorGridPage
             _preferences.Set(FirstLaunchKey, version);
         }
     }
+
+    View IDisplayKeypadPage.DisplayView => InputOutput;
 
     protected override void OnSizeAllocated(double width, double height)
     {

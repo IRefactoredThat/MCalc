@@ -2,7 +2,7 @@ using CalculatorApp.Pages.Shared.Display;
 
 namespace CalculatorApp.Pages.Converter;
 
-public partial class ConverterPage
+public partial class ConverterPage : IDisplayKeypadPage
 {
     private bool _isLandscape;
 
@@ -11,6 +11,8 @@ public partial class ConverterPage
         InitializeComponent();
         BindingContext = pageViewModel;
     }
+
+    View IDisplayKeypadPage.DisplayView => Display;
 
     protected override void OnSizeAllocated(double width, double height)
     {

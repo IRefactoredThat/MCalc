@@ -5,7 +5,7 @@ using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.Pages.Programmer;
 
-public partial class ProgrammerPage
+public partial class ProgrammerPage : IDisplayKeypadPage
 {
     private readonly Action _clearAction;
     private readonly HistorySheet _historySheet;
@@ -25,6 +25,8 @@ public partial class ProgrammerPage
         Display.Initialize(typographySettings, textExtensions);
         _historySheet = new HistorySheet(RootGrid, pageViewModel);
     }
+
+    View IDisplayKeypadPage.DisplayView => Display;
 
     protected override void OnSizeAllocated(double width, double height)
     {
