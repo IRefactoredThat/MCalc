@@ -19,6 +19,7 @@ public static class MaterialSymbols
     public const string Dialogs = "\ue99f";
     public const string Visibility = "\ue8f4";
     public const string GoToPage = "\ue5c8";
+    public const string DropDown = "\ue5c5";
     public const string SystemFont = "\ueb94";
     public const string CustomFont = "\uf4f1";
     public const string Typography = "\ue167";

@@ -438,7 +438,7 @@
     <Style x:Key="CustomLayoutRangeLabel" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource CellEditorLabelSize}"/>
     </Style>
-    <Style x:Key="CustomLayoutRangeIndicator" TargetType="Label">
+    <Style x:Key="CustomLayoutRangeIndicator" TargetType="Label" BasedOn="{StaticResource Icon}">
         <Setter Property="FontSize" Value="{DynamicResource CellEditorIndicatorSize}"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
