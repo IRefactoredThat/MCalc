@@ -1003,6 +1003,18 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
 - `AGENTS.md` is the shared source of truth for structure and style; keep it in sync
   with the code.
 
+### Release notes
+
+- Before writing release notes, check whether the .NET SDK in use has the ReadyToRun LSE
+  fix (dotnet/runtime#138926, the `release/11.0` backport of #137369; tracked in
+  dotnet/android#13848). Without it, crossgen2 requires LSE atomics on android-arm64, so
+  ARMv8.0 phones (no `atomics` in `/proc/cpuinfo`, e.g. Snapdragon 680) reject all
+  ReadyToRun code and JIT the whole app at startup (about 3 s on a moto g32). Report
+  the state to the user. Once the fix ships, mention the faster startup on older phones
+  in the notes.
+- Do not work around it with `--instruction-set:-lse`: phones with LSE then reject the
+  ReadyToRun code instead and start about 2× slower.
+
 ## Tooling & enforcement
 
 | File | Scope | Used by |
