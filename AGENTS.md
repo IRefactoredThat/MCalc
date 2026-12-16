@@ -216,20 +216,35 @@ hex literals or `Colors.*` constants in pages or styles; the only literal is
   | Role | Used for |
   |---|---|
   | `Surface` | page background (implicit `ContentPage` style), flyout, unchecked shell item |
-  | `SurfaceDim` | bottom sheet |
-  | `SurfaceContainerLow` / `SurfaceContainer` | calculator keypad buttons (`SurfaceBackPreset` / `SurfaceFrontPreset`), dialog list entries |
+  | `SurfaceContainerLow` / `SurfaceContainer` | calculator keypad buttons (`SurfaceBackPreset` / `SurfaceFrontPreset`), bottom sheet (`SurfaceContainerLow`), dialog list entries |
   | `SurfaceContainerHigh` | **every settings row/card** and dialog backgrounds |
   | `SurfaceContainerHighest` | the display above the keypad (`InputOutput`, `ConverterDisplay`), popup menus |
-  | `SurfaceVariant` | chips/options, selected rows, `NumberPreview`, snackbar |
+  | `SurfaceVariant` | `NumberPreview`, inactive slider track |
+  | `InverseSurface` | snackbar (`InverseOnSurface` text, `InversePrimary` action) |
 
-- Text: `OnBackground` (default `Label`), `OnSurface` (titles/primary text),
-  `OnSurfaceVariant` (secondary text, toolbar icons, inactive states), `Outline`
-  (output/result preview text, slider/switch thumbs, cursor).
+  `SurfaceVariant` has (nearly) the same tone as `SurfaceContainerHighest` in light
+  schemes, so never use it as a fill on a `SurfaceContainerHigh`/`Highest` surface.
+- Selection indicators (selected flyout item, selected converter row), tonal icon
+  buttons and keypad operators use `SecondaryContainer` with `OnSecondaryContainer`
+  content.
+- Option chips and fields inside settings cards are outlined: transparent fill with an
+  `OutlineVariant` (chips) or `Outline` (fields) stroke. A checked chip fills with
+  `Primary`/`OnPrimary`.
+- Text: `OnBackground` (default `Label`), `OnSurface` (titles/primary text, the input
+  expression), `OnSurfaceVariant` (secondary text, the result preview, toolbar icons,
+  inactive states). `Outline` is for borders, switch thumbs and indicators, never text.
 - Accent/state: `Primary` marks the active or selected thing (checked option, selected
-  converter row text, slider track, positive dialog button); `Error` is only for
-  destructive/error UI (`ClearButtonViewModel`, `ErrorButton`, `ErrorText`).
+  converter row text, slider track, text cursor, positive dialog button); `Error` is
+  only for destructive/error UI (`ClearButtonViewModel`, `ErrorButton`, `ErrorText`,
+  remove badges).
+- Contrast targets, which presets and `SystemScheme` must meet: 4.5:1 for every
+  `On…` role on its fill, for accents on `SurfaceContainerHigh` and for
+  `OnSurface`/`OnSurfaceVariant` on `SurfaceContainerHighest`; 3:1 for `Outline` on
+  `SurfaceContainerHighest`. `ColorPresets` keeps the palette's hues and only moves
+  tones (HCT) until a target is met; its surface tiers are tone steps from the palette
+  background, in the Material 3 order.
 - Calculator buttons map by role: equals → `Primary`, clear → `Error`, primary
-  operators → `SurfaceVariant`, numbers/backspace → `SurfaceContainer`, secondary and
+  operators → `SecondaryContainer`, numbers/backspace → `SurfaceContainer`, secondary and
   special → `SurfaceContainerLow`. `CalculatorLayoutPreview.ResolveButtonColors` and
   the `*Preset` styles must keep the same mapping.
 - C# and Android code read a role with
@@ -699,8 +714,8 @@ View models and pages call only the interface. The Android implementation in
 
 Dialogs inject `AppearanceSettings`, `TypographySettings` and MAUI's `IFontManager`
 through the constructor and are registered as transient in `AddAndroidServices()`.
-Snackbars go through `IUserMessageDisplayer` (`SurfaceVariant`/`OnSurfaceVariant`,
-`SnackbarSize`).
+Snackbars go through `IUserMessageDisplayer` (`InverseSurface`/`InverseOnSurface`,
+action `InversePrimary`, `SnackbarSize`).
 
 ### Animations follow `AnimationSettings`
 
