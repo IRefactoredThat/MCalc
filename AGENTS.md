@@ -156,21 +156,47 @@ Resources are split by responsibility and merged in this order in `App.xaml`:
    (`DefaultFontSize`, `InputSize`, `IconSize`, …). `TypographySettings.ApplyScale()`
    updates these values; code that needs the current number uses
    `TypographySettings.GetCurrentSize(key, defaultSize)`.
-3. `Resources/Styles/Styles.xaml` — all keyed and implicit styles. This is the only file
-   that may contain color/typography `DynamicResource` references.
+3. `Resources/Styles/Styles.xaml` — implicit styles and keyed styles that more than one
+   page or view uses. Styles used by a single page or view live in that page's/view's
+   own resources (see below).
 
-### Resources: `DynamicResource` lives only in `Styles.xaml`
+### Resources: app-wide vs page-only
 
-`DynamicResource` is used **only** inside `CalculatorApp/Resources/Styles/Styles.xaml`
-(keyed/implicit styles). Pages and controls reference those styles via
-`Style="{StaticResource <Key>}"` — never use `DynamicResource` directly in a page.
+The application dictionary is built at startup, whether or not the first page needs
+it. Keep it to what is shared, and give each page or view its own styles.
 
-Shared visuals used by pages are keyed styles in `Styles.xaml` (`PrimaryIcon`,
-`TertiaryButton`, `ErrorButton`, `ExceptionLogHeader`, …) and are consumed with
-`StaticResource`.
+| Style is used by | Where it lives |
+|---|---|
+| more than one page or view, or any implicit style | `Styles.xaml` |
+| one page | that page's `<ContentPage.Resources><ResourceDictionary>` |
+| one view (a control with its own XAML) | the view's root `.Resources` (`<contentButton:ContentButton.Resources>`, `<Grid.Resources>`) |
+| the root element of a view used on one page | the page's resources; the page sets `Style` where it places the view (`<app:ExceptionLog Style="{StaticResource ExceptionLogHeader}"/>`) |
+
+- A `StaticResource` in a view's XAML only sees the view's own resources and the
+  application dictionary, never those of the page that hosts it. That is why a view
+  keeps its styles in its own root resources, and why the root element's `Style` is
+  set by the page.
+- Declare the resources before the content that uses them: first child of the root,
+  styles before the `DataTemplate`s that reference them.
+- When a second page or view starts using a page-only style, move it to `Styles.xaml`.
+- Code-behind reads a page-only style from the page's own `Resources`
+  (`Resources["CustomLayoutFallbackOptionLabel"]`), an app-wide one from
+  `Application.Current?.Resources`.
+- The shell (`AppShell`, `AppShellItem`) and the shared settings base
+  (`SettingsBasePage`: `ShellTitle`, `SettingHeader`) count as app-wide.
+- Every style has a user. Remove a style (or an implicit style for a control the app
+  no longer uses) together with its last reference.
+
+`DynamicResource` appears only inside styles, in `Styles.xaml` or a page-/view-level
+resource dictionary. Pages and controls apply those styles with
+`Style="{StaticResource <Key>}"`; never set a `DynamicResource` directly on an element.
+
+Shared visuals are keyed styles in `Styles.xaml` (`SettingName`, `ToolbarButton`,
+`CustomLayoutButton`, `Option`, …); page-only ones sit with their page
+(`CustomLayoutRemoveButton` in `CellEditorPopupPage`, `HistoryItem` in `HistoryView`).
 
 - When a value must stay live (theme color, scaled font size, app font), expose it through
-  a style in `Styles.xaml` and apply that style in the page.
+  a style and apply that style to the element.
 - Add a dedicated style when a control needs a live resource that is not part of its
   implicit style — e.g. the layout-preview canvas gets the app font through
   `LayoutPreviewCanvas`:
@@ -186,8 +212,8 @@ Shared visuals used by pages are keyed styles in `Styles.xaml` (`PrimaryIcon`,
 
 ### Style keys and composition
 
-- Keyed style names are PascalCase role names: `PrimaryButton`, `SettingName`,
-  `SettingDescription`, `ShellTitle`, `LayoutPreviewCanvas`, `HistoryItem`.
+- Keyed style names are PascalCase role names: `SettingName`, `SettingDescription`,
+  `ShellTitle`, `LayoutPreviewCanvas`, `HistoryItem`.
 - Give custom controls an **implicit** style so every instance picks up the shared
   background/typography without repeating it in pages:
 
@@ -200,7 +226,8 @@ Shared visuals used by pages are keyed styles in `Styles.xaml` (`PrimaryIcon`,
   `ApplyToDerivedTypes="True"` is used when a style should also cover
   `ExpandableOptionsSetting`/`ExpandableToggleSetting`.
 - Compose with `BasedOn="{StaticResource ParentKey}"` instead of copying setters
-  (`SettingsIcon` is based on `Icon`, `PrimaryIcon` on `Icon`, …).
+  (`SettingsIcon` is based on `Icon`, `ToolbarButton` on `IconButton`, …). A page-only
+  style may be based on an app-wide one (`HistoryDeleteButton` on `IconButton`).
 
 ### Color roles (Material 3)
 
@@ -209,8 +236,8 @@ hex literals or `Colors.*` constants in pages or styles; the only literal is
 `Transparent`.
 
 - **Pair each fill with its `On…` role**: `Primary` ↔ `OnPrimary`, `Error` ↔ `OnError`,
-  `SurfaceVariant` ↔ `OnSurfaceVariant`, `Tertiary` ↔ `OnTertiary`. The icon styles
-  follow this (`PrimaryIcon` sits on `PrimaryButton`, `ErrorIcon` on `ErrorButton`).
+  `SurfaceVariant` ↔ `OnSurfaceVariant`, `Tertiary` ↔ `OnTertiary`. Button styles
+  follow this (`CustomLayoutButton`, `CustomLayoutRemoveButton`, the `*Preset` styles).
 - Surface tiers, from back to front:
 
   | Role | Used for |
@@ -235,7 +262,7 @@ hex literals or `Colors.*` constants in pages or styles; the only literal is
   inactive states). `Outline` is for borders, switch thumbs and indicators, never text.
 - Accent/state: `Primary` marks the active or selected thing (checked option, selected
   converter row text, slider track, text cursor, positive dialog button); `Error` is
-  only for destructive/error UI (`ClearButtonViewModel`, `ErrorButton`, `ErrorText`,
+  only for destructive/error UI (`ClearButtonViewModel`, `ErrorPreset`, `CustomLayoutRemoveButton`,
   remove badges).
 - Contrast targets, which presets and `SystemScheme` must meet: 4.5:1 for every
   `On…` role on its fill, for accents on `SurfaceContainerHigh` and for
@@ -285,7 +312,7 @@ Reuse the existing values. Only add a new one when no existing value fits.
 | `Padding="0, 10, 0, 10"` | inner grid of every setting control (icon / name+description / trailing control) |
 | `12, 0` | settings icon padding (`SettingsIcon`) |
 | `10` | page side padding in settings, input/output field margins (`10, 0, 10, 0`) |
-| `8` | small buttons (`PrimaryButton`, `TertiaryButton`, `CustomLayoutField`): radius `8`, padding `8` / `12, 6` |
+| `8` | small fields (`CustomLayoutField`): radius `8`, padding `8, 6` |
 | `15` / `5` | setting-row group corners (see below) |
 | `20` → `10` | option chip radius, unchecked → checked (`Option`) |
 | `24` | toolbar buttons, converter display bottom corners |
@@ -299,8 +326,9 @@ hardcoded as pixels.
 
 ### State-driven visuals: style triggers
 
-- Visuals that depend on state are style triggers in `Styles.xaml`. Code never calls
-  `VisualStateManager.GoToState` and never sets colors or fonts for a state.
+- Visuals that depend on state are style triggers (in `Styles.xaml` or page resources).
+  Code never calls `VisualStateManager.GoToState` and never sets colors or fonts for a
+  state.
 - Checked/selected state is the `ContentButton.IsChecked` property (chips, selected
   converter row, flyout items). Bind it where the state is bindable
   (`AppShellItem`: `IsChecked="{Binding IsChecked}"`); otherwise code sets only
