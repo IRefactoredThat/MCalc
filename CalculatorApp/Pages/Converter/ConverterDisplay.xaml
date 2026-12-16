@@ -15,7 +15,6 @@
             Clicked="OnHexadecimalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    x:Name="HexadecimalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
                     Text="HEX"/>
                 <ScrollView
@@ -38,7 +37,6 @@
             Clicked="OnDecimalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    x:Name="DecimalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
                     Text="DEC"/>
                 <ScrollView
@@ -61,7 +59,6 @@
             Clicked="OnOctalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    x:Name="OctalBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
                     Text="OCT"/>
                 <ScrollView
@@ -84,7 +81,6 @@
             Clicked="OnBinaryClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    x:Name="BinaryBaseLabel"
                     Style="{StaticResource ConverterBaseLabel}"
                     Text="BIN"/>
                 <ScrollView

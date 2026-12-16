@@ -97,26 +97,24 @@ public partial class ConverterDisplay
 
     private void UpdateSelection(NumeralSystem numberBase)
     {
-        SetSelectedState(HexadecimalRow, HexadecimalBaseLabel, HexadecimalValueInput,
+        SetSelectedState(HexadecimalRow, HexadecimalValueInput,
             nameof(ConverterPageViewModel.Hexadecimal),
             numberBase is NumeralSystem.Hexadecimal);
-        SetSelectedState(DecimalRow, DecimalBaseLabel, DecimalValueInput,
+        SetSelectedState(DecimalRow, DecimalValueInput,
             nameof(ConverterPageViewModel.Decimal),
             numberBase is NumeralSystem.Decimal);
-        SetSelectedState(OctalRow, OctalBaseLabel, OctalValueInput,
+        SetSelectedState(OctalRow, OctalValueInput,
             nameof(ConverterPageViewModel.Octal),
             numberBase is NumeralSystem.Octal);
-        SetSelectedState(BinaryRow, BinaryBaseLabel, BinaryValueInput,
+        SetSelectedState(BinaryRow, BinaryValueInput,
             nameof(ConverterPageViewModel.Binary),
             numberBase is NumeralSystem.Binary);
     }
 
-    private void SetSelectedState(ContentButton row, Label baseLabel,
-        CalculatorInput valueInput, string displayProperty, bool isSelected)
+    private void SetSelectedState(ContentButton row, CalculatorInput valueInput,
+        string displayProperty, bool isSelected)
     {
-        var state = isSelected ? "Selected" : "Normal";
-        VisualStateManager.GoToState(row, state);
-        VisualStateManager.GoToState(baseLabel, state);
+        row.IsChecked = isSelected;
 
         // Replacing a TwoWay binding with a OneWay binding leaves the old binding, which makes every
         // entry mirror InputText. Remove it explicitly.

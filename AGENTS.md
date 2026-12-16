@@ -297,16 +297,27 @@ Reuse the existing values. Only add a new one when no existing value fits.
 Native views convert these dp values with `context.ToPixels(...)`; they are not
 hardcoded as pixels.
 
-### Visual states
+### State-driven visuals: style triggers
 
-- Two-state selection uses a `VisualStateGroup` named `CheckStates` (or `CommonStates`
-  for `Option`) with `Normal`/`Checked`. Row-style selection uses `SelectionStates`
-  with `Normal`/`Selected`.
-- Define the states in the style in `Styles.xaml`. Code only switches them, for both the
-  container and its content:
-  `VisualStateManager.GoToState(child, state); VisualStateManager.GoToState(child.Content, state);`.
-- State names are the literal strings `"Normal"`, `"Checked"`, `"Selected"`. Do not
-  invent new names for the same meaning.
+- Visuals that depend on state are style triggers in `Styles.xaml`. Code never calls
+  `VisualStateManager.GoToState` and never sets colors or fonts for a state.
+- Checked/selected state is the `ContentButton.IsChecked` property (chips, selected
+  converter row, flyout items). Bind it where the state is bindable
+  (`AppShellItem`: `IsChecked="{Binding IsChecked}"`); otherwise code sets only
+  `IsChecked` (`SyncOptionStates`, `ConverterDisplay.SetSelectedState`).
+- The container style uses `<Trigger Property="IsChecked" Value="True">`. Content inside
+  it follows with a `DataTrigger` on the nearest `ContentButton`:
+
+  ```xml
+  <DataTrigger
+      TargetType="Label"
+      Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
+      Value="True">
+  ```
+- Controls with their own state property trigger on it directly (`Switch.IsToggled`,
+  `CalculatorButton.IsEnabled`).
+- Visual states remain only where the framework sets them: `CollectionView` item
+  selection (`LayoutOption`, state `Selected`).
 
 ### Setting-row rounding convention
 
@@ -329,8 +340,7 @@ Reusable setting controls are `ContentButton` subclasses whose XAML binds to its
 - The root declares `x:Name="Root"` and `x:DataType` for its own type.
 - Inner labels bind with `{Binding Source={x:Reference Root}, Path=…}` so the control's
   `BindingContext` stays free for the page's settings model.
-- Children that the code-behind drives get an `x:Name` (`Switch`, `Options`,
-  `IndicatorView`).
+- Children that the code-behind drives get an `x:Name` (`Options`, `IndicatorView`).
 - Event handlers are wired on the root (`Clicked="OnClicked"`) or on the child that
   owns the interaction.
 - All reusable controls expose the same triple: `Icon`, `Name`, `Description`, plus their

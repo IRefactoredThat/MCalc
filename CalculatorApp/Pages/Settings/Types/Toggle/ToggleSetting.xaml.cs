@@ -9,23 +9,12 @@ public partial class ToggleSetting
             nameof(IsToggled),
             typeof(bool),
             typeof(ToggleSetting),
-            defaultBindingMode: BindingMode.TwoWay,
-            propertyChanged: OnToggledChanged);
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool IsToggled
     {
         get => (bool)GetValue(IsToggledProperty);
         set => SetValue(IsToggledProperty, value);
-    }
-
-    private static void OnToggledChanged(BindableObject bindable, object oldValue, object newValue)
-    {
-        if (bindable is not ToggleSetting setting)
-        {
-            return;
-        }
-
-        VisualStateManager.GoToState(setting.Switch, setting.IsToggled ? "Checked" : "Normal");
     }
 
     public static readonly BindableProperty IconProperty =

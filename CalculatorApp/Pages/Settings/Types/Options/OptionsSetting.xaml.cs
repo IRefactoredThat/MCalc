@@ -49,9 +49,7 @@ public partial class OptionsSetting
     {
         foreach (var child in Options.Children.OfType<ContentButton>())
         {
-            var state = Equals(child.BindingContext, newValue) ? "Checked" : "Normal";
-            VisualStateManager.GoToState(child, state);
-            VisualStateManager.GoToState(child.Content, state);
+            child.IsChecked = Equals(child.BindingContext, newValue);
         }
     }
 

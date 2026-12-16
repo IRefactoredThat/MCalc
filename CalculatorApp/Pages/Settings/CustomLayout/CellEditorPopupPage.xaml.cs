@@ -182,12 +182,9 @@ public partial class CellEditorPopupPage
                 Content = label,
                 Padding = new Thickness(4, 0),
                 HorizontalOptions = LayoutOptions.Fill,
+                IsChecked = option == selected,
                 Style = Application.Current?.Resources["Option"] as MauiStyle
             };
-            if (option == selected)
-            {
-                VisualStateManager.GoToState(btn, "Checked");
-            }
 
             var capturedOption = option;
             btn.Clicked += (_, _) =>
@@ -321,9 +318,7 @@ public partial class CellEditorPopupPage
                 continue;
             }
 
-            var state = buttonCategory == category ? "Checked" : "Normal";
-            VisualStateManager.GoToState(button, state);
-            VisualStateManager.GoToState(button.Content, state);
+            button.IsChecked = buttonCategory == category;
         }
     }
 
@@ -337,9 +332,7 @@ public partial class CellEditorPopupPage
                 continue;
             }
 
-            var state = buttonMode == mode ? "Checked" : "Normal";
-            VisualStateManager.GoToState(button, state);
-            VisualStateManager.GoToState(button.Content, state);
+            button.IsChecked = buttonMode == mode;
         }
     }
 

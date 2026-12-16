@@ -43,6 +43,19 @@ public class ContentButton : ContentView, IPressableButton
         set => SetValue(StrokeProperty, value);
     }
 
+    public static readonly BindableProperty IsCheckedProperty =
+        BindableProperty.Create(
+            nameof(IsChecked),
+            typeof(bool),
+            typeof(ContentButton),
+            defaultValue: false);
+
+    public bool IsChecked
+    {
+        get => (bool)GetValue(IsCheckedProperty);
+        set => SetValue(IsCheckedProperty, value);
+    }
+
     public static readonly BindableProperty CommandProperty =
         BindableProperty.Create(
             nameof(Command),
