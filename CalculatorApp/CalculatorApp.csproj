@@ -36,7 +36,7 @@
 
 	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
         <RuntimeIdentifiers>android-arm64;</RuntimeIdentifiers>
-        <AndroidLinkMode>None</AndroidLinkMode>
+        <PublishTrimmed>false</PublishTrimmed>
         <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
         <AndroidUseSharedRuntime>true</AndroidUseSharedRuntime>
 	</PropertyGroup>
@@ -44,7 +44,8 @@
 	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
         <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
 		<RunAOTCompilation Condition="'$(UseMonoRuntime)' == 'true'">true</RunAOTCompilation>
-	  	<AndroidLinkMode>SdkOnly</AndroidLinkMode>
+	  	<PublishTrimmed>true</PublishTrimmed>
+	  	<TrimMode>partial</TrimMode>
 	  	<AndroidLinkTool>r8</AndroidLinkTool>
 	  	<PlatformTarget>AnyCPU</PlatformTarget>
 	</PropertyGroup>
@@ -60,7 +61,7 @@
 		<MauiImage Include="Resources\Images\*" />
 
 		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="Resources\Fonts\*.ttf" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
