@@ -7,9 +7,9 @@
 <p align="center"><big>A clean, high-precision calculator and numeral-system converter for Android, built with .NET 11 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.4.0-blue" alt="App version 1.4.0">
+  <img src="https://img.shields.io/badge/version-1.5.0-blue" alt="App version 1.5.0">
   <img src="https://img.shields.io/badge/Android_API-24%2B-green" alt="Minimum Android API 24">
-  <img src="https://img.shields.io/badge/source_lines-26.8k-informational" alt="26.8 thousand tracked C# and XAML source lines">
+  <img src="https://img.shields.io/badge/source_lines-28.6k-informational" alt="28.6 thousand tracked C# and XAML source lines">
 </p>
 
 <h2 align="center">Download</h2>
@@ -31,15 +31,24 @@ com.mcalc.app
 
 ## Features
 
-### Expression Evaluation
+MCalc consists of a calculator, a programmer calculator, and a numeral system converter, plus a lot of settings, both shared and per-page.
+
+### Calculator
 
 - **High precision** - custom numeric type to support accuracy and precision
 - **Real-time calculation** - results update as you update the expression, not just when you press =
 - **Arithmetic operations** - add (`+`), subtract (`-`), divide (`÷`), multiply (`×`)
 - **Scientific operations** - power (`^`), square root (`√`), cube root (`∛`), natural log (`ln`), base-10 log (`log`), factorial (`n!`), modulo (`%`)
 - **Trigonometric operations** - standard (`sin`, `cos`, `tan`), inverse (`asin`, `acos`, `atan`), reciprocal (`sec`, `csc`, `cot`), their inverses (`asec`, `acsc`, `acot`), and the complete **hyperbolic** set: `sinh`, `cosh`, `tanh`, `csch`, `sech`, `coth`, `asinh`, `acosh`, `atanh`, `acsch`, `asech`, `acoth`
+- **Inverse functions at a tap** - toggle between trigonometric and hyperbolic functions and their inverses without cluttering the UI
 - **Angle modes** - switch between radians (RAD) and degrees (DEG)
 - **Constants** - built-in `π` and `e`
+
+### Programmer Calculator
+
+- **Four bases** - evaluate expressions in binary, octal, decimal, or hexadecimal
+- **Bitwise operators** - `and`, `or`, `xor`, `not`, `nand`, `nor`, `xnor`, and bit shifts (`lsh`, `rsh`)
+- **One-tap base switching** - cycle the active base and the current input is converted to it
 
 ### Numeral System Converter
 
@@ -48,7 +57,6 @@ com.mcalc.app
 - **Fractional conversion** - convert values with fractional parts, not just whole numbers
 - **Repeating digits** - show recurring fractional digits in parentheses like `0.1(9)`, or turn the notation off
 - **Two's complement** - represent negative values in non-decimal bases using two's complement
-- **Shared formatting** - follows your decimal and thousand separator settings
 
 ### Customizable Keypad
 
@@ -56,8 +64,7 @@ com.mcalc.app
 - **Fully custom layouts** - design your own keypad in the spreadsheet-style layout editor: set the grid size, place any function on any cell, and span cells across multiple rows or columns
 - **Subgrid or carousel cells** - lay out each cell's buttons as a regular subgrid or as a carousel
 - **Drag to reorder** - arrange the buttons inside a cell by dragging, then preview the layout before using it
-- **Spacing and roundness** - adjust the gap between buttons and how round they are across all layouts
-- **Inverse functions at a tap** - toggle between trigonometric and hyperbolic functions and their inverses without cluttering the UI
+- **Spacing and roundness** - adjust the gap between buttons and how round they are on every keypad
 
 ### Appearance & Theming
 
@@ -72,12 +79,12 @@ com.mcalc.app
 
 ### Usability
 
-- **Expression history** - calculations save after clicking =; tap any entry to recall it
+- **Expression history** - calculations save after clicking =; tap any entry to recall it. Each calculator keeps its own history
 - **Click to copy** - automatically copies expression or result from history into the current calculation
-- **Live formatting** - configurable decimal separator (comma or period)
+- **Live formatting** - configurable decimal separator (comma or period) and thousand separator (comma, period, space, or none), used on every page
 - **Smart E-notation** - force scientific notation on, off, or let it switch automatically by magnitude
 - **Configurable animations** - toggle or set click, transition, and morph animations
-- **Responsive layout** - calculator controls and text adapt when the device orientation changes
+- **Responsive layout** - every page adapts its display, keypad, and text when the device rotates
 
 ### In-app screenshots
 
