@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
@@ -75,40 +74,14 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
 
     protected override NumeralSystem CurrentNumeralSystem => ActiveBase;
 
-    protected override string FormatResult(Number value, bool useGrouping) =>
-        FormatNumber(value, ActiveBase, useGrouping);
-
-    private string FormatNumber(Number value, NumeralSystem numberBase, bool useGrouping)
-    {
-        if (numberBase == NumeralSystem.Decimal)
-        {
-            return FormattingSettings.Format(value, useGrouping);
-        }
-
-        return value.ToString(
-            numberBase,
-            useTwosComplement: false,
-            useRepeatingParentheses: false,
-            decimalSeparator: (char)FormattingSettings.DecimalSeparator,
-            thousandSeparator: useGrouping ? (char)FormattingSettings.ThousandSeparator : '\0');
-    }
-
+    // A token that cannot be read in sourceBase is kept as it is.
     private NumberToken ConvertNumber(NumberToken number,
-        NumeralSystem sourceBase, NumeralSystem targetBase)
-    {
-        var isParsed = sourceBase == NumeralSystem.Decimal
-            ? Number.TryParse(number.Value,
-                NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent |
-                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign,
-                FormattingSettings.NumberFormatInfo, out var value)
-            : Number.TryParse(number.Value, sourceBase,
-                (char)FormattingSettings.DecimalSeparator, out value);
-
-        return isParsed
-            ? new NumberToken(FormatNumber(value, targetBase, useGrouping: false),
+        NumeralSystem sourceBase, NumeralSystem targetBase) =>
+        Number.TryParse(number.Value, sourceBase, FormattingSettings.NumberFormatInfo,
+            out var value)
+            ? new NumberToken(FormattingSettings.Format(value, targetBase, useGrouping: false),
                 FormattingSettings.DecimalSeparator)
             : number;
-    }
 
     private void CycleBase()
     {

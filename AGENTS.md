@@ -627,9 +627,19 @@ The calculator and programmer pages derive their view models from
 `CalculatorPageViewModelBase`. It owns input/output/history, the shared commands
 (`ClearInputCommand`, `DeleteTokenCommand`, `EvaluateCommand`, `AppendTokenCommand`, …)
 and evaluation. A page variant changes behavior only through `protected virtual`/
-`abstract` hooks (`GridViewModel`, `CurrentAngleMode`, `CurrentNumeralSystem`,
-`FormatResult`); it does not copy the evaluation flow.
+`abstract` hooks (`GridViewModel`, `CurrentAngleMode`, `CurrentNumeralSystem`); it does
+not copy the evaluation flow.
 
+- Number formatting has two paths, and the options of one never reach the other:
+  - **Expression numbers** (calculator, programmer, history, input tokens) go through
+    `FormattingSettings.Format(value, numberBase, useGrouping)` and are read with
+    `Number.TryParse(text, numberBase, NumberFormatInfo, out value)`. Other numeral
+    systems are written signed and without repeating groups (`Number.ToString(numberBase,
+    decimalSeparator, thousandSeparator)`), so what is shown can always be read back.
+  - **Converter display** is the only caller of `NumeralSystemConverter.FormatRational`,
+    the only API with two's complement and repeating parentheses, taken from
+    `ConverterSettings`.
+  - "No grouping" is a `null` thousand separator, not `'\0'`.
 - Every display + keypad page (calculator, programmer, converter) switches between
   portrait and landscape with `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
   In portrait the display keeps the corner radius from its style.

@@ -355,18 +355,7 @@ internal sealed class ExpressionNodeParser
 
     private NumberNode? ParseNumber(NumberToken token)
     {
-        if (_numeralSystem == NumeralSystem.Decimal)
-        {
-            if (Number.TryParse(token.Value,
-                    NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent |
-                    NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign,
-                    _info, out var value))
-            {
-                return _mapper.Number(value);
-            }
-        }
-        else if (Number.TryParse(token.Value, _numeralSystem,
-                     _info.NumberDecimalSeparator[0], out var value))
+        if (Number.TryParse(token.Value, _numeralSystem, _info, out var value))
         {
             return _mapper.Number(value);
         }

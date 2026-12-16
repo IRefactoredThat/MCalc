@@ -17,36 +17,6 @@ public static class NumeralSystemConverter
     public static int GetRadix(NumeralSystem numberBase) => (int)numberBase;
 
     /// <summary>
-    /// Formats <paramref name="value"/> in the requested numeral system.
-    /// </summary>
-    public static string Format(BigInteger value, NumeralSystem numberBase)
-    {
-        if (numberBase is NumeralSystem.Decimal || value.Sign >= 0)
-        {
-            return FormatSignedMagnitude(value, numberBase);
-        }
-
-        return FormatTwosComplement(value, numberBase);
-    }
-
-    /// <summary>
-    /// Formats an input string from <paramref name="sourceBase"/> in <paramref name="targetBase"/>.
-    /// </summary>
-    public static string FormatInput(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
-        FormatInputCore(input, sourceBase, targetBase,
-            useTwosComplement: true, useRepeatingParentheses);
-
-    /// <summary>
-    /// Formats an input string from <paramref name="sourceBase"/> in
-    /// <paramref name="targetBase"/> using a leading sign for negative integers.
-    /// </summary>
-    public static string FormatInputSigned(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
-        FormatInputCore(input, sourceBase, targetBase,
-            useTwosComplement: false, useRepeatingParentheses);
-
-    /// <summary>
     /// Parses an input string into a rational value.
     /// </summary>
     public static bool TryParseRational(string input, NumeralSystem sourceBase,
@@ -128,31 +98,22 @@ public static class NumeralSystemConverter
     }
 
     /// <summary>
-    /// Formats a rational value in the requested numeral system.
+    /// Formats a rational value for display in the converter. Two's complement and
+    /// repeating groups in parentheses are converter display options: text written with
+    /// them is not read back by <see cref="Number"/>. Expression numbers use
+    /// <see cref="Number.ToString(NumeralSystem, char, char?)"/> instead.
     /// </summary>
-    public static string FormatRational(BigInteger numerator, BigInteger denominator,
-        NumeralSystem targetBase, bool useTwosComplement = true,
-        bool useRepeatingParentheses = true) =>
-        FormatRational(numerator, denominator, targetBase, useTwosComplement,
-            useRepeatingParentheses, '.', '\0');
-
-    /// <summary>
-    /// Formats a rational value with the specified display separators.
-    /// </summary>
-    public static string FormatRational(BigInteger numerator, BigInteger denominator,
-        NumeralSystem targetBase, bool useTwosComplement,
-        char decimalSeparator, char thousandSeparator) =>
-        FormatRational(numerator, denominator, targetBase, useTwosComplement,
-            useRepeatingParentheses: true, decimalSeparator, thousandSeparator);
-
-    /// <summary>
-    /// Formats a rational value with the specified display separators and
-    /// repeating-digit display option.
-    /// </summary>
+    /// <param name="numerator">The numerator of the value.</param>
+    /// <param name="denominator">The denominator of the value.</param>
+    /// <param name="targetBase">The numeral system to write the value in.</param>
+    /// <param name="useTwosComplement">Writes negative integers in two's complement.</param>
+    /// <param name="useRepeatingParentheses">Writes a repeating fraction cycle in parentheses.</param>
+    /// <param name="decimalSeparator">The character between the integer and the fraction.</param>
+    /// <param name="thousandSeparator">The character between digit groups, or <c>null</c> for none.</param>
     public static string FormatRational(BigInteger numerator, BigInteger denominator,
         NumeralSystem targetBase, bool useTwosComplement,
         bool useRepeatingParentheses,
-        char decimalSeparator, char thousandSeparator)
+        char decimalSeparator, char? thousandSeparator)
     {
         if (denominator.IsZero)
         {
@@ -175,8 +136,9 @@ public static class NumeralSystemConverter
 
         if (fractionalPart.IsZero)
         {
-            var formattedInteger = useTwosComplement
-                ? Format(signedInteger, targetBase)
+            var formattedInteger = useTwosComplement && targetBase is not NumeralSystem.Decimal &&
+                signedInteger.Sign < 0
+                ? FormatTwosComplement(signedInteger, targetBase)
                 : FormatSignedMagnitude(signedInteger, targetBase);
 
             return ApplyGrouping(formattedInteger, thousandSeparator);
@@ -197,16 +159,6 @@ public static class NumeralSystemConverter
         var signPrefix = isNegative && integerPart.IsZero ? "-" : string.Empty;
 
         return $"{signPrefix}{groupedInteger}{decimalSeparator}{formattedFraction}";
-    }
-
-    private static string FormatInputCore(string input, NumeralSystem sourceBase,
-        NumeralSystem targetBase, bool useTwosComplement,
-        bool useRepeatingParentheses)
-    {
-        TryParseRational(input, sourceBase, out var numerator, out var denominator);
-
-        return FormatRational(numerator, denominator, targetBase,
-            useTwosComplement, useRepeatingParentheses);
     }
 
     /// <summary>
@@ -461,9 +413,9 @@ public static class NumeralSystemConverter
                 span[^1] = ')';
             });
 
-    private static string ApplyGrouping(string value, char thousandSeparator)
+    private static string ApplyGrouping(string value, char? thousandSeparator)
     {
-        if (thousandSeparator == '\0')
+        if (thousandSeparator is not { } separator)
         {
             return value;
         }
@@ -484,7 +436,7 @@ public static class NumeralSystemConverter
         {
             if (index > startIndex && (value.Length - index) % 3 == 0)
             {
-                builder.Append(thousandSeparator);
+                builder.Append(separator);
             }
 
             builder.Append(value[index]);

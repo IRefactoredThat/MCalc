@@ -128,6 +128,17 @@ public class FormattingSettings(IPreferences preferences) :
 
     public string Format(Number value) => Format(value, useGrouping: true);
 
+    /// <summary>
+    /// Formats a calculator or programmer number in <paramref name="numberBase"/> with the
+    /// configured separators. Other numeral systems are written signed and without
+    /// repeating groups, so the expression parser reads the text back.
+    /// </summary>
+    public string Format(Number value, NumeralSystem numberBase, bool useGrouping) =>
+        numberBase == NumeralSystem.Decimal
+            ? Format(value, useGrouping)
+            : value.ToString(numberBase, (char)DecimalSeparator,
+                useGrouping ? (char)ThousandSeparator : null);
+
     public string Format(Number value, bool useGrouping)
     {
         var fractionFormat = Number.Precision > 0

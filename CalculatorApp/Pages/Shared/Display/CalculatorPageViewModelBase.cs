@@ -81,8 +81,8 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
     protected virtual AngleMode CurrentAngleMode => AngleMode.RAD;
     protected virtual NumeralSystem CurrentNumeralSystem => NumeralSystem.Decimal;
 
-    protected virtual string FormatResult(Number value, bool useGrouping) =>
-        FormattingSettings.Format(value, useGrouping);
+    private string FormatResult(Number value, bool useGrouping) =>
+        FormattingSettings.Format(value, CurrentNumeralSystem, useGrouping);
 
     protected void ClearInput()
     {

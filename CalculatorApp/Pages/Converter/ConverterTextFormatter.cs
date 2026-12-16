@@ -5,7 +5,7 @@ namespace CalculatorApp.Pages.Converter;
 
 internal static class ConverterTextFormatter
 {
-    private const char CanonicalDecimalSeparator = '.';
+    public const char CanonicalDecimalSeparator = '.';
 
     public static string Format(string value,
         char decimalSeparator, char thousandSeparator)
@@ -32,7 +32,7 @@ internal static class ConverterTextFormatter
         char decimalSeparator, char thousandSeparator)
     {
         var hasThousandSeparator =
-            thousandSeparator != '\0' && thousandSeparator != decimalSeparator;
+            thousandSeparator != decimalSeparator;
         var builder = new StringBuilder(value.Length);
 
         foreach (var character in value)
@@ -58,7 +58,7 @@ internal static class ConverterTextFormatter
 
         for (var index = 0; index < clampedPosition; index++)
         {
-            if (thousandSeparator == '\0' || value[index] != thousandSeparator)
+            if (value[index] != thousandSeparator)
             {
                 canonicalPosition++;
             }
@@ -80,7 +80,7 @@ internal static class ConverterTextFormatter
                 return index;
             }
 
-            if (thousandSeparator == '\0' || value[index] != thousandSeparator)
+            if (value[index] != thousandSeparator)
             {
                 canonicalPosition++;
             }

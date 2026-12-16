@@ -6,18 +6,49 @@ namespace Tests.Numerics;
 [TestFixture]
 public class NumeralSystemConverterTests
 {
+    // Converter display: two's complement and repeating groups unless turned off.
+    private static string FormatRational(BigInteger numerator, BigInteger denominator,
+        NumeralSystem targetBase, bool useTwosComplement = true,
+        bool useRepeatingParentheses = true, char decimalSeparator = '.',
+        char? thousandSeparator = null) =>
+        NumeralSystemConverter.FormatRational(numerator, denominator, targetBase,
+            useTwosComplement, useRepeatingParentheses, decimalSeparator, thousandSeparator);
+
+    private static string Format(BigInteger value, NumeralSystem numberBase) =>
+        FormatRational(value, BigInteger.One, numberBase);
+
+    private static string FormatInput(string input, NumeralSystem sourceBase,
+        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
+        FormatParsedInput(input, sourceBase, targetBase, useTwosComplement: true,
+            useRepeatingParentheses);
+
+    private static string FormatInputSigned(string input, NumeralSystem sourceBase,
+        NumeralSystem targetBase, bool useRepeatingParentheses = true) =>
+        FormatParsedInput(input, sourceBase, targetBase, useTwosComplement: false,
+            useRepeatingParentheses);
+
+    private static string FormatParsedInput(string input, NumeralSystem sourceBase,
+        NumeralSystem targetBase, bool useTwosComplement, bool useRepeatingParentheses)
+    {
+        NumeralSystemConverter.TryParseRational(input, sourceBase,
+            out var numerator, out var denominator);
+
+        return FormatRational(numerator, denominator, targetBase,
+            useTwosComplement, useRepeatingParentheses);
+    }
+
     [Test]
     public void FormatZeroReturnsZeroForEverySystem()
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 BigInteger.Zero, NumeralSystem.Binary), Is.EqualTo("0"));
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 BigInteger.Zero, NumeralSystem.Octal), Is.EqualTo("0"));
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 BigInteger.Zero, NumeralSystem.Decimal), Is.EqualTo("0"));
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 BigInteger.Zero, NumeralSystem.Hexadecimal), Is.EqualTo("0"));
         }
     }
@@ -30,7 +61,7 @@ public class NumeralSystemConverterTests
     public void FormatReturnsExpectedDigits(int value,
         NumeralSystem numberBase, string expected)
     {
-        Assert.That(NumeralSystemConverter.Format(new BigInteger(value), numberBase),
+        Assert.That(Format(new BigInteger(value), numberBase),
             Is.EqualTo(expected));
     }
 
@@ -39,17 +70,17 @@ public class NumeralSystemConverterTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Binary),
+            Assert.That(Format(new BigInteger(-1), NumeralSystem.Binary),
                 Is.EqualTo("1111"));
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Octal),
+            Assert.That(Format(new BigInteger(-1), NumeralSystem.Octal),
                 Is.EqualTo("7"));
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-1), NumeralSystem.Hexadecimal),
+            Assert.That(Format(new BigInteger(-1), NumeralSystem.Hexadecimal),
                 Is.EqualTo("F"));
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Binary),
+            Assert.That(Format(new BigInteger(-255), NumeralSystem.Binary),
                 Is.EqualTo("111100000001"));
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Octal),
+            Assert.That(Format(new BigInteger(-255), NumeralSystem.Octal),
                 Is.EqualTo("401"));
-            Assert.That(NumeralSystemConverter.Format(new BigInteger(-255), NumeralSystem.Hexadecimal),
+            Assert.That(Format(new BigInteger(-255), NumeralSystem.Hexadecimal),
                 Is.EqualTo("F01"));
         }
     }
@@ -61,10 +92,10 @@ public class NumeralSystemConverterTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 value, NumeralSystem.Hexadecimal),
                 Is.EqualTo("10000000000000000000000000"));
-            Assert.That(NumeralSystemConverter.Format(
+            Assert.That(Format(
                 value, NumeralSystem.Binary),
                 Is.EqualTo("1" + new string('0', 100)));
         }
@@ -109,19 +140,19 @@ public class NumeralSystemConverterTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.FormatInput(
+            Assert.That(FormatInput(
                 "10.5", NumeralSystem.Decimal, NumeralSystem.Binary),
                 Is.EqualTo("1010.1"));
-            Assert.That(NumeralSystemConverter.FormatInput(
+            Assert.That(FormatInput(
                 "A.8", NumeralSystem.Hexadecimal, NumeralSystem.Decimal),
                 Is.EqualTo("10.5"));
-            Assert.That(NumeralSystemConverter.FormatInput(
+            Assert.That(FormatInput(
                 "-10.5", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                 Is.EqualTo("-A.8"));
-            Assert.That(NumeralSystemConverter.FormatInput(
+            Assert.That(FormatInput(
                 "-0.5", NumeralSystem.Decimal, NumeralSystem.Binary),
                 Is.EqualTo("-0.1"));
-            Assert.That(NumeralSystemConverter.FormatInput(
+            Assert.That(FormatInput(
                 "-0.5", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                 Is.EqualTo("-0.8"));
         }
@@ -133,19 +164,19 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "10.5", NumeralSystem.Decimal, NumeralSystem.Binary),
                     Is.EqualTo("1010.1"));
-                Assert.That(NumeralSystemConverter.FormatInputSigned(
+                Assert.That(FormatInputSigned(
                     "-0.5", NumeralSystem.Decimal, NumeralSystem.Binary),
                     Is.EqualTo("-0.1"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "62.999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Is.EqualTo("3F"));
-                Assert.That(NumeralSystemConverter.FormatInputSigned(
+                Assert.That(FormatInputSigned(
                     "-62.999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Is.EqualTo("-3F"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "-255.0", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Is.EqualTo("F01"));
             }
@@ -159,24 +190,24 @@ public class NumeralSystemConverterTests
             {
                 // Five decimal digits stay below the precision threshold, so no
                 // target base may carry into the integer part.
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.99", NumeralSystem.Decimal, NumeralSystem.Binary),
                     Does.StartWith("1100010."));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.99999", NumeralSystem.Decimal, NumeralSystem.Octal),
                     Does.StartWith("142."));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.99999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Does.StartWith("62."));
 
                 // Past the fifth decimal digit all bases round up to 99.
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.9999999", NumeralSystem.Decimal, NumeralSystem.Binary),
                     Is.EqualTo("1100011"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.9999999", NumeralSystem.Decimal, NumeralSystem.Octal),
                     Is.EqualTo("143"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "98.9999999", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Is.EqualTo("63"));
             }
@@ -188,16 +219,16 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "75.666", NumeralSystem.Decimal, NumeralSystem.Binary),
                     Is.EqualTo("1001011.10101"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "75.666", NumeralSystem.Decimal, NumeralSystem.Octal),
                     Is.EqualTo("113.52477"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "75.666", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                     Is.EqualTo("4B.A(A7EF9DB22D0E5604189374BC6)"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "75.666", NumeralSystem.Decimal, NumeralSystem.Decimal),
                     Is.EqualTo("75.666"));
             }
@@ -209,16 +240,16 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(3),
                     NumeralSystem.Binary), Is.EqualTo("0.0101"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(7), new BigInteger(9),
                     NumeralSystem.Binary), Is.EqualTo("0.11"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(9),
                     NumeralSystem.Octal), Is.EqualTo("0.0707"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(13),
                     NumeralSystem.Hexadecimal), Is.EqualTo("0.13B1"));
             }
@@ -230,11 +261,11 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(25),
                     NumeralSystem.Binary),
                     Is.EqualTo("0.(00001010001111010111)"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(25),
                     NumeralSystem.Octal),
                     Is.EqualTo("0.(02436560507534121727)"));
@@ -247,16 +278,16 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(10),
                     NumeralSystem.Binary), Is.EqualTo("0.0(0011)"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(10),
                     NumeralSystem.Octal), Is.EqualTo("0.0(6314)"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(10),
                     NumeralSystem.Decimal), Is.EqualTo("0.1"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(10),
                     NumeralSystem.Hexadecimal), Is.EqualTo("0.1(9)"));
             }
@@ -271,12 +302,12 @@ public class NumeralSystemConverterTests
 
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     BigInteger.One, new BigInteger(10),
                     NumeralSystem.Hexadecimal,
                     useRepeatingParentheses: false),
                     Is.EqualTo(truncated));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "0.1", NumeralSystem.Decimal, NumeralSystem.Hexadecimal,
                     useRepeatingParentheses: false),
                     Is.EqualTo(truncated));
@@ -289,13 +320,13 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "0.0(0011)", NumeralSystem.Binary, NumeralSystem.Decimal),
                     Is.EqualTo("0.1"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "0.0(6314)", NumeralSystem.Octal, NumeralSystem.Decimal),
                     Is.EqualTo("0.1"));
-                Assert.That(NumeralSystemConverter.FormatInput(
+                Assert.That(FormatInput(
                     "0.1(9)", NumeralSystem.Hexadecimal, NumeralSystem.Decimal),
                     Is.EqualTo("0.1"));
             }
@@ -367,16 +398,16 @@ public class NumeralSystemConverterTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.FormatInputSigned(
+            Assert.That(FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Binary),
                 Is.EqualTo("-11111111"));
-            Assert.That(NumeralSystemConverter.FormatInputSigned(
+            Assert.That(FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Octal),
                 Is.EqualTo("-377"));
-            Assert.That(NumeralSystemConverter.FormatInputSigned(
+            Assert.That(FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Hexadecimal),
                 Is.EqualTo("-FF"));
-            Assert.That(NumeralSystemConverter.FormatInputSigned(
+            Assert.That(FormatInputSigned(
                 "-255", NumeralSystem.Decimal, NumeralSystem.Decimal),
                 Is.EqualTo("-255"));
         }
@@ -385,11 +416,11 @@ public class NumeralSystemConverterTests
     [Test]
     public void FormatInputSignedRoundTripsNegativeIntegersAcrossBases()
     {
-        var hexadecimal = NumeralSystemConverter.FormatInputSigned(
+        var hexadecimal = FormatInputSigned(
             "-255", NumeralSystem.Decimal, NumeralSystem.Hexadecimal);
-        var binary = NumeralSystemConverter.FormatInputSigned(
+        var binary = FormatInputSigned(
             hexadecimal, NumeralSystem.Hexadecimal, NumeralSystem.Binary);
-        var restored = NumeralSystemConverter.FormatInputSigned(
+        var restored = FormatInputSigned(
             binary, NumeralSystem.Binary, NumeralSystem.Decimal);
 
         using (Assert.EnterMultipleScope())
@@ -408,14 +439,17 @@ public class NumeralSystemConverterTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.FormatRational(
-                numerator, denominator, NumeralSystem.Decimal, true, '.', ','),
+            Assert.That(FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true,
+                decimalSeparator: '.', thousandSeparator: ','),
                 Is.EqualTo("12,345.67"));
-            Assert.That(NumeralSystemConverter.FormatRational(
-                numerator, denominator, NumeralSystem.Decimal, true, ',', '.'),
+            Assert.That(FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true,
+                decimalSeparator: ',', thousandSeparator: '.'),
                 Is.EqualTo("12.345,67"));
-            Assert.That(NumeralSystemConverter.FormatRational(
-                numerator, denominator, NumeralSystem.Decimal, true, '.', ' '),
+            Assert.That(FormatRational(
+                numerator, denominator, NumeralSystem.Decimal, true,
+                decimalSeparator: '.', thousandSeparator: ' '),
                 Is.EqualTo("12 345.67"));
         }
     }
@@ -425,13 +459,15 @@ public class NumeralSystemConverterTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(NumeralSystemConverter.FormatRational(
+            Assert.That(FormatRational(
                 new BigInteger(-1234567), BigInteger.One,
-                NumeralSystem.Decimal, true, '.', ','),
+                NumeralSystem.Decimal, true,
+                decimalSeparator: '.', thousandSeparator: ','),
                 Is.EqualTo("-1,234,567"));
-            Assert.That(NumeralSystemConverter.FormatRational(
+            Assert.That(FormatRational(
                 new BigInteger(-1234567), new BigInteger(100),
-                NumeralSystem.Decimal, true, '.', ','),
+                NumeralSystem.Decimal, true,
+                decimalSeparator: '.', thousandSeparator: ','),
                 Is.EqualTo("-12,345.67"));
         }
     }
@@ -439,7 +475,7 @@ public class NumeralSystemConverterTests
     [Test]
     public void FormatRationalWithoutSeparatorsKeepsCanonicalOutput()
     {
-        Assert.That(NumeralSystemConverter.FormatRational(
+        Assert.That(FormatRational(
             new BigInteger(1234567), new BigInteger(100), NumeralSystem.Decimal),
             Is.EqualTo("12345.67"));
     }
@@ -495,22 +531,22 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
                     NumeralSystem.Decimal), Is.EqualTo("63"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
                     NumeralSystem.Octal), Is.EqualTo("77"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
                     NumeralSystem.Binary), Is.EqualTo("111111"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(0x3EFFFFFF), new BigInteger(0x1000000),
                     NumeralSystem.Hexadecimal), Is.EqualTo("3F"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(62999999), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("63"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(62999999), new BigInteger(1000000),
                     NumeralSystem.Hexadecimal), Is.EqualTo("3F"));
             }
@@ -522,13 +558,13 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(1234565), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("1.23457"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(-1234565), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("-1.23457"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(1234564), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("1.23456"));
             }
@@ -540,10 +576,10 @@ public class NumeralSystemConverterTests
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(9999999), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("10"));
-                Assert.That(NumeralSystemConverter.FormatRational(
+                Assert.That(FormatRational(
                     new BigInteger(-9999999), new BigInteger(1000000),
                     NumeralSystem.Decimal), Is.EqualTo("-10"));
             }

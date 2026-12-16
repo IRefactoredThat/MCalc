@@ -230,7 +230,9 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             var converted = NumeralSystemConverter.FormatRational(
                 _numerator, _denominator, numberBase,
                 ConverterSettings.UseTwoComplement,
-                ConverterSettings.UseRepeatingParentheses);
+                ConverterSettings.UseRepeatingParentheses,
+                ConverterTextFormatter.CanonicalDecimalSeparator,
+                thousandSeparator: null);
 
             _input = converted;
             OnPropertyChanged(nameof(InputText));

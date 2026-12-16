@@ -564,8 +564,8 @@ public class NumberTests
     {
         Assert.That(Number.TryParse(value, sourceBase, out var number), Is.True);
 
-        var converted = number.ToString(targetBase, useTwosComplement: true,
-            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+        var converted = number.ToString(targetBase, decimalSeparator: '.',
+            thousandSeparator: null);
 
         using (Assert.EnterMultipleScope())
         {
@@ -584,8 +584,8 @@ public class NumberTests
         var number = Number.Parse("0.12345678901234567890123456789012345678901234567891",
             Invariant);
 
-        var text = number.ToString(numberBase, useTwosComplement: false,
-            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+        var text = number.ToString(numberBase, decimalSeparator: '.',
+            thousandSeparator: null);
 
         using (Assert.EnterMultipleScope())
         {
@@ -599,8 +599,8 @@ public class NumberTests
     {
         var number = Decimal(-255);
 
-        var text = number.ToString(NumeralSystem.Hexadecimal, useTwosComplement: false,
-            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+        var text = number.ToString(NumeralSystem.Hexadecimal, decimalSeparator: '.',
+            thousandSeparator: null);
 
         using (Assert.EnterMultipleScope())
         {
@@ -612,14 +612,24 @@ public class NumberTests
     }
 
     [Test]
-    public void BaseValueIsParsedWithTheGivenDecimalSeparator()
+    public void ExpressionNumberIsParsedWithTheGivenSeparatorsInEveryBase()
     {
+        var info = new NumberFormatInfo
+        {
+            NumberDecimalSeparator = ",",
+            NumberGroupSeparator = ".",
+        };
+
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Number.TryParse("A,8", NumeralSystem.Hexadecimal, ',', out var value),
+            Assert.That(Number.TryParse("A,8", NumeralSystem.Hexadecimal, info, out var hex),
                 Is.True);
-            Assert.That(value, Is.EqualTo(Decimal(10.5m)));
-            Assert.That(Number.TryParse("A.8", NumeralSystem.Hexadecimal, ',', out _), Is.False);
+            Assert.That(hex, Is.EqualTo(Decimal(10.5m)));
+            Assert.That(Number.TryParse("A.8", NumeralSystem.Hexadecimal, info, out _),
+                Is.False);
+            Assert.That(Number.TryParse("1.234,5", NumeralSystem.Decimal, info, out var dec),
+                Is.True);
+            Assert.That(dec, Is.EqualTo(Decimal(1234.5m)));
         }
     }
 }
