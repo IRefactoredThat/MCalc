@@ -902,4 +902,55 @@ public class TokenizationTests
                 $"cursor at display position {displayPosition} of '{CurrentText}'");
         }
     }
+
+    [Test]
+    public void ConvertNumbersReplacesOnlyNumberTokens()
+    {
+        TypeNumber("255");
+        Add(PlusToken.Instance);
+        TypeNumber("16");
+
+        var (text, position) = _session.ConvertNumbers(number => number.Value switch
+        {
+            "255" => Number("FF"),
+            "16" => Number("10"),
+            _ => number
+        });
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(_session.TokenValues, Is.EqualTo(new[] { "FF", "+", "10" }));
+            Assert.That(_session[1], Is.SameAs(PlusToken.Instance));
+            Assert.That(text, Is.EqualTo("FF+10"));
+            Assert.That(position, Is.EqualTo(text.Length));
+        }
+    }
+
+    [Test]
+    public void ConvertNumbersKeepsCursorInsideTheConvertedNumber()
+    {
+        TypeNumber("100000");
+        MoveCursorTo(2);
+
+        var (text, position) = _session.ConvertNumbers(_ => Number("186A0"));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo("18 6A0"));
+            Assert.That(position, Is.EqualTo(3));
+        }
+    }
+
+    [Test]
+    public void ConvertNumbersOnEmptyInputDoesNothing()
+    {
+        var (text, position) = _session.ConvertNumbers(
+            _ => throw new AssertionException("No number token to convert."));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.Empty);
+            Assert.That(position, Is.Zero);
+        }
+    }
 }

@@ -72,6 +72,9 @@ public class CalculatorInputViewModel : INotifyPropertyChanged
         UpdateInput(logicalPosition);
     }
 
+    public void ConvertNumbers(Func<NumberToken, NumberToken> convert) =>
+        UpdateInput(_tokens.ConvertNumbers(convert));
+
     private void UpdateInput(int logicalPosition)
     {
         var info = _tokens.GetTextInfo(logicalPosition,

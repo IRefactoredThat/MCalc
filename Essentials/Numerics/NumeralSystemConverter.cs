@@ -348,21 +348,22 @@ public static class NumeralSystemConverter
         BigInteger denominator, NumeralSystem targetBase)
     {
         var targetRadix = GetRadix(targetBase);
-        var digits = ArrayPool<char>.Shared.Rent(Number.MaxPrecision);
+        var digitLimit = GetFractionDigitLimit(targetRadix);
+        var digits = ArrayPool<char>.Shared.Rent(digitLimit);
 
         try
         {
             var digitCount = 0;
             var remaining = numerator;
 
-            while (digitCount < Number.MaxPrecision && !remaining.IsZero)
+            while (digitCount < digitLimit && !remaining.IsZero)
             {
                 remaining *= targetRadix;
                 var digit = BigInteger.DivRem(remaining, denominator, out remaining);
                 digits[digitCount++] = Digits[(int)digit];
             }
 
-            var length = Math.Min(digitCount, Number.MaxPrecision);
+            var length = digitCount;
 
             while (length > 0 && digits[length - 1] == '0')
             {
@@ -376,6 +377,12 @@ public static class NumeralSystemConverter
             ArrayPool<char>.Shared.Return(digits);
         }
     }
+
+    // Enough digits for the text to parse back to the same value at the current precision:
+    // the cut-off digits are worth less than half of the last decimal place.
+    private static int GetFractionDigitLimit(int radix) =>
+        Math.Max(Number.MaxPrecision,
+            (int)Math.Ceiling((Number.Precision * Math.Log2(10) + 1) / Math.Log2(radix)));
 
     private static string ConvertFractionRemainderWithCycles(BigInteger numerator,
         BigInteger denominator, NumeralSystem targetBase)

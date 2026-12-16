@@ -75,6 +75,13 @@ internal sealed class TokenSession
         return Render(logicalPosition);
     }
 
+    public (string Text, int Position) ConvertNumbers(Func<NumberToken, NumberToken> convert)
+    {
+        var logicalPosition = _tokens.ConvertNumbers(convert);
+
+        return Render(logicalPosition);
+    }
+
     public (string Text, int Position) Remove()
     {
         var logicalPosition = _tokens.RemoveToken(DecimalSeparator);

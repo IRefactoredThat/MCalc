@@ -554,4 +554,72 @@ public class NumberTests
         Assert.That(Number.Parse("1234.5", Invariant)
             .ToString("#,0.00", info), Is.EqualTo("1.234,50"));
     });
+
+    [TestCase("255", NumeralSystem.Decimal, NumeralSystem.Hexadecimal, "FF")]
+    [TestCase("FF", NumeralSystem.Hexadecimal, NumeralSystem.Binary, "11111111")]
+    [TestCase("777", NumeralSystem.Octal, NumeralSystem.Hexadecimal, "1FF")]
+    [TestCase("1010.1", NumeralSystem.Binary, NumeralSystem.Hexadecimal, "A.8")]
+    public void ValueConvertedBetweenBasesParsesBackToTheSameValue(string value,
+        NumeralSystem sourceBase, NumeralSystem targetBase, string expected)
+    {
+        Assert.That(Number.TryParse(value, sourceBase, out var number), Is.True);
+
+        var converted = number.ToString(targetBase, useTwosComplement: true,
+            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(converted, Is.EqualTo(expected));
+            Assert.That(Number.TryParse(converted, targetBase, out var parsedBack), Is.True);
+            Assert.That(parsedBack, Is.EqualTo(number));
+        }
+    }
+
+    [TestCase(NumeralSystem.Binary)]
+    [TestCase(NumeralSystem.Octal)]
+    [TestCase(NumeralSystem.Hexadecimal)]
+    public void FractionWrittenWithoutCyclesParsesBackAtMaximumPrecision(
+        NumeralSystem numberBase) => AtPrecision(Number.MaxPrecision, () =>
+    {
+        var number = Number.Parse("0.12345678901234567890123456789012345678901234567891",
+            Invariant);
+
+        var text = number.ToString(numberBase, useTwosComplement: false,
+            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Number.TryParse(text, numberBase, out var parsedBack), Is.True);
+            Assert.That(parsedBack, Is.EqualTo(number));
+        }
+    });
+
+    [Test]
+    public void NegativeValueWrittenWithSignParsesBack()
+    {
+        var number = Decimal(-255);
+
+        var text = number.ToString(NumeralSystem.Hexadecimal, useTwosComplement: false,
+            useRepeatingParentheses: false, decimalSeparator: '.', thousandSeparator: '\0');
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo("-FF"));
+            Assert.That(Number.TryParse(text, NumeralSystem.Hexadecimal, out var parsedBack),
+                Is.True);
+            Assert.That(parsedBack, Is.EqualTo(number));
+        }
+    }
+
+    [Test]
+    public void BaseValueIsParsedWithTheGivenDecimalSeparator()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Number.TryParse("A,8", NumeralSystem.Hexadecimal, ',', out var value),
+                Is.True);
+            Assert.That(value, Is.EqualTo(Decimal(10.5m)));
+            Assert.That(Number.TryParse("A.8", NumeralSystem.Hexadecimal, ',', out _), Is.False);
+        }
+    }
 }

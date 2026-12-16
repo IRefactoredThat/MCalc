@@ -45,6 +45,33 @@ public class Tokens : IReadOnlyList<IToken>
         .Take(_tokenIndex)
         .Sum(token => token.Value.Length) + _tokenOffset;
 
+    public int ConvertNumbers(Func<NumberToken, NumberToken> convert)
+    {
+        if (_tokens.Count == 0)
+        {
+            _tokenIndex = _tokenOffset = 0;
+            return 0;
+        }
+
+        _tokenIndex = Math.Clamp(_tokenIndex, 0, _tokens.Count - 1);
+        var isCursorAtTokenEnd = _tokenOffset >= _tokens[_tokenIndex].Value.Length;
+
+        for (var i = 0; i < _tokens.Count; i++)
+        {
+            if (_tokens[i] is NumberToken number)
+            {
+                _tokens[i] = convert(number);
+            }
+        }
+
+        var cursorTokenLength = _tokens[_tokenIndex].Value.Length;
+        _tokenOffset = isCursorAtTokenEnd
+            ? cursorTokenLength
+            : Math.Min(_tokenOffset, cursorTokenLength);
+
+        return GetLogicalPosition();
+    }
+
     public void UpdateTokenPosition(int cursorPosition, bool afterThousandSeparator)
     {
         if (_tokens.Count == 0)

@@ -365,7 +365,8 @@ internal sealed class ExpressionNodeParser
                 return _mapper.Number(value);
             }
         }
-        else if (Number.TryParse(token.Value, _numeralSystem, out var value))
+        else if (Number.TryParse(token.Value, _numeralSystem,
+                     _info.NumberDecimalSeparator[0], out var value))
         {
             return _mapper.Number(value);
         }

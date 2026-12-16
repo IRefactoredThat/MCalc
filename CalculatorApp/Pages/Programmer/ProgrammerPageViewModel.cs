@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
@@ -10,6 +11,7 @@ using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
+using Essentials.Calculator;
 using Essentials.Numerics;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -29,11 +31,14 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
                 return;
             }
 
+            var previousBase = field;
             field = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ActiveBaseText));
             ApplyNumeralSystem(value);
-            ClearInput();
+            InputViewModel.ConvertNumbers(
+                number => ConvertNumber(number, previousBase, value));
+            UpdateOutput();
         }
     } = NumeralSystem.Decimal;
 
@@ -70,19 +75,39 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
 
     protected override NumeralSystem CurrentNumeralSystem => ActiveBase;
 
-    protected override string FormatResult(Number value, bool useGrouping)
+    protected override string FormatResult(Number value, bool useGrouping) =>
+        FormatNumber(value, ActiveBase, useGrouping);
+
+    private string FormatNumber(Number value, NumeralSystem numberBase, bool useGrouping)
     {
-        if (ActiveBase == NumeralSystem.Decimal)
+        if (numberBase == NumeralSystem.Decimal)
         {
             return FormattingSettings.Format(value, useGrouping);
         }
 
         return value.ToString(
-            ActiveBase,
-            useTwosComplement: true,
-            useRepeatingParentheses: true,
+            numberBase,
+            useTwosComplement: false,
+            useRepeatingParentheses: false,
             decimalSeparator: (char)FormattingSettings.DecimalSeparator,
             thousandSeparator: useGrouping ? (char)FormattingSettings.ThousandSeparator : '\0');
+    }
+
+    private NumberToken ConvertNumber(NumberToken number,
+        NumeralSystem sourceBase, NumeralSystem targetBase)
+    {
+        var isParsed = sourceBase == NumeralSystem.Decimal
+            ? Number.TryParse(number.Value,
+                NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent |
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign,
+                FormattingSettings.NumberFormatInfo, out var value)
+            : Number.TryParse(number.Value, sourceBase,
+                (char)FormattingSettings.DecimalSeparator, out value);
+
+        return isParsed
+            ? new NumberToken(FormatNumber(value, targetBase, useGrouping: false),
+                FormattingSettings.DecimalSeparator)
+            : number;
     }
 
     private void CycleBase()

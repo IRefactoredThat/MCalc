@@ -5,7 +5,15 @@ public readonly partial struct Number
     /// <summary>
     /// Tries to parse a value written in the specified numeral system using the current precision.
     /// </summary>
-    public static bool TryParse(string? value, NumeralSystem numberBase, out Number result)
+    public static bool TryParse(string? value, NumeralSystem numberBase, out Number result) =>
+        TryParse(value, numberBase, '.', out result);
+
+    /// <summary>
+    /// Tries to parse a value written in the specified numeral system using the current
+    /// precision.
+    /// </summary>
+    public static bool TryParse(string? value, NumeralSystem numberBase,
+        char decimalSeparator, out Number result)
     {
         result = default;
 
@@ -22,7 +30,7 @@ public readonly partial struct Number
         {
             var character = value[i];
 
-            if (character == '.' && !separatorSeen)
+            if (character == decimalSeparator && !separatorSeen)
             {
                 separatorSeen = true;
                 continue;
@@ -41,8 +49,8 @@ public readonly partial struct Number
             return false;
         }
 
-        if (!NumeralSystemConverter.TryParseRational(
-            value, numberBase, out var numerator, out var denominator))
+        if (!NumeralSystemConverter.TryParseRational(value, numberBase,
+            decimalSeparator, '\0', out var numerator, out var denominator))
         {
             return false;
         }
