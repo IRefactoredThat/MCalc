@@ -7,6 +7,7 @@
 		<OutputType>Exe</OutputType>
 		<RootNamespace>CalculatorApp</RootNamespace>
 		<UseMaterial3>true</UseMaterial3>
+		<MauiAndroidSystemBarsUseMauiChrome>true</MauiAndroidSystemBarsUseMauiChrome>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
@@ -317,7 +318,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Pages\" />
 	  <Folder Include="PlatformShared\" />
 	  <Folder Include="Resources\Images\" />
 	</ItemGroup>
