@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CalculatorApp.Pages.Settings.Backup;
-using CalculatorApp.Pages.Settings.Base;
+using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.PlatformShared.Services;
 using Google.Android.Material.Color.Utilities;
 
@@ -257,9 +257,9 @@ public class AppearanceSettings(IPreferences preferences,
     } = DefaultSurfaceChroma;
 
     public Color ShellColor => GetColorByName(
-        Shell.Current?.CurrentPage is SettingsBasePage ?
-            nameof(MaterialScheme.Surface) :
-            nameof(MaterialScheme.SurfaceContainerHighest));
+        Shell.Current?.CurrentPage is IDisplayKeypadPage ?
+            nameof(MaterialScheme.SurfaceContainerHighest) :
+            nameof(MaterialScheme.Surface));
 
     private List<ColorRole> GetRoles(bool isDark)
     {
