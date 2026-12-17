@@ -11,6 +11,14 @@ using Layout = Microsoft.Maui.Controls.Layout;
 public partial class SettingsBasePage
 {
     private const int ItemSpacing = 2;
+
+    // Rows scroll under the bottom bar but stay clear of side navigation buttons and cutouts.
+    private static readonly SafeAreaEdges ScrollSafeAreaEdges = new(
+        left: SafeAreaRegions.Container,
+        top: SafeAreaRegions.None,
+        right: SafeAreaRegions.Container,
+        bottom: SafeAreaRegions.None);
+
     public double LayoutHeight => Height > Width ? Height * 0.6 : Height;
     public AnimationSettings AnimationSettings { get; }
 
@@ -135,7 +143,7 @@ public partial class SettingsBasePage
         {
             var scrollView = new ScrollView()
             {
-                SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None),
+                SafeAreaEdges = ScrollSafeAreaEdges,
                 Padding = new Thickness(10, 0, 10, 0),
                 VerticalScrollBarVisibility = ScrollBarVisibility.Never,
                 Content = layout
