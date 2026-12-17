@@ -36,6 +36,18 @@
 
       androidSdkRoot = "${androidSdk}/share/android-sdk";
 
+      # Include an emulator for testing.
+      emulatorSystemImageAttr = "system-images-android-36-default-x86-64";
+
+      androidEmulatorSdk =
+        android-nixpkgs.sdk.${pkgs.stdenv.hostPlatform.system}
+        (sdkPkgs:
+          lib.attrValues (
+            lib.getAttrs
+            (sdkPackageAttrs ++ ["emulator" emulatorSystemImageAttr])
+            sdkPkgs
+          ));
+
       # .NET SDK with the Android workload baked into its store root.
       dotnetSdk = import ./nix/dotnet-android-sdk.nix {
         inherit (pkgs) lib stdenvNoCC fetchurl makeWrapper runtimeShell patchelf openssl;
@@ -75,7 +87,7 @@
         android-workload-packs.nix together.
         Regenerate with: nix run .#update-workload
       ''; {
-        inherit androidSdk androidSdkRoot dotnetSdk jdk lock;
+        inherit androidSdk androidSdkRoot androidEmulatorSdk dotnetSdk jdk lock;
       };
   in
     flake-utils.lib.eachSystem ["x86_64-linux"] (
@@ -86,22 +98,27 @@
 
         toolchain = mkToolchain pkgs;
 
-        app = name: path: let
+        app = name: path: appWith name path [] "";
+
+        appWith = name: path: extraInputs: extraEnv: let
           script = pkgs.writeShellApplication {
             name = "mcalc-${name}";
 
-            runtimeInputs = [
-              pkgs.bash
-              pkgs.coreutils
-              pkgs.curl
-              pkgs.findutils
-              pkgs.gnugrep
-              pkgs.gnused
-              pkgs.jq
-            ];
+            runtimeInputs =
+              extraInputs
+              ++ [
+                pkgs.bash
+                pkgs.coreutils
+                pkgs.curl
+                pkgs.findutils
+                pkgs.gnugrep
+                pkgs.gnused
+                pkgs.jq
+              ];
 
             text = ''
               export MCALC_LIB="${./nix/lib.sh}"
+              ${extraEnv}
               exec bash ${path} "$@"
             '';
           };
@@ -115,6 +132,8 @@
             pkgs.dotnetCorePackages."sdk_${sdkPin.major}_0";
 
           dotnet-sdk-with-workload = toolchain.dotnetSdk;
+
+          android-emulator-sdk = toolchain.androidEmulatorSdk;
 
           # Allows `nix build` to build the customized SDK.
           default = toolchain.dotnetSdk;
@@ -132,6 +151,16 @@
 
           status =
             app "status" ./nix/status.sh;
+
+          # Boots the MCalc AVD (created on first use) and prints its adb serial.
+          emulator =
+            appWith "emulator" ./nix/emulator.sh
+            [toolchain.androidEmulatorSdk toolchain.jdk]
+            ''
+              export ANDROID_HOME="${toolchain.androidEmulatorSdk}/share/android-sdk"
+              export ANDROID_SDK_ROOT="$ANDROID_HOME"
+              export JAVA_HOME="${toolchain.jdk}"
+            '';
         };
 
         devShells.default = pkgs.mkShell {
