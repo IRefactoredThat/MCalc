@@ -32,6 +32,7 @@ public partial class CalculatorGridPage : IDisplayKeypadPage
         _preferences = preferences;
         _historySheet = new HistorySheet(RootGrid, pageViewModel);
         InputOutput.Initialize(typographySettings, textExtensions);
+        ApplyOrientation();
     }
 
     protected override async void OnAppearing()
@@ -55,10 +56,12 @@ public partial class CalculatorGridPage : IDisplayKeypadPage
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
-        _isLandscape = DisplayKeypadLayout.TryApply(
-            RootGrid, InputOutput, CalculatorGridView, _historySheet.Sheet, _isLandscape,
-            width, height);
+        ApplyOrientation();
     }
+
+    private void ApplyOrientation() =>
+        _isLandscape = DisplayKeypadLayout.TryApply(
+            RootGrid, InputOutput, CalculatorGridView, _historySheet.Sheet, _isLandscape);
 
     private void OnHistoryButtonClicked(object? sender, EventArgs e) =>
         _historySheet.Toggle(_isLandscape);

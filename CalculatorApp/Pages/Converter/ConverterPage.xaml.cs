@@ -10,6 +10,7 @@ public partial class ConverterPage : IDisplayKeypadPage
     {
         InitializeComponent();
         BindingContext = pageViewModel;
+        ApplyOrientation();
     }
 
     View IDisplayKeypadPage.DisplayView => Display;
@@ -17,7 +18,10 @@ public partial class ConverterPage : IDisplayKeypadPage
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
-        _isLandscape = DisplayKeypadLayout.TryApply(
-            RootGrid, Display, Keypad, null, _isLandscape, width, height);
+        ApplyOrientation();
     }
+
+    private void ApplyOrientation() =>
+        _isLandscape = DisplayKeypadLayout.TryApply(
+            RootGrid, Display, Keypad, null, _isLandscape);
 }
