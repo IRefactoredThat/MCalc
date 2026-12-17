@@ -1,8 +1,11 @@
+using AndroidX.Core.Graphics;
+using AndroidX.Core.View;
 using CalculatorApp.Pages.Shared.Display;
 using Google.Android.Material.AppBar;
 using Microsoft.Maui.Controls.Handlers;
 using Microsoft.Maui.Controls.Platform.Compatibility;
 using Microsoft.Maui.Platform;
+using AColor = Android.Graphics.Color;
 using AToolbar = AndroidX.AppCompat.Widget.Toolbar;
 using AView = Android.Views.View;
 
@@ -24,6 +27,7 @@ public class AppShellHandler : ShellHandler
         public void SetAppearance(AToolbar toolbar, IShellToolbarTracker toolbarTracker, ShellAppearance appearance)
         {
             inner.SetAppearance(toolbar, toolbarTracker, appearance);
+            UpdateNavigationBar(toolbar, toolbarTracker.Page);
             var appBar = FindAppBarLayout(toolbar);
 
             if (appBar == null)
@@ -80,15 +84,10 @@ public class AppShellHandler : ShellHandler
                 _display.HandlerChanged -= OnDisplayHandlerChanged;
             }
 
-            if (_displayPlatformView is not null)
-            {
-                _displayPlatformView.LayoutChange -= OnDisplayLayoutChange;
-            }
-
             _appBar = null;
             _page = null;
             _display = null;
-            _displayPlatformView = null;
+            AttachDisplayPlatformView();
         }
 
         private void AttachDisplayPlatformView()
@@ -154,6 +153,34 @@ public class AppShellHandler : ShellHandler
             var offset = parentLocation[0] - appBarLocation[0];
             drawable.SetDisplayEdges(offset + displayView.Left, offset + displayView.Right);
         }
+
+        // MAUI colors the navigation bar only behind bottom tabs and leaves its buttons
+        // white, so the bar follows the page background here. Modal windows take it
+        // from the activity window.
+        private static void UpdateNavigationBar(AView view, Page? page)
+        {
+            if (page?.BackgroundColor is not { } background
+                || view.Context?.GetActivity()?.Window is not { } window)
+            {
+                return;
+            }
+
+            var color = background.ToPlatform();
+            var isLight = ColorUtils.CalculateLuminance(color) > 0.5;
+
+            if (!OperatingSystem.IsAndroidVersionAtLeast(35))
+            {
+                window.SetNavigationBarColor(GetNavigationBarColor(color, isLight));
+            }
+
+            if (WindowCompat.GetInsetsController(window, window.DecorView) is { } insetsController)
+            {
+                insetsController.AppearanceLightNavigationBars = isLight;
+            }
+        }
+
+        private static AColor GetNavigationBarColor(AColor pageColor, bool isLight) =>
+            isLight && !OperatingSystem.IsAndroidVersionAtLeast(26) ? AColor.Black : pageColor;
 
         private static AppBarLayout? FindAppBarLayout(AToolbar toolbar)
         {
