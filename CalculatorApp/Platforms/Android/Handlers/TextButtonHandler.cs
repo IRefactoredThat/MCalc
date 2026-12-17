@@ -29,7 +29,10 @@ public class TextButtonHandler() :
 
     protected override TextButtonView CreatePlatformView()
     {
-        var button = new TextButtonView(Context);
+        var button = new TextButtonView(Context)
+        {
+            IsSizedByText = VirtualView.IsSizedByText
+        };
         button.Click += OnButtonClick;
         button.LongClick += OnButtonLongClick;
         button.SetOnTouchListener(new PressTouchListener(VirtualView));

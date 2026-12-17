@@ -36,6 +36,8 @@ public sealed class TextButtonView : View
         Background = new RippleDrawable(rippleColor, _fill, _rippleMask);
     }
 
+    public bool IsSizedByText { get; set; } = true;
+
     public string Text
     {
         get;
@@ -47,10 +49,19 @@ public sealed class TextButtonView : View
             }
 
             field = value;
-            RequestLayout();
-            Invalidate();
+            RequestTextLayout();
         }
     } = string.Empty;
+
+    private void RequestTextLayout()
+    {
+        if (IsSizedByText)
+        {
+            RequestLayout();
+        }
+
+        Invalidate();
+    }
 
     public void SetTextColor(Color color)
     {
@@ -68,8 +79,7 @@ public sealed class TextButtonView : View
     {
         _textPaint.SetTypeface(typeface);
         _textPaint.TextSize = textSize;
-        RequestLayout();
-        Invalidate();
+        RequestTextLayout();
     }
 
     public void SetFillColor(Color color) => _fill.SetColor(color);

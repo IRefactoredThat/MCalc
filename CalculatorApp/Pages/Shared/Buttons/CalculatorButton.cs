@@ -7,6 +7,9 @@ namespace CalculatorApp.Pages.Shared.Buttons;
 
 public class CalculatorButton : TextButton
 {
+    // Fills its keypad cell and sizes its text from it (UpdateFontSize).
+    public override bool IsSizedByText => false;
+
     private static double GetFontSize(double width, double height) =>
         Math.Min(width, height) * 0.6d;
 

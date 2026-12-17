@@ -11,6 +11,20 @@ namespace CalculatorApp.PlatformShared.Visuals.TextButton;
 /// </summary>
 public class TextButton : View, IPressableButton
 {
+    /// <summary>
+    /// Whether the button's size follows its text. A button that fills a fixed cell and
+    /// sizes its text from that cell returns <c>false</c>, otherwise <c>true</c>.
+    /// </summary>
+    public virtual bool IsSizedByText => true;
+
+    private void InvalidateTextMeasure()
+    {
+        if (IsSizedByText)
+        {
+            InvalidateMeasure();
+        }
+    }
+
     public static readonly BindableProperty TextProperty =
         BindableProperty.Create(
             nameof(Text),
@@ -58,7 +72,7 @@ public class TextButton : View, IPressableButton
     }
 
     private static void OnDisplayTextChanged(BindableObject bindable,
-        object oldValue, object newValue) => ((TextButton)bindable).InvalidateMeasure();
+        object oldValue, object newValue) => ((TextButton)bindable).InvalidateTextMeasure();
 
     protected virtual void UpdateDisplayText(string? oldText, string newText) =>
         DisplayText = newText;
@@ -103,7 +117,7 @@ public class TextButton : View, IPressableButton
     }
 
     private static void OnFontFamilyChanged(BindableObject bindable,
-        object? oldValue, object? newValue) => ((TextButton)bindable).InvalidateMeasure();
+        object? oldValue, object? newValue) => ((TextButton)bindable).InvalidateTextMeasure();
 
     public static readonly BindableProperty FontSizeProperty =
         BindableProperty.Create(
@@ -120,7 +134,7 @@ public class TextButton : View, IPressableButton
     }
 
     private static void OnFontSizeChanged(BindableObject bindable,
-        object oldValue, object newValue) => ((TextButton)bindable).InvalidateMeasure();
+        object oldValue, object newValue) => ((TextButton)bindable).InvalidateTextMeasure();
 
     public static readonly BindableProperty PaddingProperty =
         BindableProperty.Create(
