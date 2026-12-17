@@ -743,8 +743,14 @@ not copy the evaluation flow.
     user setting for it; read the character with `ThousandSeparator.Character` (`char?`),
     never with a `(char)` cast.
 - Every display + keypad page (calculator, programmer, converter) switches between
-  portrait and landscape with `DisplayKeypadLayout.TryApply(...)` from `OnSizeAllocated`.
+  portrait and landscape with `DisplayKeypadLayout.TryApply(...)`, through an
+  `ApplyOrientation()` helper called from the constructor (so the first layout pass
+  already has the right arrangement) and from `OnSizeAllocated` (rotation).
   In portrait the display keeps the corner radius from its style.
+- Do not add or rearrange children from `OnSizeAllocated` on the first layout: that
+  forces another layout pass. Build them before it, predicting the orientation from
+  the screen (`CalculatorLayout.IsLandscapeExpected`). A `TextButton` that fills a fixed
+  cell returns `false` from `IsSizedByText`, so text and font changes only redraw it.
 - These pages implement `IDisplayKeypadPage` (`DisplayView`). `AppShellHandler` uses it to
   split the app bar and status bar: the part above the display takes the display's
   color and the rest takes the page background.
