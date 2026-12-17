@@ -103,17 +103,6 @@ public class LayoutSettings(
         }
     }
 
-    public LayoutItemCategory ActiveCategory
-    {
-        get;
-        set
-        {
-            field = value;
-            preferences.Set(nameof(ActiveCategory), (int)ActiveCategory);
-            OnPropertyChanged();
-        }
-    }
-
     public double Roundness
     {
         get;
@@ -129,7 +118,6 @@ public class LayoutSettings(
     {
         _customGridViewModel = new Lazy<CustomGridViewModel>(customModelStorage.Get);
         GridLayout = (GridLayout)preferences.Get(nameof(GridLayout), 0);
-        ActiveCategory = (LayoutItemCategory)preferences.Get(nameof(ActiveCategory), 0);
         ButtonSpacing = preferences.Get(nameof(ButtonSpacing), DefaultButtonSpacing);
         Roundness = preferences.Get(nameof(Roundness), DefaultRoundness);
         IncludeACButton = preferences.Get(nameof(IncludeACButton), false);

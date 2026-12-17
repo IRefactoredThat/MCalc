@@ -31,7 +31,9 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
     public static IReadOnlyList<int> HeightOptions =>
         [.. Enumerable.Range(1, LayoutSettings.MaxUnitHeight)];
 
-    public ObservableSortedList<IBaseButtonViewModel> LayoutItems { get; }
+    private readonly HashSet<IBaseButtonViewModel> _availableItems = [];
+
+    public IReadOnlyList<IBaseButtonViewModel> Pool => _customModelStorage.Pool;
 
     private CellEditorViewModel? SelectedEditorCell
     {
@@ -121,7 +123,6 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
 
         RemoveCellCommand = new Command<CellEditorViewModel>(RemoveCell);
         ClearAllCommand = new Command(ClearAll);
-        LayoutItems = new ObservableSortedList<IBaseButtonViewModel>(customModelStorage.Pool);
 
         LoadFromModel();
         Cells.CollectionChanged += OnCellsCollectionChanged;
@@ -243,7 +244,8 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
     private void LoadFromModel()
     {
         Cells.Clear();
-        LayoutItems.RestoreToInitialState();
+        _availableItems.Clear();
+        _availableItems.UnionWith(Pool);
 
         foreach (var (range, part) in CustomGridViewModel.Parts)
         {
@@ -252,7 +254,7 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
 
             foreach (var item in cell.Items)
             {
-                LayoutItems.Remove(item);
+                _availableItems.Remove(item);
             }
         }
 
@@ -323,7 +325,7 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
 
         foreach (var item in cell.Items)
         {
-            LayoutItems.Add(item);
+            _availableItems.Add(item);
         }
 
         Cells.Remove(cell);
@@ -350,7 +352,7 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
         {
             foreach (var item in cell.Items)
             {
-                LayoutItems.Add(item);
+                _availableItems.Add(item);
             }
         }
 
@@ -403,5 +405,9 @@ public class CustomLayoutViewModel : INotifyPropertyChanged
         _customModelStorage.Save(CustomGridViewModel);
     }
 
-    internal void ReturnItem(IBaseButtonViewModel item) => LayoutItems.Add(item);
+    public bool IsAvailable(IBaseButtonViewModel item) => _availableItems.Contains(item);
+
+    internal bool TakeItem(IBaseButtonViewModel item) => _availableItems.Remove(item);
+
+    internal void ReturnItem(IBaseButtonViewModel item) => _availableItems.Add(item);
 }

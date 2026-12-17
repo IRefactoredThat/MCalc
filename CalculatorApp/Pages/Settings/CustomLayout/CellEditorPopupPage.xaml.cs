@@ -4,6 +4,7 @@ using CalculatorApp.Pages.Shared.Keypad.Parts;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
+using CalculatorApp.PlatformShared.Visuals.TextButton;
 using MauiStyle = Microsoft.Maui.Controls.Style;
 
 namespace CalculatorApp.Pages.Settings.CustomLayout;
@@ -13,6 +14,9 @@ public partial class CellEditorPopupPage
     private readonly CellEditorViewModel _cell;
     private bool _suppress;
     private bool _finalized;
+    private LayoutItemCategory _activeCategory;
+    private bool _isAutoScrolling;
+    private int _autoScrollVersion;
     private readonly ICustomLayoutDialog _customLayoutDialog;
     private readonly IPopupMenu _popupMenu;
 
@@ -36,12 +40,14 @@ public partial class CellEditorPopupPage
         };
 
         BuildCategoryChips();
-        FocusCategory(Owner.LayoutSettings.ActiveCategory);
+        SyncAvailableItems();
+        FocusCategory(GetButtonAt(0) is { BindingContext: IBaseButtonViewModel firstItem }
+            ? firstItem.Category
+            : default);
         BuildModeOptions();
         BindCell();
 
         SelectedItemsView.ItemsSource = _cell.Items;
-        AvailableItemsView.ItemsSource = Owner.LayoutItems;
         UpdateSelectedItemsLayout();
     }
 
@@ -128,7 +134,6 @@ public partial class CellEditorPopupPage
             _cell.ColumnSpan = selectedColumnSpan;
             CollapseAllOptionLists();
         });
-        FocusCategory(LayoutItemCategory.Numbers);
         _suppress = false;
     }
 
@@ -239,85 +244,129 @@ public partial class CellEditorPopupPage
 
     private void OnRemoveItemClicked(object? sender, EventArgs e)
     {
-        if (sender is not Button { BindingContext: IBaseButtonViewModel item } ||
+        if (sender is not TextButton { BindingContext: IBaseButtonViewModel item } ||
             !_cell.Items.Remove(item))
         {
             return;
         }
         Owner.ReturnItem(item);
+        if (GetItemButton(item) is { } itemButton)
+        {
+            itemButton.IsVisible = true;
+        }
     }
 
-    private void OnAvailableItemsSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    private void OnAvailableItemClicked(object? sender, EventArgs e)
     {
-        if (e.CurrentSelection.Count == 0 || e.CurrentSelection[0] is not IBaseButtonViewModel item)
+        if (sender is not TextButton { BindingContext: IBaseButtonViewModel item } itemButton ||
+            !Owner.TakeItem(item))
         {
             return;
         }
 
-        if (Owner.LayoutItems.Remove(item))
-        {
-            _cell.Items.Add(item);
-        }
-
-        AvailableItemsView.SelectedItem = null;
+        itemButton.IsVisible = false;
+        _cell.Items.Add(item);
     }
 
-    private void OnCategoryClicked(object? sender, EventArgs e)
+    private async void OnCategoryClicked(object? sender, EventArgs e)
     {
-        if (sender is not ContentButton { BindingContext: LayoutItemCategory category })
+        if (sender is not ContentButton { BindingContext: LayoutItemCategory category } ||
+            GetFirstButton(category) is not { } firstButton)
         {
             return;
         }
 
         FocusCategory(category);
-        var firstItem = GetFirstItem(category);
-        if (firstItem is null)
-        {
-            return;
-        }
 
-        _suppress = true;
-        AvailableItemsView.ScrollTo(firstItem, position: ScrollToPosition.Start, animate: true);
+        // The task completes when the scroll animation ends. A newer scroll abandons it (it never
+        // completes), so only the latest scroll clears the flag.
+        var scrollVersion = ++_autoScrollVersion;
+        _isAutoScrolling = true;
+        await AvailableItemsScroll.ScrollToAsync(firstButton, ScrollToPosition.Start, animated: true);
+        if (scrollVersion == _autoScrollVersion)
+        {
+            _isAutoScrolling = false;
+        }
     }
 
-    private void OnAvailableScrolled(object? sender, ItemsViewScrolledEventArgs e)
+    // Runs on every scroll frame: index loops only, no enumerators or LINQ.
+    private void OnAvailableScrolled(object? sender, ScrolledEventArgs e)
     {
-        if (_suppress)
+        if (_isAutoScrolling ||
+            GetButtonAt(e.ScrollX) is not { BindingContext: IBaseButtonViewModel item } ||
+            item.Category == _activeCategory)
         {
-            if (e.HorizontalDelta < 0 ||
-                (e.FirstVisibleItemIndex >= 0 &&
-                 e.FirstVisibleItemIndex < Owner.LayoutItems.Count &&
-                 Owner.LayoutItems[e.FirstVisibleItemIndex].Category == Owner.LayoutSettings.ActiveCategory))
+            return;
+        }
+
+        FocusCategory(item.Category);
+    }
+
+    private void SyncAvailableItems()
+    {
+        var children = AvailableItems.Children;
+        for (var i = 0; i < children.Count; i++)
+        {
+            if (children[i] is TextButton { BindingContext: IBaseButtonViewModel item } itemButton)
             {
-                _suppress = false;
+                itemButton.IsVisible = Owner.IsAvailable(item);
             }
-
-            return;
         }
+    }
 
-        if (e.FirstVisibleItemIndex < 0 || e.FirstVisibleItemIndex >= Owner.LayoutItems.Count)
+    private TextButton? GetItemButton(IBaseButtonViewModel item)
+    {
+        var children = AvailableItems.Children;
+        for (var i = 0; i < children.Count; i++)
         {
-            return;
+            if (children[i] is TextButton itemButton && itemButton.BindingContext == item)
+            {
+                return itemButton;
+            }
         }
 
-        var item = Owner.LayoutItems[e.FirstVisibleItemIndex];
-        if (Owner.LayoutSettings.ActiveCategory != item.Category)
+        return null;
+    }
+
+    private TextButton? GetFirstButton(LayoutItemCategory category)
+    {
+        var children = AvailableItems.Children;
+        for (var i = 0; i < children.Count; i++)
         {
-            FocusCategory(item.Category);
+            if (children[i] is TextButton { IsVisible: true, BindingContext: IBaseButtonViewModel item } itemButton &&
+                item.Category == category)
+            {
+                return itemButton;
+            }
         }
+
+        return null;
+    }
+
+    private TextButton? GetButtonAt(double offset)
+    {
+        var children = AvailableItems.Children;
+        for (var i = 0; i < children.Count; i++)
+        {
+            if (children[i] is TextButton { IsVisible: true } itemButton && itemButton.Frame.Right > offset)
+            {
+                return itemButton;
+            }
+        }
+
+        return null;
     }
 
     private void FocusCategory(LayoutItemCategory category)
     {
-        Owner.LayoutSettings.ActiveCategory = category;
-        foreach (var button in Categories.Children.OfType<ContentButton>())
+        _activeCategory = category;
+        var children = Categories.Children;
+        for (var i = 0; i < children.Count; i++)
         {
-            if (button.BindingContext is not LayoutItemCategory buttonCategory)
+            if (children[i] is ContentButton { BindingContext: LayoutItemCategory buttonCategory } categoryButton)
             {
-                continue;
+                categoryButton.IsChecked = buttonCategory == category;
             }
-
-            button.IsChecked = buttonCategory == category;
         }
     }
 
@@ -354,34 +403,6 @@ public partial class CellEditorPopupPage
             HorizontalItemSpacing = 4,
             VerticalItemSpacing = 4
         };
-    }
-
-    private IBaseButtonViewModel? GetFirstItem(LayoutItemCategory category)
-    {
-        var items = Owner.LayoutItems;
-        var low = 0;
-        var high = items.Count - 1;
-        var firstIndex = -1;
-        while (low <= high)
-        {
-            var midIndex = low + (high - low) / 2;
-            var midCategory = items[midIndex].Category;
-            if (midCategory >= category)
-            {
-                if (midCategory == category)
-                {
-                    firstIndex = midIndex;
-                }
-
-                high = midIndex - 1;
-            }
-            else
-            {
-                low = midIndex + 1;
-            }
-        }
-
-        return firstIndex >= 0 ? items[firstIndex] : null;
     }
 
     private void FinalizeCell()

@@ -358,8 +358,8 @@ hardcoded as pixels.
   ```
 - Controls with their own state property trigger on it directly (`Switch.IsToggled`,
   `CalculatorButton.IsEnabled`).
-- Visual states remain only where the framework sets them: `CollectionView` item
-  selection (`LayoutOption`, state `Selected`).
+- No visual states remain; a framework-driven state (such as `CollectionView` selection)
+  is the only reason to add one.
 
 ### Setting-row rounding convention
 
@@ -783,6 +783,12 @@ not copy the evaluation flow.
 - `ContentButton` (a `MaterialCardView` hosting MAUI content) is for composite content:
   settings rows, option chips, displays.
 - Both implement `IPressableButton`, so `ScaleBehavior`/`ClickAnimation` work on either.
+- A horizontal strip of a small, fixed set of items is a `ScrollView` over views built once
+  (`BindableLayout`), not a `CollectionView`. Hide taken items with `IsVisible` instead of
+  removing them, so no views are created or rebound while it is used.
+- An animated `ScrollToAsync` takes 300 ms on Android (`SmoothScrollViewHandler`, which
+  replaces MAUI's fixed 1000 ms); a new request cancels the running one, and only the latest
+  request's task completes.
 
 ### Android dialogs and native popups
 

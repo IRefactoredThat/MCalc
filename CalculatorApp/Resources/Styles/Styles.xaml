@@ -250,10 +250,13 @@
     <Style x:Key="CustomLayoutSection" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
-    <Style x:Key="CustomLayoutButton" TargetType="Button">
+    <Style x:Key="CustomLayoutButton" TargetType="textButton:TextButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
         <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
+        <Setter Property="Padding" Value="16, 10"/>
+        <Setter Property="CornerRadius" Value="20"/>
     </Style>
     <Style x:Key="CustomLayoutRangeIndicator" TargetType="Label" BasedOn="{StaticResource Icon}">
         <Setter Property="FontSize" Value="{DynamicResource CellEditorIndicatorSize}"/>

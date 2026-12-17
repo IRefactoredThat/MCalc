@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:customLayout="clr-namespace:CalculatorApp.Pages.Settings.CustomLayout"
     xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
@@ -43,9 +44,9 @@
 
                 <Label Text="Cells" Style="{StaticResource SettingSubheader}"/>
                 <Grid ColumnDefinitions="1*, 1*" ColumnSpacing="8">
-                    <Button Style="{StaticResource CustomLayoutButton}" Text="Add cell" Clicked="OnAddCellClicked"/>
-                    <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}"
-                            Text="Clear all" Command="{Binding ClearAllCommand}"/>
+                    <textButton:TextButton Style="{StaticResource CustomLayoutButton}" Text="Add cell" Clicked="OnAddCellClicked"/>
+                    <textButton:TextButton Grid.Column="1" Style="{StaticResource CustomLayoutButton}"
+                                           Text="Clear all" Command="{Binding ClearAllCommand}"/>
                 </Grid>
             </VerticalStackLayout>
 
@@ -64,11 +65,11 @@
                                     <Label Text="{Binding Title}" Style="{StaticResource SettingName}"/>
                                     <Label Text="{Binding Summary}" Style="{StaticResource SettingDescription}"/>
                                 </VerticalStackLayout>
-                                <Button Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Edit"
-                                        Clicked="OnEditCellClicked" CommandParameter="{Binding .}"/>
-                                <Button Grid.Column="2" Style="{StaticResource CustomLayoutButton}" Text="Remove"
-                                        Command="{Binding RemoveCellCommand, Source={RelativeSource AncestorType={x:Type customLayout:CustomLayoutViewModel}}, x:DataType='customLayout:CustomLayoutViewModel'}"
-                                        CommandParameter="{Binding .}"/>
+                                <textButton:TextButton Grid.Column="1" Style="{StaticResource CustomLayoutButton}" Text="Edit"
+                                                       Clicked="OnEditCellClicked" CommandParameter="{Binding .}"/>
+                                <textButton:TextButton Grid.Column="2" Style="{StaticResource CustomLayoutButton}" Text="Remove"
+                                                       Command="{Binding RemoveCellCommand, Source={RelativeSource AncestorType={x:Type customLayout:CustomLayoutViewModel}}, x:DataType='customLayout:CustomLayoutViewModel'}"
+                                                       CommandParameter="{Binding .}"/>
                             </Grid>
                         </Border>
                     </DataTemplate>
