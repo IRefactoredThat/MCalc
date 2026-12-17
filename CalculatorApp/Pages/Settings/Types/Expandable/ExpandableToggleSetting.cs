@@ -20,8 +20,8 @@ public class ExpandableToggleSetting : ToggleSetting
             or nameof(ExpandableView) or nameof(NonExpandableView))
         {
             var shouldShowContent = ShouldShowContent;
-            ExpandableView?.InputTransparent = !shouldShowContent;
-            NonExpandableView?.InputTransparent = shouldShowContent;
+            ExpandableView?.IsEnabled = shouldShowContent;
+            NonExpandableView?.IsEnabled = !shouldShowContent;
 
             if (TransitionAnimation is TransitionAnimation.Fade)
             {

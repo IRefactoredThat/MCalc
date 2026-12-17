@@ -14,8 +14,8 @@ public class ExpandableOptionsSetting : OptionsSetting
             or nameof(ExpandableView) or nameof(NonExpandableView))
         {
             var shouldShowContent = ExpandableValues.Contains(SelectedOption);
-            ExpandableView?.InputTransparent = !shouldShowContent;
-            NonExpandableView?.InputTransparent = shouldShowContent;
+            ExpandableView?.IsEnabled = shouldShowContent;
+            NonExpandableView?.IsEnabled = !shouldShowContent;
 
             if (TransitionAnimation is TransitionAnimation.Fade)
             {
