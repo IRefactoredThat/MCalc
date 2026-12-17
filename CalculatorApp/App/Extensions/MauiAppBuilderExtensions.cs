@@ -22,6 +22,7 @@ public static class MauiAppBuilderExtensions
                     .AddHandler<BottomSheet, BottomSheetHandler>()
                     .AddHandler<ContentButton, ContentButtonHandler>()
                     .AddHandler<TextButton, TextButtonHandler>()
+                    .AddHandler<ScrollView, SmoothScrollViewHandler>()
                     .AddHandler<AppShell, AppShellHandler>()
                     .AddHandler<ShellSection, AppShellSectionHandler>();
             });
