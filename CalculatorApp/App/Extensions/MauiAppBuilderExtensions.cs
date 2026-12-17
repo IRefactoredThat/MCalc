@@ -25,6 +25,7 @@ public static class MauiAppBuilderExtensions
                     .AddHandler<ScrollView, SmoothScrollViewHandler>()
                     .AddHandler<AppShell, AppShellHandler>()
                     .AddHandler<ShellSection, AppShellSectionHandler>();
+                LayoutOpacityMapping.Append();
             });
 
         public MauiAppBuilder RegisterFonts() =>
