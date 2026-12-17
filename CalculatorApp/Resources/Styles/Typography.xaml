@@ -15,7 +15,7 @@
     <x:Double x:Key="DialogTextSize">14</x:Double>
     <x:Double x:Key="CellEditorLabelSize">12</x:Double>
     <x:Double x:Key="CellEditorIndicatorSize">20</x:Double>
-    <x:Double x:Key="CellEditorRemoveSize">10</x:Double>
+    <x:Double x:Key="CellEditorRemoveSize">15</x:Double>
     <x:Double x:Key="FlyoutHeaderSize">30</x:Double>
     <x:Double x:Key="FlyoutItemSize">20</x:Double>
     <x:Double x:Key="InputSize">80</x:Double>

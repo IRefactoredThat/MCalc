@@ -50,7 +50,7 @@ public class TypographySettings(IPreferences preferences, IFontFileLoader fontFi
     public const double DialogTextSize = 14;
     public const double CellEditorLabelSize = 12;
     public const double CellEditorIndicatorSize = 20;
-    public const double CellEditorRemoveSize = 10;
+    public const double CellEditorRemoveSize = 15;
 
     public const double MinScale = 0.8;
     public const double MaxScale = 1.2;
