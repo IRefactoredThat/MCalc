@@ -406,6 +406,7 @@ its target namespace.
 | `fonts` | `CalculatorApp.Resources.Fonts` |
 | `contentButton` | `...PlatformShared.Visuals.ContentButton` |
 | `textButton` | `...PlatformShared.Visuals.TextButton` |
+| `outlinedSwitch` | `...PlatformShared.Visuals.OutlinedSwitch` |
 
 ### Compiled bindings
 

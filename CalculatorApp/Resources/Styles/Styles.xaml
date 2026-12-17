@@ -5,6 +5,7 @@
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:bottomSheet="clr-namespace:CalculatorApp.PlatformShared.Visuals.BottomSheet"
+    xmlns:outlinedSwitch="clr-namespace:CalculatorApp.PlatformShared.Visuals.OutlinedSwitch"
     xmlns:base="clr-namespace:CalculatorApp.App.Base"
     xmlns:buttons="clr-namespace:CalculatorApp.Pages.Shared.Buttons"
     xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
@@ -94,12 +95,13 @@
         <Setter Property="MaximumTrackColor" Value="{DynamicResource SurfaceVariant}"/>
         <Setter Property="ThumbColor" Value="{DynamicResource Primary}"/>
     </Style>
-    <Style TargetType="Switch">
+    <Style TargetType="outlinedSwitch:OutlinedSwitch">
         <Setter Property="OnColor" Value="{DynamicResource Primary}"/>
         <Setter Property="OffColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="ThumbColor" Value="{DynamicResource Outline}"/>
+        <Setter Property="TrackOutlineColor" Value="{DynamicResource Outline}"/>
         <Style.Triggers>
-            <Trigger TargetType="Switch" Property="IsToggled" Value="True">
+            <Trigger TargetType="outlinedSwitch:OutlinedSwitch" Property="IsToggled" Value="True">
                 <Setter Property="ThumbColor" Value="{DynamicResource OnPrimary}"/>
             </Trigger>
         </Style.Triggers>

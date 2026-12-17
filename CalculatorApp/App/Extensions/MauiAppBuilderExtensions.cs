@@ -5,6 +5,7 @@ using CalculatorApp.Platforms.Android.Handlers;
 using CalculatorApp.Platforms.Android.Shell;
 using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
+using CalculatorApp.PlatformShared.Visuals.OutlinedSwitch;
 using CalculatorApp.PlatformShared.Visuals.StepSlider;
 using CalculatorApp.PlatformShared.Visuals.TextButton;
 
@@ -22,6 +23,7 @@ public static class MauiAppBuilderExtensions
                     .AddHandler<BottomSheet, BottomSheetHandler>()
                     .AddHandler<ContentButton, ContentButtonHandler>()
                     .AddHandler<TextButton, TextButtonHandler>()
+                    .AddHandler<OutlinedSwitch, OutlinedSwitchHandler>()
                     .AddHandler<ScrollView, SmoothScrollViewHandler>()
                     .AddHandler<AppShell, AppShellHandler>()
                     .AddHandler<ShellSection, AppShellSectionHandler>();
