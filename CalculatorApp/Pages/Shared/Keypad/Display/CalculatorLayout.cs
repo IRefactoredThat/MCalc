@@ -64,18 +64,20 @@ public class CalculatorLayout : KeypadLayout
 
         if (width > 0 && height > 0)
         {
-            EnsureLayout(width, height);
+            EnsureLayout(width > height);
         }
     }
 
-    private void EnsureLayout(double width, double height)
+    private bool IsLandscapeExpected => Width > 0 && Height > 0
+        ? Width > Height
+        : DeviceDisplay.Current.MainDisplayInfo.Orientation == DisplayOrientation.Landscape;
+
+    private void EnsureLayout(bool isLandscape)
     {
-        if (width <= 0 || height <= 0 || GridViewModel is not { } model)
+        if (GridViewModel is not { } model)
         {
             return;
         }
-
-        var isLandscape = width > height;
 
         if (_hasBuilt && _isLandscape == isLandscape)
         {
@@ -90,7 +92,7 @@ public class CalculatorLayout : KeypadLayout
     private void RebuildLayout()
     {
         _hasBuilt = false;
-        EnsureLayout(Width, Height);
+        EnsureLayout(IsLandscapeExpected);
     }
 
     public event EventHandler<CellRange>? CarouselTapped;
@@ -150,9 +152,8 @@ public class CalculatorLayout : KeypadLayout
 
         newModel.PartChanged += layout.OnPartChanged;
 
-        // Force a rebuild for the new model, but only once we have a size
         layout._hasBuilt = false;
-        layout.EnsureLayout(layout.Width, layout.Height);
+        layout.EnsureLayout(layout.IsLandscapeExpected);
     }
 
     protected override void OnHandlerChanged()
