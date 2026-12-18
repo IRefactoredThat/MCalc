@@ -2,6 +2,7 @@ using AndroidX.Core.Graphics;
 using AndroidX.Core.View;
 using CalculatorApp.Pages.Shared.Display;
 using Google.Android.Material.AppBar;
+using Google.Android.Material.Shape;
 using Microsoft.Maui.Controls.Handlers;
 using Microsoft.Maui.Controls.Platform.Compatibility;
 using Microsoft.Maui.Platform;
@@ -23,6 +24,8 @@ public class AppShellHandler : ShellHandler
         private Page? _page;
         private View? _display;
         private AView? _displayPlatformView;
+        private AppBarLayout? _liftedAppBar;
+        private Color? _appBarColor;
 
         public void SetAppearance(AToolbar toolbar, IShellToolbarTracker toolbarTracker, ShellAppearance appearance)
         {
@@ -36,7 +39,7 @@ public class AppShellHandler : ShellHandler
             }
 
             var background = appearance.BackgroundColor;
-            appBar.SetLiftOnScrollColor(background.ToDefaultColorStateList());
+            TrackLift(appBar, background);
 
             if (toolbarTracker.Page is IDisplayKeypadPage displayKeypadPage)
             {
@@ -59,7 +62,41 @@ public class AppShellHandler : ShellHandler
         public void Dispose()
         {
             StopTrackingDisplay();
+            StopTrackingLift();
             inner.Dispose();
+        }
+
+        private void TrackLift(AppBarLayout appBar, Color background)
+        {
+            _appBarColor = background;
+            if (ReferenceEquals(_liftedAppBar, appBar))
+            {
+                return;
+            }
+
+            StopTrackingLift();
+            _liftedAppBar = appBar;
+            appBar.LiftOnScrollEvent += OnAppBarLiftOnScroll;
+        }
+
+        private void StopTrackingLift()
+        {
+            if (_liftedAppBar is not null)
+            {
+                _liftedAppBar.LiftOnScrollEvent -= OnAppBarLiftOnScroll;
+            }
+
+            _liftedAppBar = null;
+        }
+
+        // MAUI lifts the bar over every scrolled page and keeps replacing the lift color with
+        // a darker one, so the color is undone on each frame of the lift animation instead.
+        private void OnAppBarLiftOnScroll(object? sender, AppBarLayout.LiftOnScrollEventArgs e)
+        {
+            if (_liftedAppBar?.Background is MaterialShapeDrawable background && _appBarColor is not null)
+            {
+                background.FillColor = _appBarColor.ToDefaultColorStateList();
+            }
         }
 
         private void TrackDisplay(AppBarLayout appBar, Page page, View display)
@@ -171,6 +208,11 @@ public class AppShellHandler : ShellHandler
             if (!OperatingSystem.IsAndroidVersionAtLeast(35))
             {
                 window.SetNavigationBarColor(GetNavigationBarColor(color, isLight));
+            }
+            else
+            {
+                //Achieves the same effect for API >= 35
+                window.NavigationBarContrastEnforced = false;
             }
 
             if (WindowCompat.GetInsetsController(window, window.DecorView) is { } insetsController)
