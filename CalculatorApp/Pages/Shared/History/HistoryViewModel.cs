@@ -86,12 +86,20 @@ public class HistoryViewModel : INotifyPropertyChanged
                     return;
 
                 case EntryOverflowBehavior.Overwrite:
-                    Items.RemoveAt(0);
+                    RemoveOldestItems();
                     break;
             }
         }
 
         Items.Add(item);
+    }
+
+    private void RemoveOldestItems()
+    {
+        while (Items.Count >= _historySettings.MaxEntryCount)
+        {
+            Items.RemoveAt(0);
+        }
     }
 
     private void DeleteItem(HistoryItem item)

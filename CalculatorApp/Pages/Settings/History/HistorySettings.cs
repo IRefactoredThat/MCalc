@@ -32,8 +32,8 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
         get;
         set
         {
-            field = value;
-            preferences.Set(nameof(MaxEntryCount), value);
+            field = Math.Clamp(value, MinMaxEntryCount, MaxMaxEntryCount);
+            preferences.Set(nameof(MaxEntryCount), field);
             OnPropertyChanged();
         }
     }
@@ -61,7 +61,7 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
     }
 
     public const int DefaultMaxEntryCount = 50, MinMaxEntryCount = 25,
-        MaxMaxEntryCount = 200, EntryCountStep = 25;
+        MaxMaxEntryCount = 100, EntryCountStep = 25;
 
     public void Reload()
     {
