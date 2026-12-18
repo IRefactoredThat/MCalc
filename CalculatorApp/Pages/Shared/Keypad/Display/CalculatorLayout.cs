@@ -20,19 +20,6 @@ public class CalculatorLayout : KeypadLayout
         set => SetValue(SelectorProperty, value);
     }
 
-    public static readonly BindableProperty EnableCarouselTapsProperty =
-        BindableProperty.Create(
-            nameof(EnableCarouselTaps),
-            typeof(bool),
-            typeof(CalculatorLayout),
-            defaultValue: false);
-
-    public bool EnableCarouselTaps
-    {
-        get => (bool)GetValue(EnableCarouselTapsProperty);
-        set => SetValue(EnableCarouselTapsProperty, value);
-    }
-
     public static readonly BindableProperty ShowCellColorsProperty =
         BindableProperty.Create(
             nameof(ShowCellColors),
@@ -94,8 +81,6 @@ public class CalculatorLayout : KeypadLayout
         _hasBuilt = false;
         EnsureLayout(IsLandscapeExpected);
     }
-
-    public event EventHandler<CellRange>? CarouselTapped;
 
     private void UpdateRows(int newRows)
     {
@@ -409,16 +394,7 @@ public class CalculatorLayout : KeypadLayout
             })
         };
 
-        if (EnableCarouselTaps)
-        {
-            var tapGesture = new TapGestureRecognizer();
-            tapGesture.Tapped += (_, _) => CarouselTapped?.Invoke(this, range);
-            carouselView.GestureRecognizers.Add(tapGesture);
-        }
-        else
-        {
-            carouselView.Loaded += OnCarouselLoaded;
-        }
+        carouselView.Loaded += OnCarouselLoaded;
 
         Grid.SetRow(carouselView, cell.Row);
         Grid.SetColumn(carouselView, cell.Column);
