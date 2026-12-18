@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
     xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
     x:Class="CalculatorApp.Pages.Settings.Types.Options.OptionsSetting"
     x:Name="Root"
@@ -34,13 +35,12 @@
             x:Name="Options">
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="system:Enum">
-                    <contentButton:ContentButton
+                    <textButton:TextButton
                         Clicked="OnButtonClicked"
                         Style="{StaticResource Option}"
+                        Text="{Binding .}"
                         ClickAnimation="{Binding Source={x:Reference Root},
-                        Path=ClickAnimation, x:DataType='options:OptionsSetting'}">
-                        <Label Text="{Binding .}" Style="{StaticResource OptionLabel}"/>
-                    </contentButton:ContentButton>
+                        Path=ClickAnimation, x:DataType='options:OptionsSetting'}"/>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
         </FlexLayout>

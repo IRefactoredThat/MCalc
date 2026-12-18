@@ -12,7 +12,6 @@ public partial class SettingsBasePage
 {
     private const int ItemSpacing = 2;
 
-    // Rows scroll under the bottom bar but stay clear of side navigation buttons and cutouts.
     private static readonly SafeAreaEdges ScrollSafeAreaEdges = new(
         left: SafeAreaRegions.Container,
         top: SafeAreaRegions.None,

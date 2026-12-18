@@ -180,7 +180,7 @@ it. Keep it to what is shared, and give each page or view its own styles.
   styles before the `DataTemplate`s that reference them.
 - When a second page or view starts using a page-only style, move it to `Styles.xaml`.
 - Code-behind reads a page-only style from the page's own `Resources`
-  (`Resources["CustomLayoutFallbackOptionLabel"]`), an app-wide one from
+  (`Resources["CustomLayoutFallbackOption"]`), an app-wide one from
   `Application.Current?.Resources`.
 - The shell (`AppShell`, `AppShellItem`) and the shared settings base
   (`SettingsBasePage`: `ShellTitle`, `SettingHeader`) count as app-wide.
@@ -343,12 +343,13 @@ hardcoded as pixels.
 - Visuals that depend on state are style triggers (in `Styles.xaml` or page resources).
   Code never calls `VisualStateManager.GoToState` and never sets colors or fonts for a
   state.
-- Checked/selected state is the `ContentButton.IsChecked` property (chips, selected
-  converter row, flyout items). Bind it where the state is bindable
-  (`AppShellItem`: `IsChecked="{Binding IsChecked}"`); otherwise code sets only
+- Checked/selected state is the `IsChecked` property of `TextButton` (option chips) or
+  `ContentButton` (selected converter row, flyout items). Bind it where the state is
+  bindable (`AppShellItem`: `IsChecked="{Binding IsChecked}"`); otherwise code sets only
   `IsChecked` (`SyncOptionStates`, `ConverterDisplay.SetSelectedState`).
-- The container style uses `<Trigger Property="IsChecked" Value="True">`. Content inside
-  it follows with a `DataTrigger` on the nearest `ContentButton`:
+- The button style uses `<Trigger Property="IsChecked" Value="True">`; a `TextButton`
+  style sets the text color there too (`Option`). Content inside a `ContentButton`
+  follows with a `DataTrigger` on the nearest `ContentButton`:
 
   ```xml
   <DataTrigger
@@ -779,10 +780,12 @@ not copy the evaluation flow.
 
 - A button whose content would be a single `Label` is a `TextButton`: one native view that
   draws a ripple background and centered text (`TextButtonHandler` / `TextButtonView`).
-  `CalculatorButton`, toolbar buttons and history entries use it. Style it with `Text`,
-  `TextColor`, `FontFamily`, `FontSize`, `Padding` and `CornerRadius`.
+  `CalculatorButton`, toolbar buttons, history entries and option chips use it. Style it
+  with `Text`, `TextColor`, `FontFamily`, `FontSize`, `Padding`, `CornerRadius`,
+  `Stroke`/`StrokeThickness` and an `IsChecked` trigger. A keyed `TextButton` style
+  replaces the implicit one, so it sets `FontFamily` itself.
 - `ContentButton` (a `MaterialCardView` hosting MAUI content) is for composite content:
-  settings rows, option chips, displays.
+  settings rows, displays.
 - Both implement `IPressableButton`, so `ScaleBehavior`/`ClickAnimation` work on either.
 - A horizontal strip of a small, fixed set of items is a `ScrollView` over views built once
   (`BindableLayout`), not a `CollectionView`. Hide taken items with `IsVisible` instead of

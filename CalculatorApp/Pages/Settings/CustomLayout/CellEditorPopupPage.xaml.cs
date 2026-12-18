@@ -3,7 +3,6 @@ using CalculatorApp.Pages.Shared.Buttons;
 using CalculatorApp.Pages.Shared.Keypad.Parts;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
-using CalculatorApp.PlatformShared.Visuals.ContentButton;
 using CalculatorApp.PlatformShared.Visuals.TextButton;
 using MauiStyle = Microsoft.Maui.Controls.Style;
 
@@ -55,18 +54,9 @@ public partial class CellEditorPopupPage
     {
         foreach (var category in Enum.GetValues<LayoutItemCategory>())
         {
-            var label = new Label
+            var btn = new TextButton
             {
                 Text = category.ToString(),
-                LineBreakMode = LineBreakMode.NoWrap,
-                MaxLines = 1,
-                HorizontalOptions = LayoutOptions.Center,
-                VerticalOptions = LayoutOptions.Center,
-                Style = Application.Current?.Resources["OptionLabel"] as MauiStyle
-            };
-            var btn = new ContentButton
-            {
-                Content = label,
                 BindingContext = category,
                 HorizontalOptions = LayoutOptions.Start,
                 VerticalOptions = LayoutOptions.Center,
@@ -142,16 +132,9 @@ public partial class CellEditorPopupPage
         ModeOptionsList.Children.Clear();
         foreach (var mode in Enum.GetValues<SubgridLayoutMode>())
         {
-            var label = new Label
+            var btn = new TextButton
             {
                 Text = mode.ToString(),
-                HorizontalOptions = LayoutOptions.Center,
-                VerticalOptions = LayoutOptions.Center,
-                Style = Application.Current?.Resources["OptionLabel"] as MauiStyle
-            };
-            var btn = new ContentButton
-            {
-                Content = label,
                 BindingContext = mode,
                 Padding = new Thickness(10, 6),
                 Margin = new Thickness(2, 0),
@@ -176,18 +159,11 @@ public partial class CellEditorPopupPage
         container.Children.Clear();
         foreach (var option in options)
         {
-            var label = new Label
+            var btn = new TextButton
             {
                 Text = option.ToString(),
-                Padding = new Thickness(8, 6),
-                Style = Resources["CustomLayoutFallbackOptionLabel"] as MauiStyle
-            };
-            var btn = new ContentButton
-            {
-                Content = label,
-                Padding = new Thickness(4, 0),
                 IsChecked = option == selected,
-                Style = Application.Current?.Resources["Option"] as MauiStyle
+                Style = Resources["CustomLayoutFallbackOption"] as MauiStyle
             };
 
             var capturedOption = option;
@@ -270,7 +246,7 @@ public partial class CellEditorPopupPage
 
     private async void OnCategoryClicked(object? sender, EventArgs e)
     {
-        if (sender is not ContentButton { BindingContext: LayoutItemCategory category } ||
+        if (sender is not TextButton { BindingContext: LayoutItemCategory category } ||
             GetFirstButton(category) is not { } firstButton)
         {
             return;
@@ -363,7 +339,7 @@ public partial class CellEditorPopupPage
         var children = Categories.Children;
         for (var i = 0; i < children.Count; i++)
         {
-            if (children[i] is ContentButton { BindingContext: LayoutItemCategory buttonCategory } categoryButton)
+            if (children[i] is TextButton { BindingContext: LayoutItemCategory buttonCategory } categoryButton)
             {
                 categoryButton.IsChecked = buttonCategory == category;
             }
@@ -374,7 +350,7 @@ public partial class CellEditorPopupPage
     {
         foreach (var child in ModeOptionsList.Children)
         {
-            if (child is not ContentButton
+            if (child is not TextButton
                     { BindingContext: SubgridLayoutMode buttonMode } button)
             {
                 continue;

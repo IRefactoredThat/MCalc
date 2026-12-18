@@ -270,33 +270,23 @@
     <Style TargetType="backup:BackupOptions">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
-    <Style x:Key="Option" TargetType="contentButton:ContentButton">
+    <Style x:Key="Option" TargetType="textButton:TextButton">
         <Setter Property="Margin" Value="0, 5, 5, 0"/>
         <Setter Property="Padding" Value="10"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
         <Setter Property="BackgroundColor" Value="Transparent"/>
         <Setter Property="Stroke" Value="{DynamicResource OutlineVariant}"/>
         <Setter Property="StrokeThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="20"/>
         <Style.Triggers>
-            <Trigger TargetType="contentButton:ContentButton" Property="IsChecked" Value="True">
+            <Trigger TargetType="textButton:TextButton" Property="IsChecked" Value="True">
                 <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
                 <Setter Property="Stroke" Value="{DynamicResource Primary}"/>
+                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
                 <Setter Property="CornerRadius" Value="10"/>
             </Trigger>
-        </Style.Triggers>
-    </Style>
-    <Style x:Key="OptionLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
-        <Setter Property="HorizontalTextAlignment" Value="Center"/>
-        <Setter Property="VerticalTextAlignment" Value="Center"/>
-        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-        <Style.Triggers>
-            <DataTrigger
-                TargetType="Label"
-                Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
-                Value="True">
-                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
-            </DataTrigger>
         </Style.Triggers>
     </Style>
 </ResourceDictionary>

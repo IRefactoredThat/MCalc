@@ -1,4 +1,4 @@
-using CalculatorApp.PlatformShared.Visuals.ContentButton;
+using CalculatorApp.PlatformShared.Visuals.TextButton;
 
 namespace CalculatorApp.Pages.Settings.Types.Options;
 
@@ -47,7 +47,7 @@ public partial class OptionsSetting
 
     private void SyncOptionStates(object? newValue)
     {
-        foreach (var child in Options.Children.OfType<ContentButton>())
+        foreach (var child in Options.Children.OfType<TextButton>())
         {
             child.IsChecked = Equals(child.BindingContext, newValue);
         }

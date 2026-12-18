@@ -46,18 +46,9 @@
             <Style x:Key="CustomLayoutRangeLabel" TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource CellEditorLabelSize}"/>
             </Style>
-            <Style x:Key="CustomLayoutFallbackOptionLabel" TargetType="Label">
+            <Style x:Key="CustomLayoutFallbackOption" TargetType="textButton:TextButton" BasedOn="{StaticResource Option}">
                 <Setter Property="FontSize" Value="{DynamicResource LayoutOptionSize}"/>
-                <Setter Property="VerticalOptions" Value="Center"/>
-                <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-                <Style.Triggers>
-                    <DataTrigger
-                        TargetType="Label"
-                        Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
-                        Value="True">
-                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
-                    </DataTrigger>
-                </Style.Triggers>
+                <Setter Property="Padding" Value="12, 6"/>
             </Style>
             <Style x:Key="AvailableItem" TargetType="textButton:TextButton">
                 <Setter Property="TextColor" Value="{DynamicResource OnBackground}"/>
