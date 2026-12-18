@@ -394,8 +394,6 @@ public class CalculatorLayout : KeypadLayout
             })
         };
 
-        carouselView.Loaded += OnCarouselLoaded;
-
         Grid.SetRow(carouselView, cell.Row);
         Grid.SetColumn(carouselView, cell.Column);
         Grid.SetRowSpan(carouselView, cell.RowSpan);
@@ -403,18 +401,6 @@ public class CalculatorLayout : KeypadLayout
 
         Children.Add(carouselView);
         return carouselView;
-    }
-
-    private void OnCarouselLoaded(object? sender, EventArgs e)
-    {
-        if (sender is not CarouselView carousel)
-        {
-            return;
-        }
-
-        carousel.ScrollTo(index: 0,
-            position: ScrollToPosition.Center, animate: false);
-        carousel.Loaded -= OnCarouselLoaded;
     }
 
     private Grid CreateGrid(int rows, int columns)
