@@ -122,8 +122,14 @@ public class BackupViewModel
             await JsonSerializer.SerializeAsync(stream,
                 backupFile, _jsonContext.BackupFile);
             stream.Position = 0;
-            await FileSaver.SaveAsync(BackupSettings.BackupName, stream);
-            _userMessageDisplayer.ShowMessage("Backup exported", null);
+            var result = await FileSaver.SaveAsync(BackupSettings.BackupName, stream);
+            string message = result switch
+            {
+                { IsSuccessful: true } => "Backup exported",
+                { Exception: OperationCanceledException } => "Backup location not selected",
+                _ => "Backup export failed",
+            };
+            _userMessageDisplayer.ShowMessage(message, null);
         }
         catch (Exception)
         {
