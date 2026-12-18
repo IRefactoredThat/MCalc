@@ -11,8 +11,9 @@ using View = Android.Views.View;
 namespace CalculatorApp.Platforms.Android.Handlers;
 
 /// <summary>
-/// A plain <see cref="View"/> that paints a rounded <see cref="RippleDrawable"/>
-/// and draws one line of centered text, without child views or a card.
+/// A plain <see cref="View"/> that paints a rounded, optionally outlined
+/// <see cref="RippleDrawable"/> and draws one line of centered text, without child
+/// views or a card.
 /// </summary>
 public sealed class TextButtonView : View
 {
@@ -83,6 +84,8 @@ public sealed class TextButtonView : View
     }
 
     public void SetFillColor(Color color) => _fill.SetColor(color);
+
+    public void SetStroke(int width, Color color) => _fill.SetStroke(width, color);
 
     public void SetCornerRadii(float topLeft, float topRight,
         float bottomRight, float bottomLeft)

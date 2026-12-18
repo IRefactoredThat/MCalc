@@ -21,6 +21,8 @@ public class TextButtonHandler() :
             [nameof(TextButton.FontSize)] = MapFont,
             [nameof(TextButton.Padding)] = MapPadding,
             [nameof(TextButton.CornerRadius)] = MapCornerRadius,
+            [nameof(TextButton.Stroke)] = MapStroke,
+            [nameof(TextButton.StrokeThickness)] = MapStroke,
             [nameof(VisualElement.Background)] = MapBackground,
             [nameof(TextButton.Command)] = MapClickable,
             [nameof(TextButton.HasClickSubscribers)] = MapClickable,
@@ -118,6 +120,13 @@ public class TextButtonHandler() :
             context.ToPixels(topRight),
             context.ToPixels(bottomRight),
             context.ToPixels(bottomLeft));
+    }
+
+    private static void MapStroke(TextButtonHandler handler, TextButton view)
+    {
+        var strokeWidth = (int)Math.Round(handler.Context.ToPixels(view.StrokeThickness));
+        var strokeColor = (view.Stroke ?? Colors.Transparent).ToPlatform();
+        handler.PlatformView.SetStroke(strokeWidth, strokeColor);
     }
 
     private static void MapBackground(TextButtonHandler handler, TextButton view)

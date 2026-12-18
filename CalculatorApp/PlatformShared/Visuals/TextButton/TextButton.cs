@@ -165,6 +165,49 @@ public class TextButton : View, IPressableButton
         set => SetValue(CornerRadiusProperty, value);
     }
 
+    public static readonly BindableProperty StrokeThicknessProperty =
+        BindableProperty.Create(
+            nameof(StrokeThickness),
+            typeof(double),
+            typeof(TextButton),
+            defaultValue: 0d);
+
+    public double StrokeThickness
+    {
+        get => (double)GetValue(StrokeThicknessProperty);
+        set => SetValue(StrokeThicknessProperty, value);
+    }
+
+    public static readonly BindableProperty StrokeProperty =
+        BindableProperty.Create(
+            nameof(Stroke),
+            typeof(Color),
+            typeof(TextButton),
+            defaultValue: Colors.Transparent);
+
+    public Color Stroke
+    {
+        get => (Color)GetValue(StrokeProperty);
+        set => SetValue(StrokeProperty, value);
+    }
+
+    public static readonly BindableProperty IsCheckedProperty =
+        BindableProperty.Create(
+            nameof(IsChecked),
+            typeof(bool),
+            typeof(TextButton),
+            defaultValue: false);
+
+    /// <summary>
+    /// Checked/selected state for styles to trigger on (option chips). It changes no
+    /// visuals by itself.
+    /// </summary>
+    public bool IsChecked
+    {
+        get => (bool)GetValue(IsCheckedProperty);
+        set => SetValue(IsCheckedProperty, value);
+    }
+
     public static readonly BindableProperty CommandProperty =
         BindableProperty.Create(
             nameof(Command),
