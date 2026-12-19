@@ -16,6 +16,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     private string _decimalSeparator = string.Empty;
     private string _groupSeparator = string.Empty;
     private NumeralSystem _numeralSystem = NumeralSystem.Decimal;
+    private int _precision;
     private Result<ExpressionNode>? _root;
     private readonly List<TopLevelStep> _steps = [];
 
@@ -37,6 +38,15 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     {
         var decimalSeparator = info.NumberDecimalSeparator;
         var groupSeparator = info.NumberGroupSeparator;
+
+        // Parsed numbers are rounded to the precision they were read with.
+        if (_precision != Number.Precision)
+        {
+            Clear();
+            mapper.Clear();
+            _precision = Number.Precision;
+        }
+
         var hasSameFormat = decimalSeparator == _decimalSeparator &&
             groupSeparator == _groupSeparator &&
             numeralSystem == _numeralSystem;

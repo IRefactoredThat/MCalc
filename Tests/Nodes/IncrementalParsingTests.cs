@@ -2,6 +2,7 @@ using Calculator.ExpressionComposition;
 using Calculator.ExpressionModel;
 using Essentials.Calculator;
 using Essentials.ErrorType;
+using Essentials.Numerics;
 using Essentials.ResultType;
 using Tests.Tokens;
 
@@ -97,6 +98,36 @@ public class IncrementalParsingTests
             $"({Describe(binary.Left)} {binary.Definition.Token.Value} {Describe(binary.Right)})",
         _ => node.GetType().Name
     };
+
+    [Test]
+    public void ChangingThePrecisionReadsTheNumbersAgain()
+    {
+        var previousPrecision = Number.Precision;
+
+        try
+        {
+            var session = new TokenSession();
+            Number.Precision = 5;
+            session.Type("1.2345+0");
+            var exact = session.Value();
+
+            Number.Precision = 2;
+            var rounded = session.Value();
+
+            Number.Precision = 5;
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(exact, Is.EqualTo(Number.Parse("1.2345", session.Info)));
+                Assert.That(rounded, Is.EqualTo(Number.Parse("1.23", session.Info)));
+                Assert.That(session.Value(), Is.EqualTo(exact));
+            }
+        }
+        finally
+        {
+            Number.Precision = previousPrecision;
+        }
+    }
 
     [TestCaseSource(nameof(Sources))]
     public void TypingTokensMatchesFullParse(string source)
