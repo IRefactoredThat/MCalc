@@ -41,7 +41,7 @@ public class AppShellHandler : ShellHandler
             var background = appearance.BackgroundColor;
             TrackLift(appBar, background);
 
-            if (toolbarTracker.Page is IDisplayKeypadPage displayKeypadPage)
+            if (toolbarTracker.Page is DisplayKeypadPage displayKeypadPage)
             {
                 // The app bar draws the split; the toolbar on top of it stays clear.
                 toolbar.Background = null;

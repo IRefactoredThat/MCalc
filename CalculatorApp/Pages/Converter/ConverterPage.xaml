@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentPage
+<display:DisplayKeypadPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converterPage="clr-namespace:CalculatorApp.Pages.Converter"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
     x:Class="CalculatorApp.Pages.Converter.ConverterPage"
     x:DataType="converterPage:ConverterPageViewModel">
     <Grid x:Name="RootGrid" RowDefinitions="0.25*, 0.75*" SafeAreaEdges="None">
@@ -15,4 +16,4 @@
             Grid.Row="1"
             ActiveBase="{Binding ActiveBase}"/>
     </Grid>
-</ContentPage>
+</display:DisplayKeypadPage>

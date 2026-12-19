@@ -1,15 +1,13 @@
 using CalculatorApp.Pages.Shared.History;
-using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.PlatformShared.Services;
 
 namespace CalculatorApp.Pages.Programmer;
 
-public partial class ProgrammerPage : IDisplayKeypadPage
+public partial class ProgrammerPage
 {
     private readonly Action _clearAction;
     private readonly HistorySheet _historySheet;
-    private bool _isLandscape;
 
     public ProgrammerPage(
         ProgrammerPageViewModel pageViewModel,
@@ -24,23 +22,13 @@ public partial class ProgrammerPage : IDisplayKeypadPage
             () => pageViewModel.HistoryViewModel.DeleteAllCommand.Execute(null));
         Display.Initialize(typographySettings, textExtensions);
         _historySheet = new HistorySheet(RootGrid, pageViewModel);
-        ApplyOrientation();
+        InitializeLayout(RootGrid, Display, Keypad);
     }
 
-    View IDisplayKeypadPage.DisplayView => Display;
-
-    protected override void OnSizeAllocated(double width, double height)
-    {
-        base.OnSizeAllocated(width, height);
-        ApplyOrientation();
-    }
-
-    private void ApplyOrientation() =>
-        _isLandscape = DisplayKeypadLayout.TryApply(
-            RootGrid, Display, Keypad, _historySheet.Sheet, _isLandscape);
+    protected override View? Overlay => _historySheet.Sheet;
 
     private void OnHistoryButtonClicked(object? sender, EventArgs e) =>
-        _historySheet.Toggle(_isLandscape);
+        _historySheet.Toggle(IsLandscape);
 
     private void OnClearHistoryClicked(object? sender, EventArgs e) =>
         _clearAction.Invoke();

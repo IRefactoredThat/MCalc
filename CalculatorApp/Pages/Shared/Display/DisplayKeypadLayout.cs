@@ -5,18 +5,15 @@ namespace CalculatorApp.Pages.Shared.Display;
 public static class DisplayKeypadLayout
 {
     private const double LandscapeDisplayWidth = 0.4;
-    private const double DefaultPortraitDisplayHeight = 0.25;
+    public const double DefaultPortraitDisplayHeight = 0.25;
 
-    // Pages call this from their constructor, so a page created in landscape is arranged
-    // before its first layout pass instead of during it, and again from OnSizeAllocated to
-    // follow rotation.
     public static bool TryApply(
         Grid root,
         ContentButton display,
         View keypad,
         View? overlay,
         bool isLandscape,
-        double portraitDisplayHeight = DefaultPortraitDisplayHeight)
+        double portraitDisplayHeight)
     {
         var landscape = DeviceDisplay.Current.MainDisplayInfo.Orientation == DisplayOrientation.Landscape;
         if (isLandscape == landscape)

@@ -257,7 +257,7 @@ public class AppearanceSettings(IPreferences preferences,
     } = DefaultSurfaceChroma;
 
     public Color ShellColor => GetColorByName(
-        Shell.Current?.CurrentPage is IDisplayKeypadPage ?
+        Shell.Current?.CurrentPage is DisplayKeypadPage ?
             nameof(MaterialScheme.SurfaceContainerHighest) :
             nameof(MaterialScheme.Surface));
 
