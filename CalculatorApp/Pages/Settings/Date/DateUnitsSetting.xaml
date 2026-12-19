@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentButton:ContentButton
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:dates="clr-namespace:Essentials.Dates;assembly=Essentials"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Settings.Date"
+    x:Class="CalculatorApp.Pages.Settings.Date.DateUnitsSetting"
+    x:Name="Root"
+    x:DataType="date:DateUnitsSetting">
+    <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="Auto, 1*" Padding="0, 10, 0, 10">
+        <Label
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            Style="{StaticResource SettingsIcon}"
+            Text="{Binding Source={x:Reference Root}, Path=Icon}"/>
+        <Label
+            Grid.Row="0"
+            Grid.Column="1"
+            Style="{StaticResource SettingName}"
+            Text="{Binding Source={x:Reference Root}, Path=Name}"/>
+        <Label
+            Grid.Row="1"
+            Grid.Column="1"
+            Style="{StaticResource SettingDescription}"
+            Text="{Binding Source={x:Reference Root}, Path=Description}"/>
+        <Grid
+            x:Name="Options"
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            RowDefinitions="Auto, Auto, Auto"
+            ColumnDefinitions="1*, 1*">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="dates:DateUnits">
+                    <Grid ColumnDefinitions="Auto, 1*">
+                        <CheckBox
+                            Grid.Column="0"
+                            Margin="0, 4, 0, 4"
+                            CheckedChanged="OnCheckedChanged"/>
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource CheckBoxLabel}"
+                            Text="{Binding .}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </Grid>
+    </Grid>
+</contentButton:ContentButton>

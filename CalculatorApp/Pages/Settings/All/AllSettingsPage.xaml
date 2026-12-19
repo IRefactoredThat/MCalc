@@ -13,6 +13,7 @@
     xmlns:formatting="clr-namespace:CalculatorApp.Pages.Settings.Formatting"
     xmlns:history="clr-namespace:CalculatorApp.Pages.Settings.History"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Settings.Converter"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Settings.Date"
     xmlns:app="clr-namespace:CalculatorApp.Pages.Settings.App"
     x:Class="CalculatorApp.Pages.Settings.All.AllSettingsPage"
     Header="Settings">
@@ -68,6 +69,12 @@
                 Description="Negative numbers and repeating digits"
                 Icon="{x:Static fonts:MaterialSymbols.Converter}"
                 Route="{x:Type converter:ConverterSettingsPage}"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Date"
+                Description="Date order, leading zeros and amounts"
+                Icon="{x:Static fonts:MaterialSymbols.Date}"
+                Route="{x:Type date:DateSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="About"

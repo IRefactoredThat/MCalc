@@ -5,6 +5,7 @@ using CalculatorApp.Pages.Settings.Backup;
 using CalculatorApp.Pages.Settings.Colors;
 using CalculatorApp.Pages.Settings.Converter;
 using CalculatorApp.Pages.Settings.CustomLayout;
+using CalculatorApp.Pages.Settings.Date;
 using CalculatorApp.Pages.Settings.FontSize;
 using CalculatorApp.Pages.Settings.Formatting;
 using CalculatorApp.Pages.Settings.History;
@@ -38,6 +39,7 @@ public partial class AppShell
         Routing.RegisterRoute(nameof(BackupSettingsPage), typeof(BackupSettingsPage));
         Routing.RegisterRoute(nameof(LayoutSettingsPage), typeof(LayoutSettingsPage));
         Routing.RegisterRoute(nameof(ConverterSettingsPage), typeof(ConverterSettingsPage));
+        Routing.RegisterRoute(nameof(DateSettingsPage), typeof(DateSettingsPage));
         Routing.RegisterRoute(nameof(CustomLayoutSettingsPage), typeof(CustomLayoutSettingsPage));
         Routing.RegisterRoute(nameof(AppSettingsPage), typeof(AppSettingsPage));
 

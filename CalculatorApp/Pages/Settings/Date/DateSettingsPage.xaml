@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base:SettingsBasePage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Settings.Date"
+    xmlns:options="clr-namespace:CalculatorApp.Pages.Settings.Types.Options"
+    xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
+    x:Class="CalculatorApp.Pages.Settings.Date.DateSettingsPage"
+    x:DataType="date:DateSettings"
+    Header="Date">
+    <base:SettingsBasePage.SettingsContent>
+        <VerticalStackLayout>
+            <options:OptionsSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Date order"
+                Description="Order of day, month and year"
+                Icon="{x:Static fonts:MaterialSymbols.DateOrder}"
+                WordSeparator="-"
+                SelectedOption="{Binding DateOrder}"/>
+            <toggle:ToggleSetting
+                CornerRadius="5, 5, 5, 5"
+                Name="Leading zeros"
+                Description="Pads short numbers with 0"
+                Icon="{x:Static fonts:MaterialSymbols.Numbers}"
+                IsToggled="{Binding PadWithZeros}"/>
+            <date:DateUnitsSetting
+                CornerRadius="5, 5, 15, 15"
+                Name="Amounts"
+                Description="Units to include in amounts"
+                Icon="{x:Static fonts:MaterialSymbols.Time}"
+                SelectedUnits="{Binding AmountUnits}"/>
+        </VerticalStackLayout>
+    </base:SettingsBasePage.SettingsContent>
+</base:SettingsBasePage>
