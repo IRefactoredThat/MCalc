@@ -137,6 +137,15 @@ public sealed class TextButtonView : View
         var centerY = PaddingTop + contentHeight / 2f;
         var baseline = centerY - (_textPaint.Descent() + _textPaint.Ascent()) / 2f;
 
+        var textWidth = _textPaint.MeasureText(Text);
+
+        // A button with a fixed size can't grow, so text that is too wide is drawn smaller.
+        if (!IsSizedByText && contentWidth > 0 && textWidth > contentWidth)
+        {
+            var scale = contentWidth / textWidth;
+            canvas.Scale(scale, scale, centerX, centerY);
+        }
+
         canvas.DrawText(Text, centerX, baseline, _textPaint);
     }
 }
