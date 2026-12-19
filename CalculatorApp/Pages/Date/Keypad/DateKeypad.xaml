@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<keypad:KeypadLayout
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Date"
+    xmlns:buttons="clr-namespace:CalculatorApp.Pages.Shared.Buttons"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
+    xmlns:keypad="clr-namespace:CalculatorApp.Pages.Shared.Keypad.Display"
+    x:Class="CalculatorApp.Pages.Date.Keypad.DateKeypad"
+    x:DataType="date:DatePageViewModel"
+    RowDefinitions="1*, 1*, 1*, 1*"
+    ColumnDefinitions="1*, 1*, 1*, 1*"
+    ButtonSpacing="{Binding LayoutSettings.ButtonSpacing}"
+    Roundness="{Binding LayoutSettings.Roundness}"
+    ClickAnimation="{Binding AnimationSettings.CalculatorClickAnimation}"
+    TransitionAnimation="{Binding AnimationSettings.CalculatorTransitionAnimation}">
+    <keypad:KeypadLayout.Resources>
+        <Style x:Key="FieldNavigationButton" TargetType="buttons:CalculatorButton" BasedOn="{StaticResource SecondaryPreset}">
+            <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.Icons}"/>
+        </Style>
+    </keypad:KeypadLayout.Resources>
+    <buttons:CalculatorButton
+        Grid.Row="0"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="7"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="7"/>
+    <buttons:CalculatorButton
+        Grid.Row="0"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="8"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="8"/>
+    <buttons:CalculatorButton
+        Grid.Row="0"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="9"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="9"/>
+    <buttons:CalculatorButton
+        Grid.Row="0"
+        Grid.Column="3"
+        Style="{StaticResource ErrorPreset}"
+        Text="AC"
+        Command="{Binding ClearInputCommand}"/>
+    <buttons:CalculatorButton
+        Grid.Row="1"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="4"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="4"/>
+    <buttons:CalculatorButton
+        Grid.Row="1"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="5"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="5"/>
+    <buttons:CalculatorButton
+        Grid.Row="1"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="6"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="6"/>
+    <buttons:CalculatorButton
+        Grid.Row="1"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="⌫"
+        Command="{Binding DeleteDigitCommand}"
+        LongCommand="{Binding ClearInputCommand}"/>
+    <buttons:CalculatorButton
+        Grid.Row="3"
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        Style="{StaticResource FieldNavigationButton}"
+        Text="{x:Static fonts:MaterialSymbols.Previous}"
+        Command="{Binding SelectPreviousFieldCommand}"/>
+    <buttons:CalculatorButton
+        Grid.Row="3"
+        Grid.Column="2"
+        Grid.ColumnSpan="2"
+        Style="{StaticResource FieldNavigationButton}"
+        Text="{x:Static fonts:MaterialSymbols.Next}"
+        Command="{Binding SelectNextFieldCommand}"/>
+    <buttons:CalculatorButton
+        Grid.Row="2"
+        Grid.Column="0"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="1"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="1"/>
+    <buttons:CalculatorButton
+        Grid.Row="2"
+        Grid.Column="1"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="2"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="2"/>
+    <buttons:CalculatorButton
+        Grid.Row="2"
+        Grid.Column="2"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="3"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="3"/>
+    <buttons:CalculatorButton
+        Grid.Row="2"
+        Grid.Column="3"
+        Style="{StaticResource SurfaceFrontPreset}"
+        Text="0"
+        Command="{Binding AppendDigitCommand}"
+        CommandParameter="0"/>
+</keypad:KeypadLayout>

@@ -9,6 +9,7 @@ using CalculatorApp.Pages.Shared.Keypad.Models;
 using CalculatorApp.Pages.Shared.Output;
 using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.Pages.Converter;
+using CalculatorApp.Pages.Date;
 using CalculatorApp.Pages.Programmer;
 using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.App;
@@ -119,6 +120,7 @@ public static class ServiceCollectionExtensions
                     sp.GetRequiredService<LayoutSettings>(),
                     sp.GetRequiredService<ConverterSettings>(),
                     sp.GetRequiredService<DateSettings>(),
+                    sp.GetRequiredService<DatePageViewModel>(),
                     sp.GetRequiredService<BackupSettings>()
                 ]);
 
@@ -131,6 +133,7 @@ public static class ServiceCollectionExtensions
                 .AddKeyedTransient(ProgrammerKey, CreateHistoryViewModel)
                 .AddTransient<CalculatorPageViewModel>()
                 .AddSingleton<ConverterPageViewModel>()
+                .AddSingleton<DatePageViewModel>()
                 .AddTransient<ProgrammerPageViewModel>()
                 .AddTransient<MixedGridViewModel>()
                 .AddTransient<SimpleGridViewModel>()
@@ -143,6 +146,7 @@ public static class ServiceCollectionExtensions
             services.AddTransient<CalculatorGridPage>()
                 .AddTransient<ConverterPage>()
                 .AddTransient<ProgrammerPage>()
+                .AddTransient<DatePage>()
                 .AddTransient<ColorSettingsPage>()
                 .AddTransient<ColorRoleSettingsPage>()
                 .AddTransient<LightColorRoleSettingsPage>()

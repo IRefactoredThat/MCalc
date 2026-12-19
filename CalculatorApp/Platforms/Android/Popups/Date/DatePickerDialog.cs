@@ -1,7 +1,7 @@
 using Android.Content.Res;
 using Android.Views;
 using Android.Widget;
-using CalculatorApp.Pages.Date;
+using CalculatorApp.Pages.Date.Calendar;
 using CalculatorApp.Pages.Settings.Appearance;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Platforms.Android.Common;

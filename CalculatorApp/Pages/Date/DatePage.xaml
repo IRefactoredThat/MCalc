@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<display:DisplayKeypadPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Date"
+    xmlns:dateDisplay="clr-namespace:CalculatorApp.Pages.Date.Display"
+    xmlns:dateKeypad="clr-namespace:CalculatorApp.Pages.Date.Keypad"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:typography="clr-namespace:CalculatorApp.Pages.Settings.Typography"
+    xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
+    x:Class="CalculatorApp.Pages.Date.DatePage"
+    x:DataType="date:DatePageViewModel">
+    <display:DisplayKeypadPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="IncludeTimeButton" TargetType="textButton:TextButton" BasedOn="{StaticResource ToolbarButton}">
+                <Style.Triggers>
+                    <Trigger TargetType="textButton:TextButton" Property="IsChecked" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+                        <Setter Property="FontFamily" Value="{x:Static typography:TypographySettings.IconsFilled}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="CreateEventButton" TargetType="textButton:TextButton" BasedOn="{StaticResource ToolbarButton}">
+                <Style.Triggers>
+                    <Trigger TargetType="textButton:TextButton" Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.3"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </display:DisplayKeypadPage.Resources>
+    <Shell.TitleView>
+        <HorizontalStackLayout Style="{StaticResource Toolbar}">
+            <textButton:TextButton
+                Style="{StaticResource CreateEventButton}"
+                Text="{x:Static fonts:MaterialSymbols.CreateEvent}"
+                IsEnabled="{Binding HasEndDate}"
+                Command="{Binding CreateEventCommand}"/>
+            <textButton:TextButton
+                Style="{StaticResource IncludeTimeButton}"
+                Text="{x:Static fonts:MaterialSymbols.Time}"
+                IsChecked="{Binding IncludeTimeUnits}"
+                Command="{Binding ToggleTimeCommand}"/>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+    <Grid x:Name="RootGrid" RowDefinitions="0.4*, 0.6*" SafeAreaEdges="None">
+        <dateDisplay:DateDisplay
+            x:Name="Display"
+            Grid.Row="0"/>
+        <dateKeypad:DateKeypad
+            x:Name="Keypad"
+            Grid.Row="1"
+            Margin="0, 10, 0, 0"/>
+    </Grid>
+</display:DisplayKeypadPage>

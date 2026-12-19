@@ -14,6 +14,7 @@
     xmlns:output="clr-namespace:CalculatorApp.Pages.Shared.Output"
     xmlns:display="clr-namespace:CalculatorApp.Pages.Shared.Display"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
+    xmlns:dateDisplay="clr-namespace:CalculatorApp.Pages.Date.Display"
     xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     xmlns:pageNavigation="clr-namespace:CalculatorApp.Pages.Settings.Types.PageNavigation"
@@ -199,11 +200,25 @@
         <Setter Property="CornerRadius" Value="0, 0, 40, 40"/>
         <Setter Property="StrokeThickness" Value="0"/>
     </Style>
-    <Style TargetType="converter:ConverterDisplay">
+    <Style x:Key="CompactDisplay" TargetType="contentButton:ContentButton">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHighest}"/>
         <Setter Property="CornerRadius" Value="0, 0, 24, 24"/>
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="Padding" Value="10, 8"/>
+    </Style>
+    <Style TargetType="converter:ConverterDisplay" BasedOn="{StaticResource CompactDisplay}"/>
+    <Style TargetType="dateDisplay:DateDisplay" BasedOn="{StaticResource CompactDisplay}"/>
+    <Style x:Key="DateCell" TargetType="dateDisplay:DateCell">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SettingNameSize}"/>
+        <Style.Triggers>
+            <Trigger TargetType="dateDisplay:DateCell" Property="IsChecked" Value="True">
+                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
+                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <Style x:Key="DisplayRowLabel" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>

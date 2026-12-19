@@ -9,6 +9,7 @@
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Converter"
     xmlns:all="clr-namespace:CalculatorApp.Pages.Settings.All"
     xmlns:programmer="clr-namespace:CalculatorApp.Pages.Programmer"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Date"
     x:Class="CalculatorApp.App.Base.AppShell"
     x:DataType="appearance:AppearanceSettings"
     BackgroundColor="{Binding ShellColor}">
@@ -28,6 +29,9 @@
     </FlyoutItem>
     <FlyoutItem Title="Programmer" Icon="{x:Static fonts:MaterialSymbols.Programmer}">
         <ShellContent ContentTemplate="{DataTemplate programmer:ProgrammerPage}"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Date" Icon="{x:Static fonts:MaterialSymbols.Date}">
+        <ShellContent ContentTemplate="{DataTemplate date:DatePage}"/>
     </FlyoutItem>
     <FlyoutItem Title="Settings" Icon="{x:Static fonts:MaterialSymbols.Settings}">
         <ShellContent ContentTemplate="{DataTemplate all:AllSettingsPage}"/>

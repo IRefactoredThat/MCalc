@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Grid
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Date"
+    xmlns:dateDisplay="clr-namespace:CalculatorApp.Pages.Date.Display"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    xmlns:dateSettings="clr-namespace:CalculatorApp.Pages.Settings.Date"
+    x:Class="CalculatorApp.Pages.Date.Display.DateTimeBox"
+    x:Name="Root"
+    x:DataType="date:DatePageViewModel">
+    <Grid.Resources>
+        <Style x:Key="DateSurface" TargetType="contentButton:ContentButton">
+            <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="4, 0"/>
+        </Style>
+        <Style x:Key="DateBox" TargetType="contentButton:ContentButton" BasedOn="{StaticResource DateSurface}">
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="contentButton:ContentButton"
+                    Binding="{Binding IncludeTimeUnits, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="CornerRadius" Value="20, 20, 8, 8"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="TimeBox" TargetType="contentButton:ContentButton" BasedOn="{StaticResource DateSurface}">
+            <Setter Property="CornerRadius" Value="8, 8, 20, 20"/>
+        </Style>
+        <Style x:Key="DatePartCell" TargetType="dateDisplay:DateCell" BasedOn="{StaticResource DateCell}">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Margin" Value="0, 4"/>
+        </Style>
+        <Style x:Key="DateParts" TargetType="Grid">
+            <Setter Property="ColumnDefinitions" Value="1*, Auto, 1*, Auto, 1.7*, Auto"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Grid"
+                    Binding="{Binding DateSettings.DateOrder, x:DataType=date:DatePageViewModel}"
+                    Value="{x:Static dateSettings:DateOrder.YearMonthDay}">
+                    <Setter Property="ColumnDefinitions" Value="1.7*, Auto, 1*, Auto, 1*, Auto"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="YearCell" TargetType="dateDisplay:DateCell" BasedOn="{StaticResource DatePartCell}">
+            <Setter Property="Grid.Column" Value="4"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="dateDisplay:DateCell"
+                    Binding="{Binding DateSettings.DateOrder, x:DataType=date:DatePageViewModel}"
+                    Value="{x:Static dateSettings:DateOrder.YearMonthDay}">
+                    <Setter Property="Grid.Column" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="MonthCell" TargetType="dateDisplay:DateCell" BasedOn="{StaticResource DatePartCell}">
+            <Setter Property="Grid.Column" Value="2"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="dateDisplay:DateCell"
+                    Binding="{Binding DateSettings.DateOrder, x:DataType=date:DatePageViewModel}"
+                    Value="{x:Static dateSettings:DateOrder.MonthDayYear}">
+                    <Setter Property="Grid.Column" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DayCell" TargetType="dateDisplay:DateCell" BasedOn="{StaticResource DatePartCell}">
+            <Setter Property="Grid.Column" Value="0"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="dateDisplay:DateCell"
+                    Binding="{Binding DateSettings.DateOrder, x:DataType=date:DatePageViewModel}"
+                    Value="{x:Static dateSettings:DateOrder.MonthDayYear}">
+                    <Setter Property="Grid.Column" Value="2"/>
+                </DataTrigger>
+                <DataTrigger
+                    TargetType="dateDisplay:DateCell"
+                    Binding="{Binding DateSettings.DateOrder, x:DataType=date:DatePageViewModel}"
+                    Value="{x:Static dateSettings:DateOrder.YearMonthDay}">
+                    <Setter Property="Grid.Column" Value="4"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DateSeparator" TargetType="Label" BasedOn="{StaticResource DisplayRowLabel}"/>
+        <Style x:Key="DatePickerButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="4, 0"/>
+            <Setter Property="Margin" Value="0, 4"/>
+        </Style>
+    </Grid.Resources>
+    <contentButton:ContentButton
+        Grid.Row="0"
+        Style="{StaticResource DateBox}">
+        <Grid Style="{StaticResource DateParts}">
+            <dateDisplay:DateCell
+                x:Name="YearCell"
+                Style="{StaticResource YearCell}"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding Source={x:Reference Root}, Path=Texts.Year, x:DataType='dateDisplay:DateTimeBox'}"
+                Command="{Binding SelectFieldCommand}"/>
+            <Label
+                Grid.Column="1"
+                Style="{StaticResource DateSeparator}"
+                Text="/"/>
+            <dateDisplay:DateCell
+                x:Name="MonthCell"
+                Style="{StaticResource MonthCell}"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding Source={x:Reference Root}, Path=Texts.Month, x:DataType='dateDisplay:DateTimeBox'}"
+                Command="{Binding SelectFieldCommand}"/>
+            <Label
+                Grid.Column="3"
+                Style="{StaticResource DateSeparator}"
+                Text="/"/>
+            <dateDisplay:DateCell
+                x:Name="DayCell"
+                Style="{StaticResource DayCell}"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding Source={x:Reference Root}, Path=Texts.Day, x:DataType='dateDisplay:DateTimeBox'}"
+                Command="{Binding SelectFieldCommand}"/>
+            <textButton:TextButton
+                Grid.Column="5"
+                Style="{StaticResource DatePickerButton}"
+                Text="{x:Static fonts:MaterialSymbols.Date}"
+                Command="{Binding PickDateCommand}"
+                CommandParameter="{Binding Source={x:Reference Root}, Path=Section, x:DataType='dateDisplay:DateTimeBox'}"/>
+        </Grid>
+    </contentButton:ContentButton>
+    <contentButton:ContentButton
+        Grid.Row="1"
+        Style="{StaticResource TimeBox}"
+        IsVisible="{Binding IncludeTimeUnits}">
+        <Grid ColumnDefinitions="1*, Auto, 1*, Auto">
+            <dateDisplay:DateCell
+                x:Name="HourCell"
+                Grid.Column="0"
+                Style="{StaticResource DatePartCell}"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding Source={x:Reference Root}, Path=Texts.Hour, x:DataType='dateDisplay:DateTimeBox'}"
+                Command="{Binding SelectFieldCommand}"/>
+            <Label
+                Grid.Column="1"
+                Style="{StaticResource DateSeparator}"
+                Text=":"/>
+            <dateDisplay:DateCell
+                x:Name="MinuteCell"
+                Grid.Column="2"
+                Style="{StaticResource DatePartCell}"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding Source={x:Reference Root}, Path=Texts.Minute, x:DataType='dateDisplay:DateTimeBox'}"
+                Command="{Binding SelectFieldCommand}"/>
+            <textButton:TextButton
+                Grid.Column="3"
+                Style="{StaticResource DatePickerButton}"
+                Text="{x:Static fonts:MaterialSymbols.Time}"
+                Command="{Binding PickTimeCommand}"
+                CommandParameter="{Binding Source={x:Reference Root}, Path=Section, x:DataType='dateDisplay:DateTimeBox'}"/>
+        </Grid>
+    </contentButton:ContentButton>
+</Grid>

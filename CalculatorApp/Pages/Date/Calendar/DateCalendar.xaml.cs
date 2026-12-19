@@ -3,7 +3,7 @@ using CalculatorApp.PlatformShared.Visuals.TextButton;
 using Essentials.Dates;
 using Essentials.ResultType;
 
-namespace CalculatorApp.Pages.Date;
+namespace CalculatorApp.Pages.Date.Calendar;
 
 /// <summary>
 /// A month calendar view for picking a date. Tapping the title switches to a list of years.

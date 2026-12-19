@@ -5,7 +5,7 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
     xmlns:textButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.TextButton"
-    x:Class="CalculatorApp.Pages.Date.DateCalendar"
+    x:Class="CalculatorApp.Pages.Date.Calendar.DateCalendar"
     RowDefinitions="1*, 7*">
     <Grid.Resources>
         <Style x:Key="CalendarTitleButton" TargetType="contentButton:ContentButton">

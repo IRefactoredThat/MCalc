@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentButton:ContentButton
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:contentButton="clr-namespace:CalculatorApp.PlatformShared.Visuals.ContentButton"
+    xmlns:date="clr-namespace:CalculatorApp.Pages.Date"
+    xmlns:dateDisplay="clr-namespace:CalculatorApp.Pages.Date.Display"
+    xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
+    x:Class="CalculatorApp.Pages.Date.Display.DateDisplay"
+    x:DataType="date:DatePageViewModel">
+    <contentButton:ContentButton.Resources>
+        <Style x:Key="DateSections" TargetType="Grid">
+            <Setter Property="RowDefinitions" Value="Auto, 1.2*, Auto, 2*"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Grid"
+                    Binding="{Binding IncludeTimeUnits, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="RowDefinitions" Value="Auto, 2*, Auto, 2*"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DateBoxes" TargetType="Grid">
+            <Setter Property="RowDefinitions" Value="1*, 0"/>
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Grid"
+                    Binding="{Binding IncludeTimeUnits, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="RowDefinitions" Value="1*, 1*"/>
+                    <Setter Property="RowSpacing" Value="2"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DateOperationButton" TargetType="contentButton:ContentButton">
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainer}"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="8, 4, 0, 4"/>
+        </Style>
+        <Style x:Key="DateAmountCell" TargetType="dateDisplay:DateCell" BasedOn="{StaticResource DateCell}">
+            <Setter Property="Padding" Value="4, 0"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainer}"/>
+        </Style>
+        <Style x:Key="DateTitle" TargetType="Label" BasedOn="{StaticResource DisplayRowLabel}">
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="StartTitle" TargetType="Label" BasedOn="{StaticResource DateTitle}">
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Label"
+                    Binding="{Binding IsStartSelected, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="EndTitle" TargetType="Label" BasedOn="{StaticResource DateTitle}">
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Label"
+                    Binding="{Binding IsEndSelected, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PeriodTitle" TargetType="Label" BasedOn="{StaticResource DateTitle}">
+            <Style.Triggers>
+                <DataTrigger
+                    TargetType="Label"
+                    Binding="{Binding IsPeriodSelected, x:DataType=date:DatePageViewModel}"
+                    Value="True">
+                    <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DateOperation" TargetType="Label" BasedOn="{StaticResource DisplayRowLabel}">
+            <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+        </Style>
+        <Style x:Key="DateActionIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+        </Style>
+        <Style x:Key="DateArrow" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+        </Style>
+    </contentButton:ContentButton.Resources>
+    <Grid
+        Style="{StaticResource DateSections}"
+        ColumnDefinitions="1*, Auto, 1*"
+        ColumnSpacing="8"
+        RowSpacing="6">
+        <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            Style="{StaticResource StartTitle}"
+            Text="FROM"/>
+        <dateDisplay:DateTimeBox
+            Grid.Row="1"
+            Grid.Column="0"
+            Style="{StaticResource DateBoxes}"
+            Section="Start"
+            Texts="{Binding StartTexts}"/>
+        <Label
+            Grid.Row="1"
+            Grid.Column="1"
+            Style="{StaticResource DateArrow}"
+            Text="{x:Static fonts:MaterialSymbols.GoToPage}"/>
+        <Label
+            Grid.Row="0"
+            Grid.Column="2"
+            Style="{StaticResource EndTitle}"
+            Text="{Binding EndTitle}"/>
+        <dateDisplay:DateTimeBox
+            Grid.Row="1"
+            Grid.Column="2"
+            Style="{StaticResource DateBoxes}"
+            Section="End"
+            Texts="{Binding EndTexts}"/>
+        <HorizontalStackLayout
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            HorizontalOptions="Center"
+            Spacing="8">
+            <Label
+                Style="{StaticResource PeriodTitle}"
+                Text="AMOUNT TO"/>
+            <contentButton:ContentButton
+                x:Name="PeriodOperationButton"
+                Style="{StaticResource DateOperationButton}"
+                Command="{Binding ShowPeriodOperationsCommand}"
+                CommandParameter="{x:Reference PeriodOperationButton}">
+                <HorizontalStackLayout>
+                    <Label
+                        Style="{StaticResource DateOperation}"
+                        Text="{Binding PeriodOperationText}"/>
+                    <Label
+                        Style="{StaticResource DateActionIcon}"
+                        Text="{x:Static fonts:MaterialSymbols.DropDown}"/>
+                </HorizontalStackLayout>
+            </contentButton:ContentButton>
+        </HorizontalStackLayout>
+        <dateDisplay:DateAmountsGrid
+            Grid.Row="3"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            VisibleUnits="{Binding VisibleUnits}"
+            ColumnSpacing="2"
+            RowSpacing="2">
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodYears"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodYearsText}"
+                Command="{Binding SelectFieldCommand}"/>
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodMonths"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodMonthsText}"
+                Command="{Binding SelectFieldCommand}"/>
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodWeeks"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodWeeksText}"
+                Command="{Binding SelectFieldCommand}"/>
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodDays"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodDaysText}"
+                Command="{Binding SelectFieldCommand}"/>
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodHours"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodHoursText}"
+                Command="{Binding SelectFieldCommand}"/>
+            <dateDisplay:DateCell
+                Style="{StaticResource DateAmountCell}"
+                Field="PeriodMinutes"
+                SelectedField="{Binding SelectedField}"
+                Text="{Binding PeriodMinutesText}"
+                Command="{Binding SelectFieldCommand}"/>
+        </dateDisplay:DateAmountsGrid>
+    </Grid>
+</contentButton:ContentButton>
