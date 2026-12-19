@@ -129,11 +129,6 @@ public class FormattingSettings(IPreferences preferences) :
 
     public string Format(Number value) => Format(value, useGrouping: true);
 
-    /// <summary>
-    /// Formats a calculator or programmer number in <paramref name="numberBase"/> with the
-    /// configured separators. Other numeral systems are written signed and without
-    /// repeating groups, so the expression parser reads the text back.
-    /// </summary>
     public string Format(Number value, NumeralSystem numberBase, bool useGrouping) =>
         numberBase == NumeralSystem.Decimal
             ? Format(value, useGrouping)
@@ -146,7 +141,7 @@ public class FormattingSettings(IPreferences preferences) :
             ? $".{new string('#', Number.Precision)}"
             : string.Empty;
         var decimalFormat = useGrouping ? $"#,0{fractionFormat}" : $"#0{fractionFormat}";
-        var scientificFormat = $"0{fractionFormat}E+0";
+        var scientificFormat = useGrouping ? $"0{fractionFormat}E+0" : Number.ExactScientificFormat;
 
         if (value.IsZero() || ENotation == ENotation.Disabled)
         {

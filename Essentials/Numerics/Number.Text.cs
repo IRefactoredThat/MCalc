@@ -41,6 +41,12 @@ public readonly partial struct Number : IParsable<Number>
     private bool IsInteger() =>
         _scale == 0 || _scaled % BigIntegerExtensions.Pow10(_scale) == 0;
 
+    /// <summary>
+    /// A scientific format with enough digits to write any value without rounding it.
+    /// </summary>
+    public static string ExactScientificFormat =>
+        $"0.{new string('#', MaxWholeDigits + Precision)}E+0";
+
     public override string ToString() => ToString("G", CultureInfo.CurrentCulture);
 
     public string ToString(string? format, IFormatProvider? provider)

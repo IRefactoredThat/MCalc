@@ -745,6 +745,8 @@ not copy the evaluation flow.
     `Number.TryParse(text, numberBase, NumberFormatInfo, out value)`. Other numeral
     systems are written signed and without repeating groups (`Number.ToString(numberBase,
     decimalSeparator, thousandSeparator)`), so what is shown can always be read back.
+    Ungrouped text becomes an input token, so its E notation uses
+    `Number.ExactScientificFormat` and loses no digits; only the display rounds it.
   - **Converter display** is the only caller of `NumeralSystemConverter.FormatRational`,
     the only API with two's complement and repeating parentheses, taken from
     `ConverterSettings`.

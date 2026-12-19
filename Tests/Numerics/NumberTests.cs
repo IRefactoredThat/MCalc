@@ -489,6 +489,23 @@ public class NumberTests
         }
     });
 
+    [TestCase("1234568", "1.234568E+6")]
+    [TestCase("-1234567.12345", "-1.23456712345E+6")]
+    [TestCase("1267650600228229401496703205376", "1.267650600228229401496703205376E+30")]
+    [TestCase("1000000", "1E+6")]
+    public void ExactScientificFormatIsReadBackAsTheSameValue(string source, string expected) =>
+        AtPrecision(5, () =>
+        {
+            var value = Number.Parse(source, Invariant);
+            var text = value.ToString(Number.ExactScientificFormat, Invariant);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(text, Is.EqualTo(expected));
+                Assert.That(Number.Parse(text, Invariant), Is.EqualTo(value));
+            }
+        });
+
     [Test]
     public void CustomDecimalFormatGroupsThousands() => AtPrecision(10, () =>
         Assert.That(Number.Parse("1234567.5", Invariant)
