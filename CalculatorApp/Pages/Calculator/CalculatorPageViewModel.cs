@@ -32,15 +32,7 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
         }
     }
 
-    public string InverseMode
-    {
-        get;
-        private set
-        {
-            field = value;
-            OnPropertyChanged();
-        }
-    } = "1/2";
+    public string InverseMode => _calculation.IsInverseMode ? "2/2" : "1/2";
 
     public ICommand ToggleAngleModeCommand { get; }
     public ICommand ToggleInverseModeCommand { get; }
@@ -65,6 +57,7 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
         _calculation = calculation;
         ToggleAngleModeCommand = new Command(ToggleAngleMode);
         ToggleInverseModeCommand = new Command(ToggleInverseMode);
+        ApplyInverseMode();
 
         if (tokens.Count > 0)
         {
@@ -80,14 +73,19 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
 
     private void ToggleInverseMode()
     {
-        InverseMode = InverseMode == "1/2" ? "2/2" : "1/2";
+        _calculation.IsInverseMode = !_calculation.IsInverseMode;
+        OnPropertyChanged(nameof(InverseMode));
+        ApplyInverseMode();
+    }
 
-        foreach (var button in LayoutSettings.GridViewModel.Parts.Values.SelectMany(x => x))
+    private void ApplyInverseMode()
+    {
+        var isInverse = GridViewModel.IsInvertible && _calculation.IsInverseMode;
+
+        foreach (var button in GridViewModel.Parts.Values.SelectMany(part => part)
+            .OfType<AlternateButtonViewModel>())
         {
-            if (button is AlternateButtonViewModel alteringButton)
-            {
-                alteringButton.ToAlternate();
-            }
+            button.SetAlternate(isInverse);
         }
     }
 }

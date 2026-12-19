@@ -120,8 +120,7 @@ public class AlternateButtonViewModel(OperatorToken token,
         }
     } = token;
 
-    public void ToAlternate() => Token =
-        ReferenceEquals(Token, alternateToken) ? token : alternateToken;
+    public void SetAlternate(bool isAlternate) => Token = isAlternate ? alternateToken : token;
 }
 
 public class DecimalSeparatorButtonViewModel :
