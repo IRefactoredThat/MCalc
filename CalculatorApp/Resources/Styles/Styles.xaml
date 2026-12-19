@@ -199,6 +199,20 @@
         <Setter Property="StrokeThickness" Value="0"/>
         <Setter Property="Padding" Value="10, 8"/>
     </Style>
+    <Style x:Key="DisplayRowLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+        <Style.Triggers>
+            <DataTrigger
+                TargetType="Label"
+                Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
+                Value="True">
+                <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
     <Style TargetType="bottomSheet:BottomSheet">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerLow}"/>
         <Setter Property="CornerRadius" Value="40, 40, 0, 0"/>

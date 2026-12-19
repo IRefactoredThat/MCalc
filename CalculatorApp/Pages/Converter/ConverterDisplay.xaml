@@ -18,20 +18,6 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="ConverterBaseLabel" TargetType="Label">
-            <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
-            <Setter Property="FontAttributes" Value="Bold"/>
-            <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
-            <Setter Property="VerticalTextAlignment" Value="Center"/>
-            <Style.Triggers>
-                <DataTrigger
-                    TargetType="Label"
-                    Binding="{Binding IsChecked, Source={RelativeSource AncestorType={x:Type contentButton:ContentButton}}, x:DataType=contentButton:ContentButton}"
-                    Value="True">
-                    <Setter Property="TextColor" Value="{DynamicResource Primary}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
         <Style x:Key="ConverterValueInput" TargetType="input:CalculatorInput">
             <Setter Property="CursorColor" Value="{DynamicResource Primary}"/>
             <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
@@ -53,7 +39,7 @@
             Clicked="OnHexadecimalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    Style="{StaticResource ConverterBaseLabel}"
+                    Style="{StaticResource DisplayRowLabel}"
                     Text="HEX"/>
                 <ScrollView
                     Grid.Column="1"
@@ -73,7 +59,7 @@
             Clicked="OnDecimalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    Style="{StaticResource ConverterBaseLabel}"
+                    Style="{StaticResource DisplayRowLabel}"
                     Text="DEC"/>
                 <ScrollView
                     Grid.Column="1"
@@ -93,7 +79,7 @@
             Clicked="OnOctalClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    Style="{StaticResource ConverterBaseLabel}"
+                    Style="{StaticResource DisplayRowLabel}"
                     Text="OCT"/>
                 <ScrollView
                     Grid.Column="1"
@@ -113,7 +99,7 @@
             Clicked="OnBinaryClicked">
             <Grid ColumnDefinitions="44, 1*">
                 <Label
-                    Style="{StaticResource ConverterBaseLabel}"
+                    Style="{StaticResource DisplayRowLabel}"
                     Text="BIN"/>
                 <ScrollView
                     Grid.Column="1"

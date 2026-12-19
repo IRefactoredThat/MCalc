@@ -5,6 +5,7 @@ namespace CalculatorApp.Pages.Shared.Display;
 public static class DisplayKeypadLayout
 {
     private const double LandscapeDisplayWidth = 0.4;
+    private const double DefaultPortraitDisplayHeight = 0.25;
 
     // Pages call this from their constructor, so a page created in landscape is arranged
     // before its first layout pass instead of during it, and again from OnSizeAllocated to
@@ -14,7 +15,8 @@ public static class DisplayKeypadLayout
         ContentButton display,
         View keypad,
         View? overlay,
-        bool isLandscape)
+        bool isLandscape,
+        double portraitDisplayHeight = DefaultPortraitDisplayHeight)
     {
         var landscape = DeviceDisplay.Current.MainDisplayInfo.Orientation == DisplayOrientation.Landscape;
         if (isLandscape == landscape)
@@ -22,11 +24,12 @@ public static class DisplayKeypadLayout
             return isLandscape;
         }
 
-        Apply(root, display, keypad, overlay, landscape);
+        Apply(root, display, keypad, overlay, landscape, portraitDisplayHeight);
         return landscape;
     }
 
-    private static void Apply(Grid root, ContentButton display, View keypad, View? overlay, bool isLandscape)
+    private static void Apply(Grid root, ContentButton display, View keypad, View? overlay,
+        bool isLandscape, double portraitDisplayHeight)
     {
         root.RowDefinitions.Clear();
         root.ColumnDefinitions.Clear();
@@ -52,8 +55,8 @@ public static class DisplayKeypadLayout
         // Portrait keeps the corner radius from the display's style.
         display.ClearValue(ContentButton.CornerRadiusProperty);
 
-        root.RowDefinitions.Add(new RowDefinition(new GridLength(0.25, GridUnitType.Star)));
-        root.RowDefinitions.Add(new RowDefinition(new GridLength(0.75, GridUnitType.Star)));
+        root.RowDefinitions.Add(new RowDefinition(new GridLength(portraitDisplayHeight, GridUnitType.Star)));
+        root.RowDefinitions.Add(new RowDefinition(new GridLength(1 - portraitDisplayHeight, GridUnitType.Star)));
         root.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
 
         SetPosition(display, row: 0, column: 0);
