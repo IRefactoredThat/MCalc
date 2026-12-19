@@ -38,7 +38,6 @@
                     <textButton:TextButton
                         Clicked="OnButtonClicked"
                         Style="{StaticResource Option}"
-                        Text="{Binding .}"
                         ClickAnimation="{Binding Source={x:Reference Root},
                         Path=ClickAnimation, x:DataType='options:OptionsSetting'}"/>
                 </DataTemplate>

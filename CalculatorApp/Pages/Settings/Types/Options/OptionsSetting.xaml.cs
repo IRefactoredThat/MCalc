@@ -1,9 +1,14 @@
+using System.Text.RegularExpressions;
 using CalculatorApp.PlatformShared.Visuals.TextButton;
 
 namespace CalculatorApp.Pages.Settings.Types.Options;
 
 public partial class OptionsSetting
 {
+    // The place before each word of a PascalCase name, except the first.
+    [GeneratedRegex("(?<=[a-z])(?=[A-Z])")]
+    private static partial Regex WordStartRegex { get; }
+
     public OptionsSetting()
     {
         InitializeComponent();
@@ -43,7 +48,15 @@ public partial class OptionsSetting
     private void RebuildItems(Type optionType)
     {
         BindableLayout.SetItemsSource(Options, Enum.GetValues(optionType));
+
+        foreach (var option in Options.Children.OfType<TextButton>())
+        {
+            option.Text = GetOptionText(option.BindingContext);
+        }
     }
+
+    private string GetOptionText(object option) =>
+        WordStartRegex.Replace(option.ToString() ?? string.Empty, WordSeparator);
 
     private void SyncOptionStates(object? newValue)
     {
@@ -61,6 +74,19 @@ public partial class OptionsSetting
         }
 
         SelectedOption = context;
+    }
+
+    public static readonly BindableProperty WordSeparatorProperty =
+        BindableProperty.Create(
+            nameof(WordSeparator),
+            typeof(string),
+            typeof(OptionsSetting),
+            defaultValue: string.Empty);
+
+    public string WordSeparator
+    {
+        get => (string)GetValue(WordSeparatorProperty);
+        set => SetValue(WordSeparatorProperty, value);
     }
 
     public static readonly BindableProperty IconProperty =
