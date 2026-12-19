@@ -284,6 +284,12 @@
     <Style TargetType="backup:BackupOptions">
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceContainerHigh}"/>
     </Style>
+    <Style x:Key="CheckBoxLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
+        <Setter Property="HorizontalTextAlignment" Value="Start"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+        <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
+    </Style>
     <Style x:Key="Option" TargetType="textButton:TextButton">
         <Setter Property="Margin" Value="0, 5, 5, 0"/>
         <Setter Property="Padding" Value="10"/>

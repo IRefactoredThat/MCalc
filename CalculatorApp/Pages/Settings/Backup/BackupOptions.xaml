@@ -6,14 +6,6 @@
                              xmlns:backup="clr-namespace:CalculatorApp.Pages.Settings.Backup"
                              x:Class="CalculatorApp.Pages.Settings.Backup.BackupOptions"
                              x:Name="Root" x:DataType="backup:BackupViewModel">
-    <contentButton:ContentButton.Resources>
-        <Style x:Key="OptionBackup" TargetType="Label">
-            <Setter Property="FontSize" Value="{DynamicResource SettingOptionSize}"/>
-            <Setter Property="HorizontalTextAlignment" Value="Start"/>
-            <Setter Property="VerticalTextAlignment" Value="Center"/>
-            <Setter Property="TextColor" Value="{DynamicResource OnSurface}"/>
-        </Style>
-    </contentButton:ContentButton.Resources>
     <Grid RowDefinitions="Auto, Auto, Auto"
           ColumnDefinitions="Auto, 1*, Auto"
           Padding="0, 10, 0, 10">
@@ -38,7 +30,7 @@
                       Margin="0, 4, 0, 4"
                       IsChecked="{Binding BackupSettings.BackupPreferences}"/>
             <Label Grid.Row="0" Grid.Column="1"
-                   Style="{StaticResource OptionBackup}" Text="Preferences">
+                   Style="{StaticResource CheckBoxLabel}" Text="Preferences">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ToggleBackupPreferencesCommand}"/>
                 </Label.GestureRecognizers>
@@ -47,7 +39,7 @@
                       Margin="0, 4, 0, 4"
                       IsChecked="{Binding BackupSettings.BackupHistory}"/>
             <Label Grid.Row="1" Grid.Column="1"
-                   Style="{StaticResource OptionBackup}" Text="History">
+                   Style="{StaticResource CheckBoxLabel}" Text="History">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ToggleBackupHistoryCommand}"/>
                 </Label.GestureRecognizers>
@@ -56,7 +48,7 @@
                       Margin="0, 4, 0, 4"
                       IsChecked="{Binding BackupSettings.BackupCustomModel}"/>
             <Label Grid.Row="2" Grid.Column="1"
-                   Style="{StaticResource OptionBackup}" Text="Custom model">
+                   Style="{StaticResource CheckBoxLabel}" Text="Custom model">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ToggleBackupCustomModelCommand}"/>
                 </Label.GestureRecognizers>
