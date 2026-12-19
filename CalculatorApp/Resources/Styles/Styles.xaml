@@ -83,7 +83,7 @@
     <Style x:Key="ToolbarButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
         <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
         <Setter Property="CornerRadius" Value="24"/>
-        <Setter Property="Margin" Value="0, 4, 4, 0"/>
+        <Setter Property="Margin" Value="0, 0, 4, 0"/>
         <Setter Property="Padding" Value="8, 0, 8, 0"/>
     </Style>
     <Style TargetType="Label" ApplyToDerivedTypes="True">
@@ -128,6 +128,7 @@
     <Style TargetType="base:AppShell">
         <Setter Property="FlyoutBackground" Value="{DynamicResource Surface}"/>
         <Setter Property="FlyoutBehavior" Value="Flyout"/>
+        <Setter Property="ForegroundColor" Value="{DynamicResource OnSurfaceVariant}"/>
     </Style>
     <Style TargetType="base:AppShellItem">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}"/>

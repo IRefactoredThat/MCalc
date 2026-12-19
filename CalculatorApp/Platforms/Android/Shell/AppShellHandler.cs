@@ -18,6 +18,9 @@ public class AppShellHandler : ShellHandler
     protected override IShellToolbarAppearanceTracker CreateToolbarAppearanceTracker() =>
         new AppBarSyncedToolbarAppearanceTracker(base.CreateToolbarAppearanceTracker());
 
+    protected override IShellToolbarTracker CreateTrackerForToolbar(AToolbar toolbar) =>
+        new AppShellToolbarTracker(this, toolbar, ((IShellContext)this).CurrentDrawerLayout);
+
     protected override IShellFlyoutContentRenderer CreateShellFlyoutContentRenderer()
     {
         var renderer = base.CreateShellFlyoutContentRenderer();
@@ -94,11 +97,7 @@ public class AppShellHandler : ShellHandler
 
         private void StopTrackingLift()
         {
-            if (_liftedAppBar is not null)
-            {
-                _liftedAppBar.LiftOnScrollEvent -= OnAppBarLiftOnScroll;
-            }
-
+            _liftedAppBar?.LiftOnScrollEvent -= OnAppBarLiftOnScroll;
             _liftedAppBar = null;
         }
 

@@ -82,4 +82,6 @@ public static class MaterialSymbols
     public const string CreateEvent = "\uef85";
     public const string Previous = "\ue5cb";
     public const string Next = "\ue5cc";
+    public const string Menu = "\ue5d2";
+    public const string Back = "\ue5c4";
 }

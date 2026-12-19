@@ -762,6 +762,9 @@ not copy the evaluation flow.
   forces another layout pass. Build them before it, predicting the orientation from
   the screen (`CalculatorLayout.IsLandscapeExpected`). A `TextButton` that fills a fixed
   cell returns `false` from `IsSizedByText`, so text and font changes only redraw it.
+- `AppShellToolbarTracker` draws the menu button and the back button with `MaterialSymbols`
+  glyphs in `IconSize` and the shell's `ForegroundColor` (`OnSurfaceVariant`), so they match
+  `ToolbarButton`. Do not set `Shell.FlyoutIcon`: its size is fixed and it replaces the back arrow.
 - `AppShellHandler` uses `DisplayKeypadPage.DisplayView` to split the app bar and status bar: the part above the display takes the display's
   color and the rest takes the page background.
 - Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`, `DateKeypad`). It applies
