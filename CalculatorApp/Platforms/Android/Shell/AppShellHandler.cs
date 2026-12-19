@@ -1,3 +1,4 @@
+using _Microsoft.Android.Resource.Designer;
 using AndroidX.Core.Graphics;
 using AndroidX.Core.View;
 using CalculatorApp.Pages.Shared.Display;
@@ -16,6 +17,18 @@ public class AppShellHandler : ShellHandler
 {
     protected override IShellToolbarAppearanceTracker CreateToolbarAppearanceTracker() =>
         new AppBarSyncedToolbarAppearanceTracker(base.CreateToolbarAppearanceTracker());
+
+    protected override IShellFlyoutContentRenderer CreateShellFlyoutContentRenderer()
+    {
+        var renderer = base.CreateShellFlyoutContentRenderer();
+
+        if (renderer.AndroidView.FindViewById<AppBarLayout>(ResourceConstant.Id.flyoutcontent_appbar) is { } appBar)
+        {
+            appBar.LiftOnScroll = false;
+        }
+
+        return renderer;
+    }
 
     private sealed class AppBarSyncedToolbarAppearanceTracker(IShellToolbarAppearanceTracker inner)
         : IShellToolbarAppearanceTracker
