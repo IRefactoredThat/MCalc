@@ -1,0 +1,5 @@
+{
+  "sdk": {
+    "paths": [".direnv/dotnet", "$host$"]
+  }
+}

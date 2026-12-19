@@ -182,6 +182,15 @@
 
           shellHook = ''
             export NUGET_PACKAGES="$PWD/.nuget/packages"
+
+            # Link the toolchain where global.json and Directory.Build.props look for it,
+            # so an IDE started outside of this shell uses it as well.
+            if [ -f "$PWD/global.json" ]; then
+              mkdir -p "$PWD/.direnv"
+              ln -sfn "$DOTNET_ROOT" "$PWD/.direnv/dotnet"
+              ln -sfn "$ANDROID_HOME" "$PWD/.direnv/android-sdk"
+              ln -sfn "$JAVA_HOME" "$PWD/.direnv/jdk"
+            fi
           '';
         };
       }

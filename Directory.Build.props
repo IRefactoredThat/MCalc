@@ -1,0 +1,9 @@
+<Project>
+	<!-- Toolchain links made by the dev shell (flake.nix), so an IDE started outside of it finds them too -->
+	<PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory).direnv/android-sdk')">
+		<AndroidSdkDirectory>$(MSBuildThisFileDirectory).direnv/android-sdk</AndroidSdkDirectory>
+	</PropertyGroup>
+	<PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory).direnv/jdk')">
+		<JavaSdkDirectory>$(MSBuildThisFileDirectory).direnv/jdk</JavaSdkDirectory>
+	</PropertyGroup>
+</Project>
