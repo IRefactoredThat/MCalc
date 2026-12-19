@@ -18,17 +18,19 @@ namespace CalculatorApp.Pages.Calculator;
 
 public class CalculatorPageViewModel : CalculatorPageViewModelBase
 {
+    private readonly Calculation _calculation;
+
     public override IGridViewModel GridViewModel => LayoutSettings.GridViewModel;
 
     public AngleMode AngleMode
     {
-        get;
+        get => _calculation.AngleMode;
         private set
         {
-            field = value;
+            _calculation.AngleMode = value;
             OnPropertyChanged();
         }
-    } = AngleMode.RAD;
+    }
 
     public string InverseMode
     {
@@ -55,10 +57,12 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
         LayoutSettings layoutSettings,
         IUserMessageDisplayer userMessageDisplayer,
         [FromKeyedServices(nameof(CalculatorPageViewModel))] Tokens tokens,
-        [FromKeyedServices(nameof(CalculatorPageViewModel))] ExpressionEngine engine)
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] ExpressionEngine engine,
+        [FromKeyedServices(nameof(CalculatorPageViewModel))] Calculation calculation)
         : base(tokens, engine, userMessageDisplayer, formattingSettings, animationSettings,
             inputViewModel, outputViewModel, historyViewModel, historySettings, layoutSettings)
     {
+        _calculation = calculation;
         ToggleAngleModeCommand = new Command(ToggleAngleMode);
         ToggleInverseModeCommand = new Command(ToggleInverseMode);
 
