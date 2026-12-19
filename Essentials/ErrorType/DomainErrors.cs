@@ -105,3 +105,9 @@ public record BitwiseDomainError(OperatorToken Operator) : DomainError(
 /// <param name="Operator">The shift operator that was used.</param>
 public record ShiftDomainError(OperatorToken Operator) : DomainError(
     $"{Operator} needs a non-negative whole number shift amount.");
+
+/// <summary>
+/// Represents a domain error. Occurs when a calculated date isn't between the
+/// years 1 and 9999.
+/// </summary>
+public record DateOutOfRange() : DomainError("Date is out of range.");
