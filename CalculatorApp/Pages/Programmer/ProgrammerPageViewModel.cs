@@ -31,14 +31,7 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
         }
     }
 
-    public string ActiveBaseText => ActiveBase switch
-    {
-        NumeralSystem.Binary => "BIN",
-        NumeralSystem.Octal => "OCT",
-        NumeralSystem.Decimal => "DEC",
-        NumeralSystem.Hexadecimal => "HEX",
-        _ => string.Empty
-    };
+    public string ActiveBaseText => ActiveBase.Abbreviation;
 
     public ICommand CycleBaseCommand { get; }
 
@@ -69,15 +62,7 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
     }
 
     protected override NumeralSystem CurrentNumeralSystem => ActiveBase;
-
-    // A token that cannot be read in sourceBase is kept as it is.
-    private NumberToken ConvertNumber(NumberToken number,
-        NumeralSystem sourceBase, NumeralSystem targetBase) =>
-        Number.TryParse(number.Value, sourceBase, FormattingSettings.NumberFormatInfo,
-            out var value)
-            ? new NumberToken(FormattingSettings.Format(value, targetBase, useGrouping: false),
-                FormattingSettings.DecimalSeparator)
-            : number;
+    public override bool HasNumeralSystems => true;
 
     private void CycleBase()
     {

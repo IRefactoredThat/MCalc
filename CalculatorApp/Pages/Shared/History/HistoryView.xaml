@@ -21,6 +21,7 @@
             x:Key="ExpressionConverter"
             FormattingSettings="{Binding Source={x:Reference History},
             Path=PageViewModel.FormattingSettings, x:DataType='history:HistoryView'}"/>
+        <converters:NumeralSystemNameConverter x:Key="NumeralSystemNameConverter"/>
         <Style x:Key="Pill" TargetType="BoxView">
             <Setter Property="Margin" Value="0, 20, 0, 10"/>
             <Setter Property="WidthRequest" Value="40"/>
@@ -37,6 +38,13 @@
         </Style>
         <Style x:Key="HistoryDeleteButton" TargetType="textButton:TextButton" BasedOn="{StaticResource IconButton}">
             <Setter Property="Padding" Value="12, 0"/>
+        </Style>
+        <Style x:Key="HistoryNumeralSystem" TargetType="Label">
+            <Setter Property="TextColor" Value="{DynamicResource OnSurfaceVariant}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource AppFont}"/>
+            <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="Margin" Value="0, 0, 10, 0"/>
         </Style>
         <Style x:Key="HistoryHeader" TargetType="Label">
             <Setter Property="FontSize" Value="{DynamicResource HistoryHeaderSize}"/>
@@ -57,7 +65,7 @@
         ItemsUpdatingScrollMode="{Binding HistoryViewModel.ScrollMode}">
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="history:HistoryItem">
-                <Grid RowDefinitions="1*, 1*" ColumnDefinitions="Auto, 1*" Margin="0, 0, 10, 0">
+                <Grid RowDefinitions="1*, 1*" ColumnDefinitions="Auto, Auto, 1*" Margin="0, 0, 10, 0">
                     <textButton:TextButton
                         Grid.Row="0"
                         Grid.RowSpan="2"
@@ -68,9 +76,17 @@
                         Path=PageViewModel.HistoryViewModel.DeleteCommand,
                         x:DataType='history:HistoryView'}"
                         CommandParameter="{Binding .}"/>
+                    <Label
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="1"
+                        Style="{StaticResource HistoryNumeralSystem}"
+                        IsVisible="{Binding Source={x:Reference History},
+                        Path=PageViewModel.HasNumeralSystems, x:DataType='history:HistoryView'}"
+                        Text="{Binding NumeralSystem, Converter={StaticResource NumeralSystemNameConverter}}"/>
                     <ScrollView
                         Grid.Row="0"
-                        Grid.Column="1"
+                        Grid.Column="2"
                         Orientation="Horizontal"
                         HorizontalOptions="End"
                         HorizontalScrollBarVisibility="Never">
@@ -81,11 +97,11 @@
                             Command="{Binding Source={x:Reference History},
                             Path=PageViewModel.AppendExpressionCommand,
                             x:DataType='history:HistoryView'}"
-                            CommandParameter="{Binding Expression}"/>
+                            CommandParameter="{Binding .}"/>
                     </ScrollView>
                     <ScrollView
                         Grid.Row="1"
-                        Grid.Column="1"
+                        Grid.Column="2"
                         Orientation="Horizontal"
                         HorizontalOptions="End"
                         HorizontalScrollBarVisibility="Never">
@@ -94,7 +110,7 @@
                             Text="{Binding Result, Converter={StaticResource ResultConverter}}"
                             Command="{Binding Source={x:Reference History},
                             x:DataType='history:HistoryView', Path=PageViewModel.AppendResultCommand}"
-                            CommandParameter="{Binding Result}"/>
+                            CommandParameter="{Binding .}"/>
                     </ScrollView>
                 </Grid>
             </DataTemplate>

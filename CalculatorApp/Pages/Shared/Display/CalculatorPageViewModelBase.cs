@@ -71,8 +71,8 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         DeleteTokenCommand = new Command(DeleteToken);
         EvaluateCommand = new Command<IInputOutput>(Evaluate);
         AppendTokenCommand = new Command<IToken>(AppendTokenToInput);
-        AppendExpressionCommand = new Command<string>(AppendExpression);
-        AppendResultCommand = new Command<string>(AppendResult);
+        AppendExpressionCommand = new Command<HistoryItem>(AppendExpression);
+        AppendResultCommand = new Command<HistoryItem>(AppendResult);
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
@@ -80,6 +80,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     protected virtual AngleMode CurrentAngleMode => AngleMode.RAD;
     protected virtual NumeralSystem CurrentNumeralSystem => NumeralSystem.Decimal;
+    public virtual bool HasNumeralSystems => false;
 
     private string FormatResult(Number value, bool useGrouping) =>
         FormattingSettings.Format(value, CurrentNumeralSystem, useGrouping);
@@ -131,7 +132,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
             if (HistorySettings.HistoryEnabled)
             {
                 HistoryViewModel.InsertCommand.Execute(
-                    new HistoryItem(_tokens.ToTokenText(), resultToken.Value));
+                    new HistoryItem(_tokens.ToTokenText(), resultToken.Value, CurrentNumeralSystem));
             }
 
             await inputOutput.AnimateResultPreTransition(AnimationSettings);
@@ -152,20 +153,38 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         UpdateOutput();
     }
 
-    private void AppendExpression(string tokenText)
+    private void AppendExpression(HistoryItem item)
     {
         if (_isAnimating)
         {
             return;
         }
 
-        IToken[] tokens = [.. tokenText.ToTokens(FormattingSettings.DecimalSeparator)];
+        IToken[] tokens =
+        [
+            .. item.Expression.ToTokens(FormattingSettings.DecimalSeparator)
+                .Select(token => token is NumberToken number
+                    ? ConvertNumber(number, item.NumeralSystem, CurrentNumeralSystem)
+                    : token)
+        ];
         InputViewModel.AddTokensAtCursor(tokens);
         UpdateOutput();
     }
 
-    private void AppendResult(string result) =>
-        AppendTokenToInput(result.ToNumberToken(FormattingSettings.DecimalSeparator));
+    private void AppendResult(HistoryItem item) =>
+        AppendTokenToInput(ConvertNumber(
+            item.Result.ToNumberToken(FormattingSettings.DecimalSeparator),
+            item.NumeralSystem, CurrentNumeralSystem));
+
+    // A token that cannot be read in sourceBase is kept as it is.
+    protected NumberToken ConvertNumber(NumberToken number,
+        NumeralSystem sourceBase, NumeralSystem targetBase) =>
+        sourceBase != targetBase &&
+        Number.TryParse(number.Value, sourceBase, FormattingSettings.NumberFormatInfo,
+            out var value)
+            ? new NumberToken(FormattingSettings.Format(value, targetBase, useGrouping: false),
+                FormattingSettings.DecimalSeparator)
+            : number;
 
     private void DeleteToken()
     {
