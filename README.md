@@ -31,7 +31,7 @@ com.mcalc.app
 
 ## Features
 
-MCalc consists of a calculator, a programmer calculator, and a numeral system converter, plus a lot of settings, both shared and per-page.
+MCalc consists of a calculator, a programmer calculator, a numeral system converter, and a date calculator, plus a lot of settings, both shared and per-page.
 
 ### Calculator
 
@@ -57,6 +57,14 @@ MCalc consists of a calculator, a programmer calculator, and a numeral system co
 - **Fractional conversion** - convert values with fractional parts, not just whole numbers
 - **Repeating digits** - show recurring fractional digits in parentheses like `0.1(9)`, or turn the notation off
 - **Two's complement** - represent negative values in non-decimal bases using two's complement
+
+### Date Calculator
+
+- **Time between dates** - type or pick two dates to see the years, months, weeks, and days between them
+- **Add or subtract** - type any amount to get the resulting date
+- **Optional time** - include hours and minutes, with a clock for picking them
+- **Display options** - choose the order of day, month, and year, leading zeros, and which units amounts are shown in
+- **Calendar events** - create an event on the resulting date in your calendar app
 
 ### Customizable Keypad
 

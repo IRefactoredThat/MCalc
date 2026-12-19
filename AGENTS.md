@@ -242,10 +242,10 @@ hex literals or `Colors.*` constants in pages or styles; the only literal is
 
   | Role | Used for |
   |---|---|
-  | `Surface` | page background (implicit `ContentPage` style), flyout, unchecked shell item |
+  | `Surface` | page background (implicit `ContentPage` style), flyout, unchecked shell item, the boxes inside `DateDisplay` (`DateTimeBox`) |
   | `SurfaceContainerLow` / `SurfaceContainer` | calculator keypad buttons (`SurfaceBackPreset` / `SurfaceFrontPreset`), bottom sheet (`SurfaceContainerLow`), dialog list entries |
   | `SurfaceContainerHigh` | **every settings row/card** and dialog backgrounds |
-  | `SurfaceContainerHighest` | the display above the keypad (`InputOutput`, `ConverterDisplay`), popup menus |
+  | `SurfaceContainerHighest` | the display above the keypad (`InputOutput`, `ConverterDisplay`, `DateDisplay`), popup menus |
   | `SurfaceVariant` | `NumberPreview`, inactive slider track |
   | `InverseSurface` | snackbar (`InverseOnSurface` text, `InversePrimary` action) |
 
@@ -315,6 +315,9 @@ the user can scale.
 - Text that must fit its box (calculator buttons, input) is sized from the box:
   `CalculatorButton.GetFontSize` (60% of the short side, never below `ButtonMinFontSize`)
   and `ITextExtensions.BestFontSize` (binary search between the scaled input min/max).
+- A `TextButton` that isn't `IsSizedByText` draws text that is too wide smaller. A cell in
+  star columns whose text changes while typing (`DateCell`) also measures as empty;
+  otherwise the columns move with the text.
 
 ### Spacing, sizes and corner radii
 
@@ -329,6 +332,7 @@ Reuse the existing values. Only add a new one when no existing value fits.
 | `8` | small fields (`CustomLayoutField`): radius `8`, padding `8, 6` |
 | `15` / `5` | setting-row group corners (see below) |
 | `20` → `10` | option chip radius, unchecked → checked (`Option`) |
+| `20` / `8` | outer and inner corners of the `DateDisplay` boxes and amounts; the cells and buttons inside the boxes use `12` |
 | `24` | toolbar buttons, converter display bottom corners |
 | `28` dp | Android dialog corners |
 | `40` | calculator display bottom corners, bottom sheet top corners, toolbar height |
@@ -402,7 +406,8 @@ its target namespace.
 | `display` | `...Shared.Display` |
 | `keypad` | `...Shared.Keypad.Display` |
 | `history`, `input`, `output` | the corresponding `...Shared.*` namespaces |
-| `calculator`, `programmer`, `converter` | the page folder namespaces |
+| `calculator`, `programmer`, `converter`, `date` | the page folder namespaces |
+| `dateDisplay`, `dateKeypad` | `...Date.Display`, `...Date.Keypad` |
 | `options`, `toggle`, `stepSlider`, `pageNavigation`, `expandable`, `action` | `...Settings.Types.*` |
 | `fonts` | `CalculatorApp.Resources.Fonts` |
 | `contentButton` | `...PlatformShared.Visuals.ContentButton` |
@@ -594,7 +599,7 @@ settings.
 |---|---|---|
 | Adjustable number in a range | `StepSliderSetting` | `Value`, plus `Minimum`, `Maximum`, `Step`, `ResetValue` |
 | 0–1 fraction shown as a percentage | `StepSliderSetting` with `IsPercent="True"` | `Value` |
-| One option from a fixed set (enum) | `OptionsSetting` | `SelectedOption` |
+| One option from a fixed set (enum) | `OptionsSetting` | `SelectedOption`, plus `WordSeparator` for names of several words |
 | Boolean on/off | `ToggleSetting` | `IsToggled` |
 | Navigate to another settings page | `PageNavigationSetting` | `Route="{x:Type ...}"` |
 | Run an action (import, export) | `ActionSetting` | `Command` |
@@ -602,6 +607,7 @@ settings.
 | Pick a color | `ColorWheelSetting` | `Color` |
 | Show/hide rows based on an enum option | `ExpandableOptionsSetting` | `SelectedOption`, `ExpandableValues`, `ExpandableView`, `NonExpandableView` |
 | Show/hide rows based on a toggle | `ExpandableToggleSetting` | `IsToggled`, `ToggledBehavior`, `ExpandableView`, `NonExpandableView` |
+| Any number of date units | `DateUnitsSetting` | `SelectedUnits` |
 | Composite preview/editor specific to a domain | derive from `ContentButton` and give it its own implicit/keyed style (e.g. `NumberPreview`) | domain-specific |
 
 All of these live in `Pages/Settings/Types/` (or the owning domain folder) and share the
@@ -685,7 +691,7 @@ hand-wire animation bindings per row.
 
 ```
 Calculator.sln
-├─ Essentials/      pure primitives: tokens, numerics, result/error types   (net11.0)
+├─ Essentials/      pure primitives: tokens, numerics, dates, result/errors (net11.0)
 ├─ Calculator/      expression model, parsing, composition, operators        (net11.0)
 ├─ CalculatorApp/   MAUI UI and Android platform code                        (net11.0-android)
 └─ Tests/           NUnit tests for the portable projects                    (net11.0)
@@ -704,7 +710,8 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 | `Pages/Calculator/` | Calculator page and its view model only |
 | `Pages/Converter/` | Converter page, display and keypad |
 | `Pages/Programmer/` | Programmer page, its view model and grid model |
-| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping) |
+| `Pages/Date/` | Date page and its view model, with the parts in `Display/`, `Keypad/`, `Calendar/` (`DateCalendar`, shown by `IDatePickerDialog`) and `Fields/` (the editable parts of the dates and the period). `DatePageViewModel` persists the choice made on the page itself (`IncludeTimeUnits`); `DateSettings` holds what its settings page offers |
+| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadPage`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping) |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
 | `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Typography/`, `Common/` |
@@ -744,19 +751,20 @@ not copy the evaluation flow.
   - "No grouping" is a `null` thousand separator, not `'\0'`. `ThousandSeparator.None` is the
     user setting for it; read the character with `ThousandSeparator.Character` (`char?`),
     never with a `(char)` cast.
-- Every display + keypad page (calculator, programmer, converter) switches between
-  portrait and landscape with `DisplayKeypadLayout.TryApply(...)`, through an
-  `ApplyOrientation()` helper called from the constructor (so the first layout pass
-  already has the right arrangement) and from `OnSizeAllocated` (rotation).
+- Every display + keypad page (calculator, programmer, converter, date) derives from
+  `DisplayKeypadPage`, which switches between portrait and landscape. The page calls
+  `InitializeLayout(...)` at the end of its constructor, so the first layout pass already
+  has the right arrangement, and overrides `Overlay` if it has a history sheet.
   In portrait the display keeps the corner radius from its style.
+  The display takes 25% of the portrait height; a page with a taller one (date) passes
+  `portraitDisplayHeight` and uses the same share in its XAML.
 - Do not add or rearrange children from `OnSizeAllocated` on the first layout: that
   forces another layout pass. Build them before it, predicting the orientation from
   the screen (`CalculatorLayout.IsLandscapeExpected`). A `TextButton` that fills a fixed
   cell returns `false` from `IsSizedByText`, so text and font changes only redraw it.
-- These pages implement `IDisplayKeypadPage` (`DisplayView`). `AppShellHandler` uses it to
-  split the app bar and status bar: the part above the display takes the display's
+- `AppShellHandler` uses `DisplayKeypadPage.DisplayView` to split the app bar and status bar: the part above the display takes the display's
   color and the rest takes the page background.
-- Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`). It applies
+- Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`, `DateKeypad`). It applies
   `ButtonSpacing`, `Roundness`, `ClickAnimation` and `TransitionAnimation` to every
   `CalculatorButton` it holds, so bind those once on the keypad, never per button.
 - A disabled `CalculatorButton` dims through the `CalculatorButtonText` style trigger;
@@ -813,6 +821,10 @@ View models and pages call only the interface. The Android implementation in
 6. Color the buttons after `Show()`: positive/only button `Primary`, negative `OnSurface`,
    both `SetAllCaps(false)`. Title and message use `OnSurface`.
 
+`TimePickerDialog` is the exception: it shows the stock `MaterialTimePicker` and colors its
+views after `ShowNow`, because that dialog reads its colors from the Android theme.
+It also moves the buttons as far from the corner as an alert dialog does.
+
 Dialogs inject `AppearanceSettings`, `TypographySettings` and MAUI's `IFontManager`
 through the constructor and are registered as transient in `AddAndroidServices()`.
 Snackbars go through `IUserMessageDisplayer` (`InverseSurface`/`InverseOnSurface`,
@@ -868,7 +880,7 @@ action `InversePrimary`, `SnackbarSize`).
 
 - NUnit (`[TestFixture]`, `[Test]`, `[TestCase]`, `[SetUp]`), not xUnit.
 - Folder mirrors the subject area: `Tests/Expression`, `Tests/Nodes`, `Tests/Numerics`,
-  `Tests/Tokens`. One test class per subject: `<Subject>Tests.cs`.
+  `Tests/Tokens`, `Tests/Dates`. One test class per subject: `<Subject>Tests.cs`.
 - Test names are assertive sentences: `AdditionOfTwoNumbersIsEvaluated`,
   `FormatZeroReturnsZeroForEverySystem`, `ExponentiationIsEvaluatedRightToLeft`.
 - Group related assertions in `using (Assert.EnterMultipleScope()) { … }`.
