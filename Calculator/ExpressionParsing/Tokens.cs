@@ -14,6 +14,8 @@ public class Tokens : IReadOnlyList<IToken>
     private DecimalSeparator _decimalSeparator = DecimalSeparator.Period;
     public int DisplayPosition { get; private set; }
 
+    public NumeralSystem NumeralSystem { get; set; } = NumeralSystem.Decimal;
+
     public void Clear()
     {
         _tokens.Clear();
@@ -47,6 +49,18 @@ public class Tokens : IReadOnlyList<IToken>
             0 : (integerDisplayOffset - firstGroup + 3) / 4;
 
         return displayOffset - separatorCount;
+    }
+
+    private int GetIntegerLength(NumberToken number)
+    {
+        if (NumeralSystem == NumeralSystem.Decimal)
+        {
+            return number.IntegerLength;
+        }
+
+        var separatorIndex = number.Value.IndexOf((char)_decimalSeparator);
+
+        return separatorIndex < 0 ? number.Value.Length : separatorIndex;
     }
 
     private int GetLogicalPosition() => _tokens
@@ -95,7 +109,7 @@ public class Tokens : IReadOnlyList<IToken>
             var token = _tokens[tokenIndex];
             var number = token as NumberToken;
             var signLength = number?.SignLength ?? 0;
-            var wholePartLength = (number?.IntegerLength ?? 0) - signLength;
+            var wholePartLength = (number is null ? 0 : GetIntegerLength(number)) - signLength;
             var isGrouped = thousandSeparator.Character is not null;
             var totalSeparators = isGrouped ? (wholePartLength - 1) / 3 : 0;
             var displayLength = token.Value.Length + totalSeparators;
@@ -413,11 +427,13 @@ public class Tokens : IReadOnlyList<IToken>
         {
             if (token is NumberToken number)
             {
-                for (var offset = 0; offset < number.IntegerLength; offset++)
+                var integerLength = GetIntegerLength(number);
+
+                for (var offset = 0; offset < integerLength; offset++)
                 {
                     EmitRaw(number.Value[offset]);
 
-                    var remainingDigitCount = number.IntegerLength - offset - 1;
+                    var remainingDigitCount = integerLength - offset - 1;
                     var isGroupEnd =
                         offset >= number.SignLength &&
                         remainingDigitCount > 0 &&
@@ -434,12 +450,12 @@ public class Tokens : IReadOnlyList<IToken>
                     selection = displayIndex;
                 }
 
-                if (number.IntegerLength < number.Value.Length)
+                if (integerLength < number.Value.Length)
                 {
-                    EmitRaw(number.Value[number.IntegerLength] == 'E' ? 'E' : (char)decimalSeparator);
+                    EmitRaw(number.Value[integerLength] == 'E' ? 'E' : (char)decimalSeparator);
                 }
 
-                for (var i = number.IntegerLength + 1; i < number.Value.Length; i++)
+                for (var i = integerLength + 1; i < number.Value.Length; i++)
                 {
                     EmitRaw(number.Value[i]);
                 }

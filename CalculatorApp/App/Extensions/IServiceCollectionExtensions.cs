@@ -55,8 +55,7 @@ public static class ServiceCollectionExtensions
 
     private static CalculatorOutputViewModel CreateOutputViewModel(
         IServiceProvider services, object? key) =>
-        new(services.GetRequiredService<FormattingSettings>(),
-            services.GetRequiredKeyedService<Calculation>(key));
+        new(services.GetRequiredKeyedService<Calculation>(key));
 
     private static HistoryViewModel CreateHistoryViewModel(
         IServiceProvider services, object? key) =>

@@ -1,4 +1,4 @@
-﻿using Essentials.Calculator;
+using Essentials.Calculator;
 using NumberValue = Essentials.Numerics.Number;
 
 namespace Tests.Tokens;
@@ -958,7 +958,7 @@ public class TokenizationTests
         {
             Assert.That(text, Is.EqualTo(expected));
             Assert.That(position, Is.EqualTo(cursorPosition - 1));
-            Assert.That(_session.TokenValues, Is.EqualTo(new[] { expected }));
+            Assert.That(_session.TokenValues, Is.EqualTo([expected]));
         }
     }
 
@@ -987,7 +987,7 @@ public class TokenizationTests
 
         Add(NumberToken.Three);
 
-        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "3", "-", "5" }));
+        Assert.That(_session.TokenValues, Is.EqualTo(["3", "-", "5"]));
     }
 
     [Test]
@@ -1010,7 +1010,7 @@ public class TokenizationTests
 
         Remove();
 
-        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "5", "-", "3" }));
+        Assert.That(_session.TokenValues, Is.EqualTo(["5", "-", "3"]));
     }
 
     [TestCase(0, "3+412", 3)]
@@ -1039,7 +1039,7 @@ public class TokenizationTests
 
         Paste([Number("3"), TimesToken.Instance]);
 
-        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "3", "×", "(", "12", ")" }));
+        Assert.That(_session.TokenValues, Is.EqualTo(["3", "×", "(", "12", ")"]));
     }
 
     [TestCase(ThousandSeparator.Period)]
@@ -1075,7 +1075,7 @@ public class TokenizationTests
 
         Add(PlusToken.Instance);
 
-        Assert.That(_session.TokenValues, Is.EqualTo(new[] { binaryResult, "+" }));
+        Assert.That(_session.TokenValues, Is.EqualTo([binaryResult, "+"]));
     }
 
     [TestCase(0)]
@@ -1089,6 +1089,26 @@ public class TokenizationTests
         Add(PlusToken.Instance);
 
         Assert.That(_session[cursorPosition == 0 ? 1 : 0], Is.SameAs(existing));
+    }
+
+    [TestCase("12345E00", "12 345 E00")]
+    [TestCase("1E5", "1E5")]
+    [TestCase("E00000", "E00 000")]
+    [TestCase("-1E2345.8E", "-1E2 345.8E")]
+    public void HexadecimalEIsGroupedAsADigit(string value, string expectedText)
+    {
+        _session.NumeralSystem = Essentials.Numerics.NumeralSystem.Hexadecimal;
+
+        var (text, position) = Add(Number(value));
+        MoveCursorTo(text.Length);
+        Add(NumberToken.Nine);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo(expectedText));
+            Assert.That(position, Is.EqualTo(expectedText.Length));
+            Assert.That(_session[0].Value, Is.EqualTo(value + "9"));
+        }
     }
 
     [Test]
@@ -1107,7 +1127,7 @@ public class TokenizationTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_session.TokenValues, Is.EqualTo(new[] { "FF", "+", "10" }));
+            Assert.That(_session.TokenValues, Is.EqualTo(["FF", "+", "10"]));
             Assert.That(_session[1], Is.SameAs(PlusToken.Instance));
             Assert.That(text, Is.EqualTo("FF+10"));
             Assert.That(position, Is.EqualTo(text.Length));
@@ -1155,7 +1175,7 @@ public class TokenizationTests
         {
             Assert.That(text, Is.EqualTo("12394567"));
             Assert.That(position, Is.EqualTo(4));
-            Assert.That(_session.TokenValues, Is.EqualTo(new[] { "12394567" }));
+            Assert.That(_session.TokenValues, Is.EqualTo(["12394567"]));
         }
     }
 }

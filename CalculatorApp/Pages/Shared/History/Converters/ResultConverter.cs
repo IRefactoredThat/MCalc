@@ -37,12 +37,7 @@ public class ResultConverter : BindableObject, IValueConverter
     public static StringBuilder FormatNumber(ReadOnlySpan<char> number,
         FormattingSettings formattingSettings, StringBuilder builder)
     {
-        var integerLength = number.IndexOfAny(
-            (char)DecimalSeparator.Period, (char)DecimalSeparator.Comma, 'E');
-        if (integerLength < 0)
-        {
-            integerLength = number.Length;
-        }
+        var integerLength = GetIntegerLength(number);
 
         builder.AppendGroupedInteger(number[..integerLength],
             formattingSettings.ThousandSeparator.Character);
@@ -56,6 +51,20 @@ public class ResultConverter : BindableObject, IValueConverter
         }
 
         return builder;
+    }
+
+    private static int GetIntegerLength(ReadOnlySpan<char> number)
+    {
+        for (var i = 0; i < number.Length; i++)
+        {
+            if (number[i] is (char)DecimalSeparator.Period or (char)DecimalSeparator.Comma ||
+                number[i] == 'E' && i + 1 < number.Length && number[i + 1] is '+' or '-')
+            {
+                return i;
+            }
+        }
+
+        return number.Length;
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

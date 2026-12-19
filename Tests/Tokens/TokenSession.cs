@@ -33,6 +33,12 @@ internal sealed class TokenSession
 
     public int DisplayPosition => _tokens.DisplayPosition;
 
+    public NumeralSystem NumeralSystem
+    {
+        get => _tokens.NumeralSystem;
+        set => _tokens.NumeralSystem = value;
+    }
+
     public void Clear() => _tokens.Clear();
 
     private static readonly NumberToken[] DigitTokens =

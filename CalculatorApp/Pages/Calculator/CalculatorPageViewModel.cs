@@ -13,7 +13,6 @@ using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Calculator;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace CalculatorApp.Pages.Calculator;
 
@@ -62,6 +61,11 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
     {
         ToggleAngleModeCommand = new Command(ToggleAngleMode);
         ToggleInverseModeCommand = new Command(ToggleInverseMode);
+
+        if (tokens.Count > 0)
+        {
+            UpdateOutput();
+        }
     }
 
     private void ToggleAngleMode()

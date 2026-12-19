@@ -25,21 +25,11 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
         get;
         private set
         {
-            if (field == value)
-            {
-                return;
-            }
-
-            var previousBase = field;
             field = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ActiveBaseText));
-            ApplyNumeralSystem(value);
-            InputViewModel.ConvertNumbers(
-                number => ConvertNumber(number, previousBase, value));
-            UpdateOutput();
         }
-    } = NumeralSystem.Decimal;
+    }
 
     public string ActiveBaseText => ActiveBase switch
     {
@@ -69,7 +59,13 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
     {
         GridViewModel = gridViewModel;
         CycleBaseCommand = new Command(CycleBase);
+        ActiveBase = tokens.NumeralSystem;
         ApplyNumeralSystem(ActiveBase);
+
+        if (tokens.Count > 0)
+        {
+            UpdateOutput();
+        }
     }
 
     protected override NumeralSystem CurrentNumeralSystem => ActiveBase;
@@ -85,6 +81,7 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
 
     private void CycleBase()
     {
+        var previousBase = ActiveBase;
         ActiveBase = ActiveBase switch
         {
             NumeralSystem.Binary => NumeralSystem.Octal,
@@ -92,6 +89,11 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
             NumeralSystem.Decimal => NumeralSystem.Hexadecimal,
             _ => NumeralSystem.Binary
         };
+
+        ApplyNumeralSystem(ActiveBase);
+        InputViewModel.UpdateNumbers(ActiveBase,
+            number => ConvertNumber(number, previousBase, ActiveBase));
+        UpdateOutput();
     }
 
     private void ApplyNumeralSystem(NumeralSystem numeralSystem)

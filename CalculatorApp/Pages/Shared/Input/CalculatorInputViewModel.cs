@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Calculator.ExpressionParsing;
 using CalculatorApp.Pages.Settings.Formatting;
 using Essentials.Calculator;
+using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Shared.Input;
 
@@ -72,8 +73,11 @@ public class CalculatorInputViewModel : INotifyPropertyChanged
         UpdateInput(logicalPosition);
     }
 
-    public void ConvertNumbers(Func<NumberToken, NumberToken> convert) =>
+    public void UpdateNumbers(NumeralSystem targetBase, Func<NumberToken, NumberToken> convert)
+    {
+        _tokens.NumeralSystem = targetBase;
         UpdateInput(_tokens.ConvertNumbers(convert));
+    }
 
     private void UpdateInput(int logicalPosition)
     {
