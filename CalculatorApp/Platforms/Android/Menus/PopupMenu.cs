@@ -22,7 +22,7 @@ public sealed class PopupMenu(
     TypographySettings typographySettings,
     IFontManager fontManager) : IPopupMenu
 {
-    public bool TryShow(VisualElement anchor, IReadOnlyList<int> options, Action<int> onSelect)
+    public bool TryShow<T>(VisualElement anchor, IReadOnlyList<T> options, Action<T> onSelect)
     {
         if (Platform.CurrentActivity is not { } context ||
             anchor.Handler?.PlatformView is not AView platformAnchor)
@@ -41,7 +41,7 @@ public sealed class PopupMenu(
         drawable.SetCornerRadius(30);
 
         var width = Math.Max(platformAnchor.Width, (int)context.ToPixels(140));
-        var adapter = new ThemedAdapter(context, [.. options.Select(option => option.ToString())],
+        var adapter = new ThemedAdapter(context, [.. options.Select(option => $"{option}")],
             background, foreground, typeface, textSize);
         var listView = new AListView(context)
         {
