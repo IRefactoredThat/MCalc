@@ -74,4 +74,12 @@ public static class MaterialSymbols
     [FilledIcon]
     public const string Programmer = "\uf84d";
     public const string Author = "\uf368";
+    [FilledIcon]
+    public const string Date = "\uebcc";
+    [FilledIcon]
+    public const string Time = "\uefd6";
+    public const string DateOrder = "\ue916";
+    public const string CreateEvent = "\uef85";
+    public const string Previous = "\ue5cb";
+    public const string Next = "\ue5cc";
 }
