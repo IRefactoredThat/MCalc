@@ -26,10 +26,12 @@ using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Platforms.Android.Appearance;
 using CalculatorApp.Platforms.Android.ColorWheel;
+using CalculatorApp.Platforms.Android.Common;
 using CalculatorApp.Platforms.Android.Extensions;
 using CalculatorApp.Platforms.Android.Menus;
 using CalculatorApp.Platforms.Android.Popups.ChangeLog;
 using CalculatorApp.Platforms.Android.Popups.CustomLayout;
+using CalculatorApp.Platforms.Android.Popups.Date;
 using CalculatorApp.Platforms.Android.Popups.ExceptionLog;
 using CalculatorApp.Platforms.Android.Popups.History;
 using CalculatorApp.Platforms.Android.Popups.Messages;
@@ -71,6 +73,9 @@ public static class ServiceCollectionExtensions
                 .AddTransient<IChangeLogDialog, ChangeLogDialog>()
                 .AddTransient<IClearHistoryDialog, ClearHistoryDialog>()
                 .AddTransient<IColorWheelDialog, ColorWheelDialog>()
+                .AddTransient<IDatePickerDialog, DatePickerDialog>()
+                .AddTransient<ITimePickerDialog, TimePickerDialog>()
+                .AddTransient<ICalendarEventCreator, CalendarEventCreator>()
                 .AddTransient<IExceptionLogDialog, ExceptionLogDialog>()
                 .AddTransient<ICustomLayoutDialog, CustomLayoutDialogs>()
                 .AddTransient<IPopupMenu, PopupMenu>();
