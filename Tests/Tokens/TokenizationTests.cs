@@ -943,6 +943,25 @@ public class TokenizationTests
         }
     }
 
+    [TestCase("1E5", 2, "15")]
+    [TestCase("AE", 2, "A")]
+    [TestCase("E5", 1, "5")]
+    public void RemovingAnEWithoutASignKeepsASingleNumber(
+        string value, int cursorPosition, string expected)
+    {
+        Add(Number(value));
+        MoveCursorTo(cursorPosition);
+
+        var (text, position) = Remove();
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo(expected));
+            Assert.That(position, Is.EqualTo(cursorPosition - 1));
+            Assert.That(_session.TokenValues, Is.EqualTo(new[] { expected }));
+        }
+    }
+
     [Test]
     public void ConvertNumbersReplacesOnlyNumberTokens()
     {

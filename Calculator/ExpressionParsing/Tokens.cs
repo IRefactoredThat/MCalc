@@ -279,34 +279,19 @@ public class Tokens : IReadOnlyList<IToken>
                 return logicalPosition - 1;
             }
 
-            if (num.Value[_tokenOffset - 1] == 'E')
+            if (num.Value[_tokenOffset - 1] == 'E' &&
+                _tokenOffset < num.Value.Length &&
+                num.Value[_tokenOffset] is '+' or '-')
             {
                 var mantissa = num.Value[..(_tokenOffset - 1)];
+                var exponentPart = num.Value[(_tokenOffset + 1)..];
+                OperatorToken signToken = num.Value[_tokenOffset] == '+'
+                    ? PlusToken.Instance
+                    : MinusToken.Instance;
 
                 _tokens[_tokenIndex] = new NumberToken(mantissa, separator);
-
-                if (_tokenOffset < num.Value.Length)
-                {
-                    var exponentSign = num.Value[_tokenOffset];
-
-                    if (exponentSign == '+')
-                    {
-                        _tokens.Insert(_tokenIndex + 1, PlusToken.Instance);
-                        var exponentPart = num.Value[(_tokenOffset + 1)..];
-                        _tokens.Insert(_tokenIndex + 2, new NumberToken(exponentPart, separator));
-                    }
-                    else if (exponentSign == '-')
-                    {
-                        _tokens.Insert(_tokenIndex + 1, MinusToken.Instance);
-                        var exponentPart = num.Value[(_tokenOffset + 1)..];
-                        _tokens.Insert(_tokenIndex + 2, new NumberToken(exponentPart, separator));
-                    }
-                    else
-                    {
-                        var exponentPart = num.Value[_tokenOffset..];
-                        _tokens.Insert(_tokenIndex + 1, new NumberToken(exponentPart, separator));
-                    }
-                }
+                _tokens.Insert(_tokenIndex + 1, signToken);
+                _tokens.Insert(_tokenIndex + 2, new NumberToken(exponentPart, separator));
 
                 return logicalPosition - 1;
             }
