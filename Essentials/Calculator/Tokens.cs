@@ -22,6 +22,10 @@ public sealed class NumberToken : IToken, IEquatable<NumberToken>
 {
     [JsonIgnore]
     public int IntegerLength { get; }
+
+    [JsonIgnore]
+    public int SignLength => Value.StartsWith('-') ? 1 : 0;
+
     public string Value { get; }
 
     public NumberToken(string value, DecimalSeparator decimalSeparator)

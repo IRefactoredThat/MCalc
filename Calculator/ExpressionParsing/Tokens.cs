@@ -85,7 +85,9 @@ public class Tokens : IReadOnlyList<IToken>
         for (var tokenIndex = 0; tokenIndex < _tokens.Count; tokenIndex++)
         {
             var token = _tokens[tokenIndex];
-            var wholePartLength = token is NumberToken number ? number.IntegerLength : 0;
+            var number = token as NumberToken;
+            var signLength = number?.SignLength ?? 0;
+            var wholePartLength = (number?.IntegerLength ?? 0) - signLength;
             var isGrouped = thousandSeparator.Character is not null;
             var totalSeparators = isGrouped ? (wholePartLength - 1) / 3 : 0;
             var displayLength = token.Value.Length + totalSeparators;
@@ -98,7 +100,8 @@ public class Tokens : IReadOnlyList<IToken>
                     OperatorToken op => displayOffset <= op.Value.Length / 2
                         ? 0 : op.Value.Length,
                     NumberToken when isGrouped =>
-                        MapNumberDisplayToTokenOffset(displayOffset, wholePartLength),
+                        signLength + MapNumberDisplayToTokenOffset(
+                            displayOffset - signLength, wholePartLength),
                     _ => displayOffset
                 };
 
@@ -463,19 +466,15 @@ public class Tokens : IReadOnlyList<IToken>
         {
             if (token is NumberToken number)
             {
-                var firstGroup = number.IntegerLength % 3;
-                if (firstGroup == 0)
-                    firstGroup = 3;
-
                 for (var offset = 0; offset < number.IntegerLength; offset++)
                 {
                     EmitRaw(number.Value[offset]);
 
+                    var remainingDigitCount = number.IntegerLength - offset - 1;
                     var isGroupEnd =
-                        offset + 1 < number.IntegerLength &&
-                        ((offset + 1 == firstGroup) ||
-                         ((offset + 1 > firstGroup) &&
-                          ((offset + 1 - firstGroup) % 3 == 0)));
+                        offset >= number.SignLength &&
+                        remainingDigitCount > 0 &&
+                        remainingDigitCount % 3 == 0;
 
                     if (isGroupEnd && groupSeparator is { } separator)
                     {

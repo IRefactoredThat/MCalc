@@ -903,6 +903,46 @@ public class TokenizationTests
         }
     }
 
+    [TestCase("-12", "-12")]
+    [TestCase("-123", "-123")]
+    [TestCase("-1234", "-1 234")]
+    [TestCase("-123456", "-123 456")]
+    [TestCase("-123456.75", "-123 456.75")]
+    [TestCase("-123456789", "-123 456 789")]
+    public void NegativeNumberIsGroupedWithoutCountingTheSign(string value, string expectedText)
+    {
+        var (text, position) = Add(Number(value));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo(expectedText));
+            Assert.That(position, Is.EqualTo(expectedText.Length));
+        }
+    }
+
+    [TestCase("-123")]
+    [TestCase("-1234")]
+    [TestCase("-12345")]
+    [TestCase("-123456.75")]
+    public void DigitIsInsertedAtTheCursorInsideANegativeNumber(string value)
+    {
+        Add(Number(value));
+        var displayLength = CurrentText.Length;
+
+        for (var displayPosition = 1; displayPosition <= displayLength; displayPosition++)
+        {
+            _session.Clear();
+            Add(Number(value));
+            var tokenOffset = CurrentText[..displayPosition].Replace(" ", string.Empty).Length;
+            MoveCursorTo(displayPosition);
+
+            Add(NumberToken.Nine);
+
+            Assert.That(_session[0].Value, Is.EqualTo(value.Insert(tokenOffset, "9")),
+                $"cursor at display position {displayPosition}");
+        }
+    }
+
     [Test]
     public void ConvertNumbersReplacesOnlyNumberTokens()
     {
