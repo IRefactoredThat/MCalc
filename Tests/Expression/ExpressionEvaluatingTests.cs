@@ -461,6 +461,22 @@ public class ExpressionEvaluatingTests
         Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6")));
     }
 
+    [TestCase("(1+2)3", "9")]
+    [TestCase("(10-4)2", "12")]
+    [TestCase("(1+2)(3+4)", "21")]
+    [TestCase("((1+2))3", "9")]
+    [TestCase("((1+2)3+1)2", "20")]
+    [TestCase("2(1+2)3", "18")]
+    [TestCase("(1+2)3^2", "27")]
+    [TestCase("(1+2)sqrt(4)", "6")]
+    [TestCase("(1+2))3", "9")]
+    public void WholeGroupingIsImplicitlyMultiplied(string source, string expected)
+    {
+        _session.Type(source);
+
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse(expected)));
+    }
+
     [Test]
     public void FactorialOfAWholeNumberIsEvaluated()
     {

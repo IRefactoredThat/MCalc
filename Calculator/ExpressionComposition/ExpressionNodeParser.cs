@@ -19,6 +19,7 @@ internal sealed class ExpressionNodeParser
     private readonly List<TopLevelStep> _steps;
     private readonly NumeralSystem _numeralSystem;
     private int _index;
+    private int _groupingDepth;
     private Error? _error;
 
     private ExpressionNodeParser(
@@ -231,6 +232,12 @@ internal sealed class ExpressionNodeParser
 
         if (token is ClosedBracketToken)
         {
+            // This bracket closes the current grouping.
+            if (_groupingDepth > 0)
+            {
+                return false;
+            }
+
             var operandIndex = _index + 1;
             while (operandIndex < _tokens.Count && _tokens[operandIndex] is ClosedBracketToken)
             {
@@ -332,7 +339,10 @@ internal sealed class ExpressionNodeParser
             return null;
         }
 
+        _groupingDepth++;
         var inner = ParseExpression(0);
+        _groupingDepth--;
+
         if (_error is not null)
         {
             return null;
