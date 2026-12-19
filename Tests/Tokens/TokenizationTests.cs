@@ -798,14 +798,14 @@ public class TokenizationTests
     public void PasteMergesWithNumberToTheLeft()
     {
         Paste([Number("12"), PlusToken.Instance, Number("34")]);
-        MoveCursorTo(4);
+        MoveCursorTo(5);
 
         var (text, position) = Paste([Number("5")]);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(text, Is.EqualTo("12+345"));
-            Assert.That(position, Is.EqualTo(5));
+            Assert.That(position, Is.EqualTo(6));
             Assert.That(_session, Has.Count.EqualTo(3));
             Assert.That(_session[2].Value, Is.EqualTo("345"));
         }
@@ -851,7 +851,7 @@ public class TokenizationTests
     }
 
     [Test]
-    public void PastingNextToAFullNumberAppliesOnlyThePartThatFits()
+    public void PastingNextToAFullNumberIsRejectedWhenItDoesNotFit()
     {
         var almostFull = new string('9', NumberValue.MaxWholeDigits - 1);
         TypeNumber(almostFull);
@@ -861,10 +861,10 @@ public class TokenizationTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(text, Is.EqualTo($"{before}+34"));
+            Assert.That(text, Is.EqualTo(before));
             Assert.That(position, Is.EqualTo(before.Length));
             Assert.That(_session.TokenValues,
-                Is.EqualTo([almostFull, "+", "34"]));
+                Is.EqualTo([almostFull]));
         }
     }
 
@@ -960,6 +960,135 @@ public class TokenizationTests
             Assert.That(position, Is.EqualTo(cursorPosition - 1));
             Assert.That(_session.TokenValues, Is.EqualTo(new[] { expected }));
         }
+    }
+
+    [TestCase("2+5", "-3", "2+5-3", "4")]
+    [TestCase("12", "-3", "12-3", "9")]
+    public void NegativeNumberInsertedAfterDigitsIsSubtracted(
+        string source, string inserted, string expectedText, string expectedValue)
+    {
+        _session.Type(source);
+
+        var (text, position) = Add(Number(inserted));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo(expectedText));
+            Assert.That(position, Is.EqualTo(expectedText.Length));
+            Assert.That(_session.Value(), Is.EqualTo(NumberValue.Parse(expectedValue)));
+        }
+    }
+
+    [Test]
+    public void DigitInsertedBeforeANegativeNumberMakesASubtraction()
+    {
+        Add(Number("-5"));
+        MoveCursorTo(0);
+
+        Add(NumberToken.Three);
+
+        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "3", "-", "5" }));
+    }
+
+    [Test]
+    public void RemovingTheDigitsOfANegativeNumberLeavesAMinusOperator()
+    {
+        Add(Number("-5"));
+
+        Remove();
+
+        Assert.That(_session[0], Is.SameAs(MinusToken.Instance));
+    }
+
+    [Test]
+    public void RemovingTheOperatorBeforeANegativeNumberMakesASubtraction()
+    {
+        TypeNumber("5");
+        Add(TimesToken.Instance);
+        Paste([Number("-3")]);
+        MoveCursorTo(2);
+
+        Remove();
+
+        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "5", "-", "3" }));
+    }
+
+    [TestCase(0, "3+412", 3)]
+    [TestCase(1, "13+42", 4)]
+    [TestCase(2, "123+4", 5)]
+    public void ExpressionIsInsertedAtTheCursorInsideANumber(
+        int cursorPosition, string expectedText, int expectedPosition)
+    {
+        TypeNumber("12");
+        MoveCursorTo(cursorPosition);
+
+        var (text, position) = Paste([Number("3"), PlusToken.Instance, Number("4")]);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(text, Is.EqualTo(expectedText));
+            Assert.That(position, Is.EqualTo(expectedPosition));
+        }
+    }
+
+    [Test]
+    public void ExpressionIsInsertedBeforeAnOperatorAtTheCursor()
+    {
+        _session.Type("(12)");
+        MoveCursorTo(0);
+
+        Paste([Number("3"), TimesToken.Instance]);
+
+        Assert.That(_session.TokenValues, Is.EqualTo(new[] { "3", "×", "(", "12", ")" }));
+    }
+
+    [TestCase(ThousandSeparator.Period)]
+    [TestCase(ThousandSeparator.Space)]
+    public void ChangingTheDecimalSeparatorKeepsTheValue(ThousandSeparator thousandSeparator)
+    {
+        _session.Type("1.5+1");
+        _session.DecimalSeparator = DecimalSeparator.Comma;
+        _session.ThousandSeparator = thousandSeparator;
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(CurrentText, Is.EqualTo("1,5+1"));
+            Assert.That(_session.Value(), Is.EqualTo(NumberValue.Parse("2.5",
+                System.Globalization.CultureInfo.InvariantCulture)));
+        }
+    }
+
+    [Test]
+    public void RemovingAfterClearDoesNothing()
+    {
+        _session.Type("12+3");
+        _session.Clear();
+
+        Assert.That(Remove().Text, Is.Empty);
+    }
+
+    [Test]
+    public void LongResultIsAcceptedAndCanBeContinued()
+    {
+        var binaryResult = new string('1', NumberValue.MaxWholeDigits * 3);
+        Add(Number(binaryResult));
+
+        Add(PlusToken.Instance);
+
+        Assert.That(_session.TokenValues, Is.EqualTo(new[] { binaryResult, "+" }));
+    }
+
+    [TestCase(0)]
+    [TestCase(2)]
+    public void OperatorNextToANumberKeepsItsToken(int cursorPosition)
+    {
+        Add(Number("12"));
+        var existing = _session[0];
+        MoveCursorTo(cursorPosition);
+
+        Add(PlusToken.Instance);
+
+        Assert.That(_session[cursorPosition == 0 ? 1 : 0], Is.SameAs(existing));
     }
 
     [Test]

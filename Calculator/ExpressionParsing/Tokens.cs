@@ -8,11 +8,17 @@ namespace Calculator.ExpressionParsing;
 public class Tokens : IReadOnlyList<IToken>
 {
     private readonly List<IToken> _tokens = [];
+    private readonly List<IToken> _replacement = [];
 
     private int _tokenIndex, _tokenOffset;
+    private DecimalSeparator _decimalSeparator = DecimalSeparator.Period;
     public int DisplayPosition { get; private set; }
 
-    public void Clear() => _tokens.Clear();
+    public void Clear()
+    {
+        _tokens.Clear();
+        _tokenIndex = _tokenOffset = DisplayPosition = 0;
+    }
 
     private const int MaxTokenHeadroom = 96;
 
@@ -23,7 +29,9 @@ public class Tokens : IReadOnlyList<IToken>
     {
         var separatorIndex = value.AsSpan().IndexOfAny((char)separator, 'E');
 
-        return separatorIndex < 0 ? value.Length : separatorIndex;
+        var wholePartLength = separatorIndex < 0 ? value.Length : separatorIndex;
+
+        return value.StartsWith('-') ? wholePartLength - 1 : wholePartLength;
     }
 
     private static bool CanAccept(string value, DecimalSeparator separator) =>
@@ -133,111 +141,28 @@ public class Tokens : IReadOnlyList<IToken>
 
     public int AddToken(IToken newToken, DecimalSeparator separator)
     {
-        if (_tokens.Count == 0)
+        var isInsideToken = _tokens.Count > 0 && _tokenOffset > 0 &&
+            _tokenOffset < _tokens[_tokenIndex].Value.Length;
+
+        if (newToken is NumberToken || isInsideToken)
         {
-            _tokens.Add(newToken);
-            return newToken.Value.Length;
+            return InsertAtCursor([newToken], separator);
         }
 
-        var token = _tokens[_tokenIndex];
+        // An operator between tokens leaves the numbers around it unchanged.
+        ApplyDecimalSeparator(separator);
+
         var logicalPosition = GetLogicalPosition();
-
-        if (token is NumberToken current && newToken is NumberToken)
-        {
-            var newValue = current.Value.Insert(_tokenOffset, newToken.Value);
-
-            if (!CanAccept(newValue, separator))
-            {
-                return logicalPosition;
-            }
-
-            _tokens[_tokenIndex] = new NumberToken(newValue, separator);
-        }
-        else if (token is NumberToken && newToken is OperatorToken)
-        {
-            if (_tokenOffset == 0)
-            {
-                _tokens.Insert(_tokenIndex, newToken);
-            }
-            else if (_tokenOffset == token.Value.Length)
-            {
-                _tokens.Insert(_tokenIndex + 1, newToken);
-            }
-            else
-            {
-                var value = token.Value;
-                var left = value[.._tokenOffset];
-                var right = value[_tokenOffset..];
-
-                _tokens[_tokenIndex] = new NumberToken(left, separator);
-                _tokens.Insert(_tokenIndex + 1, newToken);
-                _tokens.Insert(_tokenIndex + 2, new NumberToken(right, separator));
-            }
-        }
-        else if (token is OperatorToken && newToken is NumberToken)
-        {
-            if (_tokenOffset == 0)
-            {
-                if (_tokenIndex == 0)
-                {
-                    _tokens.Insert(0, newToken);
-                }
-                else if (_tokens[_tokenIndex - 1] is NumberToken num)
-                {
-                    var newValue = num.Value + newToken.Value;
-
-                    if (!CanAccept(newValue, separator))
-                    {
-                        return logicalPosition;
-                    }
-
-                    _tokens[_tokenIndex - 1] = new NumberToken(newValue, separator);
-                }
-                else if (_tokens[_tokenIndex - 1] is OperatorToken)
-                {
-                    _tokens.Insert(_tokenIndex, newToken);
-                }
-            }
-            else if (_tokenOffset == token.Value.Length)
-            {
-                if (_tokenIndex == _tokens.Count - 1)
-                {
-                    _tokens.Add(newToken);
-                }
-                else if (_tokens[_tokenIndex + 1] is NumberToken num)
-                {
-                    var newValue = newToken.Value + num.Value;
-
-                    if (!CanAccept(newValue, separator))
-                    {
-                        return logicalPosition;
-                    }
-
-                    _tokens[_tokenIndex + 1] = new NumberToken(newValue, separator);
-                }
-                else if (_tokens[_tokenIndex + 1] is OperatorToken)
-                {
-                    _tokens.Insert(_tokenIndex + 1, newToken);
-                }
-            }
-        }
-        else if (token is OperatorToken && newToken is OperatorToken)
-        {
-            if (_tokenOffset == 0)
-            {
-                _tokens.Insert(_tokenIndex, newToken);
-            }
-            else if (_tokenOffset == _tokens[_tokenIndex].Value.Length)
-            {
-                _tokens.Insert(_tokenIndex + 1, newToken);
-            }
-        }
+        var insertIndex = _tokens.Count == 0 || _tokenOffset == 0 ? _tokenIndex : _tokenIndex + 1;
+        _tokens.Insert(Math.Min(insertIndex, _tokens.Count), newToken);
 
         return logicalPosition + newToken.Value.Length;
     }
 
     public int RemoveToken(DecimalSeparator separator)
     {
+        ApplyDecimalSeparator(separator);
+
         if (_tokenIndex == 0 && _tokenOffset == 0)
         {
             return 0;
@@ -251,16 +176,16 @@ public class Tokens : IReadOnlyList<IToken>
             _tokens[_tokenIndex - 1] is OperatorToken op &&
             _tokens[_tokenIndex - 2] is NumberToken left)
         {
-            var newValue = left.Value + right.Value;
+            _replacement.Clear();
+            var value = left.Value;
 
-            if (!CanAccept(newValue, separator))
+            if (!TryJoinNumber(ref value, right.Value, separator))
             {
                 return logicalPosition;
             }
 
-            var newNumber = new NumberToken(newValue, separator);
-            _tokens[_tokenIndex - 2] = newNumber;
-            _tokens.RemoveRange(_tokenIndex - 1, 2);
+            AppendNumber(value, separator);
+            ReplaceTokens(_tokenIndex - 2, 3);
             return logicalPosition - op.Value.Length;
         }
 
@@ -279,25 +204,23 @@ public class Tokens : IReadOnlyList<IToken>
                 return logicalPosition - 1;
             }
 
+            // Only a decimal exponent has a sign; a hexadecimal E is a digit like any other.
             if (num.Value[_tokenOffset - 1] == 'E' &&
                 _tokenOffset < num.Value.Length &&
                 num.Value[_tokenOffset] is '+' or '-')
             {
-                var mantissa = num.Value[..(_tokenOffset - 1)];
-                var exponentPart = num.Value[(_tokenOffset + 1)..];
-                OperatorToken signToken = num.Value[_tokenOffset] == '+'
+                _replacement.Clear();
+                AppendNumber(num.Value[..(_tokenOffset - 1)], separator);
+                _replacement.Add(num.Value[_tokenOffset] == '+'
                     ? PlusToken.Instance
-                    : MinusToken.Instance;
-
-                _tokens[_tokenIndex] = new NumberToken(mantissa, separator);
-                _tokens.Insert(_tokenIndex + 1, signToken);
-                _tokens.Insert(_tokenIndex + 2, new NumberToken(exponentPart, separator));
+                    : MinusToken.Instance);
+                AppendNumber(num.Value[(_tokenOffset + 1)..], separator);
+                ReplaceTokens(_tokenIndex, 1);
 
                 return logicalPosition - 1;
             }
 
-            var newValue = num.Value.Remove(_tokenOffset - 1, 1);
-            _tokens[_tokenIndex] = new NumberToken(newValue, separator);
+            _tokens[_tokenIndex] = CreateNumber(num.Value.Remove(_tokenOffset - 1, 1), separator);
             return logicalPosition - 1;
         }
 
@@ -313,7 +236,7 @@ public class Tokens : IReadOnlyList<IToken>
                 }
                 else
                 {
-                    _tokens[_tokenIndex - 1] = new NumberToken(previousNumber.Value[..^1], separator);
+                    _tokens[_tokenIndex - 1] = CreateNumber(previousNumber.Value[..^1], separator);
                 }
 
                 return logicalPosition - 1;
@@ -330,95 +253,130 @@ public class Tokens : IReadOnlyList<IToken>
         return logicalPosition - currentTokenLength;
     }
 
-    public int AddTokens(IReadOnlyList<IToken> sequence, DecimalSeparator separator)
+    public int AddTokens(IReadOnlyList<IToken> sequence, DecimalSeparator separator) =>
+        sequence.OfType<NumberToken>().All(number => CanAccept(number.Value, separator))
+            ? InsertAtCursor(sequence, separator)
+            : GetLogicalPosition();
+
+    private int InsertAtCursor(IReadOnlyList<IToken> sequence, DecimalSeparator separator)
     {
-        if (sequence.Count == 0)
-        {
-            return GetLogicalPosition();
-        }
+        ApplyDecimalSeparator(separator);
 
         var logicalPosition = GetLogicalPosition();
-        var insertIndex = Math.Clamp(_tokenIndex + 1, 0, _tokens.Count);
+        var (startIndex, replacedCount, leftPart, rightPart) = GetNumberPartsAtCursor();
+        _replacement.Clear();
+        var value = leftPart;
 
-        NumberToken? left = null;
-        NumberToken? right = null;
-        var firstToken = sequence[0] as NumberToken;
-        var lastToken = sequence[^1] as NumberToken;
-
-        var mergeLeft =
-            firstToken != null &&
-            _tokenIndex >= 0 &&
-            _tokenIndex < _tokens.Count &&
-            (left = _tokens[_tokenIndex] as NumberToken) != null;
-
-        var mergeRight =
-            lastToken != null &&
-            insertIndex < _tokens.Count &&
-            (right = _tokens[insertIndex] as NumberToken) != null;
-
-        if (sequence.Count == 1 && mergeLeft && mergeRight)
+        foreach (var token in sequence)
         {
-            var newValue = left!.Value + firstToken!.Value + right!.Value;
-
-            if (!CanAccept(newValue, separator))
+            if (token is not NumberToken)
+            {
+                AppendNumber(value, separator);
+                _replacement.Add(token);
+                value = string.Empty;
+            }
+            else if (!TryJoinNumber(ref value, token.Value, separator))
             {
                 return logicalPosition;
             }
-
-            _tokens[_tokenIndex] = new NumberToken(newValue, separator);
-            _tokens.RemoveAt(insertIndex);
-
-            return logicalPosition + firstToken.Value.Length;
         }
 
-        var startIndex = mergeLeft ? 1 : 0;
-        var insertCount = sequence.Count - (mergeLeft ? 1 : 0) - (mergeRight ? 1 : 0);
-
-        var addedLength = 0;
-
-        if (insertCount > 0)
+        if (!TryJoinNumber(ref value, rightPart, separator))
         {
-            for (var i = startIndex; i < startIndex + insertCount; i++)
-            {
-                var value = sequence[i].Value;
-                addedLength += value.Length;
-
-                if (!CanAccept(value, separator))
-                {
-                    return logicalPosition;
-                }
-            }
-
-            _tokens.InsertRange(insertIndex, sequence.Skip(startIndex).Take(insertCount));
+            return logicalPosition;
         }
 
-        if (mergeLeft)
+        AppendNumber(value, separator);
+        ReplaceTokens(startIndex, replacedCount);
+
+        return logicalPosition + sequence.Sum(token => token.Value.Length);
+    }
+
+    /// <summary>
+    /// Finds the number text on both sides of the cursor and the tokens that hold it.
+    /// </summary>
+    private (int StartIndex, int Count, string LeftPart, string RightPart) GetNumberPartsAtCursor()
+    {
+        if (_tokens.Count == 0)
         {
-            var newValue = left!.Value + firstToken!.Value;
-
-            if (!CanAccept(newValue, separator))
-            {
-                return logicalPosition;
-            }
-
-            _tokens[_tokenIndex] = new NumberToken(newValue, separator);
-            addedLength += firstToken.Value.Length;
+            return (0, 0, string.Empty, string.Empty);
         }
 
-        if (mergeRight)
+        if (_tokens[_tokenIndex] is NumberToken number)
         {
-            var newValue = lastToken!.Value + right!.Value;
-
-            if (!CanAccept(newValue, separator))
-            {
-                return logicalPosition;
-            }
-
-            _tokens[insertIndex + insertCount] = new NumberToken(newValue, separator);
-            addedLength += lastToken.Value.Length;
+            return (_tokenIndex, 1, number.Value[.._tokenOffset], number.Value[_tokenOffset..]);
         }
 
-        return logicalPosition + addedLength;
+        var insertIndex = _tokenOffset == 0 ? _tokenIndex : _tokenIndex + 1;
+        var left = insertIndex > 0 ? _tokens[insertIndex - 1] as NumberToken : null;
+        var right = insertIndex < _tokens.Count ? _tokens[insertIndex] as NumberToken : null;
+
+        return (left is null ? insertIndex : insertIndex - 1,
+            (left is null ? 0 : 1) + (right is null ? 0 : 1),
+            left?.Value ?? string.Empty,
+            right?.Value ?? string.Empty);
+    }
+
+    private bool TryJoinNumber(ref string value, string part, DecimalSeparator separator)
+    {
+        if (value.Length == 0 || part.Length == 0)
+        {
+            value += part;
+            return true;
+        }
+
+        if (part[0] == '-')
+        {
+            AppendNumber(value, separator);
+            _replacement.Add(MinusToken.Instance);
+            value = part[1..];
+            return true;
+        }
+
+        value += part;
+        return CanAccept(value, separator);
+    }
+
+    private void AppendNumber(string value, DecimalSeparator separator)
+    {
+        if (value.Length > 0)
+        {
+            _replacement.Add(CreateNumber(value, separator));
+        }
+    }
+
+    private static IToken CreateNumber(string value, DecimalSeparator separator) =>
+        value == MinusToken.Instance.Value
+            ? MinusToken.Instance
+            : new NumberToken(value, separator);
+
+    private void ReplaceTokens(int startIndex, int count)
+    {
+        _tokens.RemoveRange(startIndex, count);
+        _tokens.InsertRange(startIndex, _replacement);
+    }
+
+    /// <summary>
+    /// Rewrites the numbers typed before the decimal separator setting was changed.
+    /// </summary>
+    private void ApplyDecimalSeparator(DecimalSeparator separator)
+    {
+        if (separator == _decimalSeparator)
+        {
+            return;
+        }
+
+        for (var i = 0; i < _tokens.Count; i++)
+        {
+            if (_tokens[i] is NumberToken number &&
+                number.Value.Contains((char)_decimalSeparator))
+            {
+                _tokens[i] = new NumberToken(
+                    number.Value.Replace((char)_decimalSeparator, (char)separator), separator);
+            }
+        }
+
+        _decimalSeparator = separator;
     }
 
     private readonly StringBuilder _buffer = new();
@@ -426,6 +384,8 @@ public class Tokens : IReadOnlyList<IToken>
     public (string Text, int Position) GetTextInfo(int logicalPosition,
         ThousandSeparator thousandSeparator, DecimalSeparator decimalSeparator)
     {
+        ApplyDecimalSeparator(decimalSeparator);
+
         var groupSeparator = thousandSeparator.Character;
         var (logicalIndex, displayIndex) = (0, 0);
         int? selection = null;
@@ -433,7 +393,9 @@ public class Tokens : IReadOnlyList<IToken>
         void EmitRaw(char c)
         {
             if (logicalIndex == logicalPosition)
+            {
                 selection = displayIndex;
+            }
 
             _buffer.Append(c);
 
@@ -468,7 +430,9 @@ public class Tokens : IReadOnlyList<IToken>
                 }
 
                 if (logicalIndex == logicalPosition)
+                {
                     selection = displayIndex;
+                }
 
                 if (number.IntegerLength < number.Value.Length)
                 {
@@ -481,7 +445,9 @@ public class Tokens : IReadOnlyList<IToken>
                 }
 
                 if (logicalIndex == logicalPosition)
+                {
                     selection = displayIndex;
+                }
             }
             else
             {
@@ -491,7 +457,9 @@ public class Tokens : IReadOnlyList<IToken>
                 }
 
                 if (logicalIndex == logicalPosition)
+                {
                     selection = displayIndex;
+                }
             }
         }
 
