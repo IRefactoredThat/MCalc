@@ -22,20 +22,23 @@ public class CalculatorOutputViewModel(Calculation calculation) : INotifyPropert
     public void Update(Result<Number> newResult, Func<Number, string> format)
     {
         calculation.Result = newResult;
-        Output = newResult.ValueOrDefault(format, string.Empty);
+        Output = newResult is Number value ? format(value) : string.Empty;
     }
 
     public void ConsumeResult(Action<Number> setResult, Action<Error> onError)
     {
-        if (calculation.Result is null)
+        switch (calculation.Result)
         {
-            onError(new EmptyExpression());
-            return;
+            case Number result:
+                setResult(result);
+                calculation.Result = null;
+                break;
+            case Error error:
+                onError(error);
+                break;
+            case null:
+                onError(new EmptyExpression());
+                break;
         }
-        calculation.Result?.Switch(result =>
-        {
-            setResult(result);
-            calculation.Result = null;
-        }, onError);
     }
 }

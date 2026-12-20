@@ -1,7 +1,6 @@
 using System.Globalization;
 using CalculatorApp.PlatformShared.Visuals.TextButton;
 using Essentials.Dates;
-using Essentials.ResultType;
 
 namespace CalculatorApp.Pages.Date.Calendar;
 
@@ -104,11 +103,15 @@ public partial class DateCalendar
             ? YearsPerPage * DateCalculator.MonthsPerYear
             : 1;
 
+        var period = new DatePeriod(Years: 0, monthCount, Weeks: 0, Days: 0,
+            Operation: direction < 0 ? PeriodOperation.Subtract : PeriodOperation.Add);
+
         // The calendar stays where it is at the first and last supported year.
-        DateCalculator.Add(_displayedMonth.ToDateTime(TimeOnly.MinValue),
-                new DatePeriod(Years: 0, monthCount, Weeks: 0, Days: 0,
-                    Operation: direction < 0 ? PeriodOperation.Subtract : PeriodOperation.Add))
-            .Switch(month => _displayedMonth = DateOnly.FromDateTime(month), _ => { });
+        if (DateCalculator.Add(_displayedMonth.ToDateTime(TimeOnly.MinValue), period) is DateTime month)
+        {
+            _displayedMonth = DateOnly.FromDateTime(month);
+        }
+
         UpdateContent();
     }
 

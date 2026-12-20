@@ -231,28 +231,27 @@ internal sealed class TokenSession
         DecimalSeparator).Text;
 
     public Result<Number> Evaluate() =>
-        Parse().Map(node => node.Evaluate(new EvaluationContext(Mode, Essentials.Numerics.Number.Precision)));
+        Parse() switch
+        {
+            Error error => error,
+            ExpressionNode node => node.Evaluate(
+                new EvaluationContext(Mode, Essentials.Numerics.Number.Precision)),
+        };
 
     public Number Value()
     {
-        Number? value = null;
-        string? failure = null;
+        var value = Evaluate().Value as Number?;
 
-        Evaluate().Switch(result => value = result, error => failure = error.GetType().Name);
-
-        Assert.That(failure, Is.Null, "Expected a value");
+        Assert.That(value, Is.Not.Null, "Expected a value");
 
         return value!.Value;
     }
 
     public Error Error()
     {
-        Error? error = null;
-        var succeeded = false;
+        var error = Evaluate().Value as Error;
 
-        Evaluate().Switch(_ => succeeded = true, failure => error = failure);
-
-        Assert.That(succeeded, Is.False, "Expected an error");
+        Assert.That(error, Is.Not.Null, "Expected an error");
 
         return error!;
     }

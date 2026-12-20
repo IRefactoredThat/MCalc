@@ -17,7 +17,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
     private string _groupSeparator = string.Empty;
     private NumeralSystem _numeralSystem = NumeralSystem.Decimal;
     private int _precision;
-    private Result<ExpressionNode>? _root;
+    private Result<ExpressionNode> _root;
     private readonly List<TopLevelStep> _steps = [];
 
     /// <summary>
@@ -29,7 +29,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         _decimalSeparator = string.Empty;
         _groupSeparator = string.Empty;
         _numeralSystem = NumeralSystem.Decimal;
-        _root = null;
+        _root = default;
         _steps.Clear();
     }
 
@@ -53,7 +53,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
 
         if (hasSameFormat && HasSameTokens(tokens))
         {
-            return _root!;
+            return _root;
         }
 
         var firstDifference = FirstDifference(tokens);
@@ -85,7 +85,7 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
 
         if (stepIndex < 0)
         {
-            result = null!;
+            result = default;
             return false;
         }
 
@@ -95,9 +95,9 @@ internal sealed class IncrementalExpressionParser(ExpressionNodeMapper mapper)
         var resumed = ExpressionNodeParser.ResumeAfterStep(
             tokens, info, mapper, step, _steps, numeralSystem);
 
-        if (resumed.IsValue() && step.IsImplicit)
+        if (resumed is ExpressionNode && step.IsImplicit)
         {
-            result = null!;
+            result = default;
             return false;
         }
 

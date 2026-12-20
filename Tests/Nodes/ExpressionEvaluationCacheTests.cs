@@ -1,7 +1,6 @@
 using Calculator.ExpressionModel;
 using Essentials.Calculator;
 using Essentials.Numerics;
-using Essentials.ResultType;
 using Tests.Tokens;
 
 namespace Tests.Nodes;
@@ -16,9 +15,7 @@ public class ExpressionEvaluationCacheTests
 
     private static ExpressionNode Parsed(TokenSession session)
     {
-        ExpressionNode? node = null;
-
-        session.Parse().Switch(parsed => node = parsed, _ => { });
+        var node = session.Parse().Value as ExpressionNode;
 
         Assert.That(node, Is.Not.Null, "Expected a node");
         return node!;
@@ -26,9 +23,7 @@ public class ExpressionEvaluationCacheTests
 
     private static Number Evaluated(ExpressionNode node, EvaluationContext context)
     {
-        Number? value = null;
-
-        node.Evaluate(context).Switch(result => value = result, _ => { });
+        var value = node.Evaluate(context).Value as Number?;
 
         Assert.That(value, Is.Not.Null, "Expected a value");
         return value!.Value;

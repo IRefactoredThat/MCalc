@@ -21,6 +21,9 @@ public sealed class PrefixNode(
     public ExpressionNode Operand { get; } = operand;
 
     /// <inheritdoc/>
-    protected override Result<Number> EvaluateCore(EvaluationContext context) =>
-        Operand.Evaluate(context).Map(value => Definition.Apply(value, context.Mode));
+    protected override Result<Number> EvaluateCore(EvaluationContext context)
+    {
+        var operand = Operand.Evaluate(context);
+        return operand is Number value ? Definition.Apply(value, context.Mode) : operand;
+    }
 }

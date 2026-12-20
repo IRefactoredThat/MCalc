@@ -853,11 +853,13 @@ action `InversePrimary`, `SnackbarSize`).
   category with an `abstract record <Category>Error(string Message) : Error(Message)`.
   The message is a short, user-facing sentence that names the operation
   (`"Sqrt needs a non-negative number."`).
-- Consume results with the `ResultExtensions` combinators (`Map`, `SelfMap`, `Switch`,
-  `ValueOrDefault`, `IsValue`); do not read `Value`/`Error` directly from outside
-  `Essentials`.
-- Stateless tokens and errors are singletons: a `sealed` class with
-  `public static readonly X Instance = new();` (`PlusToken.Instance`, `None.Instance`).
+- `Result<T>` is a union of `T` and `Error`. Read it with pattern matching
+  (`result is Number value`, or a `switch` with an arm for `T` and one for `Error`). To pass
+  an error on, return the result itself when the type is the same (`BinaryNode`), or use an
+  `Error error => error` arm when it changes. Only tests read `Value`. Never use
+  `default(Result<T>)` as a result: it holds neither case.
+- Stateless tokens are singletons: a `sealed` class with
+  `public static readonly X Instance = new();` (`PlusToken.Instance`, `MinusToken.Instance`).
 - Operators are described by data (`BinaryOperatorDefinition`,
   `UnaryOperatorDefinition`, … in `OperatorCatalog`). Add an operator by adding a
   definition, not by branching in the parser.
@@ -978,7 +980,7 @@ public void SetSizeScale(string sizeName, double value)
 ### Call chains
 
 Chained fluent calls start a new line indented 4 spaces, one call per line
-(`.SelfMap(...)`, `.SelectMany(...)`, `.Where(...)`).
+(`.SelectMany(...)`, `.Where(...)`).
 
 ## 7. Dependency Injection & Startup
 

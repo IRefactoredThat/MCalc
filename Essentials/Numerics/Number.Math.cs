@@ -706,8 +706,8 @@ public readonly partial struct Number
             return new HyperbolicDomainError(AcothToken.Instance);
         }
 
-        return One.DivideWith(this)
-            .SelfMap(result => result.Atanh());
+        var reciprocal = One.DivideWith(this);
+        return reciprocal is Number value ? value.Atanh() : reciprocal;
     }
 
     public Result<Number> Asech()
@@ -717,8 +717,8 @@ public readonly partial struct Number
             return new HyperbolicDomainError(AsechToken.Instance);
         }
 
-        return One.DivideWith(this)
-            .SelfMap(result => result.Acosh());
+        var reciprocal = One.DivideWith(this);
+        return reciprocal is Number value ? value.Acosh() : reciprocal;
     }
 
     public Result<Number> Acsch()
@@ -728,8 +728,8 @@ public readonly partial struct Number
             return new HyperbolicDomainError(AcschToken.Instance);
         }
 
-        return One.DivideWith(this)
-            .SelfMap(result => result.Asinh());
+        var reciprocal = One.DivideWith(this);
+        return reciprocal is Number value ? value.Asinh() : reciprocal;
     }
 
     public Result<Number> Factorial()

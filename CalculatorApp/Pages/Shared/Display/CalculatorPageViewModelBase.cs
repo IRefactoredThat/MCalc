@@ -15,6 +15,7 @@ using CalculatorApp.Pages.Settings.History;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Calculator;
+using Essentials.ErrorType;
 using Essentials.Numerics;
 using Essentials.ResultType;
 
@@ -125,7 +126,11 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
             var expression = _engine.Parse(
                 _tokens, FormattingSettings.NumberFormatInfo, CurrentNumeralSystem);
             var context = new EvaluationContext(CurrentAngleMode, Number.Precision);
-            result = await Task.Run(() => expression.Map(node => node.Evaluate(context)));
+            result = await Task.Run<Result<Number>>(() => expression switch
+            {
+                Error error => error,
+                ExpressionNode node => node.Evaluate(context),
+            });
         }
         while (_isOutputOutdated);
 

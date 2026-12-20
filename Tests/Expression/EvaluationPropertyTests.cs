@@ -1,7 +1,6 @@
 using Essentials.Calculator;
 using Essentials.ErrorType;
 using Essentials.Numerics;
-using Essentials.ResultType;
 using Tests.Tokens;
 
 namespace Tests.Expression;
@@ -174,8 +173,7 @@ public class EvaluationPropertyTests
 
         PlayAll(GenerateArbitrary(seed), session);
 
-        session.Evaluate()
-            .Switch(_ => { }, error => Assert.That(error, Is.InstanceOf<Error>()));
+        Assert.That(session.Evaluate().Value, Is.InstanceOf<Number>().Or.InstanceOf<Error>());
     }
 
     [TestCaseSource(nameof(Seeds))]
@@ -190,19 +188,7 @@ public class EvaluationPropertyTests
         PlayAll(tokens, first);
         PlayAll(tokens, second);
 
-        Number? firstValue = null;
-        Number? secondValue = null;
-        var firstFailed = false;
-        var secondFailed = false;
-
-        first.Evaluate().Switch(value => firstValue = value, _ => firstFailed = true);
-        second.Evaluate().Switch(value => secondValue = value, _ => secondFailed = true);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(firstFailed, Is.EqualTo(secondFailed));
-            Assert.That(firstValue, Is.EqualTo(secondValue));
-        }
+        Assert.That(first.Evaluate().Value, Is.EqualTo(second.Evaluate().Value));
     }
 
     [TestCaseSource(nameof(Seeds))]
@@ -213,13 +199,13 @@ public class EvaluationPropertyTests
 
         PlayAll(GenerateWellFormed(random), session);
 
-        session.Evaluate().Switch(_ => { }, error => Assert.That(error,
+        Assert.That(session.Evaluate().Value,
             Is.Not.TypeOf<EmptyExpression>().And.Not.TypeOf<InvalidExpressionEnd>().And
             .Not.TypeOf<InvalidBinaryOperatorUse>()
             .And.Not.TypeOf<InvalidGroupingEndOperatorUse>().And
             .Not.TypeOf<ExpressionContainsEmptyGrouping>().And
             .Not.TypeOf<InvalidRightSideUnaryOperatorUse>().And
-            .Not.TypeOf<ExpressionNotEvaluated>().And.Not.TypeOf<NumberFormatError>()));
+            .Not.TypeOf<ExpressionNotEvaluated>().And.Not.TypeOf<NumberFormatError>());
     }
 
     [TestCaseSource(nameof(Seeds))]

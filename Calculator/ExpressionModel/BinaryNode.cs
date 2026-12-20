@@ -26,7 +26,20 @@ public sealed class BinaryNode(
     public ExpressionNode Right { get; } = right;
 
     /// <inheritdoc/>
-    protected override Result<Number> EvaluateCore(EvaluationContext context) =>
-        Left.Evaluate(context).Map(left => Right.Evaluate(context)
-            .Map(right => Definition.Apply(left, right)));
+    protected override Result<Number> EvaluateCore(EvaluationContext context)
+    {
+        var leftResult = Left.Evaluate(context);
+        if (leftResult is not Number left)
+        {
+            return leftResult;
+        }
+
+        var rightResult = Right.Evaluate(context);
+        if (rightResult is not Number right)
+        {
+            return rightResult;
+        }
+
+        return Definition.Apply(left, right);
+    }
 }

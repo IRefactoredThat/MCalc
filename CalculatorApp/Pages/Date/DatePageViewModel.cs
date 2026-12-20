@@ -9,7 +9,6 @@ using CalculatorApp.Pages.Settings.Date;
 using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Dates;
-using Essentials.ResultType;
 
 namespace CalculatorApp.Pages.Date;
 
@@ -427,9 +426,7 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
         }
         else
         {
-            DateCalculator.Add(_startDate, _period).Switch(
-                endDate => _endDate = endDate,
-                _ => _endDate = null);
+            _endDate = DateCalculator.Add(_startDate, _period) is DateTime endDate ? endDate : null;
         }
 
         OnPropertyChanged(nameof(HasEndDate));

@@ -35,14 +35,11 @@ public class NumberTests
 
     private static Number Value(Result<Number> result)
     {
-        Number value = default;
-        var failed = false;
+        var value = result.Value as Number?;
 
-        result.Switch(resultValue => value = resultValue, _ => failed = true);
+        Assert.That(value, Is.Not.Null, "Expected a value");
 
-        Assert.That(failed, Is.False, "Expected a value");
-
-        return value;
+        return value!.Value;
     }
 
     [Test]
@@ -64,12 +61,9 @@ public class NumberTests
 
     private static Error Error(Result<Number> result)
     {
-        Error? error = null;
-        var succeeded = false;
+        var error = result.Value as Error;
 
-        result.Switch(_ => succeeded = true, resultError => error = resultError);
-
-        Assert.That(succeeded, Is.False, "Expected an error");
+        Assert.That(error, Is.Not.Null, "Expected an error");
 
         return error!;
     }
@@ -374,8 +368,8 @@ public class NumberTests
     public void CircularFunctionsAreOddForAnglesBeyondAQuarterTurn() =>
         AtPrecision(30, () =>
         {
-            var angle = Value(Number.CreateUnsafe(3).MultiplyWith(Number.Pi)
-                .SelfMap(product => product.DivideWith(Number.CreateUnsafe(4))));
+            var angle = Value(Value(Number.CreateUnsafe(3).MultiplyWith(Number.Pi))
+                .DivideWith(Number.CreateUnsafe(4)));
             var negativeAngle = angle.Negate();
 
             using (Assert.EnterMultipleScope())

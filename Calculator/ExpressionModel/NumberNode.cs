@@ -14,5 +14,5 @@ public sealed class NumberNode(Number value) : ExpressionNode
     public Number Value { get; } = value;
 
     /// <inheritdoc/>
-    protected override Result<Number> EvaluateCore(EvaluationContext context) => Value.ToResult();
+    protected override Result<Number> EvaluateCore(EvaluationContext context) => Value;
 }

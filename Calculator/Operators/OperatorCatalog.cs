@@ -1,6 +1,5 @@
 using Essentials.Calculator;
 using Essentials.ErrorType;
-using Essentials.ResultType;
 
 namespace Calculator.Operators;
 
@@ -54,14 +53,14 @@ internal static class OperatorCatalog
 
         new(PercentToken.Instance, 20, false,
             static (left, right) => right.IsZero()
-                ? left.ToResult()
+                ? left
                 : OperatorApplication.Apply(PercentToken.Instance, left.ModuloWith, right)),
     ];
 
     private static readonly PrefixOperatorDefinition[] PrefixDefinitions =
     [
         new(PlusToken.Instance, 25,
-            static (value, _) => value.ToResult()),
+            static (value, _) => value),
 
         new(MinusToken.Instance, 25,
             static (value, _) => OperatorApplication.Apply(MinusToken.Instance, value.Negate)),

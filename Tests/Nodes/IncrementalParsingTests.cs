@@ -53,9 +53,7 @@ public class IncrementalParsingTests
 
     private static ExpressionNode ParsedNode(Result<ExpressionNode> result)
     {
-        ExpressionNode? node = null;
-
-        result.Switch(parsed => node = parsed, _ => { });
+        var node = result.Value as ExpressionNode;
 
         Assert.That(node, Is.Not.Null, "Expected a node");
         return node!;
@@ -64,13 +62,8 @@ public class IncrementalParsingTests
     private static void AssertResult(
         Result<ExpressionNode> expected, Result<ExpressionNode> actual, string context)
     {
-        ExpressionNode? expectedNode = null;
-        Error? expectedError = null;
-        expected.Switch(node => expectedNode = node, error => expectedError = error);
-
-        ExpressionNode? actualNode = null;
-        Error? actualError = null;
-        actual.Switch(node => actualNode = node, error => actualError = error);
+        var expectedNode = expected.Value as ExpressionNode;
+        var actualNode = actual.Value as ExpressionNode;
 
         Assert.That(actualNode is not null, Is.EqualTo(expectedNode is not null),
             $"{context}: success mismatch");
@@ -83,8 +76,8 @@ public class IncrementalParsingTests
             return;
         }
 
-        Assert.That(actualError, Is.Not.Null, $"{context}: expected an error");
-        Assert.That(actualError!.GetType(), Is.EqualTo(expectedError!.GetType()),
+        Assert.That(actual.Value, Is.InstanceOf<Error>(), $"{context}: expected an error");
+        Assert.That(actual.Value, Is.TypeOf(expected.Value!.GetType()),
             $"{context}: error mismatch");
     }
 

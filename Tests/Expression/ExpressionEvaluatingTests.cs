@@ -2,7 +2,6 @@ using System.Globalization;
 using Essentials.Calculator;
 using Essentials.ErrorType;
 using Essentials.Numerics;
-using Essentials.ResultType;
 using Tests.Tokens;
 
 namespace Tests.Expression;
@@ -512,10 +511,8 @@ public class ExpressionEvaluatingTests
     [Test]
     public void FactorialAboveTheOverflowBoundaryIsRejected()
     {
-        Number.Ten
-            .MultiplyWith(Number.Ten)
-            .SelfMap(result => result.MultiplyWith(Number.Ten))
-            .Switch(result => _session.Type($"{result}!"), _ => _session.Error());
+        _session.Type("1000!");
+
         Assert.That(_session.Error(), Is.TypeOf<NumberOverflow>());
     }
 

@@ -1,19 +1,12 @@
 using Essentials.Dates;
-using Essentials.ResultType;
 
 namespace Tests.Dates;
 
 [TestFixture]
 public class DateCalculatorTests
 {
-    private static DateTime? Add(string date, DatePeriod period)
-    {
-        DateTime? endDate = null;
-        DateCalculator.Add(DateTime.Parse(date), period)
-            .Switch(value => endDate = value, _ => { });
-
-        return endDate;
-    }
+    private static DateTime? Add(string date, DatePeriod period) =>
+        DateCalculator.Add(DateTime.Parse(date), period) is DateTime endDate ? endDate : null;
 
     [TestCase("2026-12-18", 0, 0, 90, PeriodOperation.Add, "2027-03-18")]
     [TestCase("2026-12-18", 0, 0, 90, PeriodOperation.Subtract, "2026-09-19")]

@@ -99,12 +99,9 @@ public class ExpressionParsingTests
 
     private ExpressionNode Parsed()
     {
-        ExpressionNode? node = null;
-        string? failure = null;
+        var node = Parse().Value as ExpressionNode;
 
-        Parse().Switch(parsed => node = parsed, error => failure = error.GetType().Name);
-
-        Assert.That(failure, Is.Null, "Expected a node");
+        Assert.That(node, Is.Not.Null, "Expected a node");
         return node!;
     }
 
@@ -113,12 +110,9 @@ public class ExpressionParsingTests
 
     private Error Error()
     {
-        Error? error = null;
-        var succeeded = false;
+        var error = Parse().Value as Error;
 
-        Parse().Switch(_ => succeeded = true, parsedError => error = parsedError);
-
-        Assert.That(succeeded, Is.False, "Expected an error");
+        Assert.That(error, Is.Not.Null, "Expected an error");
 
         return error!;
     }
