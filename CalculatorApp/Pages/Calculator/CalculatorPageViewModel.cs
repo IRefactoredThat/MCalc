@@ -67,6 +67,7 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
 
     private void ToggleAngleMode()
     {
+        FinishResultTransition();
         AngleMode = AngleMode == AngleMode.RAD ? AngleMode.DEG : AngleMode.RAD;
         UpdateOutput();
     }

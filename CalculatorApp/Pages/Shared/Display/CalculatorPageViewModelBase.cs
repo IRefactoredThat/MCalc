@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Calculator.ExpressionComposition;
+using Calculator.ExpressionModel;
 using Calculator.ExpressionParsing;
 using CalculatorApp.Pages.Shared.History;
 using CalculatorApp.Pages.Shared.History.Converters;
@@ -15,6 +16,7 @@ using CalculatorApp.Pages.Settings.Layout;
 using CalculatorApp.PlatformShared.Services;
 using Essentials.Calculator;
 using Essentials.Numerics;
+using Essentials.ResultType;
 
 namespace CalculatorApp.Pages.Shared.Display;
 
@@ -25,8 +27,10 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
     private readonly Tokens _tokens;
     private readonly ExpressionEngine _engine;
     private readonly IUserMessageDisplayer _userMessageDisplayer;
-    private bool _isAnimating;
-    private int _outputVersion;
+    private bool _isEvaluating;
+    private bool _isOutputOutdated;
+    private Task _outputUpdate = Task.CompletedTask;
+    private (NumberToken Result, IInputOutput Display)? _transition;
 
     public AnimationSettings AnimationSettings { get; }
     public FormattingSettings FormattingSettings { get; }
@@ -87,7 +91,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     protected void ClearInput()
     {
-        if (_isAnimating)
+        if (!TryStartEdit())
         {
             return;
         }
@@ -99,52 +103,103 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     protected async void UpdateOutput()
     {
-        var numberFormat = FormattingSettings.NumberFormatInfo;
-        var angleMode = CurrentAngleMode;
-        var numeralSystem = CurrentNumeralSystem;
-        var version = ++_outputVersion;
+        _isOutputOutdated = true;
 
-        var result = await Task.Run(() =>
-            _engine.ParseAndEvaluate(_tokens, numberFormat, angleMode, numeralSystem));
-
-        if (version != _outputVersion)
+        if (!_outputUpdate.IsCompleted)
         {
             return;
         }
+
+        _outputUpdate = UpdateOutputAsync();
+        await _outputUpdate;
+    }
+
+    private async Task UpdateOutputAsync()
+    {
+        Result<Number> result;
+
+        do
+        {
+            _isOutputOutdated = false;
+            // Parse here, as the input can change while the evaluation runs in the background.
+            var expression = _engine.Parse(
+                _tokens, FormattingSettings.NumberFormatInfo, CurrentNumeralSystem);
+            var context = new EvaluationContext(CurrentAngleMode, Number.Precision);
+            result = await Task.Run(() => expression.Map(node => node.Evaluate(context)));
+        }
+        while (_isOutputOutdated);
 
         OutputViewModel.Update(result, value => FormatResult(value, useGrouping: true));
     }
 
-    private void Evaluate(IInputOutput inputOutput)
+    private async void Evaluate(IInputOutput inputOutput)
     {
-        if (_isAnimating)
+        if (_isEvaluating || FinishResultTransition())
         {
             return;
         }
 
-        OutputViewModel.ConsumeResult(async result =>
+        _isEvaluating = true;
+        await _outputUpdate;
+        _isEvaluating = false;
+
+        OutputViewModel.ConsumeResult(
+            result => MoveResultToInput(result, inputOutput),
+            error => _userMessageDisplayer.ShowMessage(error.Message, null));
+    }
+
+    private async void MoveResultToInput(Number result, IInputOutput inputOutput)
+    {
+        var resultToken = new NumberToken(
+            FormatResult(result, useGrouping: false),
+            FormattingSettings.DecimalSeparator);
+
+        if (HistorySettings.HistoryEnabled)
         {
-            _isAnimating = true;
-            var resultToken = new NumberToken(
-                FormatResult(result, useGrouping: false),
-                FormattingSettings.DecimalSeparator);
+            HistoryViewModel.InsertCommand.Execute(
+                new HistoryItem(_tokens.ToTokenText(), resultToken.Value, CurrentNumeralSystem));
+        }
 
-            if (HistorySettings.HistoryEnabled)
-            {
-                HistoryViewModel.InsertCommand.Execute(
-                    new HistoryItem(_tokens.ToTokenText(), resultToken.Value, CurrentNumeralSystem));
-            }
+        _transition = (resultToken, inputOutput);
+        await inputOutput.AnimateResultTransition(AnimationSettings);
 
-            await inputOutput.AnimateResultPreTransition(AnimationSettings);
-            InputViewModel.SetResult(resultToken);
-            await inputOutput.AnimateResultPostTransition(AnimationSettings);
-            _isAnimating = false;
-        }, error => _userMessageDisplayer.ShowMessage(error.Message, null));
+        if (_transition?.Result == resultToken)
+        {
+            FinishResultTransition();
+        }
+    }
+
+    /// <summary>
+    /// Puts the result into the input at once if it is still being animated there.
+    /// </summary>
+    /// <returns>Whether a transition was running.</returns>
+    protected bool FinishResultTransition()
+    {
+        if (_transition is not { } transition)
+        {
+            return false;
+        }
+
+        _transition = null;
+        InputViewModel.SetResult(transition.Result);
+        transition.Display.FinishResultTransition(AnimationSettings);
+        return true;
+    }
+
+    private bool TryStartEdit()
+    {
+        if (_isEvaluating)
+        {
+            return false;
+        }
+
+        FinishResultTransition();
+        return true;
     }
 
     private void AppendTokenToInput(IToken token)
     {
-        if (_isAnimating)
+        if (!TryStartEdit())
         {
             return;
         }
@@ -155,7 +210,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     private void AppendExpression(HistoryItem item)
     {
-        if (_isAnimating)
+        if (!TryStartEdit())
         {
             return;
         }
@@ -188,7 +243,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     private void DeleteToken()
     {
-        if (_isAnimating)
+        if (!TryStartEdit())
         {
             return;
         }

@@ -7,7 +7,7 @@ using Essentials.ResultType;
 namespace Calculator.ExpressionComposition;
 
 /// <summary>
-/// Parses tokens into expression nodes and evaluates them.
+/// Parses tokens into expression nodes, reusing the nodes of earlier expressions.
 /// </summary>
 public sealed class ExpressionEngine
 {
@@ -51,20 +51,6 @@ public sealed class ExpressionEngine
         lock (_lock)
         {
             return _parser.Parse(tokens, info, numeralSystem);
-        }
-    }
-
-    /// <summary>
-    /// Parses and evaluates <paramref name="tokens"/>.
-    /// </summary>
-    public Result<Number> ParseAndEvaluate(
-        IReadOnlyList<IToken> tokens, NumberFormatInfo info, AngleMode mode,
-        NumeralSystem numeralSystem = NumeralSystem.Decimal)
-    {
-        lock (_lock)
-        {
-            var context = new EvaluationContext(mode, Number.Precision);
-            return _parser.Parse(tokens, info, numeralSystem).Map(node => node.Evaluate(context));
         }
     }
 }

@@ -231,7 +231,7 @@ internal sealed class TokenSession
         DecimalSeparator).Text;
 
     public Result<Number> Evaluate() =>
-        _engine.ParseAndEvaluate(_tokens, Info, Mode);
+        Parse().Map(node => node.Evaluate(new EvaluationContext(Mode, Essentials.Numerics.Number.Precision)));
 
     public Number Value()
     {

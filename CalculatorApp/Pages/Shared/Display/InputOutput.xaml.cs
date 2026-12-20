@@ -7,6 +7,8 @@ namespace CalculatorApp.Pages.Shared.Display;
 
 public partial class InputOutput : IInputOutput
 {
+    private const string TextColorAnimationName = "TextColorTo";
+
     private TypographySettings _typographySettings = null!;
     private ITextExtensions _textExtensions = null!;
 
@@ -60,7 +62,7 @@ public partial class InputOutput : IInputOutput
         return new Rect(x, y, element.Width, element.Height);
     }
 
-    public async Task AnimateResultPreTransition(AnimationSettings animationSettings)
+    public async Task AnimateResultTransition(AnimationSettings animationSettings)
     {
         if (animationSettings.OutputToInputAnimation == OutputToInputAnimation.None)
         {
@@ -99,8 +101,12 @@ public partial class InputOutput : IInputOutput
             inputAnimation);
     }
 
-    public Task AnimateResultPostTransition(AnimationSettings animationSettings)
+    public void FinishResultTransition(AnimationSettings animationSettings)
     {
+        Overlay.CancelAnimations();
+        Overlay.AbortAnimation(TextColorAnimationName);
+        InputField.CancelAnimations();
+
         if (animationSettings.OutputToInputAnimation is OutputToInputAnimation.Morph)
         {
             InputField.Opacity = 1;
@@ -113,8 +119,6 @@ public partial class InputOutput : IInputOutput
 
         ResetOverlay();
         InputField.InputEntry.Focus();
-
-        return Task.CompletedTask;
     }
 
     private void ResetOverlay()

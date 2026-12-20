@@ -4,6 +4,6 @@ namespace CalculatorApp.Pages.Shared.Display;
 
 public interface IInputOutput
 {
-    Task AnimateResultPreTransition(AnimationSettings animationSettings);
-    Task AnimateResultPostTransition(AnimationSettings animationSettings);
+    Task AnimateResultTransition(AnimationSettings animationSettings);
+    void FinishResultTransition(AnimationSettings animationSettings);
 }

@@ -66,6 +66,7 @@ public class ProgrammerPageViewModel : CalculatorPageViewModelBase
 
     private void CycleBase()
     {
+        FinishResultTransition();
         var previousBase = ActiveBase;
         ActiveBase = ActiveBase switch
         {
