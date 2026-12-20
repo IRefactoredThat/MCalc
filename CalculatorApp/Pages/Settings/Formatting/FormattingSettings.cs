@@ -26,6 +26,7 @@ public class FormattingSettings(IPreferences preferences) :
         {
             field = value;
             preferences.Set(nameof(DecimalSeparator), (int)value);
+            UpdateNumberFormatInfo();
             OnPropertyChanged();
         }
     }
@@ -49,6 +50,7 @@ public class FormattingSettings(IPreferences preferences) :
 
             field = value;
             preferences.Set(nameof(ThousandSeparator), (int)value);
+            UpdateNumberFormatInfo();
             OnPropertyChanged();
         }
     }
@@ -107,7 +109,9 @@ public class FormattingSettings(IPreferences preferences) :
         Precision = preferences.Get(nameof(Precision), Number.DefaultPrecision);
     }
 
-    public NumberFormatInfo NumberFormatInfo => new()
+    public NumberFormatInfo NumberFormatInfo { get; private set; } = new();
+
+    private void UpdateNumberFormatInfo() => NumberFormatInfo = new NumberFormatInfo
     {
         NumberDecimalSeparator = ((char)DecimalSeparator).ToString(),
         NumberGroupSeparator = ThousandSeparator.Character?.ToString() ?? string.Empty,
@@ -135,32 +139,34 @@ public class FormattingSettings(IPreferences preferences) :
             : value.ToString(numberBase, (char)DecimalSeparator,
                 useGrouping ? ThousandSeparator.Character : null);
 
-    public string Format(Number value, bool useGrouping)
+    public string Format(Number value, bool useGrouping) =>
+        value.ToString(GetNumberFormat(IsScientific(value), useGrouping), NumberFormatInfo);
+
+    private bool IsScientific(Number value) => !value.IsZero() && ENotation switch
     {
+        ENotation.Enabled => true,
+        ENotation.Auto => value.Abs() is var absValue &&
+            (absValue < Number.Ten.PowInteger(-AutoENotationDigits) ||
+             absValue >= Number.Ten.PowInteger(AutoENotationDigits)),
+        _ => false
+    };
+
+    private static string GetNumberFormat(bool isScientific, bool useGrouping)
+    {
+        if (isScientific && !useGrouping)
+        {
+            return Number.ExactScientificFormat;
+        }
+
         var fractionFormat = Number.Precision > 0
             ? $".{new string('#', Number.Precision)}"
             : string.Empty;
-        var decimalFormat = useGrouping ? $"#,0{fractionFormat}" : $"#0{fractionFormat}";
-        var scientificFormat = useGrouping ? $"0{fractionFormat}E+0" : Number.ExactScientificFormat;
 
-        if (value.IsZero() || ENotation == ENotation.Disabled)
+        if (isScientific)
         {
-            return value.ToString(decimalFormat, NumberFormatInfo);
+            return $"0{fractionFormat}E+0";
         }
 
-        var absValue = value.Abs();
-
-        var eNotationDigits = ENotation == ENotation.Auto
-            ? AutoENotationDigits
-            : 0;
-
-        var minDisplay = Number.Ten.PowInteger(-eNotationDigits);
-        var maxDisplay = Number.Ten.PowInteger(eNotationDigits);
-
-        var useScientific = absValue < minDisplay || absValue >= maxDisplay;
-
-        var format = useScientific || ENotation == ENotation.Enabled ? scientificFormat : decimalFormat;
-
-        return value.ToString(format, NumberFormatInfo);
+        return useGrouping ? $"#,0{fractionFormat}" : $"#0{fractionFormat}";
     }
 }
