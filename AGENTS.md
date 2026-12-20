@@ -860,6 +860,8 @@ action `InversePrimary`, `SnackbarSize`).
   an error on, return the result itself when the type is the same (`BinaryNode`), or use an
   `Error error => error` arm when it changes. Only tests read `Value`. Never use
   `default(Result<T>)` as a result: it holds neither case.
+- A base type whose full set of subtypes is known is `closed` (`Error`, `ExpressionNode`), and a
+  `switch` expression over it has no `_` arm, so the compiler reports a missing subtype.
 - Stateless tokens are singletons: a `sealed` class with
   `public static readonly X Instance = new();` (`PlusToken.Instance`, `MinusToken.Instance`).
 - Operators are described by data (`BinaryOperatorDefinition`,

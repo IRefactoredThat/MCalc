@@ -14,7 +14,7 @@ public readonly record struct EvaluationContext(AngleMode Mode, int Precision);
 /// <summary>
 /// Represents a node of an expression tree.
 /// </summary>
-public abstract class ExpressionNode
+public closed class ExpressionNode
 {
     private (EvaluationContext Context, Result<Number> Result)? _cache;
 

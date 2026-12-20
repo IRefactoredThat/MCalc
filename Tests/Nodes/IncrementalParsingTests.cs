@@ -89,7 +89,6 @@ public class IncrementalParsingTests
         PostfixNode postfix => $"({Describe(postfix.Operand)} {postfix.Definition.Token.Value})",
         BinaryNode binary =>
             $"({Describe(binary.Left)} {binary.Definition.Token.Value} {Describe(binary.Right)})",
-        _ => node.GetType().Name
     };
 
     [Test]

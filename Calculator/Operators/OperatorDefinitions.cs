@@ -8,7 +8,7 @@ namespace Calculator.Operators;
 /// <summary>
 /// Represents the metadata shared by every operator definition.
 /// </summary>
-public abstract class OperatorDefinition(OperatorToken token)
+public closed class OperatorDefinition(OperatorToken token)
 {
     /// <summary>
     /// The token that denotes the operator.
@@ -44,7 +44,7 @@ public sealed class BinaryOperatorDefinition(
 /// <summary>
 /// Represents the metadata shared by prefix and postfix operators.
 /// </summary>
-public abstract class UnaryOperatorDefinition(
+public closed class UnaryOperatorDefinition(
     OperatorToken token,
     int bindingPower,
     Func<Number, AngleMode, Result<Number>> apply) : OperatorDefinition(token)
