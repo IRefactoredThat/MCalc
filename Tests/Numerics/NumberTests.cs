@@ -151,23 +151,17 @@ public class NumberTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(Error(Number.Zero.Coth()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(CothToken.Instance));
+                Is.TypeOf<CothDomainError>());
             Assert.That(Error(Number.Zero.Csch()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(CschToken.Instance));
+                Is.TypeOf<CschDomainError>());
             Assert.That(Error(Number.One.Acoth()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AcothToken.Instance));
+                Is.TypeOf<AcothDomainError>());
             Assert.That(Error(Number.Zero.Asech()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AsechToken.Instance));
+                Is.TypeOf<AsechDomainError>());
             Assert.That(Error(Number.CreateUnsafe(2).Asech()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AsechToken.Instance));
+                Is.TypeOf<AsechDomainError>());
             Assert.That(Error(Number.Zero.Acsch()),
-                Is.TypeOf<HyperbolicDomainError>().With
-                    .Property(nameof(HyperbolicDomainError.Operator)).EqualTo(AcschToken.Instance));
+                Is.TypeOf<AcschDomainError>());
         }
     }
 

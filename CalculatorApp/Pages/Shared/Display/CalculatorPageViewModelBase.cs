@@ -150,7 +150,7 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
         OutputViewModel.ConsumeResult(
             result => MoveResultToInput(result, inputOutput),
-            error => _userMessageDisplayer.ShowMessage(error.Message, null));
+            error => _userMessageDisplayer.ShowMessage(error.GetMessage(), null));
     }
 
     private async void MoveResultToInput(Number result, IInputOutput inputOutput)

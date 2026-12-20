@@ -1,7 +1,10 @@
-﻿namespace Essentials.ErrorType;
+namespace Essentials.ErrorType;
+
 /// <summary>
 /// Represents an error that occurred during execution.
 /// Indicates a failure of some operation.
 /// </summary>
-/// <param name="Message">A simple message explaining the error.</param>
-public abstract record Error(string Message);
+/// <remarks>
+/// The text shown to the user comes from <see cref="ErrorExtensions"/>.
+/// </remarks>
+public closed record Error;

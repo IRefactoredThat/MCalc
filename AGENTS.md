@@ -849,10 +849,12 @@ action `InversePrimary`, `SnackbarSize`).
 ### Portable libraries (`Essentials`, `Calculator`)
 
 - Operations that can fail return `Result<T>` instead of throwing. Errors are
-  `record`s grouped by category in `Essentials/ErrorType/<Category>Errors.cs`, each
-  category with an `abstract record <Category>Error(string Message) : Error(Message)`.
-  The message is a short, user-facing sentence that names the operation
-  (`"Sqrt needs a non-negative number."`).
+  one-line `sealed record`s derived from the `closed record Error`, grouped by category in
+  `Essentials/ErrorType/<Category>Errors.cs`. An error takes the operator only if several
+  operators can cause it (`NumberOverflow`).
+- The text of an error is its arm in `ErrorExtensions.GetMessage()`: a short, user-facing
+  sentence that names the operation (`"Sqrt needs a non-negative number."`). Do not add a
+  `_` arm, so the compiler reports an error without a message.
 - `Result<T>` is a union of `T` and `Error`. Read it with pattern matching
   (`result is Number value`, or a `switch` with an arm for `T` and one for `Error`). To pass
   an error on, return the result itself when the type is the same (`BinaryNode`), or use an

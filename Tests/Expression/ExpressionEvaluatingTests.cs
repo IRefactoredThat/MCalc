@@ -684,26 +684,26 @@ public class ExpressionEvaluatingTests
         Assert.That(_session.Value(), Is.EqualTo(Number.Parse("1.57079632679489661923")));
     }
 
-    [TestCase("asin(2)")]
-    [TestCase("acos(2)")]
-    [TestCase("asec(0.5)")]
-    [TestCase("acsc(0.5)")]
-    [TestCase("acosh(0.5)")]
-    [TestCase("atanh(1)")]
-    [TestCase("atanh(2)")]
-    [TestCase("cot(0)")]
-    [TestCase("coth(0)")]
-    [TestCase("csch(0)")]
-    [TestCase("acoth(0)")]
-    [TestCase("acoth(1)")]
-    [TestCase("asech(0)")]
-    [TestCase("asech(2)")]
-    [TestCase("acsch(0)")]
-    public void OperatorOutsideItsDomainIsRejected(string source)
+    [TestCase("asin(2)", "Asin needs a value from -1 to 1.")]
+    [TestCase("acos(2)", "Acos needs a value from -1 to 1.")]
+    [TestCase("asec(0.5)", "Asec needs a value up to -1 or from 1.")]
+    [TestCase("acsc(0.5)", "Acsc needs a value up to -1 or from 1.")]
+    [TestCase("acosh(0.5)", "Acosh needs a value of 1 or more.")]
+    [TestCase("atanh(1)", "Atanh needs a value between -1 and 1.")]
+    [TestCase("atanh(2)", "Atanh needs a value between -1 and 1.")]
+    [TestCase("cot(0)", "Cot isn't defined at multiples of 180° (π).")]
+    [TestCase("coth(0)", "Coth isn't defined at zero.")]
+    [TestCase("csch(0)", "Csch isn't defined at zero.")]
+    [TestCase("acoth(0)", "Acoth needs a value below -1 or above 1.")]
+    [TestCase("acoth(1)", "Acoth needs a value below -1 or above 1.")]
+    [TestCase("asech(0)", "Asech needs a value above 0 and up to 1.")]
+    [TestCase("asech(2)", "Asech needs a value above 0 and up to 1.")]
+    [TestCase("acsch(0)", "Acsch isn't defined at zero.")]
+    public void OperatorOutsideItsDomainIsRejected(string source, string message)
     {
         _session.Type(source);
 
-        Assert.That(_session.Error(), Is.InstanceOf<DomainError>());
+        Assert.That(_session.Error().GetMessage(), Is.EqualTo(message));
     }
 
     [Test]

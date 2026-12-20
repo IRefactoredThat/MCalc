@@ -396,7 +396,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) < 0 || CompareExactTo(One) > 0)
         {
-            return new InverseTrigonometricDomainError(AsinToken.Instance);
+            return new AsinDomainError();
         }
 
         var scale = WorkingScale;
@@ -418,7 +418,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) < 0 || CompareExactTo(One) > 0)
         {
-            return new InverseTrigonometricDomainError(AcosToken.Instance);
+            return new AcosDomainError();
         }
 
         var scale = WorkingScale;
@@ -532,7 +532,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(One) < 0)
         {
-            return new HyperbolicDomainError(AcoshToken.Instance);
+            return new AcoshDomainError();
         }
 
         var scale = WorkingScale;
@@ -549,7 +549,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(NegativeOne) <= 0 || CompareExactTo(One) >= 0)
         {
-            return new HyperbolicDomainError(AtanhToken.Instance);
+            return new AtanhDomainError();
         }
 
         var scale = WorkingScale;
@@ -637,7 +637,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) < 0)
         {
-            return new InverseTrigonometricDomainError(AsecToken.Instance);
+            return new AsecDomainError();
         }
 
         var scale = WorkingScale;
@@ -659,7 +659,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) < 0)
         {
-            return new InverseTrigonometricDomainError(AcscToken.Instance);
+            return new AcscDomainError();
         }
 
         var scale = WorkingScale;
@@ -681,7 +681,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new HyperbolicDomainError(CothToken.Instance);
+            return new CothDomainError();
         }
 
         return One.DivideWith(Tanh());
@@ -693,7 +693,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new HyperbolicDomainError(CschToken.Instance);
+            return new CschDomainError();
         }
 
         return One.DivideWith(Sinh());
@@ -703,7 +703,7 @@ public readonly partial struct Number
     {
         if (Abs().CompareExactTo(One) <= 0)
         {
-            return new HyperbolicDomainError(AcothToken.Instance);
+            return new AcothDomainError();
         }
 
         var reciprocal = One.DivideWith(this);
@@ -714,7 +714,7 @@ public readonly partial struct Number
     {
         if (CompareExactTo(Zero) <= 0 || CompareExactTo(One) > 0)
         {
-            return new HyperbolicDomainError(AsechToken.Instance);
+            return new AsechDomainError();
         }
 
         var reciprocal = One.DivideWith(this);
@@ -725,7 +725,7 @@ public readonly partial struct Number
     {
         if (IsZero())
         {
-            return new HyperbolicDomainError(AcschToken.Instance);
+            return new AcschDomainError();
         }
 
         var reciprocal = One.DivideWith(this);
