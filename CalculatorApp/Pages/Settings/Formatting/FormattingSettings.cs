@@ -25,7 +25,7 @@ public class FormattingSettings(IPreferences preferences) :
         set
         {
             field = value;
-            preferences.Set(nameof(DecimalSeparator), (int)value);
+            preferences.Set(nameof(DecimalSeparator), value);
             UpdateNumberFormatInfo();
             OnPropertyChanged();
         }
@@ -49,7 +49,7 @@ public class FormattingSettings(IPreferences preferences) :
             }
 
             field = value;
-            preferences.Set(nameof(ThousandSeparator), (int)value);
+            preferences.Set(nameof(ThousandSeparator), value);
             UpdateNumberFormatInfo();
             OnPropertyChanged();
         }
@@ -61,7 +61,7 @@ public class FormattingSettings(IPreferences preferences) :
         set
         {
             field = value;
-            preferences.Set(nameof(ENotation), (int)value);
+            preferences.Set(nameof(ENotation), value);
             OnPropertyChanged();
             OnPropertyChanged(nameof(ENotationExponentThreshold));
         }
@@ -102,9 +102,9 @@ public class FormattingSettings(IPreferences preferences) :
 
     public void Reload()
     {
-        DecimalSeparator = (DecimalSeparator)preferences.Get(nameof(DecimalSeparator), (int)DefaultDecimalSeparator);
-        ThousandSeparator = (ThousandSeparator)preferences.Get(nameof(ThousandSeparator), (int)DefaultThousandSeparator);
-        ENotation = (ENotation)preferences.Get(nameof(ENotation), (int)DefaultENotation);
+        DecimalSeparator = preferences.Get(nameof(DecimalSeparator), DefaultDecimalSeparator);
+        ThousandSeparator = preferences.Get(nameof(ThousandSeparator), DefaultThousandSeparator);
+        ENotation = preferences.Get(nameof(ENotation), DefaultENotation);
         AutoENotationDigits = preferences.Get(nameof(AutoENotationDigits), DefaultAutoENotationDigits);
         Precision = preferences.Get(nameof(Precision), Number.DefaultPrecision);
     }

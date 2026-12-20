@@ -108,7 +108,7 @@ public class TypographySettings(IPreferences preferences, IFontFileLoader fontFi
         set
         {
             field = value;
-            preferences.Set(nameof(FontSource), (int)value);
+            preferences.Set(nameof(FontSource), value);
             ApplyAppFont();
             OnPropertyChanged();
         }
@@ -344,7 +344,7 @@ public class TypographySettings(IPreferences preferences, IFontFileLoader fontFi
             _factors[factorKey] = preferences.Get(factorKey, DefaultScale);
         }
 
-        FontSource = (FontSource)preferences.Get(nameof(FontSource), (int)FontSource.Default);
+        FontSource = preferences.Get(nameof(FontSource), FontSource.Default);
         var importedFont = preferences.Get(nameof(ImportedFont), string.Empty);
         ImportedFont = importedFont.Length > 0 && File.Exists(GetFontPath(importedFont)) ?
             importedFont :

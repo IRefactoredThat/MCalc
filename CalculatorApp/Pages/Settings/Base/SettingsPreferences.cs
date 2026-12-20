@@ -36,12 +36,25 @@ public class SettingsPreferences() :
         {
             return;
         }
+
+        if (value is Enum)
+        {
+            Set(key, Convert.ToInt32(value), sharedName);
+            return;
+        }
+
         _entries[key] = value;
         _preferences.Set(key, value, sharedName);
     }
 
     public T Get<T>(string key, T defaultValue, string? sharedName = null)
     {
+        if (defaultValue is Enum)
+        {
+            var number = Get(key, Convert.ToInt32(defaultValue), sharedName);
+            return (T)Enum.ToObject(typeof(T), number);
+        }
+
         var value = _preferences.Get(key, defaultValue, sharedName);
         if (value is null)
         {

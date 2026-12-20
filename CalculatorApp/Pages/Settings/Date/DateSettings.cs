@@ -23,7 +23,7 @@ public class DateSettings(IPreferences preferences) : INotifyPropertyChanged, IR
         set
         {
             field = value;
-            preferences.Set(nameof(DateOrder), (int)value);
+            preferences.Set(nameof(DateOrder), value);
             OnPropertyChanged();
         }
     }
@@ -45,15 +45,15 @@ public class DateSettings(IPreferences preferences) : INotifyPropertyChanged, IR
         set
         {
             field = value;
-            preferences.Set(nameof(AmountUnits), (int)value);
+            preferences.Set(nameof(AmountUnits), value);
             OnPropertyChanged();
         }
     }
 
     public void Reload()
     {
-        DateOrder = (DateOrder)preferences.Get(nameof(DateOrder), 0);
+        DateOrder = preferences.Get(nameof(DateOrder), DateOrder.YearMonthDay);
         PadWithZeros = preferences.Get(nameof(PadWithZeros), DefaultPadWithZeros);
-        AmountUnits = (DateUnits)preferences.Get(nameof(AmountUnits), (int)DefaultAmountUnits);
+        AmountUnits = preferences.Get(nameof(AmountUnits), DefaultAmountUnits);
     }
 }

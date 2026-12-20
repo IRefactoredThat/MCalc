@@ -23,7 +23,7 @@ public class AnimationSettings(IPreferences preferences) :
         get;
         set
         {
-            preferences.Set(nameof(CalculatorClickAnimation), (int)value);
+            preferences.Set(nameof(CalculatorClickAnimation), value);
             field = value;
             OnPropertyChanged();
         }
@@ -34,7 +34,7 @@ public class AnimationSettings(IPreferences preferences) :
         get;
         set
         {
-            preferences.Set(nameof(CalculatorTransitionAnimation), (int)value);
+            preferences.Set(nameof(CalculatorTransitionAnimation), value);
             field = value;
             OnPropertyChanged();
         }
@@ -45,7 +45,7 @@ public class AnimationSettings(IPreferences preferences) :
         get;
         set
         {
-            preferences.Set(nameof(OutputToInputAnimation), (int)value);
+            preferences.Set(nameof(OutputToInputAnimation), value);
             field = value;
             OnPropertyChanged();
         }
@@ -56,7 +56,7 @@ public class AnimationSettings(IPreferences preferences) :
         get;
         set
         {
-            preferences.Set(nameof(SettingsClickAnimation), (int)value);
+            preferences.Set(nameof(SettingsClickAnimation), value);
             field = value;
             OnPropertyChanged();
         }
@@ -67,7 +67,7 @@ public class AnimationSettings(IPreferences preferences) :
         get;
         set
         {
-            preferences.Set(nameof(SettingsTransitionAnimation), (int)value);
+            preferences.Set(nameof(SettingsTransitionAnimation), value);
             field = value;
             OnPropertyChanged();
         }
@@ -75,15 +75,15 @@ public class AnimationSettings(IPreferences preferences) :
 
     public void Reload()
     {
-        CalculatorClickAnimation = (ClickAnimation)
-            preferences.Get(nameof(CalculatorClickAnimation), 0);
-        CalculatorTransitionAnimation = (TransitionAnimation)
-            preferences.Get(nameof(CalculatorTransitionAnimation), 0);
-        OutputToInputAnimation = (OutputToInputAnimation)
-            preferences.Get(nameof(OutputToInputAnimation), 0);
-        SettingsClickAnimation = (ClickAnimation)
-            preferences.Get(nameof(SettingsClickAnimation), 0);
-        SettingsTransitionAnimation = (TransitionAnimation)
-            preferences.Get(nameof(SettingsTransitionAnimation), 0);
+        CalculatorClickAnimation =
+            preferences.Get(nameof(CalculatorClickAnimation), ClickAnimation.Scale);
+        CalculatorTransitionAnimation =
+            preferences.Get(nameof(CalculatorTransitionAnimation), TransitionAnimation.Fade);
+        OutputToInputAnimation =
+            preferences.Get(nameof(OutputToInputAnimation), OutputToInputAnimation.Morph);
+        SettingsClickAnimation =
+            preferences.Get(nameof(SettingsClickAnimation), ClickAnimation.Scale);
+        SettingsTransitionAnimation =
+            preferences.Get(nameof(SettingsTransitionAnimation), TransitionAnimation.Fade);
     }
 }

@@ -44,7 +44,7 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
         set
         {
             field = value;
-            preferences.Set(nameof(OverflowBehavior), (int)value);
+            preferences.Set(nameof(OverflowBehavior), value);
             OnPropertyChanged();
         }
     }
@@ -55,7 +55,7 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
         set
         {
             field = value;
-            preferences.Set(nameof(DuplicationBehavior), (int)value);
+            preferences.Set(nameof(DuplicationBehavior), value);
             OnPropertyChanged();
         }
     }
@@ -67,7 +67,7 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
     {
         HistoryEnabled = preferences.Get(nameof(HistoryEnabled), true);
         MaxEntryCount = preferences.Get(nameof(MaxEntryCount), DefaultMaxEntryCount);
-        OverflowBehavior = (EntryOverflowBehavior)preferences.Get(nameof(OverflowBehavior), 0);
-        DuplicationBehavior = (EntryDuplicationBehavior)preferences.Get(nameof(DuplicationBehavior), 0);
+        OverflowBehavior = preferences.Get(nameof(OverflowBehavior), EntryOverflowBehavior.Overwrite);
+        DuplicationBehavior = preferences.Get(nameof(DuplicationBehavior), EntryDuplicationBehavior.Allow);
     }
 }

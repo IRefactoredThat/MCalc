@@ -44,7 +44,7 @@ public class LayoutSettings(
         set
         {
             field = value;
-            preferences.Set(nameof(GridLayout), (int)value);
+            preferences.Set(nameof(GridLayout), value);
             OnPropertyChanged();
             OnPropertyChanged(nameof(GridViewModel));
             GridViewModel.Update(IncludeACButton);
@@ -117,7 +117,7 @@ public class LayoutSettings(
     public void Reload()
     {
         _customGridViewModel = new Lazy<CustomGridViewModel>(customModelStorage.Get);
-        GridLayout = (GridLayout)preferences.Get(nameof(GridLayout), 0);
+        GridLayout = preferences.Get(nameof(GridLayout), GridLayout.Simple);
         ButtonSpacing = preferences.Get(nameof(ButtonSpacing), DefaultButtonSpacing);
         Roundness = preferences.Get(nameof(Roundness), DefaultRoundness);
         IncludeACButton = preferences.Get(nameof(IncludeACButton), false);
