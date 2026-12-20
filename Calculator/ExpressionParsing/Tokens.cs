@@ -333,17 +333,18 @@ public class Tokens : IReadOnlyList<IToken>
 
     private bool TryJoinNumber(ref string value, string part, DecimalSeparator separator)
     {
-        if (value.Length == 0 || part.Length == 0)
-        {
-            value += part;
-            return true;
-        }
-
-        if (part[0] == '-')
+        // A sign is always its own token, so a negative result is read like a typed one.
+        if (part.StartsWith('-'))
         {
             AppendNumber(value, separator);
             _replacement.Add(MinusToken.Instance);
             value = part[1..];
+            return true;
+        }
+
+        if (value.Length == 0 || part.Length == 0)
+        {
+            value += part;
             return true;
         }
 

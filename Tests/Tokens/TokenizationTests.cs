@@ -938,7 +938,8 @@ public class TokenizationTests
 
             Add(NumberToken.Nine);
 
-            Assert.That(_session[0].Value, Is.EqualTo(value.Insert(tokenOffset, "9")),
+            Assert.That(string.Concat(_session.TokenValues),
+                Is.EqualTo(value.Insert(tokenOffset, "9")),
                 $"cursor at display position {displayPosition}");
         }
     }
@@ -1107,7 +1108,7 @@ public class TokenizationTests
         {
             Assert.That(text, Is.EqualTo(expectedText));
             Assert.That(position, Is.EqualTo(expectedText.Length));
-            Assert.That(_session[0].Value, Is.EqualTo(value + "9"));
+            Assert.That(string.Concat(_session.TokenValues), Is.EqualTo(value + "9"));
         }
     }
 

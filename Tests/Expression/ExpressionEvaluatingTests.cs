@@ -1237,4 +1237,42 @@ public class ExpressionEvaluatingTests
             Is.EqualTo(expected));
     }
 
+    [TestCase("-2", "^2", "-2^2", "-4")]
+    [TestCase("-2.5", "^2", "-2.5^2", "-6.25")]
+    [TestCase("-1234", "^2", "-1 234^2", "-1522756")]
+    [TestCase("-3", "!", "-3!", "-6")]
+    [TestCase("-2", "*3^2", "-2×3^2", "-18")]
+    public void NegativeResultIsEvaluatedLikeATypedOne(
+        string result, string typed, string expectedText, string expectedValue)
+    {
+        _session.Add(_session.Number(result));
+        _session.Type(typed);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(_session.RenderedText(), Is.EqualTo(expectedText));
+            Assert.That(_session.Value(), Is.EqualTo(Number.Parse(expectedValue)));
+        }
+    }
+
+    [Test]
+    public void PastedNegativeBaseIsEvaluatedLikeATypedOne()
+    {
+        _session.Paste([_session.Number("-2"), CaretToken.Instance, NumberToken.Two]);
+
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("-4")));
+    }
+
+    [Test]
+    public void NegativeResultAfterABracketIsSubtracted()
+    {
+        _session.Type("(1+4)");
+        _session.Add(_session.Number("-2"));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(_session.RenderedText(), Is.EqualTo("(1+4)-2"));
+            Assert.That(_session.Value(), Is.EqualTo(Number.Parse("3")));
+        }
+    }
 }
