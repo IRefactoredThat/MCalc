@@ -63,6 +63,8 @@ public class SettingsPreferences() :
         return value;
     }
 
+    public void IncludeInBackup<T>(string key, T defaultValue) => Get(key, defaultValue);
+
     public StoredEntry[] Get() =>
     [
         .. _storage.Select(entry => new StoredEntry(entry.Key, entry.Value))

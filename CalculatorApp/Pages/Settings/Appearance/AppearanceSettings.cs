@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CalculatorApp.Pages.Settings.Backup;
+using CalculatorApp.Pages.Settings.Base;
 using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.PlatformShared.Services;
 using Google.Android.Material.Color.Utilities;
@@ -14,7 +15,7 @@ public enum Style { Vibrant, TonalSpot, Expressive,
     Rainbow, FruitSalad, Content, Fidelity }
 public enum ColorMode { Derived, Manual }
 
-public class AppearanceSettings(IPreferences preferences,
+public class AppearanceSettings(SettingsPreferences preferences,
     ISystemScheme systemScheme) :
     INotifyPropertyChanged, IReload
 {
@@ -465,6 +466,8 @@ public class AppearanceSettings(IPreferences preferences,
 
     private void LoadColorRoles(bool isDark)
     {
+        preferences.IncludeInBackup(GetManualColorsInitializedKey(isDark), false);
+
         Dictionary<string, int>? fallbackColors = null;
 
         foreach (var role in GetRoleList(isDark))

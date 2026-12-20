@@ -556,6 +556,9 @@ or written, and backup/restore uses it (`IStorage<StoredEntry[]>`). For that rea
 
 - Always inject `IPreferences`. Never use `Preferences.Default` or the static
   `Preferences` class; a value stored that way would be left out of backups.
+- A preference that nothing has read or written since the app started is left out of a backup.
+  If a restored app needs it, add it with `SettingsPreferences.IncludeInBackup`; only a class
+  that calls it injects `SettingsPreferences` instead of `IPreferences`.
 - Store primitive types only (`int`, `bool`, `double`, `string`, …): `SettingsPreferences`
   converts enums and `Color`s to `int`.
 
