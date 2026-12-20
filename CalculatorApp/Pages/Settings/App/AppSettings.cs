@@ -39,11 +39,13 @@ public class AppSettings
     public IUserMessageDisplayer UserMessageDisplayer { get; }
     public ObservableCollection<CapturedException> Exceptions => field ??= CreateExceptionLog();
     public ICommand CopyErrorsCommand { get; }
+    public ICommand ClearErrorsCommand { get; }
 
     public AppSettings(IUserMessageDisplayer userMessageDisplayer)
     {
         UserMessageDisplayer = userMessageDisplayer;
         CopyErrorsCommand = new Command(CopyErrors);
+        ClearErrorsCommand = new Command(ClearErrors);
     }
 
     private ObservableCollection<CapturedException> CreateExceptionLog()
@@ -95,6 +97,8 @@ public class AppSettings
     {
         await Clipboard.SetTextAsync(GetLogText());
     }
+
+    private void ClearErrors() => Exceptions.Clear();
 
     public void Initialize()
     {

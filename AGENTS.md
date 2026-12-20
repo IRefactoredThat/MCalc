@@ -824,7 +824,7 @@ View models and pages call only the interface. The Android implementation in
    `MaterialShapeDrawable` background with all corners rounded `activity.ToPixels(28)`.
 5. `dialog.Show();` then `DialogFontApplier.Apply(dialog, fontManager, typographySettings)`.
 6. Color the buttons after `Show()`: positive/only button `Primary`, negative `OnSurface`,
-   both `SetAllCaps(false)`. Title and message use `OnSurface`.
+   a destructive neutral button (`Clear` in the error log) `Error`, all `SetAllCaps(false)`. Title and message use `OnSurface`.
 
 `TimePickerDialog` is the exception: it shows the stock `MaterialTimePicker` and colors its
 views after `ShowNow`, because that dialog reads its colors from the Android theme.

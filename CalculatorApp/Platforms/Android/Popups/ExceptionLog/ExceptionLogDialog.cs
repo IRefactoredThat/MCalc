@@ -51,6 +51,10 @@ public class ExceptionLogDialog(
             (int)activity.ToPixels(8));
 
         var exceptions = appSettings.Exceptions;
+        var builder = new MaterialAlertDialogBuilder(activity);
+        builder.SetTitle("Error log");
+        builder.SetView(container);
+        builder.SetNegativeButton("Close", (_, _) => { });
 
         if (exceptions.Count == 0)
         {
@@ -76,16 +80,14 @@ public class ExceptionLogDialog(
             container.AddView(recycler);
             recycler.SetAdapter(adapter);
             recycler.ScrollToPosition(exceptions.Count - 1);
-        }
 
-        var builder = new MaterialAlertDialogBuilder(activity);
-        builder.SetTitle("Error log");
-        builder.SetView(container);
-        builder.SetNegativeButton("Close", (_, _) => { });
-        if (exceptions.Count != 0)
-        {
             builder.SetPositiveButton("Copy", (_, _) =>
                 appSettings.CopyErrorsCommand.Execute(null));
+            builder.SetNeutralButton("Clear", (_, _) =>
+            {
+                appSettings.ClearErrorsCommand.Execute(null);
+                adapter.NotifyDataSetChanged();
+            });
         }
 
         var dialog = builder.Create();
@@ -108,6 +110,7 @@ public class ExceptionLogDialog(
 
         var positive = dialog.GetButton((int)DialogButtonType.Positive);
         var negative = dialog.GetButton((int)DialogButtonType.Negative);
+        var neutral = dialog.GetButton((int)DialogButtonType.Neutral);
 
         if (positive is not null)
         {
@@ -118,6 +121,11 @@ public class ExceptionLogDialog(
         {
             negative.SetTextColor(onSurface.ToPlatform());
             negative.SetAllCaps(false);
+        }
+        if (neutral is not null)
+        {
+            neutral.SetTextColor(error.ToPlatform());
+            neutral.SetAllCaps(false);
         }
 
         if (dialog.FindViewById<TextView>(ResourceConstant.Id.alertTitle) is { } title)
