@@ -3,9 +3,11 @@ using CalculatorApp.Pages.Settings.Backup;
 
 namespace CalculatorApp.Pages.Settings.Base;
 
-public enum PreferenceType { String, Int, Bool, Long, Double, Float, DateTime, DateTimeOffset }
+public readonly union PreferenceValue(
+    string, int, bool, long, double, float, DateTime, DateTimeOffset);
+
 [JsonConverter(typeof(PreferenceJsonConverter))]
-public readonly record struct Preference(string Key, PreferenceType Type, object Value);
+public readonly record struct Preference(string Key, PreferenceValue Value);
 
 public class SettingsPreferences() :
     IPreferences, IStorage<Preference[]>
@@ -51,40 +53,23 @@ public class SettingsPreferences() :
 
     public Preference[] Get() =>
     [
-        .. _entries.Select(x =>
-        {
-            var preferenceType = x.Value switch
-            {
-                string => PreferenceType.String,
-                int => PreferenceType.Int,
-                bool => PreferenceType.Bool,
-                long => PreferenceType.Long,
-                double => PreferenceType.Double,
-                float => PreferenceType.Float,
-                DateTime => PreferenceType.DateTime,
-                DateTimeOffset => PreferenceType.DateTimeOffset,
-                _ => throw new ArgumentOutOfRangeException(nameof(x.Value), x, null)
-            };
-
-            return new Preference(x.Key, preferenceType, x.Value);
-        })
+        .. _entries.Select(entry => new Preference(entry.Key, CreateValue(entry.Value)))
     ];
 
     public void Save(Preference[] item)
     {
-        foreach (var (key, type, value) in item)
+        foreach (var (key, value) in item)
         {
-            switch (type)
+            switch (value)
             {
-                case PreferenceType.String: Set(key, (string)value); break;
-                case PreferenceType.Int: Set(key, (int) value); break;
-                case PreferenceType.Bool: Set(key, (bool) value); break;
-                case PreferenceType.Long: Set(key, (long) value); break;
-                case PreferenceType.Double: Set(key, (double) value); break;
-                case PreferenceType.Float: Set(key, (float) value); break;
-                case PreferenceType.DateTime: Set(key, (DateTime) value); break;
-                case PreferenceType.DateTimeOffset: Set(key, (DateTimeOffset) value); break;
-                default: throw new ArgumentOutOfRangeException(nameof(type));
+                case string text: Set(key, text); break;
+                case int number: Set(key, number); break;
+                case bool flag: Set(key, flag); break;
+                case long number: Set(key, number); break;
+                case double number: Set(key, number); break;
+                case float number: Set(key, number); break;
+                case DateTime date: Set(key, date); break;
+                case DateTimeOffset date: Set(key, date); break;
             }
         }
     }
@@ -94,4 +79,17 @@ public class SettingsPreferences() :
         Save(item);
         return Task.CompletedTask;
     }
+
+    private static PreferenceValue CreateValue(object value) => value switch
+    {
+        string text => text,
+        int number => number,
+        bool flag => flag,
+        long number => number,
+        double number => number,
+        float number => number,
+        DateTime date => date,
+        DateTimeOffset date => date,
+        _ => throw new ArgumentOutOfRangeException(nameof(value), value, null)
+    };
 }
