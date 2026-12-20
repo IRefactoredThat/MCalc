@@ -7,7 +7,6 @@ using Google.Android.Material.Color.Utilities;
 
 namespace CalculatorApp.Pages.Settings.Appearance;
 
-using Shell = Microsoft.Maui.Controls.Shell;
 using Colors = Microsoft.Maui.Graphics.Colors;
 
 public enum Theme { Auto, Light, Dark }
@@ -236,7 +235,7 @@ public class AppearanceSettings(IPreferences preferences,
             field = value;
             if (!_suspendApply)
             {
-                preferences.Set(nameof(SeedColor), value.ToInt());
+                preferences.Set(nameof(SeedColor), value);
             }
             ApplyAndNotify();
         }
@@ -458,7 +457,7 @@ public class AppearanceSettings(IPreferences preferences,
             var value = fallbackColors.GetValueOrDefault(role.Key, FallbackSeed.ToInt());
 
             role.Color = Color.FromInt(value);
-            preferences.Set(GetManualColorKey(isDark, role.Key), value);
+            preferences.Set(GetManualColorKey(isDark, role.Key), role.Color);
         }
 
         preferences.Set(GetManualColorsInitializedKey(isDark), true);
@@ -471,15 +470,18 @@ public class AppearanceSettings(IPreferences preferences,
         foreach (var role in GetRoleList(isDark))
         {
             var key = GetManualColorKey(isDark, role.Key);
-            var fallback = FallbackSeed.ToInt();
+            var fallback = FallbackSeed;
 
             if (!preferences.ContainsKey(key))
             {
                 fallbackColors ??= GetDerivedColors(isDark, applyAmoled: false);
-                fallback = fallbackColors.GetValueOrDefault(role.Key, fallback);
+                if (fallbackColors.TryGetValue(role.Key, out var value))
+                {
+                    fallback = Color.FromInt(value);
+                }
             }
 
-            role.Color = Color.FromInt(preferences.Get(key, fallback));
+            role.Color = preferences.Get(key, fallback);
         }
     }
 
@@ -520,7 +522,7 @@ public class AppearanceSettings(IPreferences preferences,
                 if (colors.TryGetValue(role.Key, out var value))
                 {
                     role.Color = Color.FromInt(value);
-                    preferences.Set(GetManualColorKey(isDark, role.Key), value);
+                    preferences.Set(GetManualColorKey(isDark, role.Key), role.Color);
                 }
             }
         }
@@ -557,7 +559,7 @@ public class AppearanceSettings(IPreferences preferences,
             return;
         }
 
-        preferences.Set(GetManualColorKey(isDark, role.Key), role.Color.ToInt());
+        preferences.Set(GetManualColorKey(isDark, role.Key), role.Color);
 
         if (!_applyingPreset && GetColorPreset(isDark) != ColorPreset.Custom)
         {
@@ -589,8 +591,7 @@ public class AppearanceSettings(IPreferences preferences,
     {
         _suspendApply = true;
         ColorMode = preferences.Get(nameof(ColorMode), ColorMode.Derived);
-        SeedColor = Color.FromInt(preferences.Get(nameof(SeedColor),
-            FallbackSeed.ToInt()));
+        SeedColor = preferences.Get(nameof(SeedColor), FallbackSeed);
         Style = preferences.Get(nameof(Style), Style.Vibrant);
         DynamicColors = preferences.Get(nameof(DynamicColors), true);
         PreferredTheme = preferences.Get(nameof(PreferredTheme), Theme.Auto);

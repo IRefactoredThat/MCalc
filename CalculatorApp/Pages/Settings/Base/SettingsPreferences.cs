@@ -43,6 +43,12 @@ public class SettingsPreferences() :
             return;
         }
 
+        if (value is Color color)
+        {
+            Set(key, color.ToInt(), sharedName);
+            return;
+        }
+
         _entries[key] = value;
         _preferences.Set(key, value, sharedName);
     }
@@ -53,6 +59,12 @@ public class SettingsPreferences() :
         {
             var number = Get(key, Convert.ToInt32(defaultValue), sharedName);
             return (T)Enum.ToObject(typeof(T), number);
+        }
+
+        if (defaultValue is Color defaultColor)
+        {
+            var argb = Get(key, defaultColor.ToInt(), sharedName);
+            return (T)(object)Color.FromInt(argb);
         }
 
         var value = _preferences.Get(key, defaultValue, sharedName);

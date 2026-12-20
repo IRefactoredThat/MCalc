@@ -530,9 +530,9 @@ public double Roundness
 - The preference key is always `nameof(Property)` — never a string literal. Compound or
   conditional keys (per theme, per role, …) are built by private helpers from named
   `const` prefixes (`GetManualColorKey`, `GetColorPresetKey`), not inline interpolation.
-- Pass enums to `Set` and `Get` as they are, with an enum member as the default
+- Pass enums and `Color`s to `Set` and `Get` as they are, with a default of the same type
   (`preferences.Get(nameof(GridLayout), GridLayout.Simple)`). `SettingsPreferences` stores
-  them as `int`, so never change the numeric value of a persisted enum member.
+  both as `int`, so never change the numeric value of a persisted enum member.
 - Guard no-op updates when the setter drives expensive work
   (`if (field == value) return;`, or an epsilon check for doubles).
 - Computed/read-only properties use expression bodies and raise their own notification
@@ -556,8 +556,8 @@ or written, and backup/restore uses it (`IStorage<Preference[]>`). For that reas
 
 - Always inject `IPreferences`. Never use `Preferences.Default` or the static
   `Preferences` class; a value stored that way would be left out of backups.
-- Store primitive types only (`int`, `bool`, `double`, `string`, …): enums are converted to
-  `int` by `SettingsPreferences`, colors with `Color.ToInt()`.
+- Store primitive types only (`int`, `bool`, `double`, `string`, …): `SettingsPreferences`
+  converts enums and `Color`s to `int`.
 
 ### `Initialize` vs `Reload`
 
