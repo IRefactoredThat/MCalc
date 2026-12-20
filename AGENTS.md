@@ -552,7 +552,7 @@ public double Roundness
 ### `IPreferences` is the backup source
 
 `IPreferences` is registered as `SettingsPreferences`. It records every key that is read
-or written, and backup/restore uses it (`IStorage<Preference[]>`). For that reason:
+or written, and backup/restore uses it (`IStorage<StoredEntry[]>`). For that reason:
 
 - Always inject `IPreferences`. Never use `Preferences.Default` or the static
   `Preferences` class; a value stored that way would be left out of backups.

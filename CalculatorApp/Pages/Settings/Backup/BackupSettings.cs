@@ -8,7 +8,8 @@ using CalculatorApp.Pages.Settings.Base;
 
 namespace CalculatorApp.Pages.Settings.Backup;
 
-public record BackupFile(Preference[]? Preferences,
+public record BackupFile(
+    [property: JsonPropertyName("Preferences")] StoredEntry[]? Preferences,
     CustomGridViewModel? CustomGridViewModel,
     ObservableCollection<HistoryItem>? HistoryItems,
     ObservableCollection<HistoryItem>? ProgrammerHistoryItems);
