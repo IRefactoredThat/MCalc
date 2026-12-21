@@ -317,11 +317,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="PlatformShared\" />
-	  <Folder Include="Resources\Images\" />
-	</ItemGroup>
-
-	<ItemGroup>
 	  <AdditionalFiles Include="Pages\Shared\History\HistoryView.xaml" />
 	  <AdditionalFiles Include="Pages\Shared\Input\CalculatorInputField.xaml">
 	    <Generator>MSBuild:Compile</Generator>
