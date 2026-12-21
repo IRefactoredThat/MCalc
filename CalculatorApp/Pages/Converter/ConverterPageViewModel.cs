@@ -101,6 +101,17 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         ClearInputCommand = new Command(ClearInput);
         ToggleSignCommand = new Command(ToggleSign);
         AppendDecimalSeparatorCommand = new Command(AppendDecimalSeparator);
+
+        formattingSettings.PropertyChanged += OnFormattingChanged;
+        converterSettings.PropertyChanged += OnFormattingChanged;
+    }
+
+    private void OnFormattingChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(InputText));
+        OnPropertyChanged(nameof(CursorPosition));
+        OnPropertyChanged(nameof(DecimalSeparatorText));
+        OnValueChanged();
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

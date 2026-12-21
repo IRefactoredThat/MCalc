@@ -16,7 +16,7 @@ namespace CalculatorApp.App.Base;
 
 public partial class AppShell
 {
-    public AppShell(AppearanceSettings appearanceSettings, PageCache pageCache)
+    public AppShell(AppearanceSettings appearanceSettings)
     {
         InitializeComponent();
         BindingContext = appearanceSettings;
@@ -44,6 +44,5 @@ public partial class AppShell
         Routing.RegisterRoute(nameof(AppSettingsPage), typeof(AppSettingsPage));
 
         Navigated += appearanceSettings.OnNavigated;
-        Navigated += pageCache.OnNavigated;
     }
 }

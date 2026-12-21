@@ -3,6 +3,7 @@ using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
 using CalculatorApp.Pages.Shared.Buttons;
 using CalculatorApp.Pages.Shared.Display;
+using CalculatorApp.Pages.Shared.Events;
 using CalculatorApp.Pages.Shared.History;
 using CalculatorApp.Pages.Shared.Input;
 using CalculatorApp.Pages.Shared.Keypad.Models;
@@ -58,10 +59,25 @@ public class CalculatorPageViewModel : CalculatorPageViewModelBase
         ToggleAngleModeCommand = new Command(ToggleAngleMode);
         ToggleInverseModeCommand = new Command(ToggleInverseMode);
         ApplyInverseMode();
+        layoutSettings.SubscribeWeakly(this,
+            static (viewModel, propertyName) => viewModel.OnLayoutChanged(propertyName));
 
         if (tokens.Count > 0)
         {
             UpdateOutput();
+        }
+    }
+
+    private void OnLayoutChanged(string? propertyName)
+    {
+        if (propertyName is nameof(LayoutSettings.GridViewModel))
+        {
+            OnPropertyChanged(nameof(GridViewModel));
+        }
+
+        if (propertyName is nameof(LayoutSettings.GridViewModel) or nameof(LayoutSettings.IncludeACButton))
+        {
+            ApplyInverseMode();
         }
     }
 

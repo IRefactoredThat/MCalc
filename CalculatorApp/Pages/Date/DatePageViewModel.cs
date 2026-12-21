@@ -135,6 +135,19 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
         ClearInputCommand = new Command(ClearInput);
 
         UpdateDates();
+        dateSettings.PropertyChanged += OnDateSettingsChanged;
+    }
+
+    private void OnDateSettingsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(DateSettings.AmountUnits))
+        {
+            ApplyVisibleUnits();
+        }
+        else
+        {
+            NotifyFields();
+        }
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>

@@ -4,6 +4,7 @@ using System.Windows.Input;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionModel;
 using Calculator.ExpressionParsing;
+using CalculatorApp.Pages.Shared.Events;
 using CalculatorApp.Pages.Shared.History;
 using CalculatorApp.Pages.Shared.History.Converters;
 using CalculatorApp.Pages.Shared.Input;
@@ -78,6 +79,9 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
         AppendTokenCommand = new Command<IToken>(AppendTokenToInput);
         AppendExpressionCommand = new Command<HistoryItem>(AppendExpression);
         AppendResultCommand = new Command<HistoryItem>(AppendResult);
+
+        formattingSettings.SubscribeWeakly(this,
+            static (viewModel, _) => viewModel.ApplyFormatting());
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
@@ -89,6 +93,16 @@ public abstract class CalculatorPageViewModelBase : INotifyPropertyChanged
 
     private string FormatResult(Number value, bool useGrouping) =>
         FormattingSettings.Format(value, CurrentNumeralSystem, useGrouping);
+
+    private void ApplyFormatting()
+    {
+        InputViewModel.UpdateText();
+
+        if (_tokens.Count > 0)
+        {
+            UpdateOutput();
+        }
+    }
 
     protected void ClearInput()
     {

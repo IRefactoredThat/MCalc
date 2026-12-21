@@ -716,7 +716,7 @@ Dependency direction: `Essentials ← Calculator ← CalculatorApp`, and `Tests 
 | `Pages/Converter/` | Converter page, display and keypad |
 | `Pages/Programmer/` | Programmer page, its view model and grid model |
 | `Pages/Date/` | Date page and its view model, with the parts in `Display/`, `Keypad/`, `Calendar/` (`DateCalendar`, shown by `IDatePickerDialog`) and `Fields/` (the editable parts of the dates and the period). `DatePageViewModel` persists the choice made on the page itself (`IncludeTimeUnits`); `DateSettings` holds what its settings page offers |
-| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadPage`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping) |
+| `Pages/Shared/` | Parts used by more than one page: `Buttons/`, `Display/` (`InputOutput`, `CalculatorPageViewModelBase`, `DisplayKeypadPage`, `DisplayKeypadLayout`), `History/{Converters,Storage}/`, `Input/`, `Output/`, `Keypad/{Cells,Display,Models,Parts}/` (`KeypadLayout` base), `Formatting/` (digit grouping), `Events/` (`SubscribeWeakly`) |
 | `Pages/Settings/` | `Base/` (shared page + preferences), `Types/` (reusable setting controls), one folder per settings domain |
 | `PlatformShared/` | Abstractions portable code depends on: `Services/` interfaces, `Visuals/` custom controls |
 | `Platforms/Android/` | Implementations and MAUI handlers: `Handlers/`, `Popups/<Feature>/`, `Appearance/`, `ColorWheel/`, `Menus/`, `Shell/`, `Extensions/`, `Behaviors/`, `Typography/`, `Common/` |
@@ -1023,18 +1023,20 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
 
 - The shell drops a page it got from DI as soon as the page is left, so a plain transient page is
   built again on every visit (about 1 MB of garbage for a drawer page). `PageCache` hands the same
-  page back. It forgets the drawer pages when a nested page opens, so a drawer page may read
-  settings in its constructor, as long as they are only changed on a nested page; a settings page
-  must bind everything it shows. A theme change needs no rebuild: a kept page takes the current
-  `DynamicResource` values when the shell adds it back. State that should not
-  survive leaving the page is reset in `OnDisappearing` (`HistorySheet.Close`); the shell does not
-  reliably raise `NavigatedFrom` for drawer pages.
+  page back and never builds it again, so a page follows every setting it shows: it binds it, or
+  its view model listens to the setting (`CalculatorPageViewModelBase` re-formats on a
+  `FormattingSettings` change). A theme change needs no rebuild: a kept page takes the current
+  `DynamicResource` values when the shell adds it back. State that should not survive leaving
+  the page is reset in `OnDisappearing` (`HistorySheet.Close`); the shell does not reliably raise
+  `NavigatedFrom` for drawer pages.
 - A reused page gets new handlers on each visit. A view that subscribes to something while it
-  has a handler subscribes again when it gets the next one (`CalculatorLayoutPreview`).
+  has a handler subscribes again when it gets the next one (`CalculatorLayoutPreview`). One
+  that must follow a change while its page is not shown stays subscribed weakly instead
+  (`CalculatorLayout`).
 - A transient object that subscribes to a singleton's event must not keep itself alive
   through that event. Either unsubscribe in a matching lifecycle hook, or subscribe
   through a `WeakReference<T>` that removes the handler once the target is gone
-  (`DecimalSeparatorButtonViewModel`).
+  (`DecimalSeparatorButtonViewModel`, or `SubscribeWeakly` for `PropertyChanged`).
 - Every `+=` has a matching `-=` in the opposite hook: `OnBindingContextChanged`
   (old context), `DisconnectHandler`, `OnDetachingFrom`, or when a collection item is
   removed.

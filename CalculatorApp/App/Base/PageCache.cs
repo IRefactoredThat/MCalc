@@ -28,14 +28,6 @@ public class PageCache
         return GetOrCreate<TPage>(_settingsPages, services);
     }
 
-    public void OnNavigated(object? sender, ShellNavigatedEventArgs e)
-    {
-        if (e.Source is ShellNavigationSource.Push)
-        {
-            _drawerPages.Clear();
-        }
-    }
-
     private static TPage GetOrCreate<
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TPage>(
         Dictionary<Type, Page> pages, IServiceProvider services) where TPage : Page

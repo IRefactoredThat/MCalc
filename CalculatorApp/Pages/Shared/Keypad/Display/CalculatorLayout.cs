@@ -130,24 +130,38 @@ public class CalculatorLayout : KeypadLayout
             return;
         }
 
-        if (oldValue is IGridViewModel oldModel)
+        if (oldValue is IGridViewModel oldModel && layout._partChangedHandler is { } oldHandler)
         {
-            oldModel.PartChanged -= layout.OnPartChanged;
+            oldModel.PartChanged -= oldHandler;
         }
 
-        newModel.PartChanged += layout.OnPartChanged;
+        layout.SubscribeToParts(newModel);
 
         layout._hasBuilt = false;
         layout.EnsureLayout(layout.IsLandscapeExpected);
     }
 
-    protected override void OnHandlerChanged()
+    private EventHandler<PartChangedEventArgs>? _partChangedHandler;
+
+    // The grid models live in LayoutSettings, a singleton, and the keypad must follow them while
+    // its page is not shown, so it holds the keypad weakly instead of unsubscribing.
+    private void SubscribeToParts(IGridViewModel model)
     {
-        if (Handler is null && GridViewModel is { } model)
+        var weakLayout = new WeakReference<CalculatorLayout>(this);
+        void handler(object? sender, PartChangedEventArgs e)
         {
-            model.PartChanged -= OnPartChanged;
+            if (weakLayout.TryGetTarget(out var layout))
+            {
+                layout.OnPartChanged(sender, e);
+            }
+            else
+            {
+                model.PartChanged -= handler;
+            }
         }
-        base.OnHandlerChanged();
+
+        _partChangedHandler = handler;
+        model.PartChanged += handler;
     }
 
     private readonly Dictionary<CellRange, int> _areaColors = [];

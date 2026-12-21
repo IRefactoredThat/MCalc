@@ -63,7 +63,7 @@ public class AutoFontSizeBehavior(ITextExtensions textExtensions) : Behavior<Ent
 
     private void OnSizeChanged(object? sender, EventArgs e) => UpdateFontSize();
 
-    private void UpdateFontSize()
+    public void UpdateFontSize()
     {
         var availableWidth = (_container?.Width ?? 0) * TypographySettings.InputWidthFactor;
 

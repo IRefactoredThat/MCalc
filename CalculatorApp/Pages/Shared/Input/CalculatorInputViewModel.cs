@@ -15,9 +15,15 @@ public class CalculatorInputViewModel : INotifyPropertyChanged
     {
         _tokens = tokens;
         _formattingSettings = formattingSettings;
-        Position = _tokens.DisplayPosition;
-        Text = _tokens.GetTextInfo(Position,
+        UpdateText();
+    }
+
+    // Writes the input again with the current separators.
+    public void UpdateText()
+    {
+        Text = _tokens.GetTextInfo(_tokens.DisplayPosition,
             _formattingSettings.ThousandSeparator, _formattingSettings.DecimalSeparator).Text;
+        Position = _tokens.DisplayPosition;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -40,7 +46,7 @@ public class CalculatorInputViewModel : INotifyPropertyChanged
             field = value;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Text)));
         }
-    }
+    } = string.Empty;
 
     public void SetResult(NumberToken resultToken)
     {

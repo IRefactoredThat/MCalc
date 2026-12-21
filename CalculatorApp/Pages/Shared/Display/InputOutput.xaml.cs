@@ -1,3 +1,4 @@
+using CalculatorApp.Pages.Shared.Events;
 using CalculatorApp.Pages.Shared.Input;
 using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Typography;
@@ -11,6 +12,7 @@ public partial class InputOutput : IInputOutput
 
     private TypographySettings _typographySettings = null!;
     private ITextExtensions _textExtensions = null!;
+    private AutoFontSizeBehavior? _autoFontSizeBehavior;
 
     public InputOutput()
     {
@@ -28,15 +30,39 @@ public partial class InputOutput : IInputOutput
         _typographySettings = typographySettings;
         _textExtensions = textExtensions;
         ApplyDynamicTextScaling();
+        typographySettings.SubscribeWeakly(this,
+            static (inputOutput, propertyName) => inputOutput.OnTypographyChanged(propertyName));
+    }
+
+    private void OnTypographyChanged(string? propertyName)
+    {
+        if (propertyName is nameof(TypographySettings.DynamicTextScaling))
+        {
+            ApplyDynamicTextScaling();
+        }
+        else if (propertyName is nameof(TypographySettings.InputScale)
+                 or nameof(TypographySettings.FontSource)
+                 or nameof(TypographySettings.ImportedFont))
+        {
+            // The text is fitted between the scaled input sizes, in the app font.
+            _autoFontSizeBehavior?.UpdateFontSize();
+        }
     }
 
     private void ApplyDynamicTextScaling()
     {
-        var behaviors = InputField.InputEntry.Behaviors;
+        var entry = InputField.InputEntry;
 
-        if (_typographySettings.DynamicTextScaling)
+        if (_typographySettings.DynamicTextScaling && _autoFontSizeBehavior is null)
         {
-            behaviors.Add(new AutoFontSizeBehavior(_textExtensions));
+            _autoFontSizeBehavior = new AutoFontSizeBehavior(_textExtensions);
+            entry.Behaviors.Add(_autoFontSizeBehavior);
+        }
+        else if (!_typographySettings.DynamicTextScaling && _autoFontSizeBehavior is not null)
+        {
+            entry.Behaviors.Remove(_autoFontSizeBehavior);
+            _autoFontSizeBehavior = null;
+            entry.ClearValue(Entry.FontSizeProperty);
         }
     }
 
