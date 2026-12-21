@@ -36,6 +36,9 @@ public class FormattingSettings(IPreferences preferences) :
         get;
         set
         {
+            field = value;
+            preferences.Set(nameof(ThousandSeparator), value);
+
             if (value == ThousandSeparator.Comma &&
                 DecimalSeparator == DecimalSeparator.Comma)
             {
@@ -48,8 +51,6 @@ public class FormattingSettings(IPreferences preferences) :
                 DecimalSeparator = DecimalSeparator.Comma;
             }
 
-            field = value;
-            preferences.Set(nameof(ThousandSeparator), value);
             UpdateNumberFormatInfo();
             OnPropertyChanged();
         }
