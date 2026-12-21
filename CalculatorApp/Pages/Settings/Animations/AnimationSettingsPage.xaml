@@ -43,6 +43,13 @@
                 Description="Effect when a setting becomes available"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding SettingsTransitionAnimation}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Navigation"/>
+            <options:OptionsSetting
+                CornerRadius="15, 15, 15, 15"
+                Name="Icons"
+                Description="Effect when moving through pages"
+                Icon="{x:Static fonts:MaterialSymbols.Animation}"
+                SelectedOption="{Binding ShellIconAnimation}"/>
         </VerticalStackLayout>
     </base:SettingsBasePage.SettingsContent>
 </base:SettingsBasePage>

@@ -7,6 +7,7 @@ namespace CalculatorApp.Pages.Settings.Animations;
 public enum OutputToInputAnimation { Morph, Push, None }
 public enum ClickAnimation { Scale, Spring, None }
 public enum TransitionAnimation { Fade, None }
+public enum IconAnimation { Bouncy, Smooth, None }
 
 public class AnimationSettings(IPreferences preferences) :
     INotifyPropertyChanged, IReload
@@ -73,6 +74,17 @@ public class AnimationSettings(IPreferences preferences) :
         }
     }
 
+    public IconAnimation ShellIconAnimation
+    {
+        get;
+        set
+        {
+            preferences.Set(nameof(ShellIconAnimation), value);
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public void Reload()
     {
         CalculatorClickAnimation =
@@ -85,5 +97,7 @@ public class AnimationSettings(IPreferences preferences) :
             preferences.Get(nameof(SettingsClickAnimation), ClickAnimation.Scale);
         SettingsTransitionAnimation =
             preferences.Get(nameof(SettingsTransitionAnimation), TransitionAnimation.Fade);
+        ShellIconAnimation =
+            preferences.Get(nameof(ShellIconAnimation), IconAnimation.Bouncy);
     }
 }

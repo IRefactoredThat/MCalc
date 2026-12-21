@@ -1,5 +1,6 @@
 using Android.Util;
 using AndroidX.DrawerLayout.Widget;
+using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Typography;
 using CalculatorApp.Resources.Fonts;
 using Microsoft.Maui.Controls.Platform.Compatibility;
@@ -7,38 +8,105 @@ using Microsoft.Maui.Platform;
 using AToolbar = AndroidX.AppCompat.Widget.Toolbar;
 using Font = Microsoft.Maui.Font;
 using MauiShell = Microsoft.Maui.Controls.Shell;
+using Runnable = Java.Lang.Runnable;
 
 namespace CalculatorApp.Platforms.Android.Shell;
 
-public class AppShellToolbarTracker(IShellContext shellContext, AToolbar toolbar, DrawerLayout drawerLayout)
-    : ShellToolbarTracker(shellContext, toolbar, drawerLayout)
+public class AppShellToolbarTracker : ShellToolbarTracker
 {
-    // Drop menu icon by a bit due to size differences
-    private const float MenuDrop = 0.25f;
+    private readonly MauiShell _shell;
+    private GlyphDrawable? _navigationIcon;
+
+    public AppShellToolbarTracker(IShellContext shellContext, AToolbar toolbar,
+        DrawerLayout drawerLayout) : base(shellContext, toolbar, drawerLayout)
+    {
+        // The arrow comes in from outside its button.
+        toolbar.SetClipChildren(false);
+        _shell = shellContext.Shell;
+        _shell.Navigating += OnNavigating;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _shell.Navigating -= OnNavigating;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnNavigating(object? sender, ShellNavigatingEventArgs e)
+    {
+        if (e.Cancelled ||
+            e.Source is not (ShellNavigationSource.Pop or ShellNavigationSource.PopToRoot) ||
+            _navigationIcon is not { Glyph: MaterialSymbols.Back } arrow ||
+            MauiContext is not { } mauiContext)
+        {
+            return;
+        }
+
+        var iconAnimation = GetShellIconAnimation(mauiContext);
+        var isBackToTopPage = e.Source is ShellNavigationSource.PopToRoot ||
+            _shell.Navigation.NavigationStack.Count <= 2;
+
+        if (isBackToTopPage)
+        {
+            arrow.MorphTo(MaterialSymbols.Menu, iconAnimation);
+        }
+        else
+        {
+            arrow.SlideThrough(iconAnimation);
+        }
+    }
+
+    private static IconAnimation GetShellIconAnimation(IMauiContext mauiContext) =>
+        mauiContext.Services.GetRequiredService<AnimationSettings>().ShellIconAnimation;
 
     protected override void UpdateToolbarIconAccessibilityText(AToolbar toolbar, MauiShell shell)
     {
         base.UpdateToolbarIconAccessibilityText(toolbar, shell);
 
-        if (toolbar.NavigationIcon is not null && MauiContext is { } mauiContext)
+        if (toolbar.NavigationIcon is null || MauiContext is not { } mauiContext)
         {
-            toolbar.NavigationIcon = CreateIcon(toolbar, shell, mauiContext);
+            return;
         }
-    }
 
-    private GlyphDrawable CreateIcon(AToolbar toolbar, MauiShell shell, IMauiContext mauiContext)
-    {
-        var fontManager = mauiContext.Services.GetRequiredService<IFontManager>();
+        var glyph = CanNavigateBack ? MaterialSymbols.Back : MaterialSymbols.Menu;
         var fontSize = TypographySettings.GetCurrentSize(nameof(TypographySettings.IconSize),
             TypographySettings.IconSize);
+        var typeface = mauiContext.Services.GetRequiredService<IFontManager>()
+            .GetTypeface(Font.OfSize(TypographySettings.Icons, fontSize));
         var size = TypedValue.ApplyDimension(ComplexUnitType.Sp, (float)fontSize,
             toolbar.Resources!.DisplayMetrics);
+        var color = MauiShell.GetForegroundColor(shell).ToPlatform();
 
-        return new GlyphDrawable(
-            CanNavigateBack ? MaterialSymbols.Back : MaterialSymbols.Menu,
-            fontManager.GetTypeface(Font.OfSize(TypographySettings.Icons, fontSize)),
-            size,
-            MauiShell.GetForegroundColor(shell).ToPlatform(),
-            verticalOffset: CanNavigateBack ? 0 : MenuDrop * size);
+        if (_navigationIcon is { } currentIcon &&
+            currentIcon.LooksLike(glyph, typeface, size, color))
+        {
+            toolbar.NavigationIcon = currentIcon;
+            return;
+        }
+
+        var icon = new GlyphDrawable(glyph, typeface, size, color);
+        var iconAnimation = GetShellIconAnimation(mauiContext);
+
+        if (iconAnimation is not IconAnimation.None &&
+            _navigationIcon is { } previousIcon && previousIcon.Glyph != glyph)
+        {
+            icon.TakeOverLines(previousIcon);
+
+            if (glyph is MaterialSymbols.Back)
+            {
+                toolbar.PostOnAnimation(new Runnable(() => icon.MorphTo(glyph, iconAnimation)));
+            }
+            else
+            {
+                icon.MorphTo(glyph, iconAnimation);
+            }
+        }
+
+        toolbar.NavigationIcon = icon;
+        _navigationIcon = icon;
     }
 }

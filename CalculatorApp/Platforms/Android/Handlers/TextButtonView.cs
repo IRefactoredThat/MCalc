@@ -4,6 +4,8 @@ using Android.Graphics;
 using Android.Graphics.Drawables;
 using Android.Text;
 using AndroidX.DynamicAnimation;
+using CalculatorApp.Pages.Settings.Animations;
+using CalculatorApp.PlatformShared.Visuals.TextButton;
 using Google.Android.Material.Shape;
 using Microsoft.Maui.Platform;
 using Attribute = Android.Resource.Attribute;
@@ -40,6 +42,9 @@ public sealed class TextButtonView : View,
     private Color _textColor = Color.Black;
     private float _textOpacity = 1;
 
+    // Created on the first click of a button with a motion
+    private IconMotionAnimation? _iconMotionAnimation;
+
     public TextButtonView(Context context) : base(context)
     {
         _textPaint.TextAlign = Paint.Align.Center;
@@ -54,6 +59,36 @@ public sealed class TextButtonView : View,
     }
 
     public bool IsSizedByText { get; set; } = true;
+
+    public IconMotion IconMotion
+    {
+        get;
+        set
+        {
+            field = value;
+            _iconMotionAnimation?.Reset();
+            _iconMotionAnimation = null;
+        }
+    }
+
+    public IconAnimation IconAnimation { get; set; }
+
+    public void PlayIconMotion()
+    {
+        if (IconMotion is IconMotion.None || IconAnimation is IconAnimation.None)
+        {
+            return;
+        }
+
+        _iconMotionAnimation ??= new IconMotionAnimation(IconMotion, Invalidate);
+        _iconMotionAnimation.Play(IconAnimation);
+    }
+
+    protected override void OnDetachedFromWindow()
+    {
+        _iconMotionAnimation?.Reset();
+        base.OnDetachedFromWindow();
+    }
 
     public string Text
     {
@@ -218,6 +253,9 @@ public sealed class TextButtonView : View,
 
         var textWidth = _textPaint.MeasureText(Text);
 
+        canvas.Save();
+        _iconMotionAnimation?.ApplyTo(canvas, centerX, centerY);
+
         // A button with a fixed size can't grow, so text that is too wide is drawn smaller.
         if (!IsSizedByText && contentWidth > 0 && textWidth > contentWidth)
         {
@@ -226,5 +264,6 @@ public sealed class TextButtonView : View,
         }
 
         canvas.DrawText(Text, centerX, baseline, _textPaint);
+        canvas.Restore();
     }
 }

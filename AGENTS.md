@@ -772,6 +772,13 @@ not copy the evaluation flow.
 - `AppShellToolbarTracker` draws the menu button and the back button with `MaterialSymbols`
   glyphs in `IconSize` and the shell's `ForegroundColor` (`OnSurfaceVariant`), so they match
   `ToolbarButton`. Do not set `Shell.FlyoutIcon`: its size is fixed and it replaces the back arrow.
+  The lines of the menu icon turn into those of the back arrow when a nested page opens, and back
+  on the way to a top page. On the way back to another nested page the arrow leaves to the left
+  and at once fades in from just right of its place, without waiting for that page.
+  The pages share one toolbar: on the way back the icon starts to turn in `Navigating`, and the
+  one that replaces it goes on from there (`TakeOverLines`), so the morph plays once.
+  Shell updates the icon many times per navigation, so the tracker keeps the current
+  `GlyphDrawable` while it looks the same (`LooksLike`); a new one would cut its animations short.
 - `AppShellHandler` uses `DisplayKeypadPage.DisplayView` to split the app bar and status bar: the part above the display takes the display's
   color and the rest takes the page background.
 - Keypads derive from `KeypadLayout` (`CalculatorLayout`, `ConverterKeypad`, `DateKeypad`). It applies
@@ -848,10 +855,14 @@ action `InversePrimary`, `SnackbarSize`).
 ### Animations follow `AnimationSettings`
 
 - Every animation is chosen by an enum on `AnimationSettings` (`ClickAnimation`,
-  `TransitionAnimation`, `OutputToInputAnimation`). Each enum has a `None` member, and
+  `TransitionAnimation`, `OutputToInputAnimation`, `IconAnimation`). Each enum has a `None` member, and
   code skips the animation for `None` (set the final value directly).
 - Calculator and settings surfaces have separate settings (`CalculatorClickAnimation`
   vs `SettingsClickAnimation`). Settings rows get theirs from `SettingsBasePage`.
+- App bar icons move when clicked: each `ToolbarButton` sets its `IconMotion` (`Spin`,
+  `SpinBack`, `Wiggle`, `Pop`) and binds `IconAnimation` to
+  `AnimationSettings.ShellIconAnimation`. `IconMotionAnimation` plays it on a spring that
+  moves only the glyph: `Bouncy` overshoots, `Smooth` does not.
 - Use the `…ToAsync` APIs with an explicit `length:` and `easing:`. Fades use
   `CubicIn`/`CubicOut` (out/in pair) or `SinIn`/`SinOut`. Keep durations in the
   existing 200–350 ms range.

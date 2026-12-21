@@ -4,6 +4,8 @@ using CalculatorApp.PlatformShared.Visuals.ContentButton;
 
 namespace CalculatorApp.PlatformShared.Visuals.TextButton;
 
+public enum IconMotion { None, Spin, SpinBack, Wiggle, Pop }
+
 /// <summary>
 /// Lightweight button that draws one line of centered text on a rounded,
 /// rippled background. Use it instead of <see cref="ContentButton.ContentButton"/>
@@ -307,6 +309,32 @@ public class TextButton : View, IPressableButton
 
         button._scaleBehavior = ScaleBehavior.Apply(button,
             button._scaleBehavior, clickAnimation);
+    }
+
+    public static readonly BindableProperty IconMotionProperty =
+        BindableProperty.Create(
+            nameof(IconMotion),
+            typeof(IconMotion),
+            typeof(TextButton),
+            defaultValue: IconMotion.None);
+
+    public IconMotion IconMotion
+    {
+        get => (IconMotion)GetValue(IconMotionProperty);
+        set => SetValue(IconMotionProperty, value);
+    }
+
+    public static readonly BindableProperty IconAnimationProperty =
+        BindableProperty.Create(
+            nameof(IconAnimation),
+            typeof(IconAnimation),
+            typeof(TextButton),
+            defaultValue: IconAnimation.None);
+
+    public IconAnimation IconAnimation
+    {
+        get => (IconAnimation)GetValue(IconAnimationProperty);
+        set => SetValue(IconAnimationProperty, value);
     }
 
     public Task<bool> FadeTextToAsync(double opacity, uint length = 250,

@@ -14,11 +14,15 @@
             <textButton:TextButton
                 Style="{StaticResource ToolbarButton}"
                 Text="{x:Static fonts:MaterialSymbols.Trashcan}"
+                IconMotion="{x:Static textButton:IconMotion.Wiggle}"
+                IconAnimation="{Binding AnimationSettings.ShellIconAnimation}"
                 Clicked="OnClearHistoryClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
             <textButton:TextButton
                 Style="{StaticResource ToolbarButton}"
                 Text="{x:Static fonts:MaterialSymbols.History}"
+                IconMotion="{x:Static textButton:IconMotion.SpinBack}"
+                IconAnimation="{Binding AnimationSettings.ShellIconAnimation}"
                 Clicked="OnHistoryButtonClicked"
                 IsVisible="{Binding HistorySettings.HistoryEnabled}"/>
         </HorizontalStackLayout>

@@ -26,7 +26,9 @@ public class TextButtonHandler() :
             [nameof(VisualElement.Background)] = MapBackground,
             [nameof(TextButton.Command)] = MapClickable,
             [nameof(TextButton.HasClickSubscribers)] = MapClickable,
-            [nameof(TextButton.LongCommand)] = MapLongClickable
+            [nameof(TextButton.LongCommand)] = MapLongClickable,
+            [nameof(TextButton.IconMotion)] = MapIconMotion,
+            [nameof(TextButton.IconAnimation)] = MapIconAnimation
         };
 
     protected override TextButtonView CreatePlatformView()
@@ -51,6 +53,7 @@ public class TextButtonHandler() :
 
     private void OnButtonClick(object? sender, EventArgs e)
     {
+        PlatformView.PlayIconMotion();
         VirtualView.SendClicked();
     }
 
@@ -71,6 +74,16 @@ public class TextButtonHandler() :
     private static void MapLongClickable(TextButtonHandler handler, TextButton view)
     {
         handler.PlatformView.LongClickable = view.LongCommand is not null;
+    }
+
+    private static void MapIconMotion(TextButtonHandler handler, TextButton view)
+    {
+        handler.PlatformView.IconMotion = view.IconMotion;
+    }
+
+    private static void MapIconAnimation(TextButtonHandler handler, TextButton view)
+    {
+        handler.PlatformView.IconAnimation = view.IconAnimation;
     }
 
     private static void MapDisplayText(TextButtonHandler handler, TextButton view)

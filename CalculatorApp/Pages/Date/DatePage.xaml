@@ -35,11 +35,15 @@
             <textButton:TextButton
                 Style="{StaticResource CreateEventButton}"
                 Text="{x:Static fonts:MaterialSymbols.CreateEvent}"
+                IconMotion="{x:Static textButton:IconMotion.Pop}"
+                IconAnimation="{Binding AnimationSettings.ShellIconAnimation}"
                 IsEnabled="{Binding HasEndDate}"
                 Command="{Binding CreateEventCommand}"/>
             <textButton:TextButton
                 Style="{StaticResource IncludeTimeButton}"
                 Text="{x:Static fonts:MaterialSymbols.Time}"
+                IconMotion="{x:Static textButton:IconMotion.Spin}"
+                IconAnimation="{Binding AnimationSettings.ShellIconAnimation}"
                 IsChecked="{Binding IncludeTimeUnits}"
                 Command="{Binding ToggleTimeCommand}"/>
         </HorizontalStackLayout>
