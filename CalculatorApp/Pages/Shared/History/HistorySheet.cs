@@ -3,10 +3,6 @@ using CalculatorApp.PlatformShared.Visuals.BottomSheet;
 
 namespace CalculatorApp.Pages.Shared.History;
 
-/// <summary>
-/// Owns the history bottom sheet of a calculator-style page and creates it
-/// the first time it is opened, so pages start without it.
-/// </summary>
 public sealed class HistorySheet(Grid root, CalculatorPageViewModelBase pageViewModel)
 {
     public BottomSheet? Sheet { get; private set; }
@@ -22,6 +18,15 @@ public sealed class HistorySheet(Grid root, CalculatorPageViewModelBase pageView
         Sheet = Create();
         DisplayKeypadLayout.ApplyOverlay(Sheet, isLandscape);
         root.Children.Add(Sheet);
+    }
+
+    public void Close()
+    {
+        if (Sheet is { } sheet)
+        {
+            root.Children.Remove(sheet);
+            Sheet = null;
+        }
     }
 
     private BottomSheet Create() => new()

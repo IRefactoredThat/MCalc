@@ -12,7 +12,8 @@ public partial class App
     public App(AppSettings appSettings,
         AppearanceSettings appearanceSettings,
         TypographySettings typographySettings,
-        IReadOnlyList<IReload> reloadableSettings)
+        IReadOnlyList<IReload> reloadableSettings,
+        PageCache pageCache)
     {
         InitializeComponent();
 
@@ -25,7 +26,7 @@ public partial class App
             reloadableSetting.Reload();
         }
 
-        _appShell = new AppShell(appearanceSettings);
+        _appShell = new AppShell(appearanceSettings, pageCache);
     }
 
     protected override Window CreateWindow(IActivationState?

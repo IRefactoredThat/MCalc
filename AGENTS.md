@@ -1017,10 +1017,20 @@ Chained fluent calls start a new line indented 4 spaces, one call per line
   | `*Settings`, `*Storage`, `Tokens`/`ExpressionEngine`/`Calculation` (keyed per page), `IPreferences` | singleton |
   | page/feature view models | transient (`ConverterPageViewModel` is a singleton so converter state survives navigation) |
   | grid models (`SimpleGridViewModel`, `MixedGridViewModel`) | registered transient, but `LayoutSettings` (a singleton) holds the one instance the app uses |
-  | pages | transient |
+  | pages | transient; the four drawer pages with a keypad (`AddDrawerPage`) and the settings pages (`AddSettingsPage`) come from `PageCache` |
   | Android stateless services (`ISystemScheme`, `ITextExtensions`) | singleton |
   | Android dialogs/menus/messages | transient |
 
+- The shell drops a page it got from DI as soon as the page is left, so a plain transient page is
+  built again on every visit (about 1 MB of garbage for a drawer page). `PageCache` hands the same
+  page back. It forgets the drawer pages when a nested page opens, so a drawer page may read
+  settings in its constructor, as long as they are only changed on a nested page; a settings page
+  must bind everything it shows. A theme change needs no rebuild: a kept page takes the current
+  `DynamicResource` values when the shell adds it back. State that should not
+  survive leaving the page is reset in `OnDisappearing` (`HistorySheet.Close`); the shell does not
+  reliably raise `NavigatedFrom` for drawer pages.
+- A reused page gets new handlers on each visit. A view that subscribes to something while it
+  has a handler subscribes again when it gets the next one (`CalculatorLayoutPreview`).
 - A transient object that subscribes to a singleton's event must not keep itself alive
   through that event. Either unsubscribe in a matching lifecycle hook, or subscribe
   through a `WeakReference<T>` that removes the handler once the target is gone

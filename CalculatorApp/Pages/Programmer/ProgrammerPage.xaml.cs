@@ -27,6 +27,12 @@ public partial class ProgrammerPage
 
     protected override View? Overlay => _historySheet.Sheet;
 
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _historySheet.Close();
+    }
+
     private void OnHistoryButtonClicked(object? sender, EventArgs e) =>
         _historySheet.Toggle(IsLandscape);
 

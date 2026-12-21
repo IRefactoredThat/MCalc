@@ -137,9 +137,14 @@ public sealed class CalculatorLayoutPreview : GraphicsView
 
     protected override void OnHandlerChanged()
     {
-        if (Handler is null && GridViewModel is { } model)
+        if (GridViewModel is { } model)
         {
             model.PartChanged -= OnPartChanged;
+
+            if (Handler is not null)
+            {
+                model.PartChanged += OnPartChanged;
+            }
         }
         base.OnHandlerChanged();
     }

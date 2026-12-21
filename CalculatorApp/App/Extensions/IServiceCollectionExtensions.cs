@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using Calculator.ExpressionComposition;
 using Calculator.ExpressionParsing;
+using CalculatorApp.App.Base;
 using CalculatorApp.Pages.Calculator;
 using CalculatorApp.Pages.Shared.Buttons;
 using CalculatorApp.Pages.Shared.History;
@@ -7,7 +9,6 @@ using CalculatorApp.Pages.Shared.History.Storage;
 using CalculatorApp.Pages.Shared.Input;
 using CalculatorApp.Pages.Shared.Keypad.Models;
 using CalculatorApp.Pages.Shared.Output;
-using CalculatorApp.Pages.Shared.Display;
 using CalculatorApp.Pages.Converter;
 using CalculatorApp.Pages.Date;
 using CalculatorApp.Pages.Programmer;
@@ -141,28 +142,42 @@ public static class ServiceCollectionExtensions
                 .AddTransient<BackupViewModel>()
                 .AddTransient<TypographyViewModel>();
 
+        private IServiceCollection AddDrawerPage<
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TPage>()
+            where TPage : Page =>
+            services.AddTransient(sp =>
+                sp.GetRequiredService<PageCache>().GetOrCreateDrawerPage<TPage>(sp));
+
+        private IServiceCollection AddSettingsPage<
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TPage>()
+            where TPage : Page =>
+            services.AddTransient(sp =>
+                sp.GetRequiredService<PageCache>().GetOrCreateSettingsPage<TPage>(sp));
+
         public IServiceCollection AddPages() =>
-            services.AddTransient<CalculatorGridPage>()
-                .AddTransient<ConverterPage>()
-                .AddTransient<ProgrammerPage>()
-                .AddTransient<DatePage>()
-                .AddTransient<ColorSettingsPage>()
-                .AddTransient<ColorRoleSettingsPage>()
-                .AddTransient<LightColorRoleSettingsPage>()
-                .AddTransient<AppearanceSettingsPage>()
-                .AddTransient<FontSizeSettingsPage>()
-                .AddTransient<NavigationFontSizeSettingsPage>()
-                .AddTransient<CalculatorFontSizeSettingsPage>()
-                .AddTransient<HistoryFontSizeSettingsPage>()
-                .AddTransient<SettingsFontSizeSettingsPage>()
-                .AddTransient<DialogAndCellEditorFontSizeSettingsPage>()
-                .AddTransient<TypographySettingsPage>()
-                .AddTransient<HistorySettingsPage>()
-                .AddTransient<LayoutSettingsPage>()
-                .AddTransient<ConverterSettingsPage>()
-                .AddTransient<DateSettingsPage>()
+            services.AddSingleton<PageCache>()
+                .AddDrawerPage<CalculatorGridPage>()
+                .AddDrawerPage<ConverterPage>()
+                .AddDrawerPage<ProgrammerPage>()
+                .AddDrawerPage<DatePage>()
+                .AddSettingsPage<ColorSettingsPage>()
+                .AddSettingsPage<ColorRoleSettingsPage>()
+                .AddSettingsPage<LightColorRoleSettingsPage>()
+                .AddSettingsPage<AppearanceSettingsPage>()
+                .AddSettingsPage<FontSizeSettingsPage>()
+                .AddSettingsPage<NavigationFontSizeSettingsPage>()
+                .AddSettingsPage<CalculatorFontSizeSettingsPage>()
+                .AddSettingsPage<HistoryFontSizeSettingsPage>()
+                .AddSettingsPage<SettingsFontSizeSettingsPage>()
+                .AddSettingsPage<DialogAndCellEditorFontSizeSettingsPage>()
+                .AddSettingsPage<TypographySettingsPage>()
+                .AddSettingsPage<HistorySettingsPage>()
+                .AddSettingsPage<LayoutSettingsPage>()
+                .AddSettingsPage<ConverterSettingsPage>()
+                .AddSettingsPage<DateSettingsPage>()
                 .AddTransient<CustomLayoutSettingsPage>()
-                .AddTransient<AppSettingsPage>()
-                .AddTransient<BackupSettingsPage>();
+                .AddSettingsPage<AppSettingsPage>()
+                .AddSettingsPage<AnimationSettingsPage>()
+                .AddSettingsPage<BackupSettingsPage>();
     }
 }
