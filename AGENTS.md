@@ -809,11 +809,6 @@ not copy the evaluation flow.
   with `Text`, `TextColor`, `FontFamily`, `FontSize`, `Padding`, `CornerRadius`,
   `Stroke`/`StrokeThickness` and an `IsChecked` trigger. A keyed `TextButton` style
   replaces the implicit one, so it sets `FontFamily` itself.
-  `TextButtonView` always changes its corners while pressed, with any `ClickAnimation`
-  (also `None`), with the values of Material 3 Expressive buttons: 8, 12 or 16 dp corners
-  depending on its height, and a spring without bounce. It runs its own spring,
-  because the .NET binding can't build a working `StateListShapeAppearanceModel`
-  (`Builder(shape)` puts the default shape first, and the first match wins).
 - `ContentButton` (a `MaterialCardView` hosting MAUI content) is for composite content:
   settings rows, displays.
 - Both implement `IPressableButton`, so `ScaleBehavior`/`ClickAnimation` work on either.
