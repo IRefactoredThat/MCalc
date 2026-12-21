@@ -107,6 +107,11 @@ public class TypographySettings(IPreferences preferences, IFontFileLoader fontFi
         get;
         set
         {
+            if (field == value)
+            {
+                return;
+            }
+
             field = value;
             preferences.Set(nameof(FontSource), value);
             ApplyAppFont();
@@ -147,6 +152,11 @@ public class TypographySettings(IPreferences preferences, IFontFileLoader fontFi
         get;
         set
         {
+            if (field == value)
+            {
+                return;
+            }
+
             field = value;
             preferences.Set(nameof(GlobalScaling), value);
             ApplyScale();
