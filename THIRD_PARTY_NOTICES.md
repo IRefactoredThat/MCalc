@@ -13,10 +13,10 @@ modified.
 | --------- | ------- | ------- | ---------------------- |
 | Material Symbols & Material Symbols Filled (fonts) | – | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Google LLC |
 | Inconsolata (font) | – | [SIL Open Font License 1.1](https://openfontlicense.org) | The Inconsolata Project Authors |
-| CommunityToolkit.Maui | 17.0.0 | [MIT](https://github.com/CommunityToolkit/Maui/blob/main/LICENSE) | .NET Foundation and Contributors |
+| CommunityToolkit.Maui | 18.0.0 | [MIT](https://github.com/CommunityToolkit/Maui/blob/main/LICENSE) | .NET Foundation and Contributors |
 | Microsoft.Maui.Controls / Microsoft.Maui.Core | 11.0.20 | [MIT](https://github.com/dotnet/maui/blob/main/LICENSE) | .NET Foundation and Contributors |
 | Xamarin.AndroidX.\* (AndroidX bindings) | – | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | The Android Open Source Project |
-| Xamarin.Google.Android.Material | 1.14.0.6 | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Google LLC |
+| Xamarin.Google.Android.Material | 1.14.0.5 | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Google LLC |
 
 ## Font notices
 

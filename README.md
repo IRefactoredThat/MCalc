@@ -7,9 +7,9 @@
 <p align="center"><big>A clean, high-precision calculator and numeral-system converter for Android, built with .NET 11 MAUI. MCalc prioritizes readability, customization, and the advanced functions most basic mobile calculators leave out.</big></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.5.0-blue" alt="App version 1.5.0">
+  <img src="https://img.shields.io/badge/version-1.6.0-blue" alt="App version 1.6.0">
   <img src="https://img.shields.io/badge/Android_API-24%2B-green" alt="Minimum Android API 24">
-  <img src="https://img.shields.io/badge/source_lines-28.6k-informational" alt="28.6 thousand tracked C# and XAML source lines">
+  <img src="https://img.shields.io/badge/source_lines-32.9k-informational" alt="32.9 thousand tracked C# and XAML source lines">
 </p>
 
 <h2 align="center">Download</h2>
@@ -57,6 +57,7 @@ MCalc consists of a calculator, a programmer calculator, a numeral system conver
 - **Fractional conversion** - convert values with fractional parts, not just whole numbers
 - **Repeating digits** - show recurring fractional digits in parentheses like `0.1(9)`, or turn the notation off
 - **Two's complement** - represent negative values in non-decimal bases using two's complement
+- **Own decimal places** - set how many fractional digits the converter shows, separately from the calculators
 
 ### Date Calculator
 
