@@ -68,12 +68,13 @@ public readonly partial struct Number
         }
 
         if (!NumeralSystemConverter.TryParseRational(value, numberBase,
-            decimalSeparator, '\0', out var numerator, out var denominator))
+            decimalSeparator, '\0', out var parsedValue))
         {
             return false;
         }
 
-        var scaled = (numerator * ScaleFactor).DivideRounded(denominator);
+        var scaled = (parsedValue.Numerator * ScaleFactor)
+            .DivideRounded(parsedValue.Denominator);
 
         if (scaled.ExceedsWholeDigitLimit(Precision))
         {
@@ -101,7 +102,7 @@ public readonly partial struct Number
         var scale = Math.Min(_scale, Precision);
 
         return NumeralSystemConverter.FormatExpressionNumber(
-            _scaled.Rescale(_scale, scale), BigIntegerExtensions.Pow10(scale), numberBase,
-            roundFraction, decimalSeparator, thousandSeparator);
+            new Rational(_scaled.Rescale(_scale, scale), BigIntegerExtensions.Pow10(scale)),
+            numberBase, roundFraction, decimalSeparator, thousandSeparator);
     }
 }

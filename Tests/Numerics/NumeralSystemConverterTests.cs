@@ -11,8 +11,9 @@ public class NumeralSystemConverterTests
         NumeralSystem targetBase, bool useTwosComplement = true,
         bool useRepeatingParentheses = true, char decimalSeparator = '.',
         char? thousandSeparator = null) =>
-        NumeralSystemConverter.FormatRational(numerator, denominator, targetBase,
-            useTwosComplement, useRepeatingParentheses, decimalSeparator, thousandSeparator);
+        NumeralSystemConverter.FormatRational(new Rational(numerator, denominator),
+            targetBase, useTwosComplement, useRepeatingParentheses,
+            decimalSeparator, thousandSeparator);
 
     private static string Format(BigInteger value, NumeralSystem numberBase) =>
         FormatRational(value, BigInteger.One, numberBase);
@@ -30,10 +31,9 @@ public class NumeralSystemConverterTests
     private static string FormatParsedInput(string input, NumeralSystem sourceBase,
         NumeralSystem targetBase, bool useTwosComplement, bool useRepeatingParentheses)
     {
-        NumeralSystemConverter.TryParseRational(input, sourceBase,
-            out var numerator, out var denominator);
+        NumeralSystemConverter.TryParseRational(input, sourceBase, out var value);
 
-        return FormatRational(numerator, denominator, targetBase,
+        return FormatRational(value.Numerator, value.Denominator, targetBase,
             useTwosComplement, useRepeatingParentheses);
     }
 
@@ -339,22 +339,21 @@ public class NumeralSystemConverterTests
         {
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.0(0011)", NumeralSystem.Binary,
-                out var binaryNumerator, out var binaryDenominator), Is.True);
-            Assert.That(binaryNumerator, Is.EqualTo(new BigInteger(3)));
-            Assert.That(binaryDenominator, Is.EqualTo(new BigInteger(30)));
+                out var binaryValue), Is.True);
+            Assert.That(binaryValue, Is.EqualTo(
+                new Rational(new BigInteger(3), new BigInteger(30))));
 
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.0(6314)", NumeralSystem.Octal,
-                out var octalNumerator, out var octalDenominator), Is.True);
-            Assert.That(octalNumerator, Is.EqualTo(new BigInteger(3276)));
-            Assert.That(octalDenominator, Is.EqualTo(new BigInteger(32760)));
+                out var octalValue), Is.True);
+            Assert.That(octalValue, Is.EqualTo(
+                new Rational(new BigInteger(3276), new BigInteger(32760))));
 
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.1(9)", NumeralSystem.Hexadecimal,
-                out var hexadecimalNumerator,
-                out var hexadecimalDenominator), Is.True);
-            Assert.That(hexadecimalNumerator, Is.EqualTo(new BigInteger(24)));
-            Assert.That(hexadecimalDenominator, Is.EqualTo(new BigInteger(240)));
+                out var hexadecimalValue), Is.True);
+            Assert.That(hexadecimalValue, Is.EqualTo(
+                new Rational(new BigInteger(24), new BigInteger(240))));
         }
     }
 
@@ -366,30 +365,30 @@ public class NumeralSystemConverterTests
             // Missing either parenthesis no longer marks a repeating cycle.
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.0(0011", NumeralSystem.Binary,
-                out var missingCloseNumerator, out var missingCloseDenominator),
+                out var missingCloseValue),
                 Is.True);
-            Assert.That(missingCloseNumerator, Is.EqualTo(new BigInteger(3)));
-            Assert.That(missingCloseDenominator, Is.EqualTo(new BigInteger(32)));
+            Assert.That(missingCloseValue, Is.EqualTo(
+                new Rational(new BigInteger(3), new BigInteger(32))));
 
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.00011)", NumeralSystem.Binary,
-                out var missingOpenNumerator, out var missingOpenDenominator),
+                out var missingOpenValue),
                 Is.True);
-            Assert.That(missingOpenNumerator, Is.EqualTo(new BigInteger(3)));
-            Assert.That(missingOpenDenominator, Is.EqualTo(new BigInteger(32)));
+            Assert.That(missingOpenValue, Is.EqualTo(
+                new Rational(new BigInteger(3), new BigInteger(32))));
 
             // Only one trailing group is treated as repeating notation.
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.1(9)(9)", NumeralSystem.Hexadecimal,
-                out var multipleNumerator, out var multipleDenominator), Is.True);
-            Assert.That(multipleNumerator, Is.EqualTo(new BigInteger(409)));
-            Assert.That(multipleDenominator, Is.EqualTo(new BigInteger(4096)));
+                out var multipleValue), Is.True);
+            Assert.That(multipleValue, Is.EqualTo(
+                new Rational(new BigInteger(409), new BigInteger(4096))));
 
             Assert.That(NumeralSystemConverter.TryParseRational(
                 "0.(9)1", NumeralSystem.Hexadecimal,
-                out var trailingNumerator, out var trailingDenominator), Is.True);
-            Assert.That(trailingNumerator, Is.EqualTo(new BigInteger(145)));
-            Assert.That(trailingDenominator, Is.EqualTo(new BigInteger(256)));
+                out var trailingValue), Is.True);
+            Assert.That(trailingValue, Is.EqualTo(
+                new Rational(new BigInteger(145), new BigInteger(256))));
         }
     }
 
@@ -485,13 +484,13 @@ public class NumeralSystemConverterTests
     {
         var result = NumeralSystemConverter.TryParseRational(
             "12.345,67", NumeralSystem.Decimal, ',', '.',
-            out var numerator, out var denominator);
+            out var value);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(result, Is.True);
-            Assert.That(numerator, Is.EqualTo(new BigInteger(1234567)));
-            Assert.That(denominator, Is.EqualTo(new BigInteger(100)));
+            Assert.That(value, Is.EqualTo(
+                new Rational(new BigInteger(1234567), new BigInteger(100))));
         }
     }
 
@@ -500,13 +499,13 @@ public class NumeralSystemConverterTests
     {
         var result = NumeralSystemConverter.TryParseRational(
             "1 234.5", NumeralSystem.Decimal, '.', ' ',
-            out var numerator, out var denominator);
+            out var value);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(result, Is.True);
-            Assert.That(numerator, Is.EqualTo(new BigInteger(12345)));
-            Assert.That(denominator, Is.EqualTo(new BigInteger(10)));
+            Assert.That(value, Is.EqualTo(
+                new Rational(new BigInteger(12345), new BigInteger(10))));
         }
     }
 

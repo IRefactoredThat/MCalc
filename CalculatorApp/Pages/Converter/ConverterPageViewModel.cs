@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using CalculatorApp.Pages.Settings.Animations;
@@ -15,8 +14,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 {
     private string _input = "0";
     private int _cursorPosition = 1;
-    private BigInteger _numerator = BigInteger.Zero;
-    private BigInteger _denominator = BigInteger.One;
+    private Rational _value = Rational.Zero;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -131,7 +129,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         targetBase == ActiveBase
             ? FormatDisplay(_input)
             : NumeralSystemConverter.FormatRational(
-                _numerator, _denominator, targetBase,
+                _value, targetBase,
                 ConverterSettings.UseTwoComplement,
                 ConverterSettings.UseRepeatingParentheses,
                 DecimalSeparator, ThousandSeparator);
@@ -240,7 +238,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         if (numberBase != ActiveBase)
         {
             var converted = NumeralSystemConverter.FormatRational(
-                _numerator, _denominator, numberBase,
+                _value, numberBase,
                 ConverterSettings.UseTwoComplement,
                 ConverterSettings.UseRepeatingParentheses,
                 ConverterTextFormatter.CanonicalDecimalSeparator,
@@ -265,8 +263,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
 
     private void UpdateCanonicalValue()
     {
-        NumeralSystemConverter.TryParseRational(
-            _input, ActiveBase, out _numerator, out _denominator);
+        NumeralSystemConverter.TryParseRational(_input, ActiveBase, out _value);
     }
 
     private void SetCursorPosition(int cursorPosition)

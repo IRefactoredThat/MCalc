@@ -20,19 +20,17 @@ public static class NumeralSystemConverter
     /// Parses an input string into a rational value.
     /// </summary>
     public static bool TryParseRational(string input, NumeralSystem sourceBase,
-        out BigInteger numerator, out BigInteger denominator) =>
-        TryParseRational(input, sourceBase, '.', '\0',
-            out numerator, out denominator);
+        out Rational value) =>
+        TryParseRational(input, sourceBase, '.', '\0', out value);
 
     /// <summary>
     /// Parses an input string with the specified display separators into a rational value.
     /// </summary>
     public static bool TryParseRational(string input, NumeralSystem sourceBase,
         char decimalSeparator, char thousandSeparator,
-        out BigInteger numerator, out BigInteger denominator)
+        out Rational value)
     {
-        numerator = BigInteger.Zero;
-        denominator = BigInteger.One;
+        value = Rational.Zero;
 
         if (string.IsNullOrEmpty(input) || input == "-")
         {
@@ -56,8 +54,8 @@ public static class NumeralSystemConverter
             : ReadOnlySpan<char>.Empty;
 
         var integerValue = ParseInteger(integerText, sourceBase);
-        numerator = isNegative ? -integerValue : integerValue;
-        denominator = BigInteger.One;
+        var numerator = isNegative ? -integerValue : integerValue;
+        value = new Rational(numerator, BigInteger.One);
 
         if (fractionText.IsEmpty)
         {
@@ -79,9 +77,11 @@ public static class NumeralSystemConverter
                 var cycleBase = BigInteger.Pow(sourceRadix, cycleCount) - BigInteger.One;
                 var prefixBase = BigInteger.Pow(sourceRadix, prefixCount);
 
-                denominator = prefixBase * cycleBase;
-                numerator = numerator * denominator +
-                    (isNegative ? -1 : 1) * (prefixValue * cycleBase + cycleValue);
+                var cycleDenominator = prefixBase * cycleBase;
+                value = new Rational(
+                    numerator * cycleDenominator +
+                    (isNegative ? -1 : 1) * (prefixValue * cycleBase + cycleValue),
+                    cycleDenominator);
 
                 return true;
             }
@@ -90,9 +90,9 @@ public static class NumeralSystemConverter
         var (fractionValue, fractionCount) = ParseDigits(fractionText, sourceBase);
         var fractionDenominator = BigInteger.Pow(sourceRadix, fractionCount);
 
-        numerator = numerator * fractionDenominator +
-            (isNegative ? -fractionValue : fractionValue);
-        denominator = fractionDenominator;
+        value = new Rational(
+            numerator * fractionDenominator + (isNegative ? -fractionValue : fractionValue),
+            fractionDenominator);
 
         return true;
     }
@@ -103,18 +103,19 @@ public static class NumeralSystemConverter
     /// them is not read back by <see cref="Number"/>. Expression numbers use
     /// <see cref="Number.ToString(NumeralSystem, char, char?, bool)"/> instead.
     /// </summary>
-    /// <param name="numerator">The numerator of the value.</param>
-    /// <param name="denominator">The denominator of the value.</param>
+    /// <param name="value">The value to write.</param>
     /// <param name="targetBase">The numeral system to write the value in.</param>
     /// <param name="useTwosComplement">Writes negative integers in two's complement.</param>
     /// <param name="useRepeatingParentheses">Writes a repeating fraction cycle in parentheses.</param>
     /// <param name="decimalSeparator">The character between the integer and the fraction.</param>
     /// <param name="thousandSeparator">The character between digit groups, or <c>null</c> for none.</param>
-    public static string FormatRational(BigInteger numerator, BigInteger denominator,
+    public static string FormatRational(Rational value,
         NumeralSystem targetBase, bool useTwosComplement,
         bool useRepeatingParentheses,
         char decimalSeparator, char? thousandSeparator)
     {
+        var (numerator, denominator) = value;
+
         if (denominator.IsZero)
         {
             return "0";
@@ -161,10 +162,11 @@ public static class NumeralSystemConverter
         return $"{signPrefix}{groupedInteger}{decimalSeparator}{formattedFraction}";
     }
 
-    internal static string FormatExpressionNumber(BigInteger numerator, BigInteger denominator,
+    internal static string FormatExpressionNumber(Rational value,
         NumeralSystem targetBase, bool roundFraction,
         char decimalSeparator, char? thousandSeparator)
     {
+        var (numerator, denominator) = value;
         var radix = GetRadix(targetBase);
         var fractionDigits = roundFraction
             ? Number.Precision
