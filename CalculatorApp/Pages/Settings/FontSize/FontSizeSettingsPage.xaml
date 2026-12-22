@@ -27,7 +27,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="History and messages"
-                Description="History panel and snackbars"
+                Description="History panel and pop-up messages"
                 Icon="{x:Static fonts:MaterialSymbols.History}"
                 Route="{x:Type fontSize:HistoryFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting

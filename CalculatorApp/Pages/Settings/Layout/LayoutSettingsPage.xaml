@@ -50,7 +50,7 @@
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 5, 5"
                     Name="Custom layout"
-                    Description="Your own keypad arrangement"
+                    Description="Editor for your own keypad arrangement"
                     Icon="{x:Static fonts:MaterialSymbols.CustomGrid}"
                     Route="{x:Type customLayout:CustomLayoutSettingsPage}"/>
             </VerticalStackLayout>
@@ -58,13 +58,13 @@
                 x:Name="ACButton"
                 CornerRadius="5, 5, 15, 15"
                 Name="AC button"
-                Description="Adds a clear-all button to the keypad"
+                Description="Adds a button that clears all input"
                 Icon="{x:Static fonts:MaterialSymbols.AC}"
                 IsToggled="{Binding IncludeACButton}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="All keypads"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Spacing"
+                Name="Button spacing"
                 Description="Space between keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Spacing}"
                 Maximum="{x:Static layout:LayoutSettings.MaxButtonSpacing}"
@@ -74,7 +74,7 @@
                 Value="{Binding ButtonSpacing}"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Roundness"
+                Name="Button roundness"
                 Description="Corner rounding of keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Shape}"
                 IsPercent="True"

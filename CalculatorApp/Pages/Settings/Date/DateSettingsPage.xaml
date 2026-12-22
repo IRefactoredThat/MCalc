@@ -22,13 +22,13 @@
             <toggle:ToggleSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Leading zeros"
-                Description="Pads short numbers with 0"
+                Description="Pads short numbers with 0, like 05"
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 IsToggled="{Binding PadWithZeros}"/>
             <date:DateUnitsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Amounts"
-                Description="Units to include in amounts"
+                Name="Period units"
+                Description="Units a period is entered and shown in"
                 Icon="{x:Static fonts:MaterialSymbols.Time}"
                 SelectedUnits="{Binding AmountUnits}"/>
         </VerticalStackLayout>

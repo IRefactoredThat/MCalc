@@ -65,16 +65,16 @@ public class HistoryViewModel : INotifyPropertyChanged
     {
         switch (_historySettings.DuplicationBehavior)
         {
-            case EntryDuplicationBehavior.Ignore:
+            case EntryDuplicationBehavior.SkipNew:
                 if (Items.Contains(item))
                     return;
                 break;
 
-            case EntryDuplicationBehavior.Move:
+            case EntryDuplicationBehavior.MoveToEnd:
                 Items.Remove(item);
                 break;
 
-            case EntryDuplicationBehavior.Allow:
+            case EntryDuplicationBehavior.KeepBoth:
                 break;
         }
 
@@ -82,10 +82,10 @@ public class HistoryViewModel : INotifyPropertyChanged
         {
             switch (_historySettings.OverflowBehavior)
             {
-                case EntryOverflowBehavior.Keep:
+                case EntryOverflowBehavior.SkipNew:
                     return;
 
-                case EntryOverflowBehavior.Overwrite:
+                case EntryOverflowBehavior.ReplaceOldest:
                     RemoveOldestItems();
                     break;
             }

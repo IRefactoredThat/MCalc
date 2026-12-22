@@ -641,16 +641,16 @@ All of these live in `Pages/Settings/Types/` (or the owning domain folder) and s
 ### Setting names and descriptions
 
 - Sentence case, no trailing period, one short line.
-- **Name**: a noun phrase for the thing being set (`Spacing`, `AC button`,
+- **Name**: a noun phrase for the thing being set (`Button spacing`, `AC button`,
   `System font`). No verbs (`Use…`, `Set…`, `Include…`), no `enabled`, and no words
-  the page or subheader already says (rows on a font-size page are `Header`, not
-  `Header scale`).
+  the page or subheader already says (rows on a font-size page are `Panel title`,
+  not `Panel title scale`). It must be clear without the description: `Result to input`, not `Result`.
 - **Description** by control:
   - toggle: what turning it on does, verb in present tense
-    (`Shows repeating fraction digits in parentheses`);
+    (`Shows repeating digits in parentheses, like 0.(3)`);
   - options and sliders: what the value controls, as a noun phrase
     (`Space between keypad buttons`) or `What to do when …`;
-  - page link: what the page contains, as a list (`Precision, separators and E notation`);
+  - page link: what the page contains, as a list (`Decimal places, separators and E notation`);
   - action or external link: imperative verb (`Restore app data from a backup file`,
     `Open the project repository`).
 - A page's `Header` is the name of the row that opens it.

@@ -35,7 +35,7 @@ public partial class ColorRoleSettingsPage
     {
         ColorWheelDialog = colorWheelDialog;
         ColorRoles = colorRoles;
-        Header = isDarkPalette ? "Dark colors" : "Light colors";
+        Header = isDarkPalette ? "Dark theme colors" : "Light theme colors";
         InitializeComponent();
         BindingContext = appearanceSettings;
         this.SetBinding(PresetProperty, isDarkPalette

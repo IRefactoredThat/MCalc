@@ -7,7 +7,7 @@ using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Settings.Formatting;
 
-public enum ENotation { Enabled, Auto, Disabled }
+public enum ENotation { Always, Auto, Never }
 
 public class FormattingSettings(IPreferences preferences) :
     INotifyPropertyChanged, IReload
@@ -124,9 +124,9 @@ public class FormattingSettings(IPreferences preferences) :
 
     public int ENotationExponentThreshold => ENotation switch
     {
-        ENotation.Enabled => Number.MaxWholeDigits + Number.Precision,
+        ENotation.Always => Number.MaxWholeDigits + Number.Precision,
         ENotation.Auto => AutoENotationDigits,
-        ENotation.Disabled => -1,
+        ENotation.Never => -1,
         _ => throw new ArgumentOutOfRangeException(nameof(ENotation), ENotation, null)
     };
 
@@ -145,7 +145,7 @@ public class FormattingSettings(IPreferences preferences) :
 
     private bool IsScientific(Number value) => !value.IsZero() && ENotation switch
     {
-        ENotation.Enabled => true,
+        ENotation.Always => true,
         ENotation.Auto => value.Abs() is var absValue &&
             (absValue < Number.Ten.PowInteger(-AutoENotationDigits) ||
              absValue >= Number.Ten.PowInteger(AutoENotationDigits)),

@@ -58,7 +58,7 @@
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Options"
-                Description="Option chips"
+                Description="Choices shown below a setting"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

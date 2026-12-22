@@ -41,14 +41,14 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Animations"
-                Description="Click and transition effects"
+                Description="Keypad, result, settings and navigation effects"
                 Icon="{x:Static fonts:MaterialSymbols.Animation}"
                 Route="{x:Type animations:AnimationSettingsPage}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Calculations"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Formatting"
-                Description="Precision, separators and E notation"
+                Description="Decimal places, separators and E notation"
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 Route="{x:Type formatting:FormattingSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
@@ -67,7 +67,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="Date"
-                Description="Date order, leading zeros and amounts"
+                Description="Date order, leading zeros and period units"
                 Icon="{x:Static fonts:MaterialSymbols.Date}"
                 Route="{x:Type date:DateSettingsPage}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="App"/>

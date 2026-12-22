@@ -16,8 +16,8 @@
         <VerticalStackLayout>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Dynamic colors"
-                Description="Uses the colors of the wallpaper"
+                Name="Wallpaper colors"
+                Description="Generates the app colors from the wallpaper"
                 Icon="{x:Static fonts:MaterialSymbols.DynamicColors}"
                 ToggledBehavior="ShowContentWhenToggledOff"
                 ExpandableView="{x:Reference CustomSeedOptions}"
@@ -26,21 +26,22 @@
                 <options:OptionsSetting
                     CornerRadius="5, 5, 5, 5"
                     Name="Scheme style"
-                    Description="How colors are derived from the seed"
+                    Description="How vivid and varied the generated colors are"
                     Icon="{x:Static fonts:MaterialSymbols.ColorStyle}"
+                    WordSeparator=" "
                     SelectedOption="{Binding Style}"/>
                 <colorWheelSetting:ColorWheelSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Custom seed"
-                    Description="Color to generate the scheme from"
+                    Name="Custom seed color"
+                    Description="Color all other colors are generated from"
                     Icon="{x:Static fonts:MaterialSymbols.ManualColor}"
                     Color="{Binding SeedColor}"
                     x:Name="HexColorSetting"/>
             </VerticalStackLayout>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Surface chroma"
-                Description="Color intensity of backgrounds"
+                Name="Background tint"
+                Description="Strength of the color in backgrounds"
                 Icon="{x:Static fonts:MaterialSymbols.Chroma}"
                 Maximum="{x:Static appearance:AppearanceSettings.MaxSurfaceChroma}"
                 Minimum="{x:Static appearance:AppearanceSettings.MinSurfaceChroma}"

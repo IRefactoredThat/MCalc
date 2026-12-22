@@ -14,8 +14,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Navigation drawer"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Header"
-                Description="App name at the top of the drawer"
+                Name="App name"
+                Description="Name at the top of the drawer"
                 Icon="{x:Static fonts:MaterialSymbols.Flyout}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
@@ -25,8 +25,8 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Items"
-                Description="Page entries in the drawer"
+                Name="Page entries"
+                Description="Pages listed in the drawer"
                 Icon="{x:Static fonts:MaterialSymbols.Flyout}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
                 Minimum="{x:Static typography:TypographySettings.MinScale}"

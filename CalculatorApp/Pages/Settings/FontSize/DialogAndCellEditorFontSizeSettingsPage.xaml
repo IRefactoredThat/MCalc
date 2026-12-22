@@ -70,7 +70,7 @@
                 IsPercent="True"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Items"
+                Name="Available items"
                 Description="Items that can be added to a cell"
                 Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"

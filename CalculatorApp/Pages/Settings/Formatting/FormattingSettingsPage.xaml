@@ -27,8 +27,8 @@
                 FractionalPartLength="{Binding Precision}"
                 WholePartLength="{x:Static formatting:FormattingSettings.WholePartLength}"/>
             <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 15, 15" Name="Precision"
-                Description="Digits calculated after the decimal separator"
+                CornerRadius="5, 5, 15, 15" Name="Decimal places"
+                Description="Most digits kept after the decimal separator"
                 Icon="{x:Static fonts:MaterialSymbols.Precision}"
                 Maximum="{stepSlider:Double {x:Static numerics:Number.MaxPrecision}}"
                 Minimum="{stepSlider:Double {x:Static numerics:Number.MinPrecision}}"
@@ -39,7 +39,7 @@
             <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Thousand separator"
-                Description="Groups integer digits"
+                Description="Character between groups of digits"
                 Icon="{x:Static fonts:MaterialSymbols.ThousandSeparator}"
                 ExpandableValues="{x:Static formatting:FormattingSettings.RequiredThousandForDecimalSeparator}"
                 ExpandableView="{x:Reference DecimalSeparatorSetting}"
@@ -48,14 +48,14 @@
                 x:Name="DecimalSeparatorSetting"
                 CornerRadius="5, 5, 15, 15"
                 Name="Decimal separator"
-                Description="Separates integer from fractional digits"
+                Description="Character before the fraction digits"
                 Icon="{x:Static fonts:MaterialSymbols.DecimalSeparator}"
                 SelectedOption="{Binding DecimalSeparator}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="E notation"/>
             <expandable:ExpandableOptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Mode"
-                Description="When to use scientific notation"
+                Name="Usage"
+                Description="When to write numbers like 1.5E+6"
                 Icon="{x:Static fonts:MaterialSymbols.ENotation}"
                 ExpandableValues="{x:Static formatting:FormattingSettings.RequiredNotationForDigits}"
                 ExpandableView="{x:Reference EDigitsSetting}"
@@ -63,8 +63,8 @@
             <stepSlider:StepSliderSetting
                 x:Name="EDigitsSetting"
                 CornerRadius="5, 5, 15, 15"
-                Name="Digit limit"
-                Description="Digits shown before switching to E notation"
+                Name="Auto digit limit"
+                Description="Digits shown before Auto switches to E notation"
                 Icon="{x:Static fonts:MaterialSymbols.EDigits}"
                 Maximum="{stepSlider:Double {x:Static formatting:FormattingSettings.MaxAutoENotationDigits}}"
                 Minimum="{stepSlider:Double {x:Static formatting:FormattingSettings.MinAutoENotationDigits}}"

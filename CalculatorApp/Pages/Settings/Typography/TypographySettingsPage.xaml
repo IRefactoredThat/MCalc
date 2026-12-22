@@ -34,8 +34,8 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Text size"/>
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Single scale"
-                Description="Scales all text with one value"
+                Name="Shared text scale"
+                Description="Uses one scale for every category"
                 Icon="{x:Static fonts:MaterialSymbols.FontSize}"
                 ExpandableView="{x:Reference GlobalScaleSetting}"
                 NonExpandableView="{x:Reference FontCategoriesSetting}"

@@ -15,9 +15,10 @@
         <VerticalStackLayout>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Preset"
-                Description="Ready-made color scheme"
+                Name="Color preset"
+                Description="Ready-made set of colors for this theme"
                 Icon="{x:Static fonts:MaterialSymbols.ColorStyle}"
+                WordSeparator=" "
                 SelectedOption="{Binding Source={x:Reference ColorRoot}, Path=Preset}"/>
             <VerticalStackLayout
                 BindableLayout.ItemsSource="{Binding Source={x:Reference ColorRoot}, Path=ColorRoles}">

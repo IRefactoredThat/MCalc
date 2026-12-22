@@ -21,7 +21,7 @@
             <expandable:ExpandableToggleSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Calculation history"
-                Description="Saves results to the history panel"
+                Description="Saves expressions and results"
                 Icon="{x:Static fonts:MaterialSymbols.HistoryOff}"
                 ToggledBehavior="ShowContentWhenToggledOn"
                 ExpandableView="{x:Reference HistoryOptions}"
@@ -30,7 +30,7 @@
                 <stepSlider:StepSliderSetting
                     CornerRadius="5, 5, 5, 5"
                     Name="Maximum entries"
-                    Description="Entries kept in the history"
+                    Description="Number of calculations the history can hold"
                     Icon="{x:Static fonts:MaterialSymbols.HistoryEntries}"
                     Maximum="{stepSlider:Double {x:Static history:HistorySettings.MaxMaxEntryCount}}"
                     Minimum="{stepSlider:Double {x:Static history:HistorySettings.MinMaxEntryCount}}"
@@ -39,15 +39,17 @@
                     Step="{stepSlider:Double {x:Static history:HistorySettings.EntryCountStep}}"/>
                 <options:OptionsSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Overflow"
-                    Description="What to do when the history is full"
+                    Name="Full history"
+                    Description="What to do with new calculations"
                     Icon="{x:Static fonts:MaterialSymbols.OldEntry}"
+                    WordSeparator=" "
                     SelectedOption="{Binding OverflowBehavior}"/>
                 <options:OptionsSetting
                     CornerRadius="5, 5, 15, 15"
-                    Name="Duplicates"
-                    Description="What to do with repeated calculations"
+                    Name="Repeated calculations"
+                    Description="What to do when a calculation is already saved"
                     Icon="{x:Static fonts:MaterialSymbols.DuplicateEntry}"
+                    WordSeparator=" "
                     SelectedOption="{Binding DuplicationBehavior}"/>
             </VerticalStackLayout>
         </VerticalStackLayout>

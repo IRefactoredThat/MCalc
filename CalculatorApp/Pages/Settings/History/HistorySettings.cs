@@ -4,8 +4,8 @@ using CalculatorApp.Pages.Settings.Backup;
 
 namespace CalculatorApp.Pages.Settings.History;
 
-public enum EntryOverflowBehavior { Overwrite, Keep }
-public enum EntryDuplicationBehavior { Allow, Ignore, Move }
+public enum EntryOverflowBehavior { ReplaceOldest, SkipNew }
+public enum EntryDuplicationBehavior { KeepBoth, SkipNew, MoveToEnd }
 
 public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged, IReload
 {
@@ -67,7 +67,7 @@ public class HistorySettings(IPreferences preferences) : INotifyPropertyChanged,
     {
         HistoryEnabled = preferences.Get(nameof(HistoryEnabled), true);
         MaxEntryCount = preferences.Get(nameof(MaxEntryCount), DefaultMaxEntryCount);
-        OverflowBehavior = preferences.Get(nameof(OverflowBehavior), EntryOverflowBehavior.Overwrite);
-        DuplicationBehavior = preferences.Get(nameof(DuplicationBehavior), EntryDuplicationBehavior.Allow);
+        OverflowBehavior = preferences.Get(nameof(OverflowBehavior), EntryOverflowBehavior.ReplaceOldest);
+        DuplicationBehavior = preferences.Get(nameof(DuplicationBehavior), EntryDuplicationBehavior.KeepBoth);
     }
 }

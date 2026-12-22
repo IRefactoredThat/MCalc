@@ -25,14 +25,14 @@
             <toggle:ToggleSetting
                 x:Name="AmoledSetting"
                 CornerRadius="5, 5, 5, 5"
-                Name="Extra dark"
-                Description="Uses near-black surfaces in the dark theme"
+                Name="Near-black dark theme"
+                Description="Darkens dark theme backgrounds"
                 Icon="{x:Static fonts:MaterialSymbols.Amoled}"
                 IsToggled="{Binding AmoledEnabled}"/>
             <expandable:ExpandableOptionsSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Color source"
-                Description="Generate colors from a seed or pick each one"
+                Description="One seed color or manual picks"
                 Icon="{x:Static fonts:MaterialSymbols.CustomColors}"
                 ExpandableValues="{x:Static appearance:AppearanceSettings.ManualColorModes}"
                 ExpandableView="{x:Reference ManualColors}"
@@ -42,20 +42,20 @@
                 x:Name="DerivedColors"
                 CornerRadius="5, 5, 5, 5"
                 Name="Seed color"
-                Description="Color the scheme is generated from"
+                Description="Wallpaper, custom seed and style"
                 Icon="{x:Static fonts:MaterialSymbols.SeedSource}"
                 Route="{x:Type colors:ColorSettingsPage}"/>
             <VerticalStackLayout x:Name="ManualColors">
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 5, 5"
-                    Name="Dark colors"
-                    Description="Every color role of the dark theme"
+                    Name="Dark theme colors"
+                    Description="Preset and individual colors"
                     Icon="{x:Static fonts:MaterialSymbols.DarkMode}"
                     Route="{x:Type colors:ColorRoleSettingsPage}"/>
                 <pageNavigation:PageNavigationSetting
                     CornerRadius="5, 5, 15, 15"
-                    Name="Light colors"
-                    Description="Every color role of the light theme"
+                    Name="Light theme colors"
+                    Description="Preset and individual colors"
                     Icon="{x:Static fonts:MaterialSymbols.LightMode}"
                     Route="{x:Type colors:LightColorRoleSettingsPage}"/>
             </VerticalStackLayout>

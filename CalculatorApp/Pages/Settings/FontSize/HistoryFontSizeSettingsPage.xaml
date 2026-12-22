@@ -14,7 +14,7 @@
             <Label Style="{StaticResource SettingSubheader}" Text="History"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Header"
+                Name="Panel title"
                 Description="Title of the history panel"
                 Icon="{x:Static fonts:MaterialSymbols.HistoryHeader}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"
@@ -59,7 +59,7 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Messages"/>
             <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Snackbar"
+                Name="Pop-up messages"
                 Description="Short messages at the bottom of the screen"
                 Icon="{x:Static fonts:MaterialSymbols.Notifications}"
                 Maximum="{x:Static typography:TypographySettings.MaxScale}"

@@ -14,47 +14,47 @@
             <Label Style="{StaticResource SettingSubheader}" Text="Keypad"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Click"
+                Name="Button press"
                 Description="Effect when pressing a keypad button"
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding CalculatorClickAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Transition"
+                Name="Button text change"
                 Description="Effect when a keypad button's text changes"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding CalculatorTransitionAnimation}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Display"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 15, 15"
-                Name="Result"
+                Name="Result to input"
                 Description="Effect when the result moves into the input"
                 Icon="{x:Static fonts:MaterialSymbols.ResultAnimation}"
                 SelectedOption="{Binding OutputToInputAnimation}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Settings"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Click"
+                Name="Row press"
                 Description="Effect when pressing a setting"
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding SettingsClickAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Transition"
-                Description="Effect when a setting becomes available"
+                Name="Availability change"
+                Description="Effect when a setting is enabled or disabled"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding SettingsTransitionAnimation}"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Navigation"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
-                Name="Icons"
-                Description="Effect when moving through pages"
+                Name="App bar icons"
+                Description="Effect when pressing an icon or changing pages"
                 Icon="{x:Static fonts:MaterialSymbols.Animation}"
                 SelectedOption="{Binding ShellIconAnimation}"/>
             <options:OptionsSetting
                 CornerRadius="5, 5, 15, 15"
-                Name="Title"
-                Description="Effect when the page title scrolls away"
+                Name="Page title"
+                Description="Effect when the title scrolls into the app bar"
                 Icon="{x:Static fonts:MaterialSymbols.SettingGroupHeader}"
                 SelectedOption="{Binding ShellTitleAnimation}"/>
         </VerticalStackLayout>
