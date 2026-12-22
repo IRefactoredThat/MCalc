@@ -1,3 +1,5 @@
+using Android.Animation;
+using Android.Provider;
 using Android.Util;
 using AndroidX.DrawerLayout.Widget;
 using CalculatorApp.Pages.Settings.Animations;
@@ -60,8 +62,17 @@ public class AppShellToolbarTracker : ShellToolbarTracker
         }
     }
 
+    //Arrow remains off-screen with system animations turned off, so don't animate it
     private static IconAnimation GetShellIconAnimation(IMauiContext mauiContext) =>
-        mauiContext.Services.GetRequiredService<AnimationSettings>().ShellIconAnimation;
+        AreSystemAnimationsEnabled(mauiContext)
+            ? mauiContext.Services.GetRequiredService<AnimationSettings>().ShellIconAnimation
+            : IconAnimation.None;
+
+    private static bool AreSystemAnimationsEnabled(IMauiContext mauiContext) =>
+        OperatingSystem.IsAndroidVersionAtLeast(26)
+            ? ValueAnimator.AreAnimatorsEnabled()
+            : Settings.Global.GetFloat(mauiContext.Context?.ContentResolver,
+                Settings.Global.AnimatorDurationScale, 1) > 0;
 
     protected override void UpdateToolbarIconAccessibilityText(AToolbar toolbar, MauiShell shell)
     {
