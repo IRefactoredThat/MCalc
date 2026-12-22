@@ -7,10 +7,12 @@ namespace Essentials.Numerics;
 
 public readonly partial struct Number
 {
-    private const int WorkingGuardDigits = 5;
-    private const int MaxResultBits = 100_000;
+    internal const int WorkingGuardDigits = 20;
+    private const int PowerGuardDigits = 5;
 
     private static int WorkingScale => Precision + WorkingGuardDigits;
+
+    private static int ResidueScale => Precision + WorkingGuardDigits / 2;
 
     private static Result<Number> FromArithmetic(BigInteger scaled, OperatorToken token) =>
         FromArithmetic(scaled, token, Precision);
@@ -53,13 +55,7 @@ public readonly partial struct Number
 
     public Result<Number> MultiplyWith(Number other)
     {
-        if (_scale == Precision && other._scale == Precision)
-        {
-            return FromArithmetic(
-                (_scaled * other._scaled).DivideRounded(ScaleFactor), TimesToken.Instance);
-        }
-
-        var scale = Math.Min(WorkingScale, Math.Max(Precision, Math.Max(_scale, other._scale)));
+        var scale = WorkingScale;
 
         var product = ToScaled(scale) * other.ToScaled(scale);
 
@@ -73,13 +69,7 @@ public readonly partial struct Number
             return new ZeroDivision();
         }
 
-        if (_scale == Precision && other._scale == Precision)
-        {
-            return FromArithmetic(
-                (_scaled * ScaleFactor).DivideRounded(other._scaled), DivToken.Instance);
-        }
-
-        var scale = Math.Min(WorkingScale, Math.Max(Precision, Math.Max(_scale, other._scale)));
+        var scale = WorkingScale;
 
         var dividend = ToScaled(scale) * BigIntegerExtensions.Pow10(scale);
 
@@ -166,11 +156,27 @@ public readonly partial struct Number
         }
 
         var scale = WorkingScale;
-        var logarithm = ToScaled(scale).Ln(scale);
         var exponent = other.ToScaled(scale);
-        var product = (logarithm * exponent).DivideRounded(BigIntegerExtensions.Pow10(scale));
+        var wholeDigits = ToScaled(scale).Ln(scale) * exponent /
+            (BigIntegerExtensions.Ln10(scale) * BigIntegerExtensions.Pow10(scale));
 
-        return FromWorking(product.Exp(scale), scale);
+        if (wholeDigits >= MaxWholeDigits)
+        {
+            throw new OverflowException();
+        }
+
+        if (wholeDigits < -scale - 1)
+        {
+            return Zero;
+        }
+
+        var powerScale = scale + PowerGuardDigits + Math.Max(0, (int)wholeDigits) +
+            Math.Max(0, exponent.IntegerDigits() - scale);
+        var product = (ToScaled(powerScale).Ln(powerScale) * other.ToScaled(powerScale))
+            .DivideRounded(BigIntegerExtensions.Pow10(powerScale));
+
+        return FromWorking(
+            product.ExpSeries(powerScale).Rescale(powerScale, scale), scale);
     }
 
     public Number PowInteger(BigInteger exponent)
@@ -187,86 +193,72 @@ public readonly partial struct Number
             return CompareExactTo(Zero) < 0 && !exponent.IsEven ? NegativeOne : One;
         }
 
-        var negative = exponent < 0;
-        exponent = BigInteger.Abs(exponent);
+        var scale = WorkingScale;
+        var wholeDigits = (double)exponent * magnitude.EstimateLog10();
 
-        var scale = Math.Min(WorkingScale, Math.Max(Precision, _scale));
-        var scaleFactor = BigIntegerExtensions.Pow10(scale);
-
-        if (!negative && magnitude.CompareExactTo(One) > 0)
-        {
-            var wholeBits = magnitude.ToScaled(0).GetBitLength() - 1;
-
-            if (wholeBits > 0 &&
-                exponent > BigIntegerExtensions.MaxBitsForScale(scale) / wholeBits)
-            {
-                throw new OverflowException();
-            }
-        }
-
-        var result = scaleFactor;
-        var factor = ToScaled(scale);
-
-        while (!exponent.IsZero)
-        {
-            if (!exponent.IsEven)
-            {
-                result = (result * factor).DivideRounded(scaleFactor);
-
-                if (negative)
-                {
-                    if (result.GetBitLength() > MaxResultBits)
-                    {
-                        throw new OverflowException();
-                    }
-                }
-                else
-                {
-                    if (result.ExceedsWholeDigitLimit(scale))
-                    {
-                        throw new OverflowException();
-                    }
-                }
-            }
-
-            exponent >>= 1;
-
-            if (exponent.IsZero)
-            {
-                continue;
-            }
-
-            factor = (factor * factor).DivideRounded(scaleFactor);
-
-            if (negative)
-            {
-                if (factor.GetBitLength() > MaxResultBits)
-                {
-                    throw new OverflowException();
-                }
-            }
-            else
-            {
-                if (factor.ExceedsWholeDigitLimit(scale))
-                {
-                    throw new OverflowException();
-                }
-            }
-        }
-
-        if (!negative)
-        {
-            return FromWorking(result, scale);
-        }
-
-        if (result.IsZero)
+        if (wholeDigits > MaxWholeDigits + 1)
         {
             throw new OverflowException();
         }
 
-        result = (scaleFactor * scaleFactor).DivideRounded(result);
+        if (wholeDigits < -scale - 1)
+        {
+            return Zero;
+        }
+
+        var remaining = BigInteger.Abs(exponent);
+
+        var powerScale = scale + PowerGuardDigits + Math.Max(0, (int)wholeDigits) +
+            (int)BigInteger.Log10(remaining);
+        var scaleFactor = BigIntegerExtensions.Pow10(powerScale);
+        var result = scaleFactor;
+        var factor = ToScaled(powerScale);
+
+        if (exponent.Sign < 0)
+        {
+            factor = (scaleFactor * scaleFactor).DivideRounded(factor);
+        }
+
+        while (true)
+        {
+            if (!remaining.IsEven)
+            {
+                result = (result * factor).DivideRounded(scaleFactor);
+            }
+
+            remaining >>= 1;
+
+            if (remaining.IsZero)
+            {
+                break;
+            }
+
+            factor = (factor * factor).DivideRounded(scaleFactor);
+        }
+
+        result = result.Rescale(powerScale, scale);
+
+        if (result.ExceedsWholeDigitLimit(scale))
+        {
+            throw new OverflowException();
+        }
 
         return FromWorking(result, scale);
+    }
+
+    private double EstimateLog10()
+    {
+        var difference = _scaled - BigIntegerExtensions.Pow10(_scale);
+        var logarithm = BigInteger.Log10(BigInteger.Abs(difference)) - _scale;
+
+        if (logarithm > -5)
+        {
+            return BigInteger.Log10(_scaled) - _scale;
+        }
+
+        var ratio = difference.Sign * Math.Pow(10, logarithm);
+
+        return (ratio - ratio * ratio / 2) / Math.Log(10);
     }
 
     public Result<Number> Sqrt()
@@ -370,6 +362,16 @@ public readonly partial struct Number
         return FromWorking(value.Cos(scale), scale);
     }
 
+    private static Number FromAngleQuotient(BigInteger quotient, int scale)
+    {
+        if (BigInteger.Abs(quotient) > BigIntegerExtensions.Pow10(scale + ResidueScale))
+        {
+            throw new DivideByZeroException();
+        }
+
+        return FromWorking(quotient, scale);
+    }
+
     public Number Tan(AngleMode mode = AngleMode.RAD)
     {
         var scale = WorkingScale;
@@ -389,7 +391,7 @@ public readonly partial struct Number
             value = DegreesToRadians(value, scale);
         }
 
-        return FromWorking(value.Tan(scale), scale);
+        return FromAngleQuotient(value.Tan(scale), scale);
     }
 
     public Result<Number> Asin(AngleMode mode = AngleMode.RAD)
@@ -494,12 +496,14 @@ public readonly partial struct Number
         var scaleFactor = BigIntegerExtensions.Pow10(scale);
         var value = 2 * ToScaled(scale);
 
-        if (value > 80 * scaleFactor)
+        var limit = 3 * scale * scaleFactor;
+
+        if (value > limit)
         {
             return One;
         }
 
-        if (value < -80 * scaleFactor)
+        if (value < -limit)
         {
             return NegativeOne;
         }
@@ -576,7 +580,7 @@ public readonly partial struct Number
             value = DegreesToRadians(value, scale);
         }
 
-        return FromWorking(value.Cot(scale), scale);
+        return FromAngleQuotient(value.Cot(scale), scale);
     }
 
     public Number Sec(AngleMode mode = AngleMode.RAD)
@@ -602,7 +606,8 @@ public readonly partial struct Number
         var scaleFactor = BigIntegerExtensions.Pow10(scale);
         var cosine = value.Cos(scale);
 
-        return FromWorking((scaleFactor * scaleFactor).DivideRounded(cosine), scale);
+        return FromAngleQuotient(
+            (scaleFactor * scaleFactor).DivideRounded(cosine), scale);
     }
 
     public Number Csc(AngleMode mode = AngleMode.RAD)
@@ -628,7 +633,8 @@ public readonly partial struct Number
         var scaleFactor = BigIntegerExtensions.Pow10(scale);
         var sine = value.Sin(scale);
 
-        return FromWorking((scaleFactor * scaleFactor).DivideRounded(sine), scale);
+        return FromAngleQuotient(
+            (scaleFactor * scaleFactor).DivideRounded(sine), scale);
     }
 
     public Number Acot(AngleMode mode = AngleMode.RAD) => Atan2With(One, mode);
@@ -734,12 +740,12 @@ public readonly partial struct Number
 
     public Result<Number> Factorial()
     {
-        if (!IsInteger() || CompareExactTo(Zero) < 0)
+        var count = ToBigInteger();
+
+        if (!IsInteger() || count.Sign < 0)
         {
             return new FactorialDomainError();
         }
-
-        var count = ToBigInteger();
 
         if (count > FactorialBound)
         {

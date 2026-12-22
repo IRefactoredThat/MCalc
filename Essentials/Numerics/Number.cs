@@ -89,7 +89,8 @@ public readonly partial struct Number : IEquatable<Number>, IComparable<Number>
         return _scaled.DivideRounded(BigIntegerExtensions.Pow10(_scale - scale));
     }
 
-    private BigInteger ToBigInteger() => _scaled / BigIntegerExtensions.Pow10(_scale);
+    private BigInteger ToBigInteger() =>
+        ToScaled(ResidueScale) / BigIntegerExtensions.Pow10(ResidueScale);
 
     private static Number FromWorking(BigInteger scaled, int workingScale) =>
         FromScaled(scaled, workingScale);

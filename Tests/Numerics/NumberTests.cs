@@ -47,15 +47,16 @@ public class NumberTests
     {
         AtPrecision(3, () =>
         {
-            var logarithm = Value(Number.E.Ln());
+            var third = Value(Number.One.DivideWith(Number.CreateUnsafe(3)));
+            var rounded = Number.Parse("0.333", Invariant);
 
             Number.Precision = 8;
-            Assert.That(logarithm, Is.Not.EqualTo(Number.One));
+            Assert.That(third, Is.Not.EqualTo(rounded));
 
             Number.Precision = 3;
-            Assert.That(logarithm, Is.EqualTo(Number.One));
-            Assert.That(logarithm.CompareTo(Number.One), Is.Zero);
-            Assert.That(logarithm.GetHashCode(), Is.EqualTo(Number.One.GetHashCode()));
+            Assert.That(third, Is.EqualTo(rounded));
+            Assert.That(third.CompareTo(rounded), Is.Zero);
+            Assert.That(third.GetHashCode(), Is.EqualTo(rounded.GetHashCode()));
         });
     }
 
@@ -425,6 +426,78 @@ public class NumberTests
                 Is.EqualTo("-647159.824910983792506158351898193359"));
         }
     });
+
+    // The expected values were computed with 640 significant digits.
+    [TestCase("0.3", "-7", "4572.47371")]
+    [TestCase("0.03", "-5", "41152263.37449")]
+    [TestCase("0.001", "-5", "1000000000000000")]
+    [TestCase("1.1", "50", "117.39085")]
+    [TestCase("1.001", "1000", "2.71692")]
+    [TestCase("0.99999", "100000", "0.36788")]
+    [TestCase("1000", "4.5", "31622776601683.79332")]
+    [TestCase("1000", "10.5", "31622776601683793319988935444327.18534")]
+    [TestCase("2", "-1000000", "0")]
+    [TestCase("1.5", "2000.5", "18645058094965099431881798398639030878611957533964768373057368560346927839885092588304894374884581817649649404625072215728944037205883310663021217584912413663600668011923972661131452508595902261120283946251539057968411870532834755464720672868623608018936220845372570310195533123920406374592088136865460834682675693420399216340859354452484457767662275373.94129")]
+    public void PowerIsAccurateAtLowPrecision(string value, string exponent,
+        string expected) => AtPrecision(5, () =>
+        Assert.That(Text(Value(Number.Parse(value, Invariant)
+            .PowWith(Number.Parse(exponent, Invariant)))), Is.EqualTo(expected)));
+
+    [TestCase("30", "5343237290762.23107")]
+    [TestCase("1000", "98503555700852349694443967612166156265846899266192289497640149569253192539122059673748903828151344496548190899376011346799149086527230644961631391830076412616160267584792283378096135783801394035711233413157003427584254326748970830158022683908969046452649864290066434972928235143267187950228282177794578110211160130259413056144319179186124362362607253075209440968747050435632116124218157880280188719965311979852922094754525023537108784.11338")]
+    public void HyperbolicCosineIsAccurateAtLowPrecision(string value, string expected) =>
+        AtPrecision(5, () =>
+            Assert.That(Text(Number.Parse(value, Invariant).Cosh()), Is.EqualTo(expected)));
+
+    [Test]
+    public void ConstantsKeepGuardDigits() => AtPrecision(5, () =>
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Text(Value(Number.Pi.MultiplyWith(Number.CreateUnsafe(1_000_000)))),
+                Is.EqualTo("3141592.65359"));
+            Assert.That(Text(Value(Number.E.PowWith(Number.Ten))),
+                Is.EqualTo("22026.46579"));
+        }
+    });
+
+    [Test]
+    public void QuotientMultipliedByItsDivisorIsWhole() => AtPrecision(5, () =>
+    {
+        var three = Number.CreateUnsafe(3);
+        var one = Value(Value(Number.One.DivideWith(three)).MultiplyWith(three));
+        var residue = Value(one.SubtractFrom(Number.One));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Text(one), Is.EqualTo("1"));
+            Assert.That(Text(Value(one.Factorial())), Is.EqualTo("1"));
+            Assert.That(Error(Number.One.DivideWith(residue)), Is.TypeOf<ZeroDivision>());
+        }
+    });
+
+    [Test]
+    public void SmallQuotientIsNotTreatedAsZero() => AtPrecision(5, () =>
+    {
+        var small = Value(Number.One.DivideWith(Number.CreateUnsafe(10_000_000_000)));
+
+        Assert.That(Text(Value(Number.One.DivideWith(small))), Is.EqualTo("10000000000"));
+    });
+
+    [Test]
+    public void TangentOfHalfPiIsUndefinedAtEveryPrecision([Values(0, 5, 20, 50)] int precision) =>
+        AtPrecision(precision, () =>
+        {
+            var halfPi = Value(Number.Pi.DivideWith(Number.CreateUnsafe(2)));
+
+            Assert.That(() => halfPi.Tan(), Throws.TypeOf<DivideByZeroException>());
+        });
+
+    [Test]
+    public void PowerAboveTheWholeDigitLimitOverflows([Values("2000", "2000.5")] string exponent) =>
+        AtPrecision(5, () =>
+            Assert.That(() => Number.CreateUnsafe(2).PowWith(Number.Parse(exponent, Invariant)),
+                Throws.TypeOf<OverflowException>()));
 
     [Test]
     public void ModuloKeepsTheSignOfTheDivisor() => AtPrecision(30, () =>

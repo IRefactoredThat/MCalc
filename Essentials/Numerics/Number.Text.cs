@@ -20,26 +20,27 @@ public readonly partial struct Number : IParsable<Number>
         "45870066063155881748815209209628292540917153643678925903600113305305488204665213841469519415116094330" +
         "57270365759591953092186117381932611793105118548074462379962749567351885752724891227938183011949129833" +
         "673362440656643086021394946395224737190702179860943702770539217176293176752384674818467669405132";
-    private const int ConstantScale = MaxPrecision + 1;
+    private const int ConstantScale = MaxPrecision + WorkingGuardDigits + 1;
     private static readonly BigInteger MaxPi =
         BigInteger.Parse(PiDigits.AsSpan(0, ConstantScale + 1));
     public static Number Pi =>
-        FromScaled(MaxPi.Rescale(ConstantScale, Precision), Precision);
+        FromScaled(MaxPi.Rescale(ConstantScale, WorkingScale), WorkingScale);
 
     private const string EDigits =
         "27182818284590452353602874713526624977572470936999595749669676277240766303535475945713821785251664274";
     private static readonly BigInteger MaxE =
         BigInteger.Parse(EDigits.AsSpan(0, ConstantScale + 1));
     public static Number E =>
-        FromScaled(MaxE.Rescale(ConstantScale, Precision), Precision);
+        FromScaled(MaxE.Rescale(ConstantScale, WorkingScale), WorkingScale);
 
-    internal const string Ln2Digits =
-        "69314718055994530941723212145817656807550013436025525412068000949339362196969471560586332699641868754";
-
-    public bool IsZero() => _scaled.IsZero;
+    /// <summary>
+    /// Whether the value is zero, apart from a rounding error left by earlier operations.
+    /// </summary>
+    public bool IsZero() => _scaled.IsZero || ToScaled(ResidueScale).IsZero;
 
     private bool IsInteger() =>
-        _scale == 0 || _scaled % BigIntegerExtensions.Pow10(_scale) == 0;
+        _scale == 0 ||
+        ToScaled(ResidueScale) % BigIntegerExtensions.Pow10(ResidueScale) == 0;
 
     /// <summary>
     /// A scientific format with enough digits to write any value without rounding it.

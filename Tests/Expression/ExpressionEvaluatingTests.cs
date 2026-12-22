@@ -329,7 +329,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("2p^2");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("19.73920880217871723764")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("19.73920880217871723767")));
     }
 
     [Test]
@@ -337,7 +337,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("2^2p");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("12.56637061435917295384")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("12.56637061435917295385")));
     }
 
     [Test]
@@ -906,7 +906,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("2p");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6.28318530717958647692")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6.28318530717958647693")));
     }
 
     [Test]
@@ -914,7 +914,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("sin2p");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("2.85664211604366420006")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("2.85664211604366420007")));
     }
 
     [Test]
@@ -947,7 +947,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("p^2");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("9.86960440108935861882")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("9.86960440108935861883")));
     }
 
     [Test]
@@ -955,7 +955,7 @@ public class ExpressionEvaluatingTests
     {
         _session.Type("p+p");
 
-        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6.28318530717958647692")));
+        Assert.That(_session.Value(), Is.EqualTo(Number.Parse("6.28318530717958647693")));
     }
 
     [Test]

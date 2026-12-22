@@ -6,17 +6,15 @@ namespace Essentials.Numerics;
 internal static class BigIntegerExtensions
 {
     private const int CachedPowerCount =
-        Number.MaxWholeDigits + Number.MaxPrecision + 1;
+        Number.MaxWholeDigits + Number.MaxPrecision + Number.WorkingGuardDigits + 1;
     private const int CachedConstantCount =
-        Number.MaxWholeDigits + Number.MaxPrecision + 16;
-    private const int CachedIntegerCount = 8_192;
+        Number.MaxWholeDigits + Number.MaxPrecision + Number.WorkingGuardDigits + 16;
     private const double Log2OfTen = 3.32192809488736234787;
 
     private static readonly ConcurrentDictionary<int, BigInteger> PowersOfTen = new();
     private static readonly ConcurrentDictionary<int, BigInteger> PiValues = new();
     private static readonly ConcurrentDictionary<int, BigInteger> Ln2Values = new();
     private static readonly ConcurrentDictionary<int, BigInteger> Ln10Values = new();
-    private static readonly ConcurrentDictionary<int, BigInteger> SmallIntegers = new();
 
     public static BigInteger Pow10(int exponent)
     {
@@ -48,18 +46,16 @@ internal static class BigIntegerExtensions
                 .Rescale(value + 1, value));
     }
 
-    private static BigInteger Ln2(int scale)
-    {
-        if ((uint)scale >= CachedConstantCount)
+    private static BigInteger Ln2(int scale) =>
+        Ln2Values.GetOrAdd(scale, static value =>
         {
-            return BigInteger.Parse(Number.Ln2Digits.AsSpan(0, scale + 1))
-                .Rescale(scale + 1, scale);
-        }
+            // ln 2 = 2 atanh(1/3)
+            const int guard = 5;
+            var workingScale = value + guard;
+            var third = Pow10(workingScale).DivideRounded(3);
 
-        return Ln2Values.GetOrAdd(scale, static value =>
-            BigInteger.Parse(Number.Ln2Digits.AsSpan(0, value + 1))
-                .Rescale(value + 1, value));
-    }
+            return (2 * third.AtanhSeries(workingScale)).Rescale(workingScale, value);
+        });
 
     internal static BigInteger Ln10(int scale)
     {
@@ -71,11 +67,6 @@ internal static class BigIntegerExtensions
         return Ln10Values.GetOrAdd(scale, static value =>
             (10 * Pow10(value)).Ln(value));
     }
-
-    private static BigInteger SmallInteger(int value) =>
-        value >= CachedIntegerCount ?
-            new BigInteger(value) :
-            SmallIntegers.GetOrAdd(value, static item => new BigInteger(item));
 
     extension(BigInteger scaled)
     {
@@ -110,7 +101,38 @@ internal static class BigIntegerExtensions
 
             return absolute >= Pow10(Number.MaxWholeDigits + scale);
         }
+
+        /// <summary>
+        /// Raises e to <paramref name="scaled"/>, which is taken as exact. The result is
+        /// accurate at <paramref name="scale"/> however large it is.
+        /// </summary>
         public BigInteger Exp(int scale)
+        {
+            var wholeDigits = scaled / Ln10(scale);
+
+            if (wholeDigits >= Number.MaxWholeDigits)
+            {
+                throw new OverflowException();
+            }
+
+            if (wholeDigits < -scale - 1)
+            {
+                return BigInteger.Zero;
+            }
+
+            const int guard = 5;
+            var workingScale = scale + Math.Max(0, (int)wholeDigits) + guard;
+
+            return scaled.Rescale(scale, workingScale)
+                .ExpSeries(workingScale)
+                .Rescale(workingScale, scale);
+        }
+
+        /// <summary>
+        /// Raises e to <paramref name="scaled"/>. The error is relative to the result, so the
+        /// caller adds the whole digits it expects to <paramref name="scale"/>.
+        /// </summary>
+        public BigInteger ExpSeries(int scale)
         {
             var scaleFactor = Pow10(scale);
 
@@ -119,30 +141,14 @@ internal static class BigIntegerExtensions
                 return scaleFactor;
             }
 
-            if (scaled < 0)
+            if (scaled.Sign < 0)
             {
-                BigInteger positive;
-
-                try
-                {
-                    positive = (-scaled).Exp(scale);
-                }
-                catch (OverflowException)
-                {
-                    return BigInteger.Zero;
-                }
-
-                return (scaleFactor * scaleFactor).DivideRounded(positive);
+                return (scaleFactor * scaleFactor).DivideRounded((-scaled).ExpSeries(scale));
             }
 
             var ln2 = Ln2(scale);
             var exponent = scaled.DivideRounded(ln2);
             var remainder = scaled - exponent * ln2;
-
-            if (exponent > MaxBitsForScale(scale) + 2 * scale + 2)
-            {
-                throw new OverflowException();
-            }
 
             var term = scaleFactor;
             var sum = scaleFactor;
@@ -165,17 +171,7 @@ internal static class BigIntegerExtensions
                 }
             }
 
-            if (exponent.IsZero)
-            {
-                return sum;
-            }
-
-            if (exponent > 0)
-            {
-                return sum << (int)exponent;
-            }
-
-            return sum.DivideRounded(BigInteger.One << (int)-exponent);
+            return sum << (int)exponent;
         }
 
         public BigInteger Ln(int scale)
@@ -254,7 +250,7 @@ internal static class BigIntegerExtensions
                     break;
                 }
 
-                var addition = term.DivideRounded(SmallInteger(2 * n + 1));
+                var addition = term.DivideRounded(2 * n + 1);
 
                 if (addition.IsZero)
                 {
@@ -405,7 +401,7 @@ internal static class BigIntegerExtensions
             {
                 sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
                 sineTerm = sineTerm.DivideRounded(
-                    SmallInteger(2 * n) * SmallInteger(2 * n + 1));
+                    2 * n * (2 * n + 1));
 
                 if (sineTerm.IsZero)
                 {
@@ -434,7 +430,7 @@ internal static class BigIntegerExtensions
             {
                 cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
                 cosineTerm = cosineTerm.DivideRounded(
-                    SmallInteger(2 * n - 1) * SmallInteger(2 * n));
+                    (2 * n - 1) * 2 * n);
 
                 if (cosineTerm.IsZero)
                 {
@@ -507,11 +503,11 @@ internal static class BigIntegerExtensions
             {
                 sineTerm = -(sineTerm * squared).DivideRounded(scaleFactor);
                 sineTerm = sineTerm.DivideRounded(
-                    SmallInteger(2 * n) * SmallInteger(2 * n + 1));
+                    2 * n * (2 * n + 1));
 
                 cosineTerm = -(cosineTerm * squared).DivideRounded(scaleFactor);
                 cosineTerm = cosineTerm.DivideRounded(
-                    SmallInteger(2 * n - 1) * SmallInteger(2 * n));
+                    (2 * n - 1) * 2 * n);
 
                 if (sineTerm.IsZero && cosineTerm.IsZero)
                 {
@@ -588,7 +584,7 @@ internal static class BigIntegerExtensions
             for (var n = 1; ; n++)
             {
                 term = -(term * squared).DivideRounded(scaleFactor);
-                var addition = term.DivideRounded(SmallInteger(2 * n + 1));
+                var addition = term.DivideRounded(2 * n + 1);
 
                 if (addition.IsZero)
                 {
@@ -654,7 +650,7 @@ internal static class BigIntegerExtensions
             return ratio.Ln(scale) / 2;
         }
 
-        private int IntegerDigits()
+        public int IntegerDigits()
         {
             if (reduced.IsZero)
             {

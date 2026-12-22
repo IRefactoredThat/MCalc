@@ -888,6 +888,9 @@ action `InversePrimary`, `SnackbarSize`).
   `default(Result<T>)` as a result: it holds neither case.
 - A base type whose full set of subtypes is known is `closed` (`Error`, `ExpressionNode`), and a
   `switch` expression over it has no `_` arm, so the compiler reports a missing subtype.
+- `Number` results keep `WorkingGuardDigits` more digits than `Precision` and are rounded only
+  when compared or shown, so an operation never rounds its result to `Precision` itself.
+  `IsZero` and `IsInteger` ignore a rounding error left in the last guard digits.
 - Stateless tokens are singletons: a `sealed` class with
   `public static readonly X Instance = new();` (`PlusToken.Instance`, `MinusToken.Instance`).
 - Operators are described by data (`BinaryOperatorDefinition`,
