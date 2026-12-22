@@ -19,7 +19,7 @@
     Header="Settings">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <Label Style="{StaticResource SettingSubheader}" Text="General"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Interface"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Appearance"
@@ -39,18 +39,12 @@
                 Icon="{x:Static fonts:MaterialSymbols.Layout}"
                 Route="{x:Type layout:LayoutSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="Animations"
                 Description="Click and transition effects"
                 Icon="{x:Static fonts:MaterialSymbols.Animation}"
                 Route="{x:Type animations:AnimationSettingsPage}"/>
-            <pageNavigation:PageNavigationSetting
-                CornerRadius="5, 5, 15, 15"
-                Name="Backup"
-                Description="Save and restore app data"
-                Icon="{x:Static fonts:MaterialSymbols.Backup}"
-                Route="{x:Type backup:BackupSettingsPage}"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Calculations"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Formatting"
@@ -58,23 +52,31 @@
                 Icon="{x:Static fonts:MaterialSymbols.Numbers}"
                 Route="{x:Type formatting:FormattingSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="History"
                 Description="Saved calculations and limits"
                 Icon="{x:Static fonts:MaterialSymbols.History}"
                 Route="{x:Type history:HistorySettingsPage}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Converter and date"/>
             <pageNavigation:PageNavigationSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="15, 15, 5, 5"
                 Name="Converter"
                 Description="Negative numbers and repeating digits"
                 Icon="{x:Static fonts:MaterialSymbols.Converter}"
                 Route="{x:Type converter:ConverterSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="Date"
                 Description="Date order, leading zeros and amounts"
                 Icon="{x:Static fonts:MaterialSymbols.Date}"
                 Route="{x:Type date:DateSettingsPage}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="App"/>
+            <pageNavigation:PageNavigationSetting
+                CornerRadius="15, 15, 5, 5"
+                Name="Backup"
+                Description="Save and restore app data"
+                Icon="{x:Static fonts:MaterialSymbols.Backup}"
+                Route="{x:Type backup:BackupSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 15, 15"
                 Name="About"

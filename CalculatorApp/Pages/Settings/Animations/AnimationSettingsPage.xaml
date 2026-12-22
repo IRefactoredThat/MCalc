@@ -11,7 +11,7 @@
     Header="Animations">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Keypad"/>
             <options:OptionsSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Click"
@@ -19,13 +19,14 @@
                 Icon="{x:Static fonts:MaterialSymbols.ClickAnimation}"
                 SelectedOption="{Binding CalculatorClickAnimation}"/>
             <options:OptionsSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="Transition"
                 Description="Effect when a keypad button's text changes"
                 Icon="{x:Static fonts:MaterialSymbols.TransitionAnimation}"
                 SelectedOption="{Binding CalculatorTransitionAnimation}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="Display"/>
             <options:OptionsSetting
-                CornerRadius="5, 5, 15, 15"
+                CornerRadius="15, 15, 15, 15"
                 Name="Result"
                 Description="Effect when the result moves into the input"
                 Icon="{x:Static fonts:MaterialSymbols.ResultAnimation}"

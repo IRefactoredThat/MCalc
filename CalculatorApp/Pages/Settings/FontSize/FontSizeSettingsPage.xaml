@@ -20,8 +20,8 @@
                 Route="{x:Type fontSize:NavigationFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
-                Name="Calculator"
-                Description="Input, result, previews and keypad"
+                Name="Display and keypad"
+                Description="Input, result and keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Calculator}"
                 Route="{x:Type fontSize:CalculatorFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting
@@ -33,7 +33,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="5, 5, 5, 5"
                 Name="Settings"
-                Description="Titles, names, descriptions and options"
+                Description="Titles, names, descriptions, options and number preview"
                 Icon="{x:Static fonts:MaterialSymbols.Settings}"
                 Route="{x:Type fontSize:SettingsFontSizeSettingsPage}"/>
             <pageNavigation:PageNavigationSetting

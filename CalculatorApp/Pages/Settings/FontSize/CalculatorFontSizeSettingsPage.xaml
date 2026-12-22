@@ -9,7 +9,7 @@
     xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     x:Class="CalculatorApp.Pages.Settings.FontSize.CalculatorFontSizeSettingsPage"
     x:DataType="typography:TypographySettings"
-    Header="Calculator">
+    Header="Display and keypad">
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
             <Label Style="{StaticResource SettingSubheader}" Text="Input"/>
@@ -42,29 +42,6 @@
                 Minimum="{x:Static typography:TypographySettings.MinScale}"
                 ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
                 Value="{Binding OutputScale}"
-                Step="{x:Static typography:TypographySettings.ScaleStep}"
-                IsPercent="True"/>
-            <Label Style="{StaticResource SettingSubheader}" Text="Previews"/>
-            <stepSlider:StepSliderSetting
-                CornerRadius="15, 15, 5, 5"
-                Name="Number preview"
-                Description="Example number on the formatting page"
-                Icon="{x:Static fonts:MaterialSymbols.Numbers}"
-                Maximum="{x:Static typography:TypographySettings.MaxScale}"
-                Minimum="{x:Static typography:TypographySettings.MinScale}"
-                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
-                Value="{Binding NumberPreviewScale}"
-                Step="{x:Static typography:TypographySettings.ScaleStep}"
-                IsPercent="True"/>
-            <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 15, 15"
-                Name="Layout items"
-                Description="Items in the custom layout cell editor"
-                Icon="{x:Static fonts:MaterialSymbols.SettingOption}"
-                Maximum="{x:Static typography:TypographySettings.MaxScale}"
-                Minimum="{x:Static typography:TypographySettings.MinScale}"
-                ResetValue="{x:Static typography:TypographySettings.DefaultScale}"
-                Value="{Binding LayoutOptionScale}"
                 Step="{x:Static typography:TypographySettings.ScaleStep}"
                 IsPercent="True"/>
             <Label Style="{StaticResource SettingSubheader}" Text="Keypad"/>

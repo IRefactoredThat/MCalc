@@ -656,6 +656,8 @@ All of these live in `Pages/Settings/Types/` (or the owning domain folder) and s
 - A page's `Header` is the name of the row that opens it.
 - One word per concept: `keypad` (not grid), `result` (not output), `navigation drawer`
   (not flyout), `app bar` (not shell), `error log` (not exception log).
+- `Calculator` as a subheader or name means the calculator page only. Settings that other
+  pages share are named after the part they change (`Keypad`, `Display`, `Calculations`).
 
 ### Settings page pattern
 
@@ -680,8 +682,9 @@ public partial class LayoutSettingsPage
 - Register the page as transient in `AddPages()` and register its route in the `AppShell`
   constructor with `Routing.RegisterRoute(nameof(XSettingsPage), typeof(XSettingsPage))`.
 - Top-level settings pages are linked from `AllSettingsPage` (grouped under
-  `General` / `Calculator` subheaders) with a `PageNavigationSetting`; sub-pages (color
-  roles, per-category font sizes, custom layout) are linked from their parent page.
+  `Interface` / `Calculations` / `Converter and date` / `App` subheaders) with a
+  `PageNavigationSetting`; sub-pages (color roles, per-category font sizes, custom layout)
+  are linked from their parent page.
 
 ### Settings rows are declared, not composed
 

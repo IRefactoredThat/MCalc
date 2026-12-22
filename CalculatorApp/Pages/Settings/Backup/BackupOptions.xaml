@@ -48,7 +48,7 @@
                       Margin="0, 4, 0, 4"
                       IsChecked="{Binding BackupSettings.BackupCustomModel}"/>
             <Label Grid.Row="2" Grid.Column="1"
-                   Style="{StaticResource CheckBoxLabel}" Text="Custom model">
+                   Style="{StaticResource CheckBoxLabel}" Text="Custom layout">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ToggleBackupCustomModelCommand}"/>
                 </Label.GestureRecognizers>

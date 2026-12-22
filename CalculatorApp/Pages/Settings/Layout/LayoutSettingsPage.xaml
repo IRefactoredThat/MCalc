@@ -25,6 +25,7 @@
     </ContentPage.Resources>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
+            <Label Style="{StaticResource SettingSubheader}" Text="Calculator"/>
             <contentButton:ContentButton
                 Style="{StaticResource LayoutPreview}"
                 CornerRadius="15, 15, 5, 5"
@@ -55,13 +56,14 @@
             </VerticalStackLayout>
             <toggle:ToggleSetting
                 x:Name="ACButton"
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="5, 5, 15, 15"
                 Name="AC button"
                 Description="Adds a clear-all button to the keypad"
                 Icon="{x:Static fonts:MaterialSymbols.AC}"
                 IsToggled="{Binding IncludeACButton}"/>
+            <Label Style="{StaticResource SettingSubheader}" Text="All keypads"/>
             <stepSlider:StepSliderSetting
-                CornerRadius="5, 5, 5, 5"
+                CornerRadius="15, 15, 5, 5"
                 Name="Spacing"
                 Description="Space between keypad buttons"
                 Icon="{x:Static fonts:MaterialSymbols.Spacing}"
