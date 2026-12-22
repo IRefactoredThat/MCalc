@@ -101,7 +101,7 @@ public static class NumeralSystemConverter
     /// Formats a rational value for display in the converter. Two's complement and
     /// repeating groups in parentheses are converter display options: text written with
     /// them is not read back by <see cref="Number"/>. Expression numbers use
-    /// <see cref="Number.ToString(NumeralSystem, char, char?)"/> instead.
+    /// <see cref="Number.ToString(NumeralSystem, char, char?, bool)"/> instead.
     /// </summary>
     /// <param name="numerator">The numerator of the value.</param>
     /// <param name="denominator">The denominator of the value.</param>
@@ -159,6 +159,36 @@ public static class NumeralSystemConverter
         var signPrefix = isNegative && integerPart.IsZero ? "-" : string.Empty;
 
         return $"{signPrefix}{groupedInteger}{decimalSeparator}{formattedFraction}";
+    }
+
+    internal static string FormatExpressionNumber(BigInteger numerator, BigInteger denominator,
+        NumeralSystem targetBase, bool roundFraction,
+        char decimalSeparator, char? thousandSeparator)
+    {
+        var radix = GetRadix(targetBase);
+        var fractionDigits = roundFraction
+            ? Number.Precision
+            : Math.Max(Number.Precision, GetExactFractionDigits(radix));
+        var scaleFactor = BigInteger.Pow(radix, fractionDigits);
+        var roundedMagnitude = (BigInteger.Abs(numerator) * scaleFactor)
+            .DivideRounded(denominator);
+        var integerPart = BigInteger.DivRem(
+            roundedMagnitude, scaleFactor, out var fractionalPart);
+
+        var signPrefix = numerator.Sign < 0 && !roundedMagnitude.IsZero ? "-" : string.Empty;
+        var integerText = ApplyGrouping(
+            FormatSignedMagnitude(integerPart, targetBase), thousandSeparator);
+
+        if (fractionalPart.IsZero)
+        {
+            return $"{signPrefix}{integerText}";
+        }
+
+        var fractionText = FormatSignedMagnitude(fractionalPart, targetBase)
+            .PadLeft(fractionDigits, '0')
+            .TrimEnd('0');
+
+        return $"{signPrefix}{integerText}{decimalSeparator}{fractionText}";
     }
 
     /// <summary>
@@ -330,11 +360,11 @@ public static class NumeralSystemConverter
         }
     }
 
-    // Enough digits for the text to parse back to the same value at the current precision:
-    // the cut-off digits are worth less than half of the last decimal place.
     private static int GetFractionDigitLimit(int radix) =>
-        Math.Max(Number.MaxPrecision,
-            (int)Math.Ceiling((Number.Precision * Math.Log2(10) + 1) / Math.Log2(radix)));
+        Math.Max(Number.MaxPrecision, GetExactFractionDigits(radix));
+
+    private static int GetExactFractionDigits(int radix) =>
+        (int)Math.Ceiling((Number.Precision * Math.Log2(10) + 1) / Math.Log2(radix));
 
     private static string ConvertFractionRemainderWithCycles(BigInteger numerator,
         BigInteger denominator, NumeralSystem targetBase)
@@ -521,4 +551,3 @@ public static class NumeralSystemConverter
         return new string(characters);
     }
 }
-

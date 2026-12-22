@@ -752,9 +752,11 @@ not copy the evaluation flow.
     `FormattingSettings.Format(value, numberBase, useGrouping)` and are read with
     `Number.TryParse(text, numberBase, NumberFormatInfo, out value)`. Other numeral
     systems are written signed and without repeating groups (`Number.ToString(numberBase,
-    decimalSeparator, thousandSeparator)`), so what is shown can always be read back.
+    decimalSeparator, thousandSeparator, roundFraction)`), so the text can be read back.
     Ungrouped text becomes an input token, so its E notation uses
     `Number.ExactScientificFormat` and loses no digits; only the display rounds it.
+    Likewise, in other numeral systems the display rounds the fraction to `Precision` digits
+    (`roundFraction`), while ungrouped text has the digits it needs to be read back.
   - **Converter display** is the only caller of `NumeralSystemConverter.FormatRational`,
     the only API with two's complement and repeating parentheses, taken from
     `ConverterSettings`.

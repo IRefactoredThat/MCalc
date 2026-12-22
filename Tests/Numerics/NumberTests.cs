@@ -599,6 +599,38 @@ public class NumberTests
         }
     });
 
+    [TestCase("0.1", NumeralSystem.Binary, "0.00011")]
+    [TestCase("0.1", NumeralSystem.Octal, "0.06315")]
+    [TestCase("0.1", NumeralSystem.Hexadecimal, "0.1999A")]
+    [TestCase("-0.1", NumeralSystem.Hexadecimal, "-0.1999A")]
+    [TestCase("1.99", NumeralSystem.Binary, "10")]
+    [TestCase("-0.001", NumeralSystem.Binary, "0")]
+    [TestCase("4096.5", NumeralSystem.Hexadecimal, "1,000.8")]
+    public void RoundedFractionHasAtMostTheConfiguredDigits(string value,
+        NumeralSystem numberBase, string expected) => AtPrecision(5, () =>
+        Assert.That(Number.Parse(value, Invariant).ToString(numberBase,
+            decimalSeparator: '.', thousandSeparator: ',', roundFraction: true),
+            Is.EqualTo(expected)));
+
+    [Test]
+    public void ExactFractionHasOnlyTheDigitsNeededToParseBack(
+        [Values(0, 1, 5, 10, 50)] int precision,
+        [Values(NumeralSystem.Binary, NumeralSystem.Octal, NumeralSystem.Hexadecimal)]
+        NumeralSystem numberBase) => AtPrecision(precision, () =>
+    {
+        var oneSeventhDigits = string.Concat(Enumerable.Repeat("142857", 9))[..precision];
+        var number = Number.Parse($"0.{oneSeventhDigits}0", Invariant);
+
+        var text = number.ToString(numberBase, decimalSeparator: '.', thousandSeparator: null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Number.TryParse(text, numberBase, out var parsedBack), Is.True);
+            Assert.That(parsedBack, Is.EqualTo(number));
+            Assert.That(text, Has.Length.LessThanOrEqualTo(4 * precision + 3));
+        }
+    });
+
     [Test]
     public void NegativeValueWrittenWithSignParsesBack()
     {

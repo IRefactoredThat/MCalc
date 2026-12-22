@@ -88,18 +88,20 @@ public readonly partial struct Number
     /// Formats this value as an expression number in the specified numeral system: signed,
     /// with the fraction written out to as many digits as the current precision needs, so
     /// <see cref="TryParse(string, NumeralSystem, NumberFormatInfo, out Number)"/> reads
-    /// back the same value.
+    /// back the same value, unless <paramref name="roundFraction"/> is set.
     /// </summary>
     /// <param name="numberBase">The numeral system to write the value in.</param>
     /// <param name="decimalSeparator">The character between the integer and the fraction.</param>
     /// <param name="thousandSeparator">The character between digit groups, or <c>null</c> for none.</param>
+    /// <param name="roundFraction">Rounds the fraction to as many digits as the current
+    /// precision, for display only: the text may not read back as the same value.</param>
     public string ToString(NumeralSystem numberBase, char decimalSeparator,
-        char? thousandSeparator)
+        char? thousandSeparator, bool roundFraction = false)
     {
-        var scaleFactor = BigIntegerExtensions.Pow10(_scale);
+        var scale = Math.Min(_scale, Precision);
 
-        return NumeralSystemConverter.FormatRational(
-            _scaled, scaleFactor, numberBase, useTwosComplement: false,
-            useRepeatingParentheses: false, decimalSeparator, thousandSeparator);
+        return NumeralSystemConverter.FormatExpressionNumber(
+            _scaled.Rescale(_scale, scale), BigIntegerExtensions.Pow10(scale), numberBase,
+            roundFraction, decimalSeparator, thousandSeparator);
     }
 }

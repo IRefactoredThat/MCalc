@@ -138,7 +138,7 @@ public class FormattingSettings(IPreferences preferences) :
         numberBase == NumeralSystem.Decimal
             ? Format(value, useGrouping)
             : value.ToString(numberBase, (char)DecimalSeparator,
-                useGrouping ? ThousandSeparator.Character : null);
+                useGrouping ? ThousandSeparator.Character : null, roundFraction: useGrouping);
 
     public string Format(Number value, bool useGrouping) =>
         value.ToString(GetNumberFormat(IsScientific(value), useGrouping), NumberFormatInfo);
