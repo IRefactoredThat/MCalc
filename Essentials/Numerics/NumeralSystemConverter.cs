@@ -105,12 +105,14 @@ public static class NumeralSystemConverter
     /// </summary>
     /// <param name="value">The value to write.</param>
     /// <param name="targetBase">The numeral system to write the value in.</param>
+    /// <param name="decimalPlaces">The most digits written after the decimal separator. A
+    /// repeating group in parentheses is written in full.</param>
     /// <param name="useTwosComplement">Writes negative integers in two's complement.</param>
     /// <param name="useRepeatingParentheses">Writes a repeating fraction cycle in parentheses.</param>
     /// <param name="decimalSeparator">The character between the integer and the fraction.</param>
     /// <param name="thousandSeparator">The character between digit groups, or <c>null</c> for none.</param>
     public static string FormatRational(Rational value,
-        NumeralSystem targetBase, bool useTwosComplement,
+        NumeralSystem targetBase, int decimalPlaces, bool useTwosComplement,
         bool useRepeatingParentheses,
         char decimalSeparator, char? thousandSeparator)
     {
@@ -128,7 +130,7 @@ public static class NumeralSystemConverter
         }
 
         var isNegative = numerator.Sign < 0;
-        var scaleFactor = BigIntegerExtensions.Pow10(Number.Precision);
+        var scaleFactor = BigIntegerExtensions.Pow10(decimalPlaces);
         var roundedMagnitude = (BigInteger.Abs(numerator) * scaleFactor)
             .DivideRounded(denominator);
         var integerPart = BigInteger.DivRem(
@@ -146,7 +148,7 @@ public static class NumeralSystemConverter
         }
 
         var formattedFraction = ConvertFractionRemainder(
-            fractionalPart, scaleFactor, targetBase, useRepeatingParentheses);
+            fractionalPart, scaleFactor, targetBase, decimalPlaces, useRepeatingParentheses);
 
         if (formattedFraction.Length == 0)
         {
@@ -316,7 +318,8 @@ public static class NumeralSystemConverter
     }
 
     private static string ConvertFractionRemainder(BigInteger numerator,
-        BigInteger denominator, NumeralSystem targetBase, bool useRepeatingParentheses)
+        BigInteger denominator, NumeralSystem targetBase, int decimalPlaces,
+        bool useRepeatingParentheses)
     {
         if (numerator.IsZero)
         {
@@ -324,23 +327,24 @@ public static class NumeralSystemConverter
         }
 
         return useRepeatingParentheses
-            ? ConvertFractionRemainderWithCycles(numerator, denominator, targetBase)
-            : ConvertFractionRemainderWithoutCycles(numerator, denominator, targetBase);
+            ? ConvertFractionRemainderWithCycles(
+                numerator, denominator, targetBase, decimalPlaces)
+            : ConvertFractionRemainderWithoutCycles(
+                numerator, denominator, targetBase, decimalPlaces);
     }
 
     private static string ConvertFractionRemainderWithoutCycles(BigInteger numerator,
-        BigInteger denominator, NumeralSystem targetBase)
+        BigInteger denominator, NumeralSystem targetBase, int decimalPlaces)
     {
         var targetRadix = GetRadix(targetBase);
-        var digitLimit = GetFractionDigitLimit(targetRadix);
-        var digits = ArrayPool<char>.Shared.Rent(digitLimit);
+        var digits = ArrayPool<char>.Shared.Rent(decimalPlaces);
 
         try
         {
             var digitCount = 0;
             var remaining = numerator;
 
-            while (digitCount < digitLimit && !remaining.IsZero)
+            while (digitCount < decimalPlaces && !remaining.IsZero)
             {
                 remaining *= targetRadix;
                 var digit = BigInteger.DivRem(remaining, denominator, out remaining);
@@ -362,14 +366,11 @@ public static class NumeralSystemConverter
         }
     }
 
-    private static int GetFractionDigitLimit(int radix) =>
-        Math.Max(Number.MaxPrecision, GetExactFractionDigits(radix));
-
     private static int GetExactFractionDigits(int radix) =>
         (int)Math.Ceiling((Number.Precision * Math.Log2(10) + 1) / Math.Log2(radix));
 
     private static string ConvertFractionRemainderWithCycles(BigInteger numerator,
-        BigInteger denominator, NumeralSystem targetBase)
+        BigInteger denominator, NumeralSystem targetBase, int decimalPlaces)
     {
         var targetRadix = GetRadix(targetBase);
         var digits = ArrayPool<char>.Shared.Rent(Number.MaxPrecision);
@@ -400,8 +401,8 @@ public static class NumeralSystemConverter
                 digits[digitCount++] = Digits[(int)digit];
             }
 
-            // Keep only the configured precision, cycles are shown in full.
-            var length = Math.Min(digitCount, Number.Precision);
+            // Keep only the configured decimal places, cycles are shown in full.
+            var length = Math.Min(digitCount, decimalPlaces);
 
             while (length > 0 && digits[length - 1] == '0')
             {

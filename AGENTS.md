@@ -758,7 +758,8 @@ not copy the evaluation flow.
     Likewise, in other numeral systems the display rounds the fraction to `Precision` digits
     (`roundFraction`), while ungrouped text has the digits it needs to be read back.
   - **Converter display** is the only caller of `NumeralSystemConverter.FormatRational`,
-    the only API with two's complement and repeating parentheses, taken from
+    the only API with two's complement and repeating parentheses. These and its decimal places
+    (`DecimalPlaces`, separate from `FormattingSettings.Precision`) are taken from
     `ConverterSettings`.
   - "No grouping" is a `null` thousand separator, not `'\0'`. `ThousandSeparator.None` is the
     user setting for it; read the character with `ThousandSeparator.Character` (`char?`),

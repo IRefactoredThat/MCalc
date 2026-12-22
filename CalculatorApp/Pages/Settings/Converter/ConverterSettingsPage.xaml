@@ -5,14 +5,30 @@
     xmlns:fonts="clr-namespace:CalculatorApp.Resources.Fonts"
     xmlns:base="clr-namespace:CalculatorApp.Pages.Settings.Base"
     xmlns:converter="clr-namespace:CalculatorApp.Pages.Settings.Converter"
+    xmlns:stepSlider="clr-namespace:CalculatorApp.Pages.Settings.Types.StepSlider"
     xmlns:toggle="clr-namespace:CalculatorApp.Pages.Settings.Types.Toggle"
     x:Class="CalculatorApp.Pages.Settings.Converter.ConverterSettingsPage"
     x:DataType="converter:ConverterSettings"
     Header="Converter">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <stepSlider:IntToDoubleConverter x:Key="IntToDoubleConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
     <base:SettingsBasePage.SettingsContent>
         <VerticalStackLayout>
-            <toggle:ToggleSetting
+            <stepSlider:StepSliderSetting
                 CornerRadius="15, 15, 5, 5"
+                Name="Decimal places"
+                Description="Most digits shown after the decimal separator"
+                Icon="{x:Static fonts:MaterialSymbols.Precision}"
+                Minimum="{stepSlider:Double {x:Static converter:ConverterSettings.MinDecimalPlaces}}"
+                Maximum="{stepSlider:Double {x:Static converter:ConverterSettings.MaxDecimalPlaces}}"
+                ResetValue="{stepSlider:Double {x:Static converter:ConverterSettings.DefaultDecimalPlaces}}"
+                Step="{stepSlider:Double {x:Static converter:ConverterSettings.DecimalPlacesStep}}"
+                Value="{Binding DecimalPlaces, Converter={StaticResource IntToDoubleConverter}}"/>
+            <toggle:ToggleSetting
+                CornerRadius="5, 5, 5, 5"
                 Name="Two's complement"
                 Description="Shows negative numbers in two's complement in other bases"
                 Icon="{x:Static fonts:MaterialSymbols.TwosComplement}"

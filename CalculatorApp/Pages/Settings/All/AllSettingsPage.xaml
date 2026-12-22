@@ -61,7 +61,7 @@
             <pageNavigation:PageNavigationSetting
                 CornerRadius="15, 15, 5, 5"
                 Name="Converter"
-                Description="Negative numbers and repeating digits"
+                Description="Decimal places, negative numbers and repeating digits"
                 Icon="{x:Static fonts:MaterialSymbols.Converter}"
                 Route="{x:Type converter:ConverterSettingsPage}"/>
             <pageNavigation:PageNavigationSetting

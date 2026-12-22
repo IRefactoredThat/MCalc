@@ -130,6 +130,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
             ? FormatDisplay(_input)
             : NumeralSystemConverter.FormatRational(
                 _value, targetBase,
+                ConverterSettings.DecimalPlaces,
                 ConverterSettings.UseTwoComplement,
                 ConverterSettings.UseRepeatingParentheses,
                 DecimalSeparator, ThousandSeparator);
@@ -239,6 +240,7 @@ public class ConverterPageViewModel : INotifyPropertyChanged
         {
             var converted = NumeralSystemConverter.FormatRational(
                 _value, numberBase,
+                ConverterSettings.DecimalPlaces,
                 ConverterSettings.UseTwoComplement,
                 ConverterSettings.UseRepeatingParentheses,
                 ConverterTextFormatter.CanonicalDecimalSeparator,

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CalculatorApp.Pages.Settings.Backup;
+using Essentials.Numerics;
 
 namespace CalculatorApp.Pages.Settings.Converter;
 
@@ -11,6 +12,22 @@ public class ConverterSettings(IPreferences preferences) : INotifyPropertyChange
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    public const int MinDecimalPlaces = Number.MinPrecision;
+    public const int MaxDecimalPlaces = Number.MaxPrecision;
+    public const int DefaultDecimalPlaces = Number.DefaultPrecision;
+    public const int DecimalPlacesStep = 1;
+
+    public int DecimalPlaces
+    {
+        get;
+        set
+        {
+            field = Math.Clamp(value, MinDecimalPlaces, MaxDecimalPlaces);
+            preferences.Set(nameof(DecimalPlaces), field);
+            OnPropertyChanged();
+        }
     }
 
     public bool UseTwoComplement
@@ -37,6 +54,7 @@ public class ConverterSettings(IPreferences preferences) : INotifyPropertyChange
 
     public void Reload()
     {
+        DecimalPlaces = preferences.Get(nameof(DecimalPlaces), DefaultDecimalPlaces);
         UseTwoComplement = preferences.Get(nameof(UseTwoComplement), true);
         UseRepeatingParentheses = preferences.Get(
             nameof(UseRepeatingParentheses), true);

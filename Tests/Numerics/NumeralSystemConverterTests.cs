@@ -6,13 +6,15 @@ namespace Tests.Numerics;
 [TestFixture]
 public class NumeralSystemConverterTests
 {
+    private static int _decimalPlaces = Number.DefaultPrecision;
+
     // Converter display: two's complement and repeating groups unless turned off.
     private static string FormatRational(BigInteger numerator, BigInteger denominator,
         NumeralSystem targetBase, bool useTwosComplement = true,
         bool useRepeatingParentheses = true, char decimalSeparator = '.',
         char? thousandSeparator = null) =>
         NumeralSystemConverter.FormatRational(new Rational(numerator, denominator),
-            targetBase, useTwosComplement, useRepeatingParentheses,
+            targetBase, _decimalPlaces, useTwosComplement, useRepeatingParentheses,
             decimalSeparator, thousandSeparator);
 
     private static string Format(BigInteger value, NumeralSystem numberBase) =>
@@ -160,7 +162,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatInputRoundsFractionsLikeFormatRational() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -184,7 +186,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatInputRoundsAtTheDecimalPrecisionForEveryBase() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -215,7 +217,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalKeepsFractionDigitsWithinPrecision() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -236,7 +238,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalTrimsTrailingZeroDigits() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -257,7 +259,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalShowsCyclesLongerThanPrecision() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -274,7 +276,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalShowsRepeatingFractionDigits() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -295,10 +297,9 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalCanDisableRepeatingParentheses() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
-            var truncated = "0.1" +
-                new string('9', Number.MaxPrecision - 1);
+            const string truncated = "0.19999";
 
             using (Assert.EnterMultipleScope())
             {
@@ -314,9 +315,17 @@ public class NumeralSystemConverterTests
             }
         });
 
+    [TestCase(0, "0")]
+    [TestCase(1, "0.3")]
+    [TestCase(50, "0.33333333333333333333333333333333333333333333333333")]
+    public void FormatRationalUsesItsOwnDecimalPlaces(int decimalPlaces, string expected) =>
+        AtDecimalPlaces(decimalPlaces, () =>
+            Assert.That(FormatRational(BigInteger.One, new BigInteger(3),
+                NumeralSystem.Decimal, useRepeatingParentheses: false), Is.EqualTo(expected)));
+
     [Test]
     public void FormatInputRoundTripsRepeatingFractionNotation() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -509,24 +518,24 @@ public class NumeralSystemConverterTests
         }
     }
 
-    private static void AtPrecision(int precision, Action action)
+    private static void AtDecimalPlaces(int decimalPlaces, Action action)
     {
-        var previous = Number.Precision;
+        var previous = _decimalPlaces;
 
         try
         {
-            Number.Precision = precision;
+            _decimalPlaces = decimalPlaces;
             action();
         }
         finally
         {
-            Number.Precision = previous;
+            _decimalPlaces = previous;
         }
     }
 
     [Test]
     public void FormatRationalRoundsResultsToTheConfiguredPrecision() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -553,7 +562,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalRoundsHalfAwayFromZero() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
@@ -571,7 +580,7 @@ public class NumeralSystemConverterTests
 
     [Test]
     public void FormatRationalCarriesRoundedFractionsIntoTheIntegerPart() =>
-        AtPrecision(5, () =>
+        AtDecimalPlaces(5, () =>
         {
             using (Assert.EnterMultipleScope())
             {
