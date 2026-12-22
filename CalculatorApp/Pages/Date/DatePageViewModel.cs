@@ -34,6 +34,7 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
 
     private DateTime? _fixedEndDate = DateTime.Today;
     private DateTime? _endDate;
+    private DateField? _lastSelectedField;
     private string? _currentFieldText;
     private DateTime _dateBeforeTyping;
 
@@ -82,7 +83,7 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
     public DateTexts EndTexts => GetDateTexts(DateSection.End);
     public bool HasEndDate => _endDate is not null;
 
-    public DateField SelectedField { get; private set; } = DateField.PeriodDays;
+    public DateField SelectedField => _lastSelectedField ?? GetVisibleFields(DateSection.Start)[0];
     public bool IsStartSelected => SelectedField.Section is DateSection.Start;
     public bool IsEndSelected => SelectedField.Section is DateSection.End;
     public bool IsPeriodSelected => SelectedField.Section is DateSection.Period;
@@ -271,7 +272,7 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
     private void SelectField(DateField field)
     {
         _currentFieldText = null;
-        SelectedField = field;
+        _lastSelectedField = field;
         NotifyFields();
     }
 
@@ -314,7 +315,6 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
         SelectField(fields[(fieldIndex + fields.Length) % fields.Length]);
     }
 
-    // Whether another digit can't follow, e.g. after month 5 or day 31.
     private bool IsComplete(string text)
     {
         var maxAmount = GetMaxAmount(SelectedField);
@@ -355,6 +355,7 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
     private void ApplyTypedText(string text)
     {
         var amount = ParseAmount(text);
+        _lastSelectedField = SelectedField;
 
         if (IsPeriodSelected)
         {
@@ -378,7 +379,6 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
 
         _currentFieldText = text;
 
-        // There is no year, month or day 0, so the date waits for the next digit.
         var date = amount == 0 && !SelectedField.IsTime
             ? _dateBeforeTyping
             : ReplaceUnit(_dateBeforeTyping, SelectedField.Unit, amount);
@@ -386,7 +386,6 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
         SetDate(SelectedField.Section, date);
     }
 
-    // A day that the month doesn't have becomes its last day.
     private static DateTime ReplaceUnit(DateTime date, DateUnits unit, int amount)
     {
         var year = unit is DateUnits.Years ? amount : date.Year;
@@ -434,7 +433,6 @@ public class DatePageViewModel : INotifyPropertyChanged, IReload
         if (_fixedEndDate is { } fixedEndDate)
         {
             _period = DateCalculator.GetPeriod(_startDate, fixedEndDate, VisibleUnits);
-            // The period doesn't reach it when the smaller units are hidden.
             _endDate = fixedEndDate;
         }
         else
