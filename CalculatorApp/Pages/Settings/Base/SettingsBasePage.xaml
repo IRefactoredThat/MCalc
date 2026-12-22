@@ -9,6 +9,7 @@
     <Shell.TitleView>
         <Label
             x:Name="TitleLabel"
+            Opacity="0"
             Style="{StaticResource ShellTitle}"
             Text="{Binding Source={x:Reference Root}, Path=Header}"/>
     </Shell.TitleView>

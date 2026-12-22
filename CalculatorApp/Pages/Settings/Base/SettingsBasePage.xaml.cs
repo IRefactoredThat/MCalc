@@ -2,6 +2,7 @@ using CalculatorApp.Pages.Settings.Animations;
 using CalculatorApp.Pages.Settings.Types.Expandable;
 using CalculatorApp.Pages.Settings.Types.Options;
 using CalculatorApp.Platforms.Android.Behaviors;
+using CalculatorApp.Platforms.Android.Shell;
 using CalculatorApp.PlatformShared.Visuals.ContentButton;
 
 namespace CalculatorApp.Pages.Settings.Base;
@@ -18,6 +19,8 @@ public partial class SettingsBasePage
         right: SafeAreaRegions.Container,
         bottom: SafeAreaRegions.None);
 
+    private HeaderTitleTransition? _titleTransition;
+
     public double LayoutHeight => Height > Width ? Height * 0.6 : Height;
     public AnimationSettings AnimationSettings { get; }
 
@@ -25,18 +28,15 @@ public partial class SettingsBasePage
     {
         AnimationSettings = animationSettings;
         InitializeComponent();
+        this.SetBinding(TitleAnimationProperty,
+            static (AnimationSettings settings) => settings.ShellTitleAnimation,
+            source: AnimationSettings);
     }
 
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
         OnPropertyChanged(nameof(LayoutHeight));
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        TitleLabel.Opacity = 0;
     }
 
     public static readonly BindableProperty IsScrollableProperty =
@@ -50,6 +50,28 @@ public partial class SettingsBasePage
     {
         get => (bool)GetValue(IsScrollableProperty);
         set => SetValue(IsScrollableProperty, value);
+    }
+
+    public static readonly BindableProperty TitleAnimationProperty =
+        BindableProperty.Create(
+            nameof(TitleAnimation),
+            typeof(TitleAnimation),
+            typeof(SettingsBasePage),
+            defaultValue: TitleAnimation.Morph,
+            propertyChanged: OnTitleAnimationChanged);
+
+    public TitleAnimation TitleAnimation
+    {
+        get => (TitleAnimation)GetValue(TitleAnimationProperty);
+        set => SetValue(TitleAnimationProperty, value);
+    }
+
+    private static void OnTitleAnimationChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        if (bindable is SettingsBasePage { _titleTransition: { } titleTransition })
+        {
+            titleTransition.Animation = (TitleAnimation)newValue;
+        }
     }
 
     public static readonly BindableProperty HeaderProperty =
@@ -147,7 +169,10 @@ public partial class SettingsBasePage
                 VerticalScrollBarVisibility = ScrollBarVisibility.Never,
                 Content = layout
             };
-            scrollView.Scrolled += OnScrolled;
+            _titleTransition = new HeaderTitleTransition(TitleLabel, headerLabel, scrollView)
+            {
+                Animation = TitleAnimation
+            };
             ContentContainer.Content = scrollView;
         }
         else
@@ -156,28 +181,5 @@ public partial class SettingsBasePage
             ContentContainer.Content = layout;
         }
         layout.Behaviors.Add(new AndroidBottomInsetBehavior());
-    }
-
-    private const double ScrollTitleThreshold = 40, TranslationThreshold = 10;
-
-    private void OnScrolled(object? sender, ScrolledEventArgs e)
-    {
-        var scrollY = e.ScrollY;
-
-        if (scrollY > TitleLabel.Bounds.Bottom + ScrollTitleThreshold)
-        {
-            TitleLabel.Opacity = 1;
-            TitleLabel.TranslationY = 0;
-        }
-        else if (scrollY < TitleLabel.Bounds.Bottom)
-        {
-            TitleLabel.Opacity = 0;
-            TitleLabel.TranslationY = TranslationThreshold;
-        }
-        else
-        {
-            TitleLabel.Opacity = (scrollY - TitleLabel.Bounds.Bottom) / ScrollTitleThreshold;
-            TitleLabel.TranslationY = TranslationThreshold * (1 - TitleLabel.Opacity);
-        }
     }
 }

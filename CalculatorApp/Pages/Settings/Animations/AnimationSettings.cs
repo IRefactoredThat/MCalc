@@ -8,6 +8,7 @@ public enum OutputToInputAnimation { Morph, Push, None }
 public enum ClickAnimation { Scale, Spring, None }
 public enum TransitionAnimation { Fade, None }
 public enum IconAnimation { Bouncy, Smooth, None }
+public enum TitleAnimation { Morph, Fade, None }
 
 public class AnimationSettings(IPreferences preferences) :
     INotifyPropertyChanged, IReload
@@ -85,6 +86,17 @@ public class AnimationSettings(IPreferences preferences) :
         }
     }
 
+    public TitleAnimation ShellTitleAnimation
+    {
+        get;
+        set
+        {
+            preferences.Set(nameof(ShellTitleAnimation), value);
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public void Reload()
     {
         CalculatorClickAnimation =
@@ -99,5 +111,7 @@ public class AnimationSettings(IPreferences preferences) :
             preferences.Get(nameof(SettingsTransitionAnimation), TransitionAnimation.Fade);
         ShellIconAnimation =
             preferences.Get(nameof(ShellIconAnimation), IconAnimation.Bouncy);
+        ShellTitleAnimation =
+            preferences.Get(nameof(ShellTitleAnimation), TitleAnimation.Morph);
     }
 }

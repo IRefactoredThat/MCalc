@@ -850,7 +850,7 @@ action `InversePrimary`, `SnackbarSize`).
 ### Animations follow `AnimationSettings`
 
 - Every animation is chosen by an enum on `AnimationSettings` (`ClickAnimation`,
-  `TransitionAnimation`, `OutputToInputAnimation`, `IconAnimation`). Each enum has a `None` member, and
+  `TransitionAnimation`, `OutputToInputAnimation`, `IconAnimation`, `TitleAnimation`). Each enum has a `None` member, and
   code skips the animation for `None` (set the final value directly).
 - Calculator and settings surfaces have separate settings (`CalculatorClickAnimation`
   vs `SettingsClickAnimation`). Settings rows get theirs from `SettingsBasePage`.
@@ -858,6 +858,11 @@ action `InversePrimary`, `SnackbarSize`).
   `SpinBack`, `Wiggle`, `Pop`) and binds `IconAnimation` to
   `AnimationSettings.ShellIconAnimation`. `IconMotionAnimation` plays it on a spring that
   moves only the glyph: `Bouncy` overshoots, `Smooth` does not.
+- `HeaderTitleTransition` hands a settings page title over from its header to the app bar, from the
+  scroll offset alone (`AnimationSettings.ShellTitleAnimation`), so one of the two always shows.
+  `Morph` moves and scales the title from the header; a header or title of several lines fades
+  instead. The title leaves the app bar while it moves, so the bar's parents do not clip and the
+  bar is drawn above the page.
 - Use the `…ToAsync` APIs with an explicit `length:` and `easing:`. Fades use
   `CubicIn`/`CubicOut` (out/in pair) or `SinIn`/`SinOut`. Keep durations in the
   existing 200–350 ms range.
